@@ -1,6 +1,6 @@
-# Optimization in Data Science — IUH
+# Optimization in Data Science
 
-Bilingual (English / Vietnamese) course site for **Optimization in Data Science** at the Industrial University of Ho Chi Minh City (IUH). This repository **is** the course: lessons live under `contents/en/` and `contents/vi/` and are published at
+Bilingual (English / Vietnamese) course site for **Optimization in Data Science**. This repository **is** the course: lessons live under `contents/en/` and `contents/vi/` and are published at
 
 **[https://nglelinh.github.io/optimization-for-data-science-iuh-2025/](https://nglelinh.github.io/optimization-for-data-science-iuh-2025/)**
 
@@ -8,7 +8,7 @@ Start here on *this* site. External lecture videos and textbooks are optional co
 
 ## Who this course is for
 
-The notes are written for IUH data-science students who already know multivariable calculus and basic linear algebra, and who need optimization as the language of machine learning: empirical risk minimization, regularized models, constrained inference, and the algorithms that actually train models.
+The notes are written for data-science students who already know multivariable calculus and basic linear algebra, and who need optimization as the language of machine learning: empirical risk minimization, regularized models, constrained inference, and the algorithms that actually train models.
 
 You will learn to recognize convex structure, formulate canonical programs, run first- and second-order methods, read duality and KKT conditions, and — in the 2026 modern track — connect that classical spine to SGD, adaptive optimizers, automatic differentiation, nonconvex deep-learning landscapes, and distributed / federated training.
 
@@ -83,7 +83,7 @@ Students who work through the classical spine and the modern track should be abl
 
 The classical chapters are adapted, with gratitude, from the open project **[Convex Optimization for All](https://convex-optimization-for-all.github.io/)** (ModuLabs; Jinwoo Park and co-authors — see [AUTHORS.md](AUTHORS.md)). The mathematical spine follows **Boyd & Vandenberghe**, *Convex Optimization*, and the lecture sequence of **Ryan Tibshirani** (CMU).
 
-Read the IUH lessons first. Use the upstream COFA site, the Boyd book, and the CMU / Stanford videos when you want a second explanation — they are references, not a redirect for weekly reading.
+Read the course lessons first. Use the upstream COFA site, the Boyd book, and the CMU / Stanford videos when you want a second explanation — they are references, not a redirect for weekly reading.
 
 ### Primary references
 
@@ -103,7 +103,7 @@ The **canonical course site is this GitHub repository**. A Mac folder named `Lin
 
 Theme: [Lanyon](https://github.com/poole/lanyon) by [Mark Otto](https://github.com/mdo).
 
-Original COFA authors and reviewers are listed in [AUTHORS.md](AUTHORS.md). IUH adaptation and the 2026 modern track: Nguyen Le Linh (`nglelinh`).
+Original COFA authors and reviewers are listed in [AUTHORS.md](AUTHORS.md). Course adaptation and the 2026 modern track: Nguyen Le Linh (`nglelinh`).
 
 <!-- ALL-CONTRIBUTORS-LIST:START - Do not remove or modify this section -->
 <!-- prettier-ignore-start -->

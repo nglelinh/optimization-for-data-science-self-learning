@@ -36,7 +36,7 @@ Consider the classic 1D symmetric double-well potential $$F(w) = \frac{1}{4}(w^2
 
 Convexity was the safety rail of Chapters 02–25: local minima are global, and first-order conditions certify optimality. A deep network’s training loss $$F(w)$$ is **nonconvex**. This chapter does not throw the rail away; it asks what *kind* of nonconvexity practitioners actually meet.
 
-We will distinguish **critical points** ($$\nabla F(w)=0$$) by the inertia of the Hessian: minima, maxima, and **saddles**. We will see why high-dimensional saddles, not swampy local minima, are the usual obstruction, and why **overparameterization** (more parameters than data constraints) can make almost all minima interpolate — the modern “why does SGD work?” story at IUH depth.
+We will distinguish **critical points** ($$\nabla F(w)=0$$) by the inertia of the Hessian: minima, maxima, and **saddles**. We will see why high-dimensional saddles, not swampy local minima, are the usual obstruction, and why **overparameterization** (more parameters than data constraints) can make almost all minima interpolate — the modern “why does SGD work?” story at course depth.
 
 EPFL CS-439 and USC CSCI 599 treat this as an advanced but expected module. We stay at the level of precise definitions plus pictures, not mean-field PDE limits.
 

@@ -1,4 +1,4 @@
-# Agent notes — Optimization in Data Science (IUH)
+# Agent notes — Optimization in Data Science
 
 ## Canonical course
 

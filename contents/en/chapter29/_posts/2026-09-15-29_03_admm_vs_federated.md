@@ -58,6 +58,6 @@ Data-parallel SGD and FedAvg live in a different design space:
 
 Calling FedAvg “ADMM without the dual” hides the point: FedAvg *intentionally* lets clients drift, then averages parameters. ADMM *penalizes* disagreement every iteration. Use ADMM when you can write a convex consensus program and want residuals you can monitor. Use data-parallel SGD when you are training one shared net on a cluster you control. Use FedAvg when the data cannot move and communication is expensive.
 
-A practical IUH lab: three clients, one convex logistic objective split by samples — solve with (i) ADMM consensus and (ii) FedAvg with $$E\in\{1,5\}$$. Compare training loss versus *communication rounds*, not versus local gradient evaluations.
+A practical lab: three clients, one convex logistic objective split by samples — solve with (i) ADMM consensus and (ii) FedAvg with $$E\in\{1,5\}$$. Compare training loss versus *communication rounds*, not versus local gradient evaluations.
 
 **Question.** In what scenarios might a projection-free or splitting method (Frank–Wolfe, ADMM) still beat data-parallel SGD on a cluster — even in 2026?

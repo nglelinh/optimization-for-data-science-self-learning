@@ -6,7 +6,7 @@ permalink: /INTERACTIVE_DEMOS/
 
 # Interactive demos and short videos
 
-Companion visuals for **Optimization in Data Science (IUH)**. The Jekyll lessons stay in this repository; the browser demos live in [nglelinh/interactive_math](https://github.com/nglelinh/interactive_math) under `optimization/`.
+Companion visuals for **Optimization in Data Science**. The Jekyll lessons stay in this repository; the browser demos live in [nglelinh/interactive_math](https://github.com/nglelinh/interactive_math) under `optimization/`.
 
 **Open a demo.** Prefer the live GitHub Pages copies when they load:
 

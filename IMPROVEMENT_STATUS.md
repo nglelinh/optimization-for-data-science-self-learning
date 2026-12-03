@@ -6,7 +6,7 @@ permalink: /IMPROVEMENT_STATUS/
 
 # Improvement-list status (2026-09-18)
 
-Authoritative gap list: the attached sprint document *Optimization for Data Science (IUH) — Improvement list* (2026-09-15). There is **no** in-repo copy of that file; this page is the short done-versus-remaining note.
+Authoritative gap list: the attached sprint document *Optimization for Data Science — Improvement list* (2026-09-15). There is **no** in-repo copy of that file; this page is the short done-versus-remaining note.
 
 Numbering below matches the list’s “Gaps vs famous 2026 Opt-for-ML courses” table.
 
