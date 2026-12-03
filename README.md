@@ -2,7 +2,7 @@
 
 Bilingual (English / Vietnamese) course site for **Optimization in Data Science**. This repository **is** the course: lessons live under `contents/en/` and `contents/vi/` and are published at
 
-**[https://nglelinh.github.io/optimization-for-data-science-iuh-2025/](https://nglelinh.github.io/optimization-for-data-science-iuh-2025/)**
+**[https://nglelinh.github.io/optimization-for-data-science-self-learning/](https://nglelinh.github.io/optimization-for-data-science-self-learning/)**
 
 Start here on *this* site. External lecture videos and textbooks are optional companions, not the primary reading path.
 

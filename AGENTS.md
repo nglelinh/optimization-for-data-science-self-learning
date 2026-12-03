@@ -4,9 +4,9 @@
 
 The **canonical course site is this GitHub repository**:
 
-[https://github.com/nglelinh/optimization-for-data-science-iuh-2025](https://github.com/nglelinh/optimization-for-data-science-iuh-2025)
+[https://github.com/nglelinh/optimization-for-data-science-self-learning](https://github.com/nglelinh/optimization-for-data-science-self-learning)
 
-Published notes: [https://nglelinh.github.io/optimization-for-data-science-iuh-2025/](https://nglelinh.github.io/optimization-for-data-science-iuh-2025/)
+Published notes: [https://nglelinh.github.io/optimization-for-data-science-self-learning/](https://nglelinh.github.io/optimization-for-data-science-self-learning/)
 
 Lessons live in `contents/en/chapterXX/` and `contents/vi/chapterXX/`. Do not treat an upstream COFA clone, a nested `convex-optimization-for-all.github.io/` tree, or a local Mac folder as the source of truth.
 

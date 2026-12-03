@@ -2,8 +2,8 @@
 title:               "Optimization in Data Science"
 description:         'Optimization in Data Science'
 url:                 https://nglelinh.github.io
-baseurl:             '/optimization-for-data-science-iuh-2025'
-imgurl:              https://nglelinh.github.io/optimization-for-data-science-iuh-2025/img
+baseurl:             '/optimization-for-data-science-self-learning'
+imgurl:              https://nglelinh.github.io/optimization-for-data-science-self-learning/img
 paginate:            5
 permalink:           pretty
 
