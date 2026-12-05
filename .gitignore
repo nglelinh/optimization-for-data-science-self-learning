@@ -63,3 +63,5 @@ __pycache__/
 
 # Manim render output (local only)
 manim/reels/media/
+.dev.vars
+.wrangler/
