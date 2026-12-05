@@ -38,7 +38,7 @@ có nghiệm tối ưu toàn cục là trung bình cộng $$w^\star = 4$$. Xuấ
 1. **Full-Batch GD (dùng cả 2 lần tính gradient cho 1 bước duy nhất):**
    - Tính $$\nabla f_1(0) = 0 - 2 = -2$$ và $$\nabla f_2(0) = 0 - 6 = -6$$.
    - Gradient toàn lô: $$\nabla F(0) = \frac{-2 + (-6)}{2} = -4$$.
-   - Sau 1 epoch: $$w_1^{\text{GD}} = 0 - 0.5(-4) = 2.0$$ (vẫn còn cách đích $$|2.0 - 4| = 2.0$$).
+   - Sau 1 epoch: $$w_1^{\text{GD}} = 0 - 0.5(-4) = 2.0$$ (vẫn còn cách đích $$\vert2.0 - 4\vert = 2.0$$).
 2. **SGD (cập nhật ngay sau mỗi mẫu, tổng vẫn chỉ 2 lần tính gradient):**
    - *Bước 1 (mẫu 1):* $$\nabla f_1(0) = -2 \Rightarrow w_{0.5} = 0 - 0.5(-2) = 1.0$$.
    - *Bước 2 (mẫu 2, tính tại điểm mới $$w_{0.5} = 1.0$$!):* $$\nabla f_2(1.0) = 1.0 - 6 = -5 \Rightarrow w_1^{\text{SGD}} = 1.0 - 0.5(-5) = 3.5$$!

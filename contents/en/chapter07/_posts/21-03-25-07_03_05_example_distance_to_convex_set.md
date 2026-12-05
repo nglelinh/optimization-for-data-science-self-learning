@@ -91,7 +91,6 @@ where $$\theta$$ is the angle between $$x-u$$ and $$y-u$$. Then,
 $$
 \eqalign{
 dist(y,C) &\geq dist(y,H) \\
-
 &= \| y-u \|_2 \cos \theta \\
 &= \frac{(x-u)^T(y-u)}{ \| x-u \|_2} \text{ for all }y \notin H
 }

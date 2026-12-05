@@ -10,7 +10,7 @@ lang: vi
 lesson_type: required
 ---
 
-Khi cầm một hàm mục tiêu nhiều biến trên tay — ví dụ hàm mất mát của hồi quy ridge, chuẩn vector hay hàm entropy — câu hỏi đầu tiên của nhà tối ưu là: *đây có phải hàm lồi không, và cách chứng minh nhanh nhất là gì?* Không có một công thức duy nhất cho mọi hàm: có hàm kiểm tra bằng Hessian mất 10 giây, có hàm không khả vi (như $$|x|$$) phải dùng định nghĩa hoặc epigraph, lại có hàm chỉ cần nhìn thấy cấu trúc tổng bình phương là kết luận được ngay.
+Khi cầm một hàm mục tiêu nhiều biến trên tay — ví dụ hàm mất mát của hồi quy ridge, chuẩn vector hay hàm entropy — câu hỏi đầu tiên của nhà tối ưu là: *đây có phải hàm lồi không, và cách chứng minh nhanh nhất là gì?* Không có một công thức duy nhất cho mọi hàm: có hàm kiểm tra bằng Hessian mất 10 giây, có hàm không khả vi (như $$\vert x\vert$$) phải dùng định nghĩa hoặc epigraph, lại có hàm chỉ cần nhìn thấy cấu trúc tổng bình phương là kết luận được ngay.
 
 Phần 03-01 trang bị trọn bộ định nghĩa cơ bản, danh mục ví dụ mẫu mực và các đặc trưng bậc nhất – bậc hai cho hàm lồi.
 

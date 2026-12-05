@@ -23,7 +23,7 @@ If you thought the subgradient method was a 1970s relic replaced by Adam and sec
 
 ### Worked example: Two Projected Subgradient Steps for an $$\ell_\infty$$ Adversarial Perturbation
 
-Suppose a linear classifier has score $$s(\delta) = w^\top (x_0 + \delta)$$ with $$w = (3, -1)^\top$$, and an adversary wants to maximize $$L(\delta) = |w^\top \delta|$$ (equivalently minimize $$-L(\delta)$$) inside the $$\ell_\infty$$ threat ball $$C = \{ \delta \in \mathbb{R}^2 : \|\delta\|_\infty \le 0.3 \}$$, starting from $$\delta^{(0)} = (0.1, 0.1)^\top$$ with step size $$\alpha = 0.2$$.
+Suppose a linear classifier has score $$s(\delta) = w^\top (x_0 + \delta)$$ with $$w = (3, -1)^\top$$, and an adversary wants to maximize $$L(\delta) = \vert w^\top \delta\vert$$ (equivalently minimize $$-L(\delta)$$) inside the $$\ell_\infty$$ threat ball $$C = \{ \delta \in \mathbb{R}^2 : \|\delta\|_\infty \le 0.3 \}$$, starting from $$\delta^{(0)} = (0.1, 0.1)^\top$$ with step size $$\alpha = 0.2$$.
 
 1. **Iteration 1 at $$\delta^{(0)} = (0.1, 0.1)^\top$$:**
    - Compute $$w^\top \delta^{(0)} = 3(0.1) - 1(0.1) = 0.2 > 0$$, so $$L(\delta^{(0)}) = 0.2$$.
@@ -31,11 +31,11 @@ Suppose a linear classifier has score $$s(\delta) = w^\top (x_0 + \delta)$$ with
    - Unconstrained ascent step: $$\tilde{\delta}^{(1)} = (0.1, 0.1) + 0.2(3, -1) = (0.7, -0.1)$$.
    - Project onto $$C = [-0.3, 0.3]^2$$ (coordinatewise clip):
      $$\delta^{(1)} = (\operatorname{clip}(0.7, -0.3, 0.3),\; \operatorname{clip}(-0.1, -0.3, 0.3)) = (0.3, -0.1).$$
-   - New objective: $$L(\delta^{(1)}) = |3(0.3) - (-0.1)| = 1.0$$.
+   - New objective: $$L(\delta^{(1)}) = \vert3(0.3) - (-0.1)\vert = 1.0$$.
 2. **Iteration 2 at $$\delta^{(1)} = (0.3, -0.1)^\top$$:**
    - Since $$w^\top \delta^{(1)} = 1.0 > 0$$, $$g^{(1)} = (3, -1)^\top$$.
    - Unconstrained ascent step: $$\tilde{\delta}^{(2)} = (0.3, -0.1) + 0.2(3, -1) = (0.9, -0.3)$$.
-   - Project onto $$[-0.3, 0.3]^2$$: $$\delta^{(2)} = (0.3, -0.3)$$, achieving $$L(\delta^{(2)}) = |0.9 + 0.3| = 1.2$$—the exact maximum over the $$\ell_\infty$$ ball!
+   - Project onto $$[-0.3, 0.3]^2$$: $$\delta^{(2)} = (0.3, -0.3)$$, achieving $$L(\delta^{(2)}) = \vert0.9 + 0.3\vert = 1.2$$—the exact maximum over the $$\ell_\infty$$ ball!
 
 # Modern applications of the subgradient method
 

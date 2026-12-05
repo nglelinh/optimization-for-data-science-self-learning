@@ -27,7 +27,7 @@ Return to our 2-sample finite sum $$F(w) = \frac{1}{2}\bigl(f_1(w) + f_2(w)\bigr
    - $$f_1'(\tilde{w}) = 0.2 - 1 = -0.8$$, $$f_2'(\tilde{w}) = 0.2 + 1 = 1.2$$.
    - Full gradient: $$\tilde{\mu} = F'(\tilde{w}) = \frac{1}{2}(-0.8 + 1.2) = 0.2$$.
 2. **Compare ordinary SGD vs. SVRG when sampling $$i_k = 1$$ at $$w_k = 0.1$$:**
-   - **Plain SGD gradient:** $$g_{\text{SGD}} = f_1'(0.1) = 0.1 - 1 = -0.9$$ (wrong sign relative to $$F'(0.1) = +0.1$$, huge error $$|-0.9 - 0.1| = 1.0$$!).
+   - **Plain SGD gradient:** $$g_{\text{SGD}} = f_1'(0.1) = 0.1 - 1 = -0.9$$ (wrong sign relative to $$F'(0.1) = +0.1$$, huge error $$\vert-0.9 - 0.1\vert = 1.0$$!).
    - **SVRG gradient:**
      $$v_k = f_1'(0.1) - f_1'(0.2) + \tilde{\mu} = (-0.9) - (-0.8) + 0.2 = +0.1 = F'(0.1)!$$
 3. **Check sampling $$i_k = 2$$ as well:**

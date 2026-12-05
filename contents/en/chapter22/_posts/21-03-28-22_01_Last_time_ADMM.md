@@ -20,9 +20,9 @@ Before stepping into projection-free optimization, it pays to pause and look bac
 
 ### Worked example: One Scaled ADMM Iteration on a Splitting Problem
 
-Consider the 1D consensus-regularized problem $$\min_{x, z \in \mathbb{R}} \frac{1}{2}(x - 4)^2 + |z|$$ subject to $$x - z = 0$$ (so $$A = 1$$, $$B = -1$$, $$c = 0$$). Choose $$\rho = 1$$ and initialize $$z^{(0)} = 0$$, $$w^{(0)} = 0$$.
+Consider the 1D consensus-regularized problem $$\min_{x, z \in \mathbb{R}} \frac{1}{2}(x - 4)^2 + \vert z\vert$$ subject to $$x - z = 0$$ (so $$A = 1$$, $$B = -1$$, $$c = 0$$). Choose $$\rho = 1$$ and initialize $$z^{(0)} = 0$$, $$w^{(0)} = 0$$.
 
-1. **Exact optimum for reference:** Since $$x = z$$, minimizing $$\frac{1}{2}(x - 4)^2 + |x|$$ gives $$x^\star = z^\star = \operatorname{soft}(4, 1) = 3$$.
+1. **Exact optimum for reference:** Since $$x = z$$, minimizing $$\frac{1}{2}(x - 4)^2 + \vert x\vert$$ gives $$x^\star = z^\star = \operatorname{soft}(4, 1) = 3$$.
 2. **Scaled $$x$$-update (quadratic minimization):**
    $$x^{(1)} = \arg\min_x \left\{\frac{1}{2}(x - 4)^2 + \frac{1}{2}(x - z^{(0)} + w^{(0)})^2\right\} = \arg\min_x \left\{\frac{1}{2}(x - 4)^2 + \frac{1}{2}x^2\right\}.$$
    Setting the derivative $$(x - 4) + x = 0$$ yields $$x^{(1)} = 2$$.

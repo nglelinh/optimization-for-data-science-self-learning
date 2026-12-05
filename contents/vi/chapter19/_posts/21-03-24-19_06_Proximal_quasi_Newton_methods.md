@@ -21,7 +21,7 @@ Tùy vào cấu trúc của hàm không trơn $$h$$ và kích thước bài toá
 
 ### Giải thích: So sánh chi phí giải bài toán con khi $$B_k$$ là ma trận đường chéo vs. ma trận đầy đủ
 
-Xét bài toán 2 biến với $$h(x) = |x_1| + |x_2|$$ tại $$x = (1, 1)^T$$, $$\nabla g(x) = (2, 4)^T$$, và xét hai lựa chọn ma trận xấp xỉ Hessian:
+Xét bài toán 2 biến với $$h(x) = \vert x_1\vert + \vert x_2\vert$$ tại $$x = (1, 1)^T$$, $$\nabla g(x) = (2, 4)^T$$, và xét hai lựa chọn ma trận xấp xỉ Hessian:
 
 1. **Lựa chọn 1 — Xấp xỉ đường chéo (Barzilai–Borwein / đường chéo Hessian) $$B_{\text{diag}} = \begin{bmatrix} 2 & 0 \\ 0 & 8 \end{bmatrix}$$:**
    - Bài toán con tách rời hoàn toàn từng biến:

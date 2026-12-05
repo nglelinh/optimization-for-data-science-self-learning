@@ -44,7 +44,7 @@ Cho $$S=X^{T}X$$ với $$X\in \mathbb{R}^{n\times p}$$, xét bài toán tìm ma 
 
 >$$
 >\begin{align}
->&\min_{P} &&||X-XP||^{2}_{F}\\\\
+>&\min_{P} &&||X-XP\Vert^{2}_{F}\\\\
 >&\text{subject to} &&\text{rank(P)=k where P is a projection matrix}
 >\end{align}
 >$$
@@ -61,7 +61,7 @@ Bài toán này không lồi vì tập các ma trận chiếu hạng $$k$$ khôn
 Tài liệu [VCLR13] nghiên cứu phiên bản thưa (bổ sung số hạng phạt chuẩn $$l_1$$) của bài toán ước lượng không gian con; chi tiết suy diễn có thể xem trong bài báo gốc:
 >$$
 >\begin{align}
->&\max_{Y} &&tr(SY)-\lambda ||Y||_{1}\\\\
+>&\max_{Y} &&tr(SY)-\lambda \Vert Y\Vert_{1}\\\\
 >&\text{subject to } &&Y\in F_{k} 
 >\end{align}
 >$$
@@ -77,7 +77,7 @@ Bài toán này thuộc lớp quy hoạch nửa xác định (SDP) nên có th�
 Để áp dụng ADMM, ta viết lại bài toán dưới dạng tách biến:
 >$$
 >\begin{align}
->&\min_{Y,Z} &&-tr(SY)+I_{F_{k}}(Y) + \lambda||Z||_{1}\\\\
+>&\min_{Y,Z} &&-tr(SY)+I_{F_{k}}(Y) + \lambda\Vert Z\Vert_{1}\\\\
 >&\text{subject to } &&Y = Z.
 >\end{align}
 >$$
@@ -87,10 +87,10 @@ Bài toán này thuộc lớp quy hoạch nửa xác định (SDP) nên có th�
 Các bước cập nhật ADMM thu được như sau:
 >$$
 >\begin{align}
->Y^{+} &=  \underset{Y}{\operatorname{argmin}} -tr(SY) + I_{F_{k}}(Y)+\frac{\rho}{2}||Y-Z+W||^{2}_{F}\\\\
->&=\underset{Y\in F_{k}}{\operatorname{argmin}} \frac{1}{2}||Y-Z+W-\frac{S}{\rho}||^{2}_{F}\\\\
+>Y^{+} &=  \underset{Y}{\operatorname{argmin}} -tr(SY) + I_{F_{k}}(Y)+\frac{\rho}{2}||Y-Z+W\Vert^{2}_{F}\\\\
+>&=\underset{Y\in F_{k}}{\operatorname{argmin}} \frac{1}{2}\Vert Y-Z+W-\frac{S}{\rho}\Vert^{2}_{F}\\\\
 >&=P_{F_{k}}(Z-W+\frac{S}{\rho})\\\\
->Z^{+} & = \underset{Z}{\operatorname{argmin}}\lambda||Z||_{1}+\frac{\rho}{2}||Y^{+}-Z+W||^{2}_{F}\\\\
+>Z^{+} & = \underset{Z}{\operatorname{argmin}}\lambda\Vert Z\Vert_{1}+\frac{\rho}{2}\Vert Y^{+}-Z+W\Vert^{2}_{F}\\\\
 >&=S_{\frac{\lambda}{\rho}}(Y^{+}+W)\\\\
 >W^{+} &=W+Y^{+}-Z^{+}.
 >\end{align}
@@ -110,7 +110,7 @@ với mỗi $$\sigma_{i}(\theta) = \min\left\{\max\left\{\sigma_{i}-\theta,0\rig
 Cho ma trận $$M\in \mathbb{R}^{n\times m}$$, bài toán phân rã thưa cộng hạng thấp được phát biểu như sau [[CLMW09]({% multilang_post_url contents/chapter21/21-03-29-21_00_Alternating_Direction_Method_of_Multipliers %})]:
 >$$
 >\begin{align}
->&\min_{L,S} &&||L||_{tr}+\lambda||S||_{1}\\\\
+>&\min_{L,S} &&||L||_{tr}+\lambda\Vert S\Vert_{1}\\\\
 >&\text{subject to } &&L+S=M
 >\end{align}
 >$$

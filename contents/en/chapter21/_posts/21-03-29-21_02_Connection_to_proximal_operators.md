@@ -20,11 +20,11 @@ At first glance, ADMM looks like a constrained-optimization algorithm built arou
 
 ### Worked example: Minimizing the Sum of Two Nonsmooth Functions via Proximal ADMM
 
-Minimize $$f(x) + g(x) = \underbrace{|x - 2|}_{f(x)} + \underbrace{|x|}_{g(x)}$$ (neither function is differentiable at its kink! Optimal set is the entire interval $$x^\star \in [0, 2]$$ with value $$2$$). Run proximal ADMM with $$\rho = 1$$ starting from $$z^0 = 3, \; w^0 = 0$$.
+Minimize $$f(x) + g(x) = \underbrace{\vert x - 2\vert}_{f(x)} + \underbrace{\vert x\vert}_{g(x)}$$ (neither function is differentiable at its kink! Optimal set is the entire interval $$x^\star \in [0, 2]$$ with value $$2$$). Run proximal ADMM with $$\rho = 1$$ starting from $$z^0 = 3, \; w^0 = 0$$.
 
 1. **Write both proximal operators (for $$\rho = 1$$):**
-   - $$\operatorname{prox}_{f}(v) = \arg\min_x |x - 2| + \frac{1}{2}(x - v)^2 = 2 + S_1(v - 2)$$.
-   - $$\operatorname{prox}_{g}(v) = \arg\min_z |z| + \frac{1}{2}(z - v)^2 = S_1(v)$$.
+   - $$\operatorname{prox}_{f}(v) = \arg\min_x \vert x - 2\vert + \frac{1}{2}(x - v)^2 = 2 + S_1(v - 2)$$.
+   - $$\operatorname{prox}_{g}(v) = \arg\min_z \vert z\vert + \frac{1}{2}(z - v)^2 = S_1(v)$$.
 2. **Iteration 1 ($$z^0 = 3, w^0 = 0$$):**
    - $$x^1 = \operatorname{prox}_f(3 - 0) = 2 + S_1(1) = 2 + 0 = 2.0$$.
    - $$z^1 = \operatorname{prox}_g(2.0 + 0) = S_1(2.0) = 1.0$$.
@@ -70,7 +70,7 @@ where $${\operatorname{prox}}_{f,\frac{1}{\rho}}$$ and $${\operatorname{prox}}_{
 Recall that for a convex function $$f$$, the [proximal operator]({% multilang_post_url contents/chapter19/21-03-24-19_01_01_Reminder:_proximal_gradient_descent %}) is defined as:
 >$$
 >\begin{align}
->{\operatorname{prox}}_{f, \lambda}(v) = \underset{x}{\operatorname{argmin}}\left(f(x)+\frac{1}{2\lambda}||x-v||_{2}^{2}\right). 
+>{\operatorname{prox}}_{f, \lambda}(v) = \underset{x}{\operatorname{argmin}}\left(f(x)+\frac{1}{2\lambda}||x-v|\vert_{2}^{2}\right). 
 >\end{align}
 >$$
 
@@ -83,8 +83,8 @@ Let $$x^{+}, z^{+}, w^{+}$$ be the updated values of $$x, z, w$$ after one step.
 ### Update for x:
 >$$
 >\begin{align}
->x^{+}& = \underset{x}{\operatorname{argmin}}f(x)+\frac{\rho}{2}||x-z+w||^{2}_{2}\\\\
->& =\underset{x}{\operatorname{argmin}}\frac{1}{2\cdot\frac{1}{\rho}}||(z-w)-x||^{2}_{2}+f(x)\\\\
+>x^{+}& = \underset{x}{\operatorname{argmin}}f(x)+\frac{\rho}{2}||x-z+w\Vert^{2}_{2}\\\\
+>& =\underset{x}{\operatorname{argmin}}\frac{1}{2\cdot\frac{1}{\rho}}\Vert(z-w)-x\Vert^{2}_{2}+f(x)\\\\
 >& ={\operatorname{prox}}_{f,\frac{1}{\rho}}(z-w)
 >\end{align}
 >$$
@@ -92,8 +92,8 @@ Let $$x^{+}, z^{+}, w^{+}$$ be the updated values of $$x, z, w$$ after one step.
 ### Update for z:
 >$$
 >\begin{align}
->z^{+}& = \underset{z}{\operatorname{argmin}}g(z)+\frac{\rho}{2}||x^{+}-z+w||^{2}_{2}\\\\
->& =\underset{z}{\operatorname{argmin}}\frac{1}{2\cdot\frac{1}{\rho}}||(x^{+}+w)-z||^{2}_{2}+g(z)\\\\
+>z^{+}& = \underset{z}{\operatorname{argmin}}g(z)+\frac{\rho}{2}||x^{+}-z+w\Vert^{2}_{2}\\\\
+>& =\underset{z}{\operatorname{argmin}}\frac{1}{2\cdot\frac{1}{\rho}}\Vert(x^{+}+w)-z\Vert^{2}_{2}+g(z)\\\\
 >& ={\operatorname{prox}}_{g,\frac{1}{\rho}}(x^{+}+w)
 >\end{align}
 >$$

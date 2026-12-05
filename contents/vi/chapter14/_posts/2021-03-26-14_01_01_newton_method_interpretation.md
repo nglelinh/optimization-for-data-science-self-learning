@@ -49,8 +49,8 @@ Xấp xỉ Taylor bậc hai của hàm $$f$$ quanh điểm $$x$$ có dạng:
 
 >$$
 >\begin{align}
->f(y)	\approx f(x) + \nabla f(x)^{T}(y-x) +\frac{1}{2}(y-x)^{T}\nabla^{2}f(x)(y-x),\\\\
->f_{approx}(y)	= f(x) + \nabla f(x)^{T}(y-x) +\frac{1}{2}(y-x)^{T}\nabla^{2}f(x)(y-x).
+>f(y)\t\approx f(x) + \nabla f(x)^{T}(y-x) +\frac{1}{2}(y-x)^{T}\nabla^{2}f(x)(y-x),\\\\
+>f_{approx}(y)\t= f(x) + \nabla f(x)^{T}(y-x) +\frac{1}{2}(y-x)^{T}\nabla^{2}f(x)(y-x).
 >\end{align}
 >$$
 
@@ -60,7 +60,7 @@ Ta cần tìm $$y$$ để cực tiểu hóa $$f_{approx}(y)$$. Đây là hàm b�
 
 >$$
 >\begin{align}
->\nabla f_{approx}(y)	&= \nabla f(x) +\frac{1}{2} \Big((\nabla^{2} f(x))^{T}(y-x)+(y-x)^{T}\nabla^{2}f(x)\Big)\\\\
+>\nabla f_{approx}(y)\t&= \nabla f(x) +\frac{1}{2} \Big((\nabla^{2} f(x))^{T}(y-x)+(y-x)^{T}\nabla^{2}f(x)\Big)\\\\
 >&=\nabla f(x) +\nabla^{2} f(x)(y-x)\\\\
 >& = 0,\\\\
 >\Leftrightarrow y &= x-(\nabla^{2}f(x))^{-1}\nabla f(x).
@@ -72,8 +72,8 @@ Trong gradient descent, ta cũng dùng khai triển bậc hai của $$f$$, nhưn
 
 >$$
 >\begin{align}
->f(y)	\approx f(x) + \nabla f(x)^{T}(y-x) +\frac{1}{2t}\|{y-x}\|_{2}^{2},\\\\
->f_{approx}(y)	= f(x) + \nabla f(x)^{T}(y-x) +\frac{1}{2t}\|{y-x}\|_{2}^{2}.\\\\
+>f(y)\t\approx f(x) + \nabla f(x)^{T}(y-x) +\frac{1}{2t}\|{y-x}\|_{2}^{2},\\\\
+>f_{approx}(y)\t= f(x) + \nabla f(x)^{T}(y-x) +\frac{1}{2t}\|{y-x}\|_{2}^{2}.\\\\
 >\end{align}
 >$$
 

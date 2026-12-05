@@ -26,7 +26,7 @@ Consider the convex problem $$\min_{x \in \mathbb{R}} f(x) = x$$ subject to $$h(
 1. **Find the exact primal optimum by inspection:** The only real number with $$x^2 \le 0$$ is $$x^\star = 0$$, so $$x^\star = 0$$ is undeniably the unique global minimizer with $$f^\star = 0$$.
 2. **Test the KKT stationarity condition at $$x^\star = 0$$:**
    - $$L(x, u) = x + u x^2$$.
-   - Stationarity: $$\frac{\partial L}{\partial x}\Big|_{x=0} = 1 + 2 u (0) = 1 = 0$$ — **contradiction!**
+   - Stationarity: $$\frac{\partial L}{\partial x}\Big\vert_{x=0} = 1 + 2 u (0) = 1 = 0$$ — **contradiction!**
 3. **Why did KKT fail at the true global optimum?** Because $$h(x) = x^2 \le 0$$ has *no* strictly feasible point ($$x^2 < 0$$ is impossible), so **Slater's condition fails**! Geometrically, $$\nabla h(0) = 0$$ vanishes at the boundary, leaving no normal vector available to balance $$\nabla f(0) = 1$$. This 3-line counterexample permanently cements why Slater's condition is essential for KKT necessity!
 
 <script type="text/x-mathjax-config">

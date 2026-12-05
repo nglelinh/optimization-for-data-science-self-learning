@@ -20,15 +20,15 @@ Replacing a full dataset sweep with a single data point turns every iteration in
 
 ### Worked example: One Full Cyclic Epoch on a 3-Term Absolute-Deviation Problem
 
-Minimize $$f(x) = |x - 1| + |x - 2| + |x - 6|$$ (the median minimizer is $$x^\star = 2$$, with $$f^\star = 1 + 0 + 4 = 5$$). Start at $$x^{(0)} = 0$$ with fixed step size $$t = 0.5$$ and cyclic order $$i = 1, 2, 3$$.
+Minimize $$f(x) = \vert x - 1\vert + \vert x - 2\vert + \vert x - 6\vert$$ (the median minimizer is $$x^\star = 2$$, with $$f^\star = 1 + 0 + 4 = 5$$). Start at $$x^{(0)} = 0$$ with fixed step size $$t = 0.5$$ and cyclic order $$i = 1, 2, 3$$.
 
-1. **Step 1 ($$f_1(x) = |x - 1|$$ at $$x^{(0)} = 0$$):**
+1. **Step 1 ($$f_1(x) = \vert x - 1\vert$$ at $$x^{(0)} = 0$$):**
    - Since $$0 < 1$$, $$g_1(0) = -1$$.
    - $$x^{(1)} = 0 - 0.5(-1) = 0.5$$.
-2. **Step 2 ($$f_2(x) = |x - 2|$$ at $$x^{(1)} = 0.5$$):**
+2. **Step 2 ($$f_2(x) = \vert x - 2\vert$$ at $$x^{(1)} = 0.5$$):**
    - Since $$0.5 < 2$$, $$g_2(0.5) = -1$$.
    - $$x^{(2)} = 0.5 - 0.5(-1) = 1.0$$.
-3. **Step 3 ($$f_3(x) = |x - 6|$$ at $$x^{(2)} = 1.0$$):**
+3. **Step 3 ($$f_3(x) = \vert x - 6\vert$$ at $$x^{(2)} = 1.0$$):**
    - Since $$1.0 < 6$$, $$g_3(1.0) = -1$$.
    - $$x^{(3)} = 1.0 - 0.5(-1) = 1.5$$.
 4. **Compare after 1 epoch (3 component evaluations):**

@@ -22,7 +22,7 @@ Hãy nhìn vào công thức cập nhật của bài học này: chỉ thêm đ�
 
 ### Giải thích: Tính tay 3 vòng lặp đầu của Accelerated Proximal GD trên Lasso 1D
 
-Xét bài toán Lasso 1D $$f(x) = \frac{1}{2}(x - 5)^2 + 1.0|x|$$ ($$g(x) = \frac{1}{2}(x-5)^2, L=1$$), dùng bước cố định nhỏ $$t = 0.5$$ để quan sát rõ tác dụng quán tính. Nghiệm tối ưu là $$x^* = 4$$. Khởi tạo $$x^{(0)} = x^{(-1)} = 0$$.
+Xét bài toán Lasso 1D $$f(x) = \frac{1}{2}(x - 5)^2 + 1.0\vert x\vert$$ ($$g(x) = \frac{1}{2}(x-5)^2, L=1$$), dùng bước cố định nhỏ $$t = 0.5$$ để quan sát rõ tác dụng quán tính. Nghiệm tối ưu là $$x^* = 4$$. Khởi tạo $$x^{(0)} = x^{(-1)} = 0$$.
 
 1. **Vòng $$k = 1$$ ($$\beta_1 = 0$$):**
    - $$v^{(1)} = x^{(0)} = 0$$.

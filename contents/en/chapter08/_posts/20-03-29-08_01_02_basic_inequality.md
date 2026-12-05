@@ -20,7 +20,7 @@ Every major theorem in Chapter 08—convergence under fixed step sizes, diminish
 
 ### Worked example: Verifying the Basic Inequality Numerically
 
-Take $$f(x) = |x|$$ ($$x^\star = 0, f^\star = 0, G = 1$$), starting at $$x^{(1)} = 1$$ (so $$R = |1 - 0| = 1$$), with $$k = 2$$ steps using $$\alpha_1 = 0.6$$ and $$\alpha_2 = 0.4$$.
+Take $$f(x) = \vert x\vert$$ ($$x^\star = 0, f^\star = 0, G = 1$$), starting at $$x^{(1)} = 1$$ (so $$R = \vert1 - 0\vert = 1$$), with $$k = 2$$ steps using $$\alpha_1 = 0.6$$ and $$\alpha_2 = 0.4$$.
 
 1. **Run the two iterations explicitly:**
    - Step 1: $$g^{(1)} = 1$$, so $$x^{(2)} = 1 - 0.6(1) = 0.4$$. Objective values so far: $$f(x^{(1)}) = 1$$, $$f(x^{(2)}) = 0.4$$.
@@ -30,7 +30,7 @@ Take $$f(x) = |x|$$ ($$x^\star = 0, f^\star = 0, G = 1$$), starting at $$x^{(1)}
    - $$\|x^{(1)} - x^\star\|^2 - \|x^{(3)} - x^\star\|^2 = 1^2 - 0^2 = 1$$.
    - Weighted suboptimality sum: $$2\sum_{i=1}^2 \alpha_i (f(x^{(i)}) - f^\star) = 2[0.6(1) + 0.4(0.4)] = 2(0.76) = 1.52$$.
    - Accumulated squared-step term: $$\sum_{i=1}^2 \alpha_i^2 \|g^{(i)}\|^2 = 0.6^2(1) + 0.4^2(1) = 0.36 + 0.16 = 0.52$$.
-   - Check the exact identity: $$1.52 = 1 + 0.52$$ (exact equality here because $$f(x) = |x|$$ is linear on $$x > 0$$!).
+   - Check the exact identity: $$1.52 = 1 + 0.52$$ (exact equality here because $$f(x) = \vert x\vert$$ is linear on $$x > 0$$!).
 3. **Evaluate the Basic Inequality RHS:**
    $$\frac{R^2 + G^2(\alpha_1^2 + \alpha_2^2)}{2(\alpha_1 + \alpha_2)} = \frac{1 + 1(0.36 + 0.16)}{2(0.6 + 0.4)} = \frac{1.52}{2.0} = 0.76.$$
 4. **Verify:** Indeed $$f_{\text{best}}^{(2)} - f^\star = 0.4 \le 0.76$$, and the slack $$0.76 - 0.4 = 0.36$$ comes purely from replacing the weighted average $$(0.6 \cdot 1 + 0.4 \cdot 0.4)/1.0 = 0.76$$ with the minimum $$0.4$$.

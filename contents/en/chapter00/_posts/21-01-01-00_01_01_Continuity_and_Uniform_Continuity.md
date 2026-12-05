@@ -16,7 +16,7 @@ Suppose you are calibrating a robotic arm's torque controller: if a tiny $$0.001
 
 - **Pointwise Continuity:** Guarantees no sudden jumps at a fixed point $$c$$, but the allowable input tolerance $$\delta(\varepsilon, c)$$ may depend heavily on *where* $$c$$ sits in the domain.
 - **Uniform Continuity:** Upgrades the guarantee so that one tolerance $$\delta(\varepsilon)$$ works simultaneously everywhere on the domain—automatically achieved by any continuous function on a compact set (Heine–Cantor theorem).
-- **Lipschitz Continuity:** Enforces a uniform global bound $$|f(x) - f(y)| \le L\|x - y\|$$ on how fast outputs can change per unit input, directly controlling subgradient norms and convergence rates.
+- **Lipschitz Continuity:** Enforces a uniform global bound $$\vert f(x) - f(y)\vert \le L\|x - y\|$$ on how fast outputs can change per unit input, directly controlling subgradient norms and convergence rates.
 - **Strict Inclusion Hierarchy:** $$\text{Lipschitz Continuous} \subset \text{Uniformly Continuous} \subset \text{Continuous}$$—knowing which tier an objective occupies determines which convergence theorems apply.
 
 ### Worked example: Why $$f(x) = x^2$$ Is Lipschitz on $$[0, 2]$$ but Not Uniformly Continuous on $$[0, \infty)$$
@@ -27,7 +27,7 @@ Suppose you are calibrating a robotic arm's torque controller: if a tiny $$0.001
    $$|f(x) - f(y)| \le 4|x - y|.$$
    Thus $$f$$ is Lipschitz continuous on $$[0, 2]$$ with Lipschitz constant $$L = 4$$ (and hence uniformly continuous with $$\delta = \varepsilon / 4$$).
 2. **Unbounded domain $$[0, \infty)$$ (failure of uniform continuity):** Choose $$\varepsilon = 1$$ and test the sequences $$x_n = n$$ and $$y_n = n + \frac{1}{n}$$ for any integer $$n \ge 1$$.
-   - Input separation: $$|y_n - x_n| = \frac{1}{n} \to 0$$ as $$n \to \infty$$ (smaller than any proposed $$\delta > 0$$ for large $$n$$).
+   - Input separation: $$\vert y_n - x_n\vert = \frac{1}{n} \to 0$$ as $$n \to \infty$$ (smaller than any proposed $$\delta > 0$$ for large $$n$$).
    - Output separation:
      $$|y_n^2 - x_n^2| = \left(n^2 + 2 + \frac{1}{n^2}\right) - n^2 = 2 + \frac{1}{n^2} > 2 > \varepsilon.$$
    Because no single $$\delta > 0$$ can keep the output change below $$1$$ across all of $$[0, \infty)$$, $$x^2$$ is continuous everywhere yet fails to be uniformly continuous on $$[0, \infty)$$.

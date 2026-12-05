@@ -17,7 +17,7 @@ Bài học này giống như một cuốn từ điển mẫu (modeling cookbook)
 
 Sáu ví dụ trong bài thực chất xoay quanh bốn khuôn mẫu tư duy mô hình hóa quan trọng nhất của vận trù học và thống kê:
 
-- **Khuôn mẫu Chọn lọc có ngân sách (Knapsack & Best Subset):** Dùng $$\sum_j x_j \le k$$ hoặc $$\sum_j a_j x_j \le b$$ để giới hạn số lượng hoặc tổng tài nguyên, kết hợp liên kết $$|\beta_j| \le M z_j$$ khi muốn gắn biến nhị phân với biến liên tục.
+- **Khuôn mẫu Chọn lọc có ngân sách (Knapsack & Best Subset):** Dùng $$\sum_j x_j \le k$$ hoặc $$\sum_j a_j x_j \le b$$ để giới hạn số lượng hoặc tổng tài nguyên, kết hợp liên kết $$\vert\beta_j\vert \le M z_j$$ khi muốn gắn biến nhị phân với biến liên tục.
 - **Khuôn mẫu Ghép cặp 1–1 (Assignment):** Ma trận biến $$x_{ij} \in \{0, 1\}$$ có tổng mỗi hàng và tổng mỗi cột bằng $$1$$. Điểm đặc biệt kỳ diệu là ma trận ràng buộc của bài toán phân công có tính *hoàn toàn đơn mô-đun (totally unimodular)*, nên nghiệm nới lỏng LP luôn tự động là số nguyên!
 - **Khuôn mẫu Liên kết Mở–Phục vụ (Facility Location & K-medoids):** Tách quyết định "mở địa điểm/chọn tâm cụm $$j$$" (biến $$y_j$$) khỏi quyết định "gán khách hàng/điểm dữ liệu $$i$$ vào $$j$$" (biến $$x_{ij}$$) qua ràng buộc liên kết $$x_{ij} \le y_j$$ (dạng chặt, tốt hơn nhiều so với dạng gộp $$\sum_i x_{ij} \le n y_j$$).
 - **Khuôn mẫu Chọn phân vị/ngoại lai (Least Median of Squares):** Dùng biến nhị phân $$z_i$$ để "tắt" phần dư của một tỷ lệ điểm dữ liệu (các điểm ngoại lai) thông qua big-$$M$$, biến hàm mục tiêu trung vị phi lồi thành một MILP giải được chính xác.
@@ -101,7 +101,7 @@ Phân cụm là quá trình phân hoạch tập dữ liệu $$\{1, \dotsc, n\}$$
 
 $$ \sum_{i = 1}^{K} \sum_{j \in S_{i}} \| x^{(j)} - \mu^{(i)} \|^{2} $$
 
-trong đó $$\mu^{(i)} := \frac{1}{| S_{i} |} \sum_{j \in S_{i}} x^{(j)}$$ là trung bình cộng (tâm) của cụm $$i$$.
+trong đó $$\mu^{(i)} := \frac{1}{\vert S_{i} \vert} \sum_{j \in S_{i}} x^{(j)}$$ là trung bình cộng (tâm) của cụm $$i$$.
 
 Một phương pháp ít nhạy cảm với điểm ngoại lai hơn là phân cụm K-medoids: thay vì lấy trung bình cộng làm tâm cụm, K-medoids yêu cầu tâm cụm $$y^{(i)}$$ phải là một điểm dữ liệu thực tế trong tập dữ liệu sao cho tổng khoảng cách là nhỏ nhất:
 
@@ -151,16 +151,16 @@ Vì ràng buộc $$\|\beta\|_0 \leq k$$ không lồi, ta có thể biểu diễn
 > $$
 > \begin{align}
 > &\min_{\beta, z} && \frac{1}{2} \| y - X\beta \|^{2} \\\\
-> &\text{subject to } && | \beta_{i} | \leq Mz_{i}, \quad i = 1, \dotsc, p \\\\
+> &\text{subject to } && \vert \beta_{i} \vert \leq Mz_{i}, \quad i = 1, \dotsc, p \\\\
 > &&&z_{i} \in \lbrace 0, 1 \rbrace, \quad i = 1, \dotsc, p \\\\
 > &&&\sum_{i = 1}^{p} z_{i} \leq k
 > \end{align}
 > $$
 
-ở đây $$M$$ là hằng số đủ lớn sao cho $$|\beta_i| \leq M$$ tại nghiệm tối ưu.
+ở đây $$M$$ là hằng số đủ lớn sao cho $$\vert\beta_i\vert \leq M$$ tại nghiệm tối ưu.
 
 ## Hồi quy bình phương trung vị nhỏ nhất (Least median of squares)
 
 Cho $$X = [x^{1} \quad \dotsc \quad x^{p}] \in \mathbb{R}^{n \times p}$$, $$y \in \mathbb{R}^{n}$$ và $$\beta \in \mathbb{R}^{p}$$, đặt vector phần dư $$r := y - X\beta$$. Bài toán hồi quy bình phương trung vị nhỏ nhất được định nghĩa là:
 
-> $$\beta_{LMS} := \arg\min_{\beta} (\text{median} | r_{i} | ).$$
+> $$\beta_{LMS} := \arg\min_{\beta} (\text{median} \vert r_{i} \vert ).$$

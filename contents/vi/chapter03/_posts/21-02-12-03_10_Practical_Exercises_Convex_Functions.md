@@ -24,9 +24,9 @@ Bộ bài tập thực hành cuối Chương 03 giúp bạn thành thạo cả 5
 - **Điều kiện tối ưu không trơn ($$0 \in \partial f(x^*)$$):** Là điều kiện cần và đủ để $$x^*$$ là cực tiểu toàn cục của hàm lồi (trơn hoặc không trơn).
 - **Khai thác bất đẳng thức Jensen:** Chứng minh các bất đẳng thức kinh điển (AM–GM, Hölder, phân kỳ KL không âm $$D_{\mathrm{KL}}(p\|q) \ge 0$$).
 
-### Giải thích: Tính dưới vi phân và tìm cực tiểu của hàm không trơn $$f(x) = |x - 2| + x^2$$
+### Giải thích: Tính dưới vi phân và tìm cực tiểu của hàm không trơn $$f(x) = \vert x - 2\vert + x^2$$
 
-Xét hàm lồi mạnh nhưng không khả vi tại $$x = 2$$: $$f(x) = |x - 2| + x^2$$.
+Xét hàm lồi mạnh nhưng không khả vi tại $$x = 2$$: $$f(x) = \vert x - 2\vert + x^2$$.
 
 1. **Phân nhánh theo dấu của $$x - 2$$:**
    - Khi $$x < 2$$: $$f(x) = -(x - 2) + x^2 = x^2 - x + 2 \implies f'(x) = 2x - 1$$.
@@ -60,7 +60,7 @@ d) $$f(x) = -\log x$$ trên $$\mathbb{R}_{++}$$
 
 e) $$f(x) = x^p$$ với $$p \geq 1$$ trên $$\mathbb{R}_+$$
 
-f) $$f(x) = |x|^p$$ với $$p \geq 1$$ trên $$\mathbb{R}$$
+f) $$f(x) = \vert x\vert^p$$ với $$p \geq 1$$ trên $$\mathbb{R}$$
 
 **Yêu cầu:**
 1. Kiểm tra bằng định nghĩa hàm lồi
@@ -274,7 +274,7 @@ $$f^*(y) = \begin{cases} 0 & \text{nếu } y \geq 0, \sum y_i = 1 \\ +\infty & \
 **Đề bài:** (Bài 3.4 từ Boyd & Vandenberghe)
 Tính tập dưới vi phân $$\partial f(x) = \{g : f(y) \geq f(x) + g^T(y - x), \forall y\}$$ cho:
 
-a) $$f(x) = |x|$$
+a) $$f(x) = \vert x\vert$$
 
 b) $$f(x) = \max\{0, x\}$$ (hàm ReLU)
 
@@ -332,7 +332,7 @@ $$f\left(\sum_{i=1}^n \lambda_i x_i\right) \leq \sum_{i=1}^n \lambda_i f(x_i)$$
 
 b) Áp dụng bất đẳng thức Jensen để chứng minh:
    - Bất đẳng thức trung bình cộng – trung bình nhân (AM–GM): $$\frac{x_1 + \cdots + x_n}{n} \geq \sqrt[n]{x_1 \cdots x_n}$$ (với $$x_i > 0$$)
-   - Bất đẳng thức Hölder: $$\sum_{i=1}^n |x_i y_i| \leq \left(\sum_{i=1}^n |x_i|^p\right)^{1/p} \left(\sum_{i=1}^n |y_i|^q\right)^{1/q}$$ (với $$p, q > 1, \frac{1}{p} + \frac{1}{q} = 1$$)
+   - Bất đẳng thức Hölder: $$\sum_{i=1}^n \vert x_i y_i\vert \leq \left(\sum_{i=1}^n \vert x_i\vert^p\right)^{1/p} \left(\sum_{i=1}^n \vert y_i\vert^q\right)^{1/q}$$ (với $$p, q > 1, \frac{1}{p} + \frac{1}{q} = 1$$)
 
 c) Suy ra bất đẳng thức log-sum
 
@@ -731,7 +731,7 @@ $$\log \frac{x_i}{y_i} + 1 + (A^T \lambda)_i - \mu_i = 0$$ (với $$\mu \geq 0$$
 | **Hàm mũ** | $$e^{ax}$$ | $$\mathbb{R}$$ | ✓ |
 | **Hàm lũy thừa** | $$x^a$$ | $$\mathbb{R}_{++}$$ | ✓ ($$a \geq 1$$ hoặc $$a \leq 0$$) |
 | **Logarithm âm** | $$-\log x$$ | $$\mathbb{R}_{++}$$ | ✓ |
-| **Chuẩn** | $$\|x\|_p$$ ($$p \ge 1$$) | $$\mathbb{R}^n$$ | ✓ |
+| **Chuẩn** | $$\vert x\vert _p$$ ($$p \ge 1$$) | $$\mathbb{R}^n$$ | ✓ |
 | **Hàm max** | $$\max\{x_1, \ldots, x_n\}$$ | $$\mathbb{R}^n$$ | ✓ |
 | **Hàm bậc hai** | $$x^TQx$$ | $$\mathbb{R}^n$$ | ✓ (nếu $$Q \succeq 0$$) |
 | **Log-sum-exp** | $$\log(\sum e^{x_i})$$ | $$\mathbb{R}^n$$ | ✓ |

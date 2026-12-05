@@ -22,17 +22,17 @@ Toàn bộ 15 bài học trong Chương 07 xây dựng trên bốn trụ cột m
 - **Phép tính Vi phân dưới (Subgradient Calculus):** Tương tự quy tắc đạo hàm tổng, nhân hằng số dương, hợp thành affine và hàm cực đại $$\max_i f_i(x)$$ (bao lồi các subgradient của những hàm đang đạt cực đại).
 - **Điều kiện tối ưu $$0 \in \partial f(x^\star)$$ & Ứng dụng kinh điển:** Công thức cực gọn $$0 \in \partial f(x^\star)$$ lập tức suy ra điều kiện tối ưu bậc nhất của Chương 04, công thức tối ưu Lasso, phép toán **Ngưỡng mềm (Soft-Thresholding)** và đạo hàm hàm khoảng cách đến tập lồi!
 
-### Giải thích: Khám phá trực giác Subgradient tại điểm gãy khúc của $$f(x) = |x|$$
+### Giải thích: Khám phá trực giác Subgradient tại điểm gãy khúc của $$f(x) = \vert x\vert$$
 
-Xét hàm lồi không khả vi nổi tiếng nhất: $$f(x) = |x|$$ tại điểm gãy khúc $$x = 0$$ (nơi đạo hàm cổ điển không tồn tại).
+Xét hàm lồi không khả vi nổi tiếng nhất: $$f(x) = \vert x\vert$$ tại điểm gãy khúc $$x = 0$$ (nơi đạo hàm cổ điển không tồn tại).
 
 1. **Kiểm tra điều kiện đỡ toàn cục tại $$x = 0$$:** Ta cần tìm mọi số thực $$g \in \mathbb{R}$$ sao cho
    $$|y| \ge |0| + g(y - 0) \iff |y| \ge g \cdot y \quad \forall y \in \mathbb{R}.$$
 2. **Thử giá trị cụ thể:**
-   - Chọn $$g = 0.5$$: với $$y = 2$$, $$|2| = 2 \ge 1$$ (đúng); với $$y = -2$$, $$|-2| = 2 \ge -1$$ (đúng!). Vậy $$g = 0.5$$ là một subgradient!
-   - Chọn $$g = 0$$: $$|y| \ge 0$$ luôn đúng với mọi $$y$$! Vậy $$0 \in \partial f(0)$$ — chứng nhận ngay $$x^\star = 0$$ là cực tiểu toàn cục!
-   - Chọn $$g = 1.5$$: thử $$y = 1$$ cho $$|1| = 1 < 1.5$$ (sai!).
-3. **Kết luận:** Tập tất cả các subgradient tại $$x = 0$$ là cả đoạn đóng $$\partial |0| = [-1, 1]$$ — mọi đường thẳng đi qua gốc tọa độ có độ dốc nằm giữa $$-1$$ và $$+1$$ đều nâng đỡ hoàn toàn chữ V phía trên nó!
+   - Chọn $$g = 0.5$$: với $$y = 2$$, $$\vert2\vert = 2 \ge 1$$ (đúng); với $$y = -2$$, $$\vert-2\vert = 2 \ge -1$$ (đúng!). Vậy $$g = 0.5$$ là một subgradient!
+   - Chọn $$g = 0$$: $$\vert y\vert \ge 0$$ luôn đúng với mọi $$y$$! Vậy $$0 \in \partial f(0)$$ — chứng nhận ngay $$x^\star = 0$$ là cực tiểu toàn cục!
+   - Chọn $$g = 1.5$$: thử $$y = 1$$ cho $$\vert1\vert = 1 < 1.5$$ (sai!).
+3. **Kết luận:** Tập tất cả các subgradient tại $$x = 0$$ là cả đoạn đóng $$\partial \vert0\vert = [-1, 1]$$ — mọi đường thẳng đi qua gốc tọa độ có độ dốc nằm giữa $$-1$$ và $$+1$$ đều nâng đỡ hoàn toàn chữ V phía trên nó!
 
 ---
 

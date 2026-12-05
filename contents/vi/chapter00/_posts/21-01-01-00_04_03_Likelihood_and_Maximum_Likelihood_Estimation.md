@@ -42,12 +42,12 @@ Trong xác suất thống kê, **hàm hợp lý (likelihood)** đo mức độ p
 
 ### Định nghĩa hàm hợp lý (Likelihood)
 
-Hàm hợp lý của tham số $$	heta$$ ứng với dữ liệu quan sát $$x$$ được định nghĩa bằng xác suất (hoặc mật độ xác suất) quan sát được dữ liệu $$x$$ khi tham số nhận giá trị $$	heta$$. Hàm này thường ký hiệu là $$L(	heta \mid x)$$:
+Hàm hợp lý của tham số $$\theta$$ ứng với dữ liệu quan sát $$x$$ được định nghĩa bằng xác suất (hoặc mật độ xác suất) quan sát được dữ liệu $$x$$ khi tham số nhận giá trị $$\theta$$. Hàm này thường ký hiệu là $$L(\theta \mid x)$$:
 
 **Công thức:**
-$$L(	heta \mid x) = P(x \mid 	heta)$$
+$$L(\theta \mid x) = P(x \mid \theta)$$
 
-Trong đó, $$P(x \mid 	heta)$$ là xác suất (hoặc mật độ) của dữ liệu $$x$$ khi tham số $$	heta$$ đã cho trước.
+Trong đó, $$P(x \mid \theta)$$ là xác suất (hoặc mật độ) của dữ liệu $$x$$ khi tham số $$\theta$$ đã cho trước.
 
 ### Điểm khác biệt với xác suất
 
@@ -64,20 +64,20 @@ Giả sử bạn tung một đồng xu 5 lần và quan sát được 3 lần "m
 
 Hàm hợp lý của $$p$$ ứng với dữ liệu (3 sấp, 2 ngửa) là:
 
-$$L(p \mid 	ext{dữ liệu}) = P(	ext{3 sấp, 2 ngửa} \mid p) = inom{5}{3} p^3 (1-p)^2$$
+$$L(p \mid \text{dữ liệu}) = P(\text{3 sấp, 2 ngửa} \mid p) = \binom{5}{3} p^3 (1-p)^2$$
 
 Trong đó:
-- $$inom{5}{3}$$ là hệ số nhị thức (số cách chọn 3 lần ra mặt sấp trong 5 lần tung).
+- $$\binom{5}{3}$$ là hệ số nhị thức (số cách chọn 3 lần ra mặt sấp trong 5 lần tung).
 - $$p^3$$ là xác suất cho 3 lần mặt sấp.
 - $$(1-p)^2$$ là xác suất cho 2 lần mặt ngửa.
 
 **Thử tính với các giá trị $$p$$ khác nhau:**
 
 Với $$p = 0.6$$:
-$$L(0.6 \mid 	ext{dữ liệu}) = inom{5}{3} (0.6)^3 (0.4)^2 = 10 	imes 0.216 	imes 0.16 pprox 0.3456$$
+$$L(0.6 \mid \text{dữ liệu}) = \binom{5}{3} (0.6)^3 (0.4)^2 = 10 \times 0.216 \times 0.16 \approx 0.3456$$
 
 Với $$p = 0.5$$:
-$$L(0.5 \mid 	ext{dữ liệu}) = inom{5}{3} (0.5)^3 (0.5)^2 = 10 	imes 0.125 	imes 0.25 pprox 0.3125$$
+$$L(0.5 \mid \text{dữ liệu}) = \binom{5}{3} (0.5)^3 (0.5)^2 = 10 \times 0.125 \times 0.25 \approx 0.3125$$
 
 Giá trị hàm hợp lý tại $$p = 0.6$$ cao hơn tại $$p = 0.5$$, cho thấy $$p = 0.6$$ phù hợp với dữ liệu quan sát hơn so với $$p = 0.5$$.
 
@@ -237,34 +237,33 @@ document.addEventListener('DOMContentLoaded', function() {
 
 ### Ước lượng hợp lý tối đa (MLE)
 
-**Ước lượng hợp lý tối đa (Maximum Likelihood Estimation — MLE)** là phương pháp tìm giá trị tham số $$	heta$$ làm cực đại hàm hợp lý $$L(	heta \mid x)$$.
+**Ước lượng hợp lý tối đa (Maximum Likelihood Estimation — MLE)** là phương pháp tìm giá trị tham số $$\theta$$ làm cực đại hàm hợp lý $$L(\theta \mid x)$$.
 
 **Công thức MLE:**
-$$\hat{	heta}_{MLE} = rg\max_{	heta} L(	heta \mid x)$$
+$$\hat{\theta}_{MLE} = \arg\max_{\theta} L(\theta \mid x)$$
 
 Trong thực hành, vì hàm logarit đơn điệu tăng, ta thường cực đại hóa hàm log-likelihood để chuyển tích thành tổng và tránh tràn số:
-$$\hat{	heta}_{MLE} = rg\max_{	heta} \log L(	heta \mid x)$$
+$$\hat{\theta}_{MLE} = \arg\max_{\theta} \log L(\theta \mid x)$$
 
 ### Ví dụ MLE: Phân phối chuẩn
 
 Giả sử ta có $$n$$ quan sát độc lập và cùng phân phối $$x_1, x_2, \ldots, x_n$$ từ phân phối chuẩn $$N(\mu, \sigma^2)$$.
 
 **Hàm hợp lý:**
-$$L(\mu, \sigma^2 \mid x_1, \ldots, x_n) = \prod_{i=1}^{n} rac{1}{\sqrt{2\pi\sigma^2}} \exp\left(-rac{(x_i - \mu)^2}{2\sigma^2}
-ight)$$
+$$L(\mu, \sigma^2 \mid x_1, \ldots, x_n) = \prod_{i=1}^{n} \frac{1}{\sqrt{2\pi\sigma^2}} \exp\left(-\frac{(x_i - \mu)^2}{2\sigma^2}\right)$$
 
 **Log-likelihood:**
-$$\ell(\mu, \sigma^2) = -rac{n}{2}\log(2\pi) - rac{n}{2}\log(\sigma^2) - rac{1}{2\sigma^2}\sum_{i=1}^{n}(x_i - \mu)^2$$
+$$\ell(\mu, \sigma^2) = -\frac{n}{2}\log(2\pi) - \frac{n}{2}\log(\sigma^2) - \frac{1}{2\sigma^2}\sum_{i=1}^{n}(x_i - \mu)^2$$
 
 **Tìm ước lượng MLE:**
 
 Lấy đạo hàm riêng theo $$\mu$$ và cho bằng 0:
-$$rac{\partial \ell}{\partial \mu} = rac{1}{\sigma^2}\sum_{i=1}^{n}(x_i - \mu) = 0$$
+$$\frac{\partial \ell}{\partial \mu} = \frac{1}{\sigma^2}\sum_{i=1}^{n}(x_i - \mu) = 0$$
 
-Giải phương trình này, ta thu được trung bình mẫu: $$\hat{\mu}_{MLE} = rac{1}{n}\sum_{i=1}^{n} x_i = ar{x}$$
+Giải phương trình này, ta thu được trung bình mẫu: $$\hat{\mu}_{MLE} = \frac{1}{n}\sum_{i=1}^{n} x_i = \bar{x}$$
 
 Tương tự, lấy đạo hàm theo $$\sigma^2$$ và cho bằng 0 ta thu được:
-$$\hat{\sigma^2}_{MLE} = rac{1}{n}\sum_{i=1}^{n}(x_i - ar{x})^2$$
+$$\hat{\sigma^2}_{MLE} = \frac{1}{n}\sum_{i=1}^{n}(x_i - \bar{x})^2$$
 
 ### Ví dụ tương tác: MLE cho phân phối chuẩn
 
@@ -478,7 +477,7 @@ document.addEventListener('DOMContentLoaded', function() {
 1. **Tính vững (Consistency)**: khi kích thước mẫu tăng lên vô hạn, ước lượng MLE hội tụ theo xác suất về giá trị thực của tham số.
 2. **Tính chuẩn tiệm cận (Asymptotic Normality)**: với kích thước mẫu đủ lớn, phân phối của ước lượng MLE xấp xỉ phân phối chuẩn.
 3. **Tính hiệu quả tiệm cận (Asymptotic Efficiency)**: MLE đạt cận dưới Cramér–Rao về mặt tiệm cận, tức có phương sai nhỏ nhất trong lớp các ước lượng không chệch.
-4. **Tính bất biến (Invariance)**: nếu $$\hat{	heta}$$ là MLE của $$	heta$$ thì $$g(\hat{	heta})$$ là MLE của $$g(	heta)$$ với mọi hàm khả nghịch $$g$$ (và mở rộng cho hàm $$g$$ tổng quát thông qua hàm hợp lý cảm sinh).
+4. **Tính bất biến (Invariance)**: nếu $$\hat{\theta}$$ là MLE của $$\theta$$ thì $$g(\hat{\theta})$$ là MLE của $$g(\theta)$$ với mọi hàm khả nghịch $$g$$ (và mở rộng cho hàm $$g$$ tổng quát thông qua hàm hợp lý cảm sinh).
 
 ### Ứng dụng của MLE
 
@@ -499,13 +498,13 @@ Hàm hợp lý là cơ sở của nhiều tiêu chí đánh giá và chọn mô 
 
 Trong suy luận Bayes, hàm hợp lý kết hợp với phân phối tiên nghiệm (prior) để xác định phân phối hậu nghiệm (posterior):
 
-$$P(	heta \mid x) \propto L(	heta \mid x) \cdot P(	heta)$$
+$$P(\theta \mid x) \propto L(\theta \mid x) \cdot P(\theta)$$
 
 ### Kết nối với tối ưu hóa
 
 Bài toán MLE trực tiếp dẫn đến một bài toán tối ưu hóa:
 
-$$\max_{	heta} L(	heta \mid x) \quad 	ext{hoặc} \quad \max_{	heta} \log L(	heta \mid x)$$
+$$\max_{\theta} L(\theta \mid x) \quad \text{hoặc} \quad \max_{\theta} \log L(\theta \mid x)$$
 
 Tùy cấu trúc mô hình, bài toán này có thể thuộc các dạng:
 - **Tối ưu hóa không ràng buộc**: khi tham số nhận giá trị tự do trên $$\mathbb{R}^d$$.
@@ -520,11 +519,10 @@ Tùy cấu trúc mô hình, bài toán này có thể thuộc các dạng:
 
 Trong hồi quy logistic, xác suất của biến nhị phân $$y \in \{0, 1\}$$ được mô hình hóa theo đặc trưng $$x$$:
 
-$$P(y = 1 \mid x) = rac{1}{1 + e^{-(eta_0 + eta_1 x)}}$$
+$$P(y = 1 \mid x) = \frac{1}{1 + e^{-(\beta_0 + \beta_1 x)}}$$
 
 **Log-likelihood** (với $$p_i = P(y_i = 1 \mid x_i)$$):
-$$\ell(eta_0, eta_1) = \sum_{i=1}^{n} \left[ y_i \log(p_i) + (1-y_i) \log(1-p_i) 
-ight]$$
+$$\ell(\beta_0, \beta_1) = \sum_{i=1}^{n} \left[ y_i \log(p_i) + (1-y_i) \log(1-p_i) \right]$$
 
 Đây là bài toán cực đại hóa hàm lõm (tương đương cực tiểu hóa hàm lồi là âm log-likelihood), có thể giải hiệu quả bằng gradient descent hoặc phương pháp Newton.
 

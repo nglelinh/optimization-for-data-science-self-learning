@@ -44,7 +44,7 @@ Trước khi làm bài tập trắc nghiệm, hãy ôn lại các khái niệm c
 ### ⚡ **Phương pháp chắn (Barrier Method)**
 
 #### **Bài toán tối ưu có ràng buộc bất đẳng thức**
-$$\min_x f(x) \quad 	ext{s.t.} \quad h_i(x) \le 0, \quad Ax = b$$
+$$\min_x f(x) \quad \text{s.t.} \quad h_i(x) \le 0, \quad Ax = b$$
 
 với $$i = 1,\ldots,m$$.
 
@@ -62,35 +62,35 @@ Giải bài toán từ **phần trong** của miền khả thi thay vì lần th
 ### 🚧 **Hàm chắn logarit (Logarithmic Barrier Function)**
 
 #### **Xấp xỉ hàm chỉ thị**
-**Hàm chỉ thị gốc:** $$I_C(x) = egin{cases} 0 & 	ext{if } x \in C \ \infty & 	ext{otherwise} \end{cases}$$
+**Hàm chỉ thị gốc:** $$I_C(x) = \begin{cases} 0 & \text{if } x \in C \ \infty & \text{otherwise} \end{cases}$$
 
 **Hàm chắn logarit:** $$\phi(x) = -\sum_{i=1}^m \log(-h_i(x))$$
 
 #### **Tính chất của hàm chắn logarit**
-- **Miền xác định:** $$\{x : h_i(x) < 0 \quad orall i\}$$ (miền khả thi chặt).
+- **Miền xác định:** $$\{x : h_i(x) < 0 \quad \forall i\}$$ (miền khả thi chặt).
 - **Tính trơn:** Khả vi hai lần trên phần trong miền khả thi.
-- **Hiệu ứng chắn:** $$\phi(x) 	o \infty$$ khi $$x$$ tiến sát biên.
+- **Hiệu ứng chắn:** $$\phi(x) \to \infty$$ khi $$x$$ tiến sát biên.
 - **Tính tự hài hòa:** Khi các $$h_i$$ là hàm affine hoặc bậc hai lồi, $$\phi$$ là hàm tự hài hòa, cho phép phân tích hội tụ bất biến affine của phương pháp Newton.
 
 #### **Bài toán chắn**
 **Bài toán gốc:** $$\min f(x)$$ thỏa mãn $$h_i(x) \le 0, Ax = b$$.
 
 **Bài toán chắn tương ứng (với tham số chắn $$t > 0$$):**
-$$\min_x tf(x) + \phi(x) \quad 	ext{s.t.} \quad Ax = b$$
+$$\min_x tf(x) + \phi(x) \quad \text{s.t.} \quad Ax = b$$
 
 #### **Vai trò của tham số $$t$$**
 - **$$t$$ nhỏ:** Hàm chắn chi phối, đẩy nghiệm vào sâu bên trong miền khả thi.
 - **$$t$$ lớn:** Hàm mục tiêu gốc $$f(x)$$ chi phối mạnh hơn.
-- **Khi $$t 	o \infty$$:** Bài toán chắn hội tụ về bài toán gốc.
+- **Khi $$t \to \infty$$:** Bài toán chắn hội tụ về bài toán gốc.
 
 ### 🛤️ **Đường trung tâm (Central Path)**
 
 #### **Định nghĩa**
-**Đường trung tâm:** $$\{x^*(t) : t > 0\}$$, trong đó $$x^*(t) = rg\min_x \{tf(x) + \phi(x) : Ax = b\}$$.
+**Đường trung tâm:** $$\{x^*(t) : t > 0\}$$, trong đó $$x^*(t) = \arg\min_x \{tf(x) + \phi(x) : Ax = b\}$$.
 
 #### **Tính chất**
 - Tạo thành một đường cong trơn trong $$\mathbb{R}^n$$.
-- Hội tụ về nghiệm tối ưu gốc: $$x^*(t) 	o x^*$$ khi $$t 	o \infty$$.
+- Hội tụ về nghiệm tối ưu gốc: $$x^*(t) \to x^*$$ khi $$t \to \infty$$.
 - Mọi điểm $$x^*(t)$$ đều khả thi chặt.
 - Với mỗi $$t > 0$$, điểm $$x^*(t)$$ là duy nhất dưới điều kiện lồi chặt.
 
@@ -98,51 +98,45 @@ $$\min_x tf(x) + \phi(x) \quad 	ext{s.t.} \quad Ax = b$$
 
 #### **Điều kiện KKT của bài toán chắn**
 Cho bài toán $$\min tf(x) + \phi(x)$$ thỏa mãn $$Ax = b$$:
-- **Điều kiện dừng:** $$t
-abla f(x^*(t)) + 
-abla \phi(x^*(t)) + A^T 
+- **Điều kiện dừng:** $$t\nabla f(x^*(t)) + \nabla \phi(x^*(t)) + A^T 
 u^*(t) = 0$$
 - **Khả thi nguyên thủy:** $$Ax^*(t) = b$$
 
 #### **Điều kiện KKT của bài toán gốc**
 Cho bài toán $$\min f(x)$$ thỏa mãn $$h_i(x) \le 0, Ax = b$$:
-- **Điều kiện dừng:** $$
-abla f(x^*) + \sum_{i=1}^m \lambda_i^* 
-abla h_i(x^*) + A^T 
+- **Điều kiện dừng:** $$\nabla f(x^*) + \sum_{i=1}^m \lambda_i^* \nabla h_i(x^*) + A^T 
 u^* = 0$$
 - **Độ lệch bù:** $$\lambda_i^* h_i(x^*) = 0$$
 - **Khả thi đối ngẫu:** $$\lambda_i^* \ge 0$$
 - **Khả thi nguyên thủy:** $$h_i(x^*) \le 0, Ax^* = b$$
 
 #### **Mối liên hệ**
-Từ $$
-abla \phi(x) = -\sum_{i=1}^m rac{1}{h_i(x)} 
-abla h_i(x)$$, đặt $$\lambda_i^*(t) = -rac{1}{th_i(x^*(t))}$$ ta thu được **điều kiện KKT nhiễu** với $$\lambda_i^*(t) h_i(x^*(t)) = -rac{1}{t}$$.
+Từ $$\nabla \phi(x) = -\sum_{i=1}^m \frac{1}{h_i(x)} \nabla h_i(x)$$, đặt $$\lambda_i^*(t) = -\frac{1}{th_i(x^*(t))}$$ ta thu được **điều kiện KKT nhiễu** với $$\lambda_i^*(t) h_i(x^*(t)) = -\frac{1}{t}$$.
 
 ### 📈 **Khoảng cách dưới tối ưu (Suboptimality Gap)**
 
 #### **Định lý**
-$$f(x^*(t)) - f^* \le rac{m}{t}$$
+$$f(x^*(t)) - f^* \le \frac{m}{t}$$
 
 **Ý tưởng chứng minh:**
 1. Xây dựng điểm khả thi đối ngẫu từ nghiệm trên đường trung tâm.
-2. Áp dụng đối ngẫu yếu: $$f(x^*(t)) - f^* \le 	ext{duality gap}$$.
-3. Khoảng cách đối ngẫu tại $$x^*(t)$$ đúng bằng $$rac{m}{t}$$.
+2. Áp dụng đối ngẫu yếu: $$f(x^*(t)) - f^* \le \text{duality gap}$$.
+3. Khoảng cách đối ngẫu tại $$x^*(t)$$ đúng bằng $$\frac{m}{t}$$.
 
 #### **Ý nghĩa thực hành**
-- Để đạt nghiệm chính xác $$\epsilon$$, chỉ cần $$t \ge rac{m}{\epsilon}$$.
+- Để đạt nghiệm chính xác $$\epsilon$$, chỉ cần $$t \ge \frac{m}{\epsilon}$$.
 - Đánh đổi: $$t$$ càng lớn thì xấp xỉ càng sát nhưng bài toán con càng khó giải.
-- Tiêu chí dừng: $$rac{m}{t} < \epsilon$$.
+- Tiêu chí dừng: $$\frac{m}{t} < \epsilon$$.
 
 ### 🔄 **Các phiên bản thuật toán phương pháp chắn**
 
 #### **Phương pháp chắn v.0 (giải trực tiếp một lần)**
-Chọn trực tiếp $$t = rac{m}{\epsilon}$$ và giải $$\min tf(x) + \phi(x)$$ thỏa mãn $$Ax = b$$. Cách này kém hiệu quả vì với $$t$$ quá lớn, ma trận Hessian có số điều kiện rất xấu và phương pháp Newton hội tụ chậm.
+Chọn trực tiếp $$t = \frac{m}{\epsilon}$$ và giải $$\min tf(x) + \phi(x)$$ thỏa mãn $$Ax = b$$. Cách này kém hiệu quả vì với $$t$$ quá lớn, ma trận Hessian có số điều kiện rất xấu và phương pháp Newton hội tụ chậm.
 
 #### **Phương pháp chắn v.1 (bám đường trung tâm)**
 1. Chọn $$t^{(0)} > 0$$, đặt $$k = 0$$.
 2. Giải bài toán chắn tại $$t^{(0)}$$ để thu được $$x^{(0)}$$.
-3. **Trong khi** $$rac{m}{t^{(k)}} > \epsilon$$:
+3. **Trong khi** $$\frac{m}{t^{(k)}} > \epsilon$$:
    - Cập nhật $$t^{(k+1)} = \mu t^{(k)}$$ (với $$\mu > 1$$).
    - **Khởi động ấm (warm start):** Dùng $$x^{(k)}$$ làm điểm khởi tạo cho phương pháp Newton.
    - Giải bài toán chắn tại $$t^{(k+1)}$$ để thu được $$x^{(k+1)}$$.
@@ -162,39 +156,31 @@ Chọn trực tiếp $$t = rac{m}{\epsilon}$$ và giải $$\min tf(x) + \phi(x)
 ### 📊 **Phân tích hội tụ**
 
 Giả sử mỗi bước định tâm được giải chính xác, sau $$k$$ vòng lặp ngoài ta có:
-$$f(x^{(k)}) - f^* \le rac{m}{\mu^k t^{(0)}}$$
+$$f(x^{(k)}) - f^* \le \frac{m}{\mu^k t^{(0)}}$$
 
 Số vòng lặp ngoài để đạt sai số $$\epsilon$$ là:
-$$	ext{Số vòng lặp ngoài} = rac{\log(m/(t^{(0)}\epsilon))}{\log \mu} + 1$$
+$$\text{Số vòng lặp ngoài} = \frac{\log(m/(t^{(0)}\epsilon))}{\log \mu} + 1$$
 
 Bậc hội tụ là $$O(\log(1/\epsilon))$$ (hội tụ tuyến tính). So với gradient descent tổng quát ($$O(1/\epsilon)$$) và phương pháp Newton không ràng buộc ($$O(\log\log(1/\epsilon))$$), tốc độ tuyến tính là kết quả tốt cho bài toán có ràng buộc bất đẳng thức.
 
 ### 🎯 **Phương pháp tìm điểm khả thi (Phase I)**
 
-Để bắt đầu phương pháp chắn, cần một điểm khả thi chặt thỏa mãn $$h_i(x) < 0 \;orall i$$ và $$Ax = b$$.
+Để bắt đầu phương pháp chắn, cần một điểm khả thi chặt thỏa mãn $$h_i(x) < 0 \;\forall i$$ và $$Ax = b$$.
 
-- **Cực tiểu hóa mức bất khả thi lớn nhất:** $$\min_{x,s} s \quad 	ext{s.t.} \quad h_i(x) \le s, \quad Ax = b$$. Nếu tìm được cặp khả thi có $$s < 0$$ thì $$x$$ là điểm khả thi chặt; nếu tối ưu $$s^* > 0$$ thì bài toán gốc vô nghiệm.
-- **Tổng mức bất khả thi cho từng ràng buộc:** $$\min_{x,s} \mathbf{1}^T s \quad 	ext{s.t.} \quad h_i(x) \le s_i, \quad Ax = b, \quad s \succeq 0$$. Nghiệm tối ưu $$s^* = 0$$ tương đương bài toán gốc khả thi, đồng thời chỉ rõ ràng buộc nào bị vi phạm nếu bài toán vô nghiệm.
+- **Cực tiểu hóa mức bất khả thi lớn nhất:** $$\min_{x,s} s \quad \text{s.t.} \quad h_i(x) \le s, \quad Ax = b$$. Nếu tìm được cặp khả thi có $$s < 0$$ thì $$x$$ là điểm khả thi chặt; nếu tối ưu $$s^* > 0$$ thì bài toán gốc vô nghiệm.
+- **Tổng mức bất khả thi cho từng ràng buộc:** $$\min_{x,s} \mathbf{1}^T s \quad \text{s.t.} \quad h_i(x) \le s_i, \quad Ax = b, \quad s \succeq 0$$. Nghiệm tối ưu $$s^* = 0$$ tương đương bài toán gốc khả thi, đồng thời chỉ rõ ràng buộc nào bị vi phạm nếu bài toán vô nghiệm.
 
 ### 🛠️ **Chi tiết cài đặt và ví dụ LP**
 
 #### **Gradient và Hessian của bài toán chắn**
-- **Gradient:** $$
-abla (tf + \phi) = t
-abla f - \sum_{i=1}^m rac{1}{h_i(x)} 
-abla h_i$$
-- **Hessian:** $$
-abla^2 (tf + \phi) = t
-abla^2 f + \sum_{i=1}^m rac{1}{h_i^2(x)} 
-abla h_i 
-abla h_i^T - \sum_{i=1}^m rac{1}{h_i(x)} 
-abla^2 h_i$$
+- **Gradient:** $$\nabla (tf + \phi) = t\nabla f - \sum_{i=1}^m \frac{1}{h_i(x)} \nabla h_i$$
+- **Hessian:** $$\nabla^2 (tf + \phi) = t\nabla^2 f + \sum_{i=1}^m \frac{1}{h_i^2(x)} \nabla h_i \nabla h_i^T - \sum_{i=1}^m \frac{1}{h_i(x)} \nabla^2 h_i$$
 
 #### **Ví dụ quy hoạch tuyến tính (LP)**
 Với bài toán $$\min c^T x$$ thỏa mãn $$Ax = b, \; x \ge 0$$:
 - **Bài toán chắn:** $$\min tc^T x - \sum_{i=1}^n \log x_i$$ thỏa mãn $$Ax = b$$.
 - **Điều kiện KKT đường trung tâm:** $$tc + A^T 
-u - X^{-1} e = 0, \quad Ax = b$$ (với $$X = 	ext{diag}(x)$$, $$e = (1,\ldots,1)^T$$), tương ứng độ lệch bù nhiễu $$x_i \lambda_i = rac{1}{t}$$.
+u - X^{-1} e = 0, \quad Ax = b$$ (với $$X = \text{diag}(x)$$, $$e = (1,\ldots,1)^T$$), tương ứng độ lệch bù nhiễu $$x_i \lambda_i = \frac{1}{t}$$.
 
 ### 🎯 **Kết nối và lưu ý thực hành**
 
@@ -367,7 +353,7 @@ Bài tập trắc nghiệm này kiểm tra kiến thức về phương pháp ch�
             </div>
             <div class="explanation" style="display: none;">
                 <strong>Đáp án đúng: A) $$-\log(-g_i(x))$$</strong><br>
-                Hàm chắn logarit $$-\log(-g_i(x))$$ xác định khi $$g_i(x) < 0$$ và tiến tới $$+\infty$$ khi $$g_i(x) 	o 0^-$$ (tiến sát biên).
+                Hàm chắn logarit $$-\log(-g_i(x))$$ xác định khi $$g_i(x) < 0$$ và tiến tới $$+\infty$$ khi $$g_i(x) \to 0^-$$ (tiến sát biên).
             </div>
         </div>
 
@@ -382,7 +368,7 @@ Bài tập trắc nghiệm này kiểm tra kiến thức về phương pháp ch�
             </div>
             <div class="explanation" style="display: none;">
                 <strong>Đáp án đúng: A) $$\min tf(x) + \phi(x)$$ thỏa mãn $$Ax = b$$</strong><br>
-                Với tham số $$t > 0$$, khi $$t 	o \infty$$ nghiệm của bài toán chắn hội tụ về nghiệm của bài toán gốc.
+                Với tham số $$t > 0$$, khi $$t \to \infty$$ nghiệm của bài toán chắn hội tụ về nghiệm của bài toán gốc.
             </div>
         </div>
 
@@ -403,7 +389,7 @@ Bài tập trắc nghiệm này kiểm tra kiến thức về phương pháp ch�
 
         <!-- Câu hỏi 5: Central path properties -->
         <div class="question" id="q5" style="display: none;">
-            <h3>Câu 5: Khi \(t 	o \infty\), đường trung tâm có tính chất:</h3>
+            <h3>Câu 5: Khi \(t \to \infty\), đường trung tâm có tính chất:</h3>
             <div class="options">
                 <label><input type="radio" name="q5" value="a"> A) Hội tụ về nghiệm tối ưu của bài toán gốc</label>
                 <label><input type="radio" name="q5" value="b"> B) Phân kỳ</label>
@@ -412,7 +398,7 @@ Bài tập trắc nghiệm này kiểm tra kiến thức về phương pháp ch�
             </div>
             <div class="explanation" style="display: none;">
                 <strong>Đáp án đúng: A) Hội tụ về nghiệm tối ưu của bài toán gốc</strong><br>
-                Khi $$t 	o \infty$$, trọng số tương đối $$rac{1}{t}$$ của hàm chắn tiến về 0 nên $$x^*(t)$$ tiến về nghiệm tối ưu $$x^*$$ của bài toán gốc.
+                Khi $$t \to \infty$$, trọng số tương đối $$\frac{1}{t}$$ của hàm chắn tiến về 0 nên $$x^*(t)$$ tiến về nghiệm tối ưu $$x^*$$ của bài toán gốc.
             </div>
         </div>
 
@@ -420,30 +406,16 @@ Bài tập trắc nghiệm này kiểm tra kiến thức về phương pháp ch�
         <div class="question" id="q6" style="display: none;">
             <h3>Câu 6: Điều kiện dừng KKT của bài toán chắn tại \(x^*(t)\) là:</h3>
             <div class="options">
-                <label><input type="radio" name="q6" value="a"> A) \(t
-abla f(x) + \sum rac{1}{-g_i(x)} 
-abla g_i(x) + A^T
-u = 0\)</label>
-                <label><input type="radio" name="q6" value="b"> B) \(
-abla f(x) + \sum \lambda_i 
-abla g_i(x) + A^T
-u = 0\)</label>
-                <label><input type="radio" name="q6" value="c"> C) \(t
-abla f(x) = 0\)</label>
-                <label><input type="radio" name="q6" value="d"> D) \(
-abla f(x) = 0\)</label>
+                <label><input type="radio" name="q6" value="a"> A) \(t\nabla f(x) + \sum \frac{1}{-g_i(x)} \nabla g_i(x) + A^T\nu = 0\)</label>
+                <label><input type="radio" name="q6" value="b"> B) \(\nabla f(x) + \sum \lambda_i \nabla g_i(x) + A^T\nu = 0\)</label>
+                <label><input type="radio" name="q6" value="c"> C) \(t\nabla f(x) = 0\)</label>
+                <label><input type="radio" name="q6" value="d"> D) \(\nabla f(x) = 0\)</label>
             </div>
             <div class="explanation" style="display: none;">
-                <strong>Đáp án đúng: A) $$t
-abla f(x) + \sum rac{1}{-g_i(x)} 
-abla g_i(x) + A^T
+                <strong>Đáp án đúng: A) $$t\nabla f(x) + \sum \frac{1}{-g_i(x)} \nabla g_i(x) + A^T
 u = 0$$</strong><br>
-                Từ điều kiện dừng $$t
-abla f(x) + 
-abla \phi(x) + A^T
-u = 0$$ với $$
-abla \phi(x) = \sum rac{1}{-g_i(x)} 
-abla g_i(x)$$.
+                Từ điều kiện dừng $$t\nabla f(x) + \nabla \phi(x) + A^T
+u = 0$$ với $$\nabla \phi(x) = \sum \frac{1}{-g_i(x)} \nabla g_i(x)$$.
             </div>
         </div>
 
@@ -451,14 +423,14 @@ abla g_i(x)$$.
         <div class="question" id="q7" style="display: none;">
             <h3>Câu 7: Biến đối ngẫu tương ứng với điểm đường trung tâm \(x^*(t)\) được xác định bởi:</h3>
             <div class="options">
-                <label><input type="radio" name="q7" value="a"> A) \(\lambda_i^*(t) = rac{1}{t(-g_i(x^*(t)))}\)</label>
+                <label><input type="radio" name="q7" value="a"> A) \(\lambda_i^*(t) = \frac{1}{t(-g_i(x^*(t)))}\)</label>
                 <label><input type="radio" name="q7" value="b"> B) \(\lambda_i^*(t) = t(-g_i(x^*(t)))\)</label>
                 <label><input type="radio" name="q7" value="c"> C) \(\lambda_i^*(t) = -g_i(x^*(t))\)</label>
-                <label><input type="radio" name="q7" value="d"> D) \(\lambda_i^*(t) = rac{1}{-g_i(x^*(t))}\)</label>
+                <label><input type="radio" name="q7" value="d"> D) \(\lambda_i^*(t) = \frac{1}{-g_i(x^*(t))}\)</label>
             </div>
             <div class="explanation" style="display: none;">
-                <strong>Đáp án đúng: A) $$\lambda_i^*(t) = rac{1}{t(-g_i(x^*(t)))}$$</strong><br>
-                Biến đối ngẫu này luôn dương, khả thi đối ngẫu và hội tụ về biến đối ngẫu tối ưu khi $$t 	o \infty$$.
+                <strong>Đáp án đúng: A) $$\lambda_i^*(t) = \frac{1}{t(-g_i(x^*(t)))}$$</strong><br>
+                Biến đối ngẫu này luôn dương, khả thi đối ngẫu và hội tụ về biến đối ngẫu tối ưu khi $$t \to \infty$$.
             </div>
         </div>
 
@@ -466,15 +438,15 @@ abla g_i(x)$$.
         <div class="question" id="q8" style="display: none;">
             <h3>Câu 8: Khoảng cách đối ngẫu (duality gap) tại điểm đường trung tâm \(x^*(t)\) là:</h3>
             <div class="options">
-                <label><input type="radio" name="q8" value="a"> A) \(rac{m}{t}\) với \(m\) là số ràng buộc bất đẳng thức</label>
-                <label><input type="radio" name="q8" value="b"> B) \(rac{1}{t}\)</label>
+                <label><input type="radio" name="q8" value="a"> A) \(\frac{m}{t}\) với \(m\) là số ràng buộc bất đẳng thức</label>
+                <label><input type="radio" name="q8" value="b"> B) \(\frac{1}{t}\)</label>
                 <label><input type="radio" name="q8" value="c"> C) \(mt\)</label>
                 <label><input type="radio" name="q8" value="d"> D) \(t\)</label>
             </div>
             <div class="explanation" style="display: none;">
-                <strong>Đáp án đúng: A) $$rac{m}{t}$$ với $$m$$ là số ràng buộc bất đẳng thức</strong><br>
+                <strong>Đáp án đúng: A) $$\frac{m}{t}$$ với $$m$$ là số ràng buộc bất đẳng thức</strong><br>
                 Khoảng cách đối ngẫu $$\eta = f(x^*(t)) - g(\lambda^*(t), 
-u^*(t)) = rac{m}{t}$$, tiến về 0 khi tăng $$t$$.
+u^*(t)) = \frac{m}{t}$$, tiến về 0 khi tăng $$t$$.
             </div>
         </div>
 
@@ -595,7 +567,7 @@ u)$$ cùng lúc thay vì chỉ giải tìm $$x$$ ở từng vòng lặp ngoài.
             </div>
             <div class="explanation" style="display: none;">
                 <strong>Đáp án đúng: A) $$t^{(k+1)} = \mu t^{(k)}$$ với $$\mu = 10$$</strong><br>
-                Giá trị $$\mu pprox 10$$ (hoặc trong khoảng 10–50) thường cân bằng tốt giữa số vòng lặp ngoài và số bước Newton trong mỗi bước định tâm.
+                Giá trị $$\mu \approx 10$$ (hoặc trong khoảng 10–50) thường cân bằng tốt giữa số vòng lặp ngoài và số bước Newton trong mỗi bước định tâm.
             </div>
         </div>
 
@@ -670,7 +642,7 @@ u)$$ cùng lúc thay vì chỉ giải tìm $$x$$ ở từng vòng lặp ngoài.
             </div>
             <div class="explanation" style="display: none;">
                 <strong>Đáp án đúng: A) Chuỗi bài toán không có ràng buộc bất đẳng thức</strong><br>
-                Phương pháp chắn giải chuỗi bài toán $$\min t f(x) + \phi(x)$$ (tương đương $$\min f(x) + rac{1}{t}\phi(x)$$) với $$t 	o \infty$$.
+                Phương pháp chắn giải chuỗi bài toán $$\min t f(x) + \phi(x)$$ (tương đương $$\min f(x) + \frac{1}{t}\phi(x)$$) với $$t \to \infty$$.
             </div>
         </div>
 
@@ -693,29 +665,23 @@ u)$$ cùng lúc thay vì chỉ giải tìm $$x$$ ở từng vòng lặp ngoài.
         <div class="question" id="q23" style="display: none;">
             <h3>Câu 23: Đường trung tâm trong phương pháp chắn là:</h3>
             <div class="options">
-                <label><input type="radio" name="q23" value="a"> A) Tập nghiệm của hệ $$t
-abla f + 
-abla \phi + A^T
+                <label><input type="radio" name="q23" value="a"> A) Tập nghiệm của hệ $$t\nabla f + \nabla \phi + A^T
 u = 0$$ (cùng $$Ax = b$$) theo $$t > 0$$</label>
                 <label><input type="radio" name="q23" value="b"> B) Đường thẳng đi qua nghiệm tối ưu</label>
                 <label><input type="radio" name="q23" value="c"> C) Biên của miền khả thi</label>
                 <label><input type="radio" name="q23" value="d"> D) Quỹ đạo của gradient descent</label>
             </div>
             <div class="explanation" style="display: none;">
-                <strong>Đáp án đúng: A) Tập nghiệm của hệ $$t
-abla f + 
-abla \phi + A^T
+                <strong>Đáp án đúng: A) Tập nghiệm của hệ $$t\nabla f + \nabla \phi + A^T
 u = 0$$ (cùng $$Ax = b$$) theo $$t > 0$$</strong><br>
-                Mỗi điểm $$x^*(t)$$ trên đường trung tâm thỏa mãn điều kiện tối ưu $$t
-abla f(x) + 
-abla \phi(x) + A^T
+                Mỗi điểm $$x^*(t)$$ trên đường trung tâm thỏa mãn điều kiện tối ưu $$t\nabla f(x) + \nabla \phi(x) + A^T
 u = 0$$ và $$Ax = b$$.
             </div>
         </div>
 
         <!-- Câu hỏi 24: Thực hành -->
         <div class="question" id="q24" style="display: none;">
-            <h3>Câu 24: Khi $$t 	o \infty$$ trong phương pháp chắn:</h3>
+            <h3>Câu 24: Khi $$t \to \infty$$ trong phương pháp chắn:</h3>
             <div class="options">
                 <label><input type="radio" name="q24" value="a"> A) Nghiệm $$x^*(t)$$ tiến đến nghiệm tối ưu của bài toán gốc</label>
                 <label><input type="radio" name="q24" value="b"> B) Nghiệm phân kỳ</label>
@@ -724,7 +690,7 @@ u = 0$$ và $$Ax = b$$.
             </div>
             <div class="explanation" style="display: none;">
                 <strong>Đáp án đúng: A) Nghiệm $$x^*(t)$$ tiến đến nghiệm tối ưu của bài toán gốc</strong><br>
-                Khi $$t 	o \infty$$, khoảng cách dưới tối ưu $$m/t 	o 0$$ nên nghiệm bài toán chắn hội tụ về nghiệm bài toán gốc.
+                Khi $$t \to \infty$$, khoảng cách dưới tối ưu $$m/t \to 0$$ nên nghiệm bài toán chắn hội tụ về nghiệm bài toán gốc.
             </div>
         </div>
 
@@ -739,7 +705,7 @@ u = 0$$ và $$Ax = b$$.
             </div>
             <div class="explanation" style="display: none;">
                 <strong>Đáp án đúng: A) $$-1/x$$</strong><br>
-                Ta có $$rac{d}{dx}(-\log x) = -rac{1}{x}$$.
+                Ta có $$\frac{d}{dx}(-\log x) = -\frac{1}{x}$$.
             </div>
         </div>
 

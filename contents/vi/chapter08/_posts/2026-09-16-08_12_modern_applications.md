@@ -23,9 +23,9 @@ Phiên bản tổng hợp cuối chương này kết nối trực tiếp ba khu�
 
 ### Giải thích: Tính tay bước subgradient đối ngẫu cho ràng buộc công bằng
 
-Giả sử một mô hình xét duyệt tín dụng có tỷ lệ duyệt giữa hai nhóm A và B chênh lệch nhau $$v(\theta) = |p_A(\theta) - p_B(\theta)| - 0.05$$ (ta muốn $$v(\theta) \le 0$$, tức chênh lệch không quá 5%). Bài toán đối ngẫu cực đại hóa theo nhân tử phạt $$\lambda \ge 0$$ có phần hàm mục tiêu theo $$\lambda$$ là $$\lambda \cdot v(\theta)$$, nên subgradient hướng tăng của hàm đối ngẫu theo $$\lambda$$ chính là mức vi phạm $$v(\theta)$$!
+Giả sử một mô hình xét duyệt tín dụng có tỷ lệ duyệt giữa hai nhóm A và B chênh lệch nhau $$v(\theta) = \vert p_A(\theta) - p_B(\theta)\vert - 0.05$$ (ta muốn $$v(\theta) \le 0$$, tức chênh lệch không quá 5%). Bài toán đối ngẫu cực đại hóa theo nhân tử phạt $$\lambda \ge 0$$ có phần hàm mục tiêu theo $$\lambda$$ là $$\lambda \cdot v(\theta)$$, nên subgradient hướng tăng của hàm đối ngẫu theo $$\lambda$$ chính là mức vi phạm $$v(\theta)$$!
 
-1. **Vòng 1:** Khởi tạo $$\lambda^{(0)} = 0$$, bước học đối ngẫu $$\eta = 2.0$$. Mô hình ban đầu có $$p_A = 0.72, p_B = 0.60 \implies v(\theta^{(0)}) = |0.72 - 0.60| - 0.05 = +0.07 > 0$$ (đang vi phạm 7%).
+1. **Vòng 1:** Khởi tạo $$\lambda^{(0)} = 0$$, bước học đối ngẫu $$\eta = 2.0$$. Mô hình ban đầu có $$p_A = 0.72, p_B = 0.60 \implies v(\theta^{(0)}) = \vert0.72 - 0.60\vert - 0.05 = +0.07 > 0$$ (đang vi phạm 7%).
    - Cập nhật subgradient có chiếu lên $$\lambda \ge 0$$:
      $$\lambda^{(1)} = \max\big(0, \; 0 + 2.0 \times 0.07\big) = 0.14.$$
    - Nhân tử phạt tăng lên $$0.14$$, buộc mô hình ở vòng sau phải chú ý thu hẹp khoảng cách giữa hai nhóm.

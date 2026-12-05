@@ -19,7 +19,7 @@ Phiên bản chuyên đề ứng dụng này tổng hợp và mở rộng góc n
 Bốn cầu nối sau giúp bạn nhìn thấy sự hiện diện của $$\partial f(x)$$ đằng sau các công cụ lập trình hàng ngày:
 
 - **Cầu nối 1 — Subdifferential Clarke & Trường bảo toàn (Conservative Fields):** Mở rộng khái niệm vi phân dưới từ hàm lồi sang hàm Lipschitz phi lồi (như mạng nơ-ron sâu ghép nhiều lớp ReLU), giải thích tại sao SGD trên PyTorch không bị phá vỡ dù hàm mất mát không khả vi trên một hợp các siêu phẳng!
-- **Cầu nối 2 — Tối ưu hóa Tọa độ & Sàng lọc KKT (Coordinate Descent + Screening):** Dùng trực tiếp bất đẳng thức $$|X_j^T(y - X\beta)| \le \lambda$$ để bỏ qua các biến 0 và cập nhật từng tọa độ bằng Soft-Thresholding với tốc độ nhanh hơn phương pháp điểm trong hàng trăm lần trên dữ liệu thưa.
+- **Cầu nối 2 — Tối ưu hóa Tọa độ & Sàng lọc KKT (Coordinate Descent + Screening):** Dùng trực tiếp bất đẳng thức $$\vert X_j^T(y - X\beta)\vert \le \lambda$$ để bỏ qua các biến 0 và cập nhật từng tọa độ bằng Soft-Thresholding với tốc độ nhanh hơn phương pháp điểm trong hàng trăm lần trên dữ liệu thưa.
 - **Cầu nối 3 — Dự báo Khoảng bất định bằng Pinball Loss:** Dùng hàm mất mát gãy khúc bất đối xứng $$\rho_\tau$$ để học đồng thời cận dưới ($$\tau = 0.05$$) và cận trên ($$\tau = 0.95$$), sau đó hiệu chỉnh bằng Conformal Prediction để có bảo đảm phủ xác suất toán học chặt chẽ.
 - **Cầu nối 4 — Phương pháp Subgradient vs. Proximal Gradient:** Khi hàm mục tiêu có dạng $$f(x) + g(x)$$ (trơn + không trơn như Lasso), thay vì dùng phương pháp Subgradient chậm $$O(1/\sqrt{k})$$, thực tế tách phần không trơn ra xử lý bằng **toán tử Proximal** (như Soft-Thresholding) để khôi phục lại tốc độ $$O(1/k)$$ và $$O(1/k^2)$$!
 
@@ -69,7 +69,7 @@ $$
 \min_\beta\ \tfrac12\|y-X\beta\|_2^2+\lambda\|\beta\|_1
 $$
 
-là ví dụ xuyên suốt chương này: điều kiện dừng là $$X^\top(y-X\beta)=\lambda v$$ với $$v\in\partial\|\beta\|_1$$, nghĩa là $$v_j=\operatorname{sign}(\beta_j)$$ trên tập giá và $$|v_j|\le 1$$ ngoài tập giá ([07-03-03 Điều kiện tối ưu Lasso]({% multilang_post_url contents/chapter07/21-03-25-07_03_03_example_lasso_optimality_condition %})). Chính điều kiện bao hàm này là cơ sở để `glmnet` và `skglm` xác định tọa độ nào bằng không.
+là ví dụ xuyên suốt chương này: điều kiện dừng là $$X^\top(y-X\beta)=\lambda v$$ với $$v\in\partial\|\beta\|_1$$, nghĩa là $$v_j=\operatorname{sign}(\beta_j)$$ trên tập giá và $$\vert v_j\vert\le 1$$ ngoài tập giá ([07-03-03 Điều kiện tối ưu Lasso]({% multilang_post_url contents/chapter07/21-03-25-07_03_03_example_lasso_optimality_condition %})). Chính điều kiện bao hàm này là cơ sở để `glmnet` và `skglm` xác định tọa độ nào bằng không.
 
 Tay, Narasimhan và Hastie (2023) mở rộng đường chính quy hóa elastic net trong **glmnet 4.1+** cho *mọi* họ mô hình tuyến tính tổng quát (GLM) và mô hình Cox phân tầng — công cụ quen thuộc cho điểm số đa gene, phân tích sống còn và dự báo lâm sàng nhiều chiều. Bertrand, Klopfenstein, Bannier, Gidel và Massias (2022) phát triển **skglm**, bộ giải tương thích scikit-learn sử dụng chiến lược tập làm việc (working set) kết hợp kiểm định khoảng cách đối ngẫu (dual gap, cũng dựa trên bao hàm vi phân dưới) để khớp các GLM thưa với hàng triệu đặc trưng chỉ trong vài giây. Guha, Ndiaye và Huo (2023) sử dụng kỹ thuật đồng luân (homotopy) của Lasso — bám theo đúng các bước chuyển tập hoạt động suy ra từ $$\partial\|\cdot\|_1$$ — để xây dựng **tập dự báo conformal** cho GLM thưa mà không cần huấn luyện lại cho từng giá trị đầu ra ứng viên.
 
@@ -104,7 +104,7 @@ Việc thay đổi giá trị chọn tại điểm gấp khúc không làm thay 
 
 Gradient dưới là chứng chỉ tối ưu cho các mô hình lồi không trơn, và một lựa chọn bảo toàn của nó chính là đối tượng mà các thư viện vi phân tự động hiện đại tính toán. Khi các bài báo đề cập đến việc huấn luyện mạng ReLU, GLM-Lasso hay hồi quy phân vị, đối tượng bậc nhất đằng sau đều quay về khái niệm được định nghĩa trong chương này.
 
-**Câu hỏi.** Nếu một tọa độ trong bài toán Lasso thỏa mãn $$|X_j^\top(y-X\hat\beta)|<\lambda$$, vì sao ta có thể loại bỏ cột $$j$$ mà không làm thay đổi nghiệm $$\hat\beta$$? Về mặt hình học, hiện tượng này tương đồng như thế nào với một đơn vị ReLU không kích hoạt?
+**Câu hỏi.** Nếu một tọa độ trong bài toán Lasso thỏa mãn $$\vert X_j^\top(y-X\hat\beta)\vert<\lambda$$, vì sao ta có thể loại bỏ cột $$j$$ mà không làm thay đổi nghiệm $$\hat\beta$$? Về mặt hình học, hiện tượng này tương đồng như thế nào với một đơn vị ReLU không kích hoạt?
 
 ## Nguồn
 

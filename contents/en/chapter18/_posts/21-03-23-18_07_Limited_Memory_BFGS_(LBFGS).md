@@ -23,7 +23,7 @@ Standard BFGS is a triumph—until your problem has $$n = 1{,}000{,}000$$ variab
 Suppose $$n = 2$$ and our memory buffer holds $$m = 2$$ pairs:
 - Older pair $$i = 0$$: $$s_0 = (1, 0)^T, \; y_0 = (2, 0)^T \implies \rho_0 = \frac{1}{y_0^T s_0} = \frac{1}{2}$$.
 - Newer pair $$i = 1$$: $$s_1 = (0, 1)^T, \; y_1 = (0, 4)^T \implies \rho_1 = \frac{1}{y_1^T s_1} = \frac{1}{4}$$.
-We want to compute $$r = H_2 q$$ for the current gradient $$q = g_2 = (4, 8)^T$$. (Notice the true underlying Hessian here is $$\operatorname{diag}(2, 4)$$, so the exact Newton vector $$Q^{-1} g_2$$ should be $$(2, 2)^T$!)
+We want to compute $$r = H_2 q$$ for the current gradient $$q = g_2 = (4, 8)^T$$. (Notice the true underlying Hessian here is $$\operatorname{diag}(2, 4)$$, so the exact Newton vector $$Q^{-1} g_2$$ should be $$(2, 2)^T$$!)
 
 1. **Backward loop ($$i = 1$$, then $$i = 0$$):**
    - $$i = 1$$: $$\alpha_1 = \rho_1 (s_1^T q) = \frac{1}{4}(8) = 2$$. Update $$q \leftarrow q - \alpha_1 y_1 = \begin{bmatrix}4\\8\end{bmatrix} - 2\begin{bmatrix}0\\4\end{bmatrix} = \begin{bmatrix}4\\0\end{bmatrix}$$.

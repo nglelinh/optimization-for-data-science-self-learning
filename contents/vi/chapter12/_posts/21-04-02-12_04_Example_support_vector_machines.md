@@ -1918,7 +1918,7 @@ $$
 
 | Kernel | Linear | Polynomial | RBF | Sigmoid |
 |--------|--------|------------|-----|---------|
-| **Công thức** | $$x^Tz$$ | $$(\langle x,z\rangle + c)^q$$ | $$\exp(-\gamma\\|x-z\\|^2)$$ | $$\tanh(\alpha\langle x,z\rangle+c)$$ |
+| **Công thức** | $$x^Tz$$ | $$(\langle x,z\rangle + c)^q$$ | $$\exp(-\gamma\\vert x-z\\vert ^2)$$ | $$\tanh(\alpha\langle x,z\rangle+c)$$ |
 | **Tham số** | 0 | 2 ($$q, c$$) | 1 ($$\gamma$$) | 2 ($$\alpha, c$$) |
 | **Không gian** | $$\mathbb{R}^d$$ | $$\mathbb{R}^{C(d+q,q)}$$ | $$\mathbb{R}^\infty$$ | - |
 | **Dễ tune** | ✅ Rất dễ | ⚠️ Khó | ✅ Dễ | ❌ Rất khó |
@@ -2596,14 +2596,14 @@ Một framework hoàn chỉnh, vừa có nền tảng lý thuyết vững chắc
 
 | Khái niệm | Công thức | Ý nghĩa |
 |-----------|-----------|---------|
-| **Margin** | $$\frac{2}{\|\beta\|}$$ | Khoảng cách giữa 2 margin boundaries |
+| **Margin** | $$\frac{2}{\vert \beta\vert }$$ | Khoảng cách giữa 2 margin boundaries |
 | **Hard-Margin** | $$y_i(\beta^T x_i + \beta_0) \geq 1$$ | Tất cả điểm phải phân loại đúng |
 | **Soft-Margin** | $$y_i(\beta^T x_i + \beta_0) \geq 1 - \xi_i$$ | Cho phép vi phạm có kiểm soát |
 | **Support Vectors** | $$w_i > 0$$ | Các điểm quyết định siêu phẳng |
 | **Tham số C** | $$C \sum \xi_i$$ | Trọng số phạt vi phạm margin |
 | **Hinge Loss** | $$[1 - yf]_+ = \max\\{0, 1-yf\\}$$ | Loss function của SVM, lồi và sparse |
 | **Kernel Function** | $$K(x, z) = \langle \phi(x), \phi(z) \rangle$$ | Ánh xạ ngầm lên không gian đặc trưng |
-| **RBF Kernel** | $$K(x, z) = \exp(-\gamma \\|x - z\\|^2)$$ | Kernel phổ biến nhất, linh hoạt |
+| **RBF Kernel** | $$K(x, z) = \exp(-\gamma \\vert x - z\\vert ^2)$$ | Kernel phổ biến nhất, linh hoạt |
 
 ### 10.3. Ba biến thể của SVM
 
@@ -2642,7 +2642,7 @@ $$
 |--------|-----------|--------------|------------------|
 | **Linear** | $$\langle x, z \rangle$$ | Baseline, dữ liệu chiều cao | Không |
 | **Polynomial** | $$(\langle x, z \rangle + c)^q$$ | Tương tác bậc thấp | $$q, c$$ |
-| **RBF/Gaussian** | $$\exp(-\gamma \\|x - z\\|^2)$$ | **Default choice**, rất linh hoạt | $$\gamma$$ |
+| **RBF/Gaussian** | $$\exp(-\gamma \\vert x - z\\vert ^2)$$ | **Default choice**, rất linh hoạt | $$\gamma$$ |
 | **Sigmoid** | $$\tanh(\alpha \langle x, z \rangle + c)$$ | Giống neural net | $$\alpha, c$$ |
 
 <div class="textbook-theorem" markdown="1">
@@ -2667,7 +2667,7 @@ Kernel $$K$$ hợp lệ ⟺ Ma trận Gram $$\mathbf{K}$$ là **symmetric positi
 **Support vectors** là "xương sống" của SVM:
 
 - Chỉ **support vectors** (điểm có $$w_i > 0$$) quyết định siêu phẳng
-- Thường rất ít: $$|\{i: w_i > 0\}| \ll n$$
+- Thường rất ít: $$\vert\{i: w_i > 0\}\vert \ll n$$
 - Các điểm khác có thể bỏ đi mà không ảnh hưởng đến mô hình
 - Công thức: $$\beta = \sum_{i: w_i > 0} w_i y_i x_i$$
 

@@ -59,7 +59,7 @@ $$
 
 **Yêu cầu:** Tìm chuẩn đối ngẫu cho các chuẩn sau:
 
-a) $$\|x\|_1 = \sum_{i=1}^n |x_i|$$  
+a) $$\|x\|_1 = \sum_{i=1}^n \vert x_i\vert$$  
 b) $$\|x\|_2 = \sqrt{\sum_{i=1}^n x_i^2}$$  
 c) $$\|x\|_\infty = \max_i |x_i|$$  
 d) $$\|x\|_p = (\sum_{i=1}^n |x_i|^p)^{1/p}$$ với $$p \geq 1$$

@@ -21,9 +21,9 @@ Hiểu rõ cấu trúc tập hợp của $$\partial f(x)$$ giúp bạn xử lý 
 - **Tính Lồi và Đóng (Closed & Convex Set):** Tập $$\partial f(x) = \bigcap_{y \in \mathbb{R}^n} \{g \in \mathbb{R}^n : g^T(y - x) \le f(y) - f(x)\}$$ là giao của vô hạn nửa không gian đóng! Vì giao của các tập lồi đóng luôn là tập lồi đóng, $$\partial f(x)$$ luôn lồi và đóng — kể cả khi $$f$$ không lồi!
 - **Tính Khác rỗng trên Phần trong Miền xác định:** Nếu $$f$$ lồi và $$x \in \operatorname{int}(\operatorname{dom} f)$$, thì $$\partial f(x) \neq \emptyset$$ và bị chặn (nhờ định lý siêu phẳng hỗ trợ áp dụng lên tập trên đồ thị $$\operatorname{epi}(f)$$!).
 - **Tiêu chuẩn Khả vi tương đương:** Hàm lồi $$f$$ khả vi tại $$x$$ khi và chỉ khi $$\partial f(x)$$ chỉ gồm **đúng một phần tử duy nhất** (singleton): $$\partial f(x) = \{\nabla f(x)\}$$.
-- **Trực giác Hình học ở 2D/3D:** Tại điểm gãy của $$f(x_1, x_2) = |x_1| + |x_2|$$ ở gốc tọa độ $$(0,0)$$, $$\partial f(0,0)$$ là cả **hình vuông đặc** $$[-1, 1] \times [-1, 1]$$; còn tại điểm trên cạnh $$(2, 0)$$, $$\partial f(2,0) = \{1\} \times [-1, 1]$$ là một **đoạn thẳng đứng**!
+- **Trực giác Hình học ở 2D/3D:** Tại điểm gãy của $$f(x_1, x_2) = \vert x_1\vert + \vert x_2\vert$$ ở gốc tọa độ $$(0,0)$$, $$\partial f(0,0)$$ là cả **hình vuông đặc** $$[-1, 1] \times [-1, 1]$$; còn tại điểm trên cạnh $$(2, 0)$$, $$\partial f(2,0) = \{1\} \times [-1, 1]$$ là một **đoạn thẳng đứng**!
 
-### Giải thích: Xác định chính xác hình dạng tập $$\partial f(x)$$ tại 3 vị trí của $$f(x_1, x_2) = |x_1| + 2|x_2|$$
+### Giải thích: Xác định chính xác hình dạng tập $$\partial f(x)$$ tại 3 vị trí của $$f(x_1, x_2) = \vert x_1\vert + 2\vert x_2\vert$$
 
 1. **Tại điểm trơn $$x^{(1)} = (3, -1)$$:** Cả hai tọa độ đều khác 0.
    $$\partial f(3, -1) = \{(+1,\; -2)\} \quad (\text{1 điểm duy nhất!}).$$

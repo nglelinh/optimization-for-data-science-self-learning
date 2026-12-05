@@ -27,7 +27,7 @@ Suppose $$F(w) = \frac{1}{4}\sum_{i=1}^4 f_i(w)$$ where $$f_i(w) = \frac{1}{2}(w
 
 1. **One full-batch GD step (costs 4 gradient evaluations):**
    - Full gradient: $$F'(0) = 0 - 5 = -5$$.
-   - Update: $$w_1^{\text{GD}} = 0 - 0.2(-5) = 1.0$$. Remaining distance to optimum: $$|1.0 - 5| = 4.0$$.
+   - Update: $$w_1^{\text{GD}} = 0 - 0.2(-5) = 1.0$$. Remaining distance to optimum: $$\vert1.0 - 5\vert = 4.0$$.
 2. **Four single-example SGD steps (exact same budget: 4 gradient evaluations!):** Walk through the shuffled pass $$(y_1, y_2, y_3, y_4) = (2, 8, 4, 6)$$ with $$\eta = 0.2$$:
    - Step 1 ($$y = 2$$): $$w_1 = 0 - 0.2(0 - 2) = 0.4$$.
    - Step 2 ($$y = 8$$): $$w_2 = 0.4 - 0.2(0.4 - 8) = 0.4 + 1.52 = 1.92$$.

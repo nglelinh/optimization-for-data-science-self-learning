@@ -20,7 +20,7 @@ Classical Newton's method is the Ferrari of smooth optimization—quadratic conv
 
 ### Worked example: Proximal Gradient vs. Proximal Newton in 2D
 
-Minimize the composite objective $$f(x) = g(x) + h(x)$$ with $$g(x) = \frac{1}{2}(x_1^2 + 10 x_2^2)$$ and $$h(x) = |x_1| + |x_2|$$ (exact optimum $$x^\star = (0, 0)^T$$), starting from $$x^0 = (5, 5)^T$$.
+Minimize the composite objective $$f(x) = g(x) + h(x)$$ with $$g(x) = \frac{1}{2}(x_1^2 + 10 x_2^2)$$ and $$h(x) = \vert x_1\vert + \vert x_2\vert$$ (exact optimum $$x^\star = (0, 0)^T$$), starting from $$x^0 = (5, 5)^T$$.
 
 1. **One Proximal Gradient (ISTA) step:**
    Here $$\nabla g(x) = (x_1, 10 x_2)^T$$ has Lipschitz constant $$L = 10$$, so we must take step size $$t = \frac{1}{L} = 0.1$$:

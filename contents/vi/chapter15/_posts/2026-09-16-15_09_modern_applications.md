@@ -33,7 +33,7 @@ $$x^*(c) = \arg\min_{x > 0} \bigl(c x - \log x\bigr) \qquad (\text{tức } t = 1
    $$1 + \frac{1}{(x^*)^2} \frac{dx^*}{dc} = 0 \implies \frac{dx^*}{dc} = -(x^*)^2.$$
 3. **Kiểm tra bằng số tại $$c = 2$$:**
    - Nghiệm bài toán chắn: $$x^*(2) = \frac{1}{2} = 0.5$$.
-   - Đạo hàm ngược tính bằng định lý hàm ẩn: $$\frac{dx^*}{dc}\Big|_{c=2} = -(0.5)^2 = -0.25$$.
+   - Đạo hàm ngược tính bằng định lý hàm ẩn: $$\frac{dx^*}{dc}\Big\vert_{c=2} = -(0.5)^2 = -0.25$$.
    - Kiểm chứng trực tiếp từ công thức đóng $$x^*(c) = 1/c$$: $$(1/c)' = -1/c^2 = -1/4 = -0.25$$ — **khớp chính xác tuyệt đối!** Nhờ tính trơn của đường trung tâm, ta tính được gradient truyền ngược cực kỳ ổn định ngay cả khi bài toán gốc có ràng buộc bất đẳng thức gãy khúc!
 
 ---

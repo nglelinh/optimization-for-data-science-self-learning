@@ -27,14 +27,14 @@ Trước khi bắt đầu trả lời các câu hỏi, hãy rà nhanh bốn quy 
 
 ### Giải thích: Phản ví dụ 2 chiều chứng minh $$-g$$ có thể KHÔNG phải hướng giảm!
 
-Xét hàm lồi không trơn $$f(x_1, x_2) = |x_1| + 2|x_2|$$ tại điểm $$x = (0, 1)^T$$ (giá trị $$f(0, 1) = 2$$):
+Xét hàm lồi không trơn $$f(x_1, x_2) = \vert x_1\vert + 2\vert x_2\vert$$ tại điểm $$x = (0, 1)^T$$ (giá trị $$f(0, 1) = 2$$):
 
 1. **Bước 1 — Tính vi phân dưới tại $$(0, 1)$$:**
    Vì $$x_1 = 0$$ và $$x_2 = 1 > 0$$, ta có $$\partial f(0, 1) = [-1, 1] \times \{2\}$$.
 2. **Bước 2 — Chọn một subgradient hợp lệ $$g = (1, 2)^T \in \partial f(0, 1)$$ và thử bước đi theo hướng $$-g = (-1, -2)^T$$:**
    Điểm mới với bước nhỏ $$t > 0$$ (ví dụ $$t = 0.1$$):
    $$x_{\text{new}} = (0, 1) - 0.1(1, 2) = (-0.1,\; 0.8) \implies f(x_{\text{new}}) = 0.1 + 2(0.8) = 1.7 < 2$$ (lần này giảm!).
-3. **Bước 3 — Bây giờ đổi hàm sang $$f(x_1, x_2) = |x_1| + 2|x_2 - x_1|$$ tại $$(1, 1)$$ (nơi $$f(1,1) = 1$$):**
+3. **Bước 3 — Bây giờ đổi hàm sang $$f(x_1, x_2) = \vert x_1\vert + 2\vert x_2 - x_1\vert$$ tại $$(1, 1)$$ (nơi $$f(1,1) = 1$$):**
    Tại $$(1, 1)$$, nhánh $$|x_1|$$ có đạo hàm $$(1, 0)$$, nhánh $$2|x_2 - x_1|$$ có subgradient $$2s(-1, 1)$$ với $$s \in [-1, 1]$$.
    Chọn $$s = 1$$ cho $$g = (1, 0) + (-2, 2) = (-1, 2)^T \in \partial f(1, 1)$$.
    Đi theo hướng $$-g = (1, -2)^T$$ một bước nhỏ $$t > 0$$ đến $$(1 + t,\; 1 - 2t)$$:
@@ -401,12 +401,12 @@ Bài tập trắc nghiệm này kiểm tra hiểu biết của bạn về gradie
     <div id="quiz-content">
         <!-- Câu hỏi 1: Định nghĩa subgradient -->
         <div class="question" id="q1" style="display: block;">
-            <h3>Câu 1: Gradient dưới (subgradient) của hàm lồi \\(f\\) tại điểm \\(x\\) là vector \\(g\\) thỏa mãn:</h3>
+            <h3>Câu 1: Gradient dưới (subgradient) của hàm lồi \(f\) tại điểm \(x\) là vector \(g\) thỏa mãn:</h3>
             <div class="options">
-                <label><input type="radio" name="q1" value="a"> A) \\(f(y) \leq f(x) + g^T(y-x)\\) với mọi \\(y\\)</label>
-                <label><input type="radio" name="q1" value="b"> B) \\(f(y) \geq f(x) + g^T(y-x)\\) với mọi \\(y\\)</label>
-                <label><input type="radio" name="q1" value="c"> C) \\(f(y) = f(x) + g^T(y-x)\\) với mọi \\(y\\)</label>
-                <label><input type="radio" name="q1" value="d"> D) \\(\nabla f(x) = g\\)</label>
+                <label><input type="radio" name="q1" value="a"> A) \(f(y) \leq f(x) + g^T(y-x)\) với mọi \(y\)</label>
+                <label><input type="radio" name="q1" value="b"> B) \(f(y) \geq f(x) + g^T(y-x)\) với mọi \(y\)</label>
+                <label><input type="radio" name="q1" value="c"> C) \(f(y) = f(x) + g^T(y-x)\) với mọi \(y\)</label>
+                <label><input type="radio" name="q1" value="d"> D) \(\nabla f(x) = g\)</label>
             </div>
             <div class="explanation" style="display: none;">
                 <strong>Đáp án đúng: B) $$f(y) \geq f(x) + g^T(y-x)$$ với mọi $$y$$</strong><br>
@@ -416,12 +416,12 @@ Bài tập trắc nghiệm này kiểm tra hiểu biết của bạn về gradie
 
         <!-- Câu hỏi 2: Subdifferential -->
         <div class="question" id="q2" style="display: none;">
-            <h3>Câu 2: Subdifferential \\(\partial f(x)\\) là:</h3>
+            <h3>Câu 2: Subdifferential \(\partial f(x)\) là:</h3>
             <div class="options">
-                <label><input type="radio" name="q2" value="a"> A) Tập hợp tất cả các gradient tại \\(x\\)</label>
-                <label><input type="radio" name="q2" value="b"> B) Tập hợp tất cả các subgradient tại \\(x\\)</label>
-                <label><input type="radio" name="q2" value="c"> C) Vector gradient duy nhất tại \\(x\\)</label>
-                <label><input type="radio" name="q2" value="d"> D) Đạo hàm bậc hai tại \\(x\\)</label>
+                <label><input type="radio" name="q2" value="a"> A) Tập hợp tất cả các gradient tại \(x\)</label>
+                <label><input type="radio" name="q2" value="b"> B) Tập hợp tất cả các subgradient tại \(x\)</label>
+                <label><input type="radio" name="q2" value="c"> C) Vector gradient duy nhất tại \(x\)</label>
+                <label><input type="radio" name="q2" value="d"> D) Đạo hàm bậc hai tại \(x\)</label>
             </div>
             <div class="explanation" style="display: none;">
                 <strong>Đáp án đúng: B) Tập hợp tất cả các subgradient tại $$x$$</strong><br>
@@ -431,12 +431,12 @@ Bài tập trắc nghiệm này kiểm tra hiểu biết của bạn về gradie
 
         <!-- Câu hỏi 3: Subgradient của |x| -->
         <div class="question" id="q3" style="display: none;">
-            <h3>Câu 3: Subgradient của hàm \\(f(x) = |x|\\) tại \\(x = 0\\) là:</h3>
+            <h3>Câu 3: Subgradient của hàm \(f(x) = |x|\) tại \(x = 0\) là:</h3>
             <div class="options">
-                <label><input type="radio" name="q3" value="a"> A) \\(\{0\}\\)</label>
-                <label><input type="radio" name="q3" value="b"> B) \\(\{1, -1\}\\)</label>
-                <label><input type="radio" name="q3" value="c"> C) \\([-1, 1]\\)</label>
-                <label><input type="radio" name="q3" value="d"> D) \\(\mathbb{R}\\)</label>
+                <label><input type="radio" name="q3" value="a"> A) \(\{0\}\)</label>
+                <label><input type="radio" name="q3" value="b"> B) \(\{1, -1\}\)</label>
+                <label><input type="radio" name="q3" value="c"> C) \([-1, 1]\)</label>
+                <label><input type="radio" name="q3" value="d"> D) \(\mathbb{R}\)</label>
             </div>
             <div class="explanation" style="display: none;">
                 <strong>Đáp án đúng: C) $$[-1, 1]$$</strong><br>
@@ -446,11 +446,11 @@ Bài tập trắc nghiệm này kiểm tra hiểu biết của bạn về gradie
 
         <!-- Câu hỏi 4: Subgradient khi hàm khả vi -->
         <div class="question" id="q4" style="display: none;">
-            <h3>Câu 4: Nếu hàm lồi \\(f\\) khả vi tại \\(x\\), thì \\(\partial f(x)\\) bằng:</h3>
+            <h3>Câu 4: Nếu hàm lồi \(f\) khả vi tại \(x\), thì \(\partial f(x)\) bằng:</h3>
             <div class="options">
-                <label><input type="radio" name="q4" value="a"> A) \\(\{\nabla f(x)\}\\)</label>
-                <label><input type="radio" name="q4" value="b"> B) \\(\emptyset\\)</label>
-                <label><input type="radio" name="q4" value="c"> C) \\(\mathbb{R}^n\\)</label>
+                <label><input type="radio" name="q4" value="a"> A) \(\{\nabla f(x)\}\)</label>
+                <label><input type="radio" name="q4" value="b"> B) \(\emptyset\)</label>
+                <label><input type="radio" name="q4" value="c"> C) \(\mathbb{R}^n\)</label>
                 <label><input type="radio" name="q4" value="d"> D) Tập hợp vô hạn các vector</label>
             </div>
             <div class="explanation" style="display: none;">
@@ -461,12 +461,12 @@ Bài tập trắc nghiệm này kiểm tra hiểu biết của bạn về gradie
 
         <!-- Câu hỏi 5: Điều kiện tối ưu -->
         <div class="question" id="q5" style="display: none;">
-            <h3>Câu 5: Điều kiện cần và đủ để \\(x^*\\) là điểm cực tiểu toàn cục của hàm lồi \\(f\\) là:</h3>
+            <h3>Câu 5: Điều kiện cần và đủ để \(x^*\) là điểm cực tiểu toàn cục của hàm lồi \(f\) là:</h3>
             <div class="options">
-                <label><input type="radio" name="q5" value="a"> A) \\(\nabla f(x^*) = 0\\)</label>
-                <label><input type="radio" name="q5" value="b"> B) \\(0 \in \partial f(x^*)\\)</label>
-                <label><input type="radio" name="q5" value="c"> C) \\(f(x^*) = 0\\)</label>
-                <label><input type="radio" name="q5" value="d"> D) \\(\partial f(x^*) = \mathbb{R}^n\\)</label>
+                <label><input type="radio" name="q5" value="a"> A) \(\nabla f(x^*) = 0\)</label>
+                <label><input type="radio" name="q5" value="b"> B) \(0 \in \partial f(x^*)\)</label>
+                <label><input type="radio" name="q5" value="c"> C) \(f(x^*) = 0\)</label>
+                <label><input type="radio" name="q5" value="d"> D) \(\partial f(x^*) = \mathbb{R}^n\)</label>
             </div>
             <div class="explanation" style="display: none;">
                 <strong>Đáp án đúng: B) $$0 \in \partial f(x^*)$$</strong><br>

@@ -69,15 +69,15 @@ Note: The interior of $$\{x : a^T x \le b\}$$, that is $$\{x : a^T x \lt b\}$$, 
 
 ### Key Property: Halfspaces are Convex
 
-Take any two points $x_1$ and $x_2$ in the halfspace:
-- Both satisfy: $a^T x_1 \leq b$ and $a^T x_2 \leq b$
+Take any two points $$x_1$$ and $$x_2$$ in the halfspace:
+- Both satisfy: $$a^T x_1 \leq b$$ and $$a^T x_2 \leq b$$
 
-For any convex combination: $x_\theta = \theta x_1 + (1 - \theta)x_2$ where $\theta \in [0, 1]$
+For any convex combination: $$x_\theta = \theta x_1 + (1 - \theta)x_2$$ where $$\theta \in [0, 1]$$
 
 Check if this point is in the halfspace:
 $$a^T x_\theta = a^T(\theta x_1 + (1 - \theta)x_2) = \theta(a^T x_1) + (1 - \theta)(a^T x_2) \leq \theta b + (1 - \theta)b = b$$
 
-Since $x_\theta$ satisfies the inequality, all points between $x_1$ and $x_2$ are in the halfspace → halfspace is convex.
+Since $$x_\theta$$ satisfies the inequality, all points between $$x_1$$ and $$x_2$$ are in the halfspace → halfspace is convex.
 
 
 ## Euclidean balls
@@ -125,7 +125,7 @@ A norm ball is the set of points within radius $$r$$ from center $$x_c$$, define
 
 When the p-norm is defined as:
 
-> $$ \| x  \|_{p} = \left( \sum_{i=0}^n |x_i|^{p} \right)^{1/p} \text{ for  } p \ge 1$$
+> $$ \| x  \|_{p} = \left( \sum_{i=0}^n \vert x_i\vert^{p} \right)^{1/p} \text{ for  } p \ge 1$$
 
 The shape of the norm ball depends on the value of $$p$$. The figure below shows the shape of the norm ball in 3D for different values of $$p$$. The norm ball is convex if $$p \ge 1$$.
 

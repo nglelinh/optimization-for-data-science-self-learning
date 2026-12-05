@@ -88,7 +88,6 @@ If $$x,\, y$$ are feasible, then multiplying the three constraints by scalar val
 >&{+} &{0x \geq 0}\\\\
 >&{+} &{2y \geq 0}\\\\
 >&{=} &{x + 3y \geq 2}\\\\
->
 >& &{\text{Lower bound}\ B = 2.}
 >\end{align}
 >$$

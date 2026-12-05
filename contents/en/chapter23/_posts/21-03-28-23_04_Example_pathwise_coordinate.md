@@ -13,23 +13,23 @@ Solving Lasso for a single, arbitrary regularization parameter $$\lambda$$ is ra
 
 ## Key ideas: Inside the `glmnet` Pathwise Engine
 
-- **Exact Threshold $$\lambda_{\max}$$:** At $$\lambda_1 = \|X^\top y\|_\infty$$, every coordinate satisfies $$|X_i^\top y| \le \lambda_1$$, so $$\hat{\beta}(\lambda_1) = 0$$ is immediately optimal. Starting here guarantees the path begins at maximum sparsity.
+- **Exact Threshold $$\lambda_{\max}$$:** At $$\lambda_1 = \|X^\top y\|_\infty$$, every coordinate satisfies $$\vert X_i^\top y\vert \le \lambda_1$$, so $$\hat{\beta}(\lambda_1) = 0$$ is immediately optimal. Starting here guarantees the path begins at maximum sparsity.
 - **Warm Starts Along a Logarithmic Grid:** Decreasing $$\lambda_k$$ on a log-spaced grid ensures that $$\hat{\beta}(\lambda_{k-1})$$ is already very close to $$\hat{\beta}(\lambda_k)$$, drastically cutting the number of iterations needed at each grid point—especially for small, ill-conditioned $$\lambda$$.
-- **Active-Set Strategy:** Once a few variables become nonzero (the active set $$\mathcal{A} = \{j : \beta_j \ne 0\}$$), inner-loop coordinate descent iterates *only* over $$\mathcal{A}$$ until convergence. Because $$|\mathcal{A}| \ll p$$, each inner sweep costs $$O(n|\mathcal{A}|)$$ instead of $$O(np)$$.
-- **KKT Verification Pass:** After the active set converges, a single full pass checks $$|X_j^\top r| \le \lambda_k$$ for all inactive variables $$j \notin \mathcal{A}$$. If none violate KKT, the solution is globally optimal; otherwise, violators enter $$\mathcal{A}$$ and the inner loop repeats.
+- **Active-Set Strategy:** Once a few variables become nonzero (the active set $$\mathcal{A} = \{j : \beta_j \ne 0\}$$), inner-loop coordinate descent iterates *only* over $$\mathcal{A}$$ until convergence. Because $$\vert\mathcal{A}\vert \ll p$$, each inner sweep costs $$O(n\vert\mathcal{A}\vert)$$ instead of $$O(np)$$.
+- **KKT Verification Pass:** After the active set converges, a single full pass checks $$\vert X_j^\top r\vert \le \lambda_k$$ for all inactive variables $$j \notin \mathcal{A}$$. If none violate KKT, the solution is globally optimal; otherwise, violators enter $$\mathcal{A}$$ and the inner loop repeats.
 
 ### Worked example: Tracing a 3-Step Warm-Start Path
 
 Using $$X = \begin{pmatrix} 1 & 1 \\ 1 & 0 \\ 0 & 1 \end{pmatrix}$$ and $$y = (3, 1, 2)^\top$$, we have $$X^\top y = (4, 5)^\top$$. Let us trace the path across $$\lambda_1 = 5$$, $$\lambda_2 = 4$$, and $$\lambda_3 = 3$$.
 
 1. **Grid point 1 ($$\lambda_1 = \|X^\top y\|_\infty = 5$$):**
-   - At $$\beta = (0, 0)^\top$$, $$|X_1^\top y| = 4 \le 5$$ and $$|X_2^\top y| = 5 \le 5$$.
+   - At $$\beta = (0, 0)^\top$$, $$\vert X_1^\top y\vert = 4 \le 5$$ and $$\vert X_2^\top y\vert = 5 \le 5$$.
    - Optimal solution: $$\hat{\beta}(5) = (0, 0)^\top$$, active set $$\mathcal{A} = \emptyset$$.
 2. **Grid point 2 ($$\lambda_2 = 4$$), warm-started from $$\hat{\beta}(5) = (0, 0)^\top$$:**
-   - KKT scan at $$r = y = (3, 1, 2)^\top$$: $$|X_1^\top r| = 4 \le 4$$ (passes), $$|X_2^\top r| = 5 > 4$$ (violates!).
+   - KKT scan at $$r = y = (3, 1, 2)^\top$$: $$\vert X_1^\top r\vert = 4 \le 4$$ (passes), $$\vert X_2^\top r\vert = 5 > 4$$ (violates!).
    - Enter coordinate 2 into active set: $$\mathcal{A} = \{2\}$$.
    - Active-set update on $$\beta_2$$: $$\beta_2 = \frac{S_4(5)}{2} = 0.5$$. Updated residual: $$r = (3, 1, 2)^\top - 0.5(1, 0, 1)^\top = (2.5, 1, 1.5)^\top$$.
-   - KKT check on inactive coordinate 1: $$|X_1^\top r| = |2.5 + 1| = 3.5 \le 4$$ (passes!).
+   - KKT check on inactive coordinate 1: $$\vert X_1^\top r\vert = \vert2.5 + 1\vert = 3.5 \le 4$$ (passes!).
    - Optimal solution: $$\hat{\beta}(4) = (0, 0.5)^\top$$ in just **1 coordinate update**!
 3. **Grid point 3 ($$\lambda_3 = 3$$), warm-started from $$\hat{\beta}(4) = (0, 0.5)^\top$$:**
    - KKT scan on $$r = (2.5, 1, 1.5)^\top$$: $$X_1^\top r = 3.5 > 3$$ (violates!) and $$X_2^\top r = 4 > 3$$ (already in $$\mathcal{A}$$).

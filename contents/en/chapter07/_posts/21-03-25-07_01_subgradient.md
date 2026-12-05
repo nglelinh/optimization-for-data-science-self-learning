@@ -20,7 +20,7 @@ At a smooth point on a convex bowl, you can lay a flat wooden board underneath t
 2. **Consistency with Gradients**: If $$f$$ is convex and differentiable at $$x$$, then $$\nabla f(x)$$ is the *unique* subgradient at $$x$$. Conversely, if a convex function has a unique subgradient at an interior point $$x$$, then $$f$$ is differentiable at $$x$$.
 3. **Existence Everywhere in the Interior**: Every convex function has at least one subgradient at every point in the relative interior of its domain (guaranteed by the Supporting Hyperplane Theorem applied to the convex epigraph $$\operatorname{epi}(f)$$).
 4. **Canonical Nonsmooth Building Blocks**:
-   - Absolute value $$|x|$$: $$g = \operatorname{sign}(x)$$ for $$x \neq 0$$, and any $$g \in [-1, 1]$$ at $$x = 0$$.
+   - Absolute value $$\vert x\vert$$: $$g = \operatorname{sign}(x)$$ for $$x \neq 0$$, and any $$g \in [-1, 1]$$ at $$x = 0$$.
    - Euclidean norm $$\|x\|_2$$: $$g = x/\|x\|_2$$ for $$x \neq 0$$, and any $$\|g\|_2 \le 1$$ at $$x = 0$$.
    - Pointwise maximum $$\max\{f_1(x), f_2(x)\}$$: any convex combination of gradients of the *active* branches achieving the maximum.
 

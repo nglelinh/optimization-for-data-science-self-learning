@@ -114,7 +114,7 @@ Starting with $$t_0 = 0$$ and $$x^{\star}(0) = 0$$, fix parameters $$\epsilon, m
 
 This is a method that simplifies existing strategies. [Giesen et al. (2012)]
 
-Through this **path following** strategy, we can guarantee the following for all visited $t$:
+Through this **path following** strategy, we can guarantee the following for all visited $$t$$:
 > $$f(\hat{x}(t)) − f(x^{\star}(t)) ≤ \epsilon$$
 
 That is, it generates a case of suboptimality gap that is uniformly bounded by $$\epsilon$$ for all $$t$$.
@@ -122,7 +122,7 @@ That is, it generates a case of suboptimality gap that is uniformly bounded by $
 As shown in the equation below, the Frank-Wolfe duality gap can be redefined as follows:
 > $$g_t(x) = \max_{\|s\|≤1} ∇f(x)^T(x − s) = ∇f(x)^Tx + t\|∇f(x)\|_{∗}$$
 
-This is a linear function with respect to $t$. Therefore, if $$g_t(x) ≤ \frac{\epsilon}{m}$$, we can increase $$t$$ to $$t^+ = t + (1 − 1/m)\epsilon/\|∇f(x)\|_{∗}$$ using the following equation.
+This is a linear function with respect to $$t$$. Therefore, if $$g_t(x) ≤ \frac{\epsilon}{m}$$, we can increase $$t$$ to $$t^+ = t + (1 − 1/m)\epsilon/\|∇f(x)\|_{∗}$$ using the following equation.
 
 > $$g_t+ (x) = ∇f(x)^Tx + t\|∇f(x)\|_{∗} + \epsilon − \epsilon/m ≤ \epsilon$$
 

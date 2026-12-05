@@ -28,12 +28,12 @@ Suppose you run ADMM on $$\min_{x,z} \frac{1}{2}(x - 10)^2 + \frac{1}{2}z^2$$ s.
 1. **With $$\rho = 0.1$$ (under-penalized):**
    - $$x^1 = \frac{10 + 0.1(0)}{1 + 0.1} = \frac{10}{1.1} \approx 9.091$$.
    - $$z^1 = \frac{0.1(9.091)}{1 + 0.1} \approx 0.826$$.
-   - Primal residual: $$|r^1| = |9.091 - 0.826| = 8.265$$ (huge!); Dual residual: $$|s^1| = \rho |z^1 - z^0| = 0.1(0.826) = 0.083$$ (tiny!).
-   - Ratio $$|r^1| / |s^1| \approx 100$$—immediately signaling that $$\rho$$ is too small and should be increased!
+   - Primal residual: $$\vert r^1\vert = \vert9.091 - 0.826\vert = 8.265$$ (huge!); Dual residual: $$\vert s^1\vert = \rho \vert z^1 - z^0\vert = 0.1(0.826) = 0.083$$ (tiny!).
+   - Ratio $$\vert r^1\vert / \vert s^1\vert \approx 100$$—immediately signaling that $$\rho$$ is too small and should be increased!
 2. **With $$\rho = 1.0$$ (balanced):**
    - $$x^1 = \frac{10}{2} = 5.0$$, $$z^1 = \frac{5}{2} = 2.5$$.
-   - Primal residual: $$|r^1| = 2.5$$; Dual residual: $$|s^1| = 1.0(2.5) = 2.5$$.
-   - Ratio $$|r^1| / |s^1| = 1.0$$—perfectly balanced, cutting the error in half every single step! Keep this residual-balance diagnostic in mind as you work through the exercises below.
+   - Primal residual: $$\vert r^1\vert = 2.5$$; Dual residual: $$\vert s^1\vert = 1.0(2.5) = 2.5$$.
+   - Ratio $$\vert r^1\vert / \vert s^1\vert = 1.0$$—perfectly balanced, cutting the error in half every single step! Keep this residual-balance diagnostic in mind as you work through the exercises below.
 
 # Practical Exercises - Dual Methods
 

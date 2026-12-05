@@ -206,7 +206,7 @@ với $$e^{\mathbf{D}} = \text{diag}(e^{\lambda_1}, e^{\lambda_2}, \ldots, e^{\l
 
 Cho ma trận $$\mathbf{A} = [a_{ij}]_{n \times n}$$. Với mỗi hàng $$i$$, xác định:
 - **Tâm:** $$a_{ii}$$ (phần tử trên đường chéo thứ $$i$$)
-- **Bán kính:** $$r_i = \sum_{j \neq i} |a_{ij}|$$ (tổng giá trị tuyệt đối các phần tử ngoài đường chéo ở hàng $$i$$)
+- **Bán kính:** $$r_i = \sum_{j \neq i} \vert a_{ij}\vert$$ (tổng giá trị tuyệt đối các phần tử ngoài đường chéo ở hàng $$i$$)
 
 <div class="textbook-theorem" markdown="1">
 **Định lý:** Mọi giá trị riêng của $$\mathbf{A}$$ đều nằm trong hợp của các đĩa Gershgorin:
@@ -266,9 +266,9 @@ $$\mathbf{A}^k = \mathbf{P}\mathbf{D}^k\mathbf{P}^{-1} = \mathbf{P}\begin{pmatri
 
 **Nhận xét quan trọng:**
 
-1. **Nếu $$|\lambda_{\max}| > 1$$:** độ lớn của vector tăng theo hàm mũ (bùng nổ — explode).
-2. **Nếu $$|\lambda_{\max}| < 1$$:** vector tiến dần về $$\mathbf{0}$$ (triệt tiêu — vanish).
-3. **Nếu $$|\lambda_{\max}| = 1$$:** vector giữ độ lớn ổn định hoặc dao động (tùy bội và phần ảo của giá trị riêng).
+1. **Nếu $$\vert\lambda_{\max}\vert > 1$$:** độ lớn của vector tăng theo hàm mũ (bùng nổ — explode).
+2. **Nếu $$\vert\lambda_{\max}\vert < 1$$:** vector tiến dần về $$\mathbf{0}$$ (triệt tiêu — vanish).
+3. **Nếu $$\vert\lambda_{\max}\vert = 1$$:** vector giữ độ lớn ổn định hoặc dao động (tùy bội và phần ảo của giá trị riêng).
 
 ### Ví dụ: Ma trận ngẫu nhiên
 
@@ -319,13 +319,13 @@ Trong nhiều thuật toán lặp (như gradient descent, phương pháp lũy th
 
 $$\text{Convergence rate} \propto \left|\frac{\lambda_2}{\lambda_1}\right|$$
 
-- Nếu $$|\lambda_2| \ll |\lambda_1|$$: thuật toán hội tụ nhanh.
-- Nếu $$|\lambda_2| \approx |\lambda_1|$$: thuật toán hội tụ chậm.
+- Nếu $$\vert\lambda_2\vert \ll \vert\lambda_1\vert$$: thuật toán hội tụ nhanh.
+- Nếu $$\vert\lambda_2\vert \approx \vert\lambda_1\vert$$: thuật toán hội tụ chậm.
 
 **Thuật toán lặp lũy thừa (Power Iteration):**
 1. Khởi tạo với một vector ngẫu nhiên $$\mathbf{v}_0$$.
 2. Lặp bước chuẩn hóa: $$\mathbf{v}_{k+1} = \frac{\mathbf{A}\mathbf{v}_k}{\|\mathbf{A}\mathbf{v}_k\|}$$.
-3. Dãy vector hội tụ về vector riêng ứng với giá trị riêng có mô-đun lớn nhất $$|\lambda_{\max}|$$.
+3. Dãy vector hội tụ về vector riêng ứng với giá trị riêng có mô-đun lớn nhất $$\vert\lambda_{\max}\vert$$.
 
 Đây là nguyên lý nền tảng cho nhiều thuật toán tính giá trị riêng và vector riêng trên ma trận cỡ lớn.
 

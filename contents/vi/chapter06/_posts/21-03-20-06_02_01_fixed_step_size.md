@@ -18,8 +18,8 @@ Nhưng sự đơn giản đi kèm một lằn ranh sinh tử sắc như dao cạ
 Hiểu kích thước bước cố định qua ba trụ cột định lượng sau:
 
 - **Vùng an toàn $$0 < t \le 1/L$$ (Đảm bảo giảm đơn điệu):** Khi $$f$$ có gradient $$L$$-Lipschitz, mọi bước $$t \le 1/L$$ đều bảo đảm $$f(x_{k+1}) \le f(x_k) - \frac{t}{2}\|\nabla f(x_k)\|_2^2$$ — hàm mục tiêu giảm nghiêm ngặt sau từng bước mà không bao giờ bật lên!
-- **Vùng dao động nhưng vẫn hội tụ $$1/L < t < 2/L$$:** Trên hàm bậc hai $$L$$-trơn, bước đi vượt qua đáy theo phương dốc nhất nên quỹ đạo nhảy qua nhảy lại (overshoot), nhưng biên độ vẫn co dần vì $$|1 - tL| < 1$$.
-- **Vùng phân kỳ $$t \ge 2/L$$:** Khi $$t = 2/L$$, thuật toán nhảy qua lại vô hạn giữa $$+x_0$$ và $$-x_0$$ mà không giảm thêm chút nào. Khi $$t > 2/L$$, biên độ nhân lên theo cấp số nhân $$|1 - tL|^k \to \infty$$!
+- **Vùng dao động nhưng vẫn hội tụ $$1/L < t < 2/L$$:** Trên hàm bậc hai $$L$$-trơn, bước đi vượt qua đáy theo phương dốc nhất nên quỹ đạo nhảy qua nhảy lại (overshoot), nhưng biên độ vẫn co dần vì $$\vert1 - tL\vert < 1$$.
+- **Vùng phân kỳ $$t \ge 2/L$$:** Khi $$t = 2/L$$, thuật toán nhảy qua lại vô hạn giữa $$+x_0$$ và $$-x_0$$ mà không giảm thêm chút nào. Khi $$t > 2/L$$, biên độ nhân lên theo cấp số nhân $$\vert1 - tL\vert^k \to \infty$$!
 
 ### Giải thích: Quan sát chính xác 4 kịch bản bước cố định trên $$f(x) = 2x^2$$
 

@@ -23,7 +23,7 @@ Working with sets of slopes instead of single numbers requires a subtle shift in
 
 ### Worked example: Pre-Quiz Subdifferential Check on $$\|x\|_\infty$$
 
-**Warm-Up Question**: Compute $$\partial f(x)$$ for $$f(x_1, x_2) = \|x\|_\infty = \max\{|x_1|, |x_2|\}$$ at the point $$x = (2, -2)$$.
+**Warm-Up Question**: Compute $$\partial f(x)$$ for $$f(x_1, x_2) = \|x\|_\infty = \max\{\vert x_1\vert, \vert x_2\vert\}$$ at the point $$x = (2, -2)$$.
 
 1. **Rewrite as a pointwise maximum of 4 linear functions**:
    $$f(x) = \max\{x_1,\; -x_1,\; x_2,\; -x_2\}.$$
@@ -394,12 +394,12 @@ This multiple-choice quiz tests your understanding of subgradients, subdifferent
     <div id="quiz-content">
         <!-- Question 1 -->
         <div class="question" id="q1" style="display: block;">
-            <h3>Question 1: A subgradient of a convex function \\(f\\) at a point \\(x\\) is a vector \\(g\\) satisfying:</h3>
+            <h3>Question 1: A subgradient of a convex function \(f\) at a point \(x\) is a vector \(g\) satisfying:</h3>
             <div class="options">
-                <label><input type="radio" name="q1" value="a"> A) \\(f(y) \leq f(x) + g^T(y-x)\\) for all \\(y\\)</label>
-                <label><input type="radio" name="q1" value="b"> B) \\(f(y) \geq f(x) + g^T(y-x)\\) for all \\(y\\)</label>
-                <label><input type="radio" name="q1" value="c"> C) \\(f(y) = f(x) + g^T(y-x)\\) for all \\(y\\)</label>
-                <label><input type="radio" name="q1" value="d"> D) \\(\nabla f(x) = g\\)</label>
+                <label><input type="radio" name="q1" value="a"> A) \(f(y) \leq f(x) + g^T(y-x)\) for all \(y\)</label>
+                <label><input type="radio" name="q1" value="b"> B) \(f(y) \geq f(x) + g^T(y-x)\) for all \(y\)</label>
+                <label><input type="radio" name="q1" value="c"> C) \(f(y) = f(x) + g^T(y-x)\) for all \(y\)</label>
+                <label><input type="radio" name="q1" value="d"> D) \(\nabla f(x) = g\)</label>
             </div>
             <div class="explanation" style="display: none;">
                 <strong>Correct answer: B) $$f(y) \geq f(x) + g^T(y-x)$$ for all $$y$$</strong><br>
@@ -409,12 +409,12 @@ This multiple-choice quiz tests your understanding of subgradients, subdifferent
 
         <!-- Question 2 -->
         <div class="question" id="q2" style="display: none;">
-            <h3>Question 2: The subdifferential \\(\partial f(x)\\) is:</h3>
+            <h3>Question 2: The subdifferential \(\partial f(x)\) is:</h3>
             <div class="options">
-                <label><input type="radio" name="q2" value="a"> A) The set of all gradients at \\(x\\)</label>
-                <label><input type="radio" name="q2" value="b"> B) The set of all subgradients at \\(x\\)</label>
-                <label><input type="radio" name="q2" value="c"> C) The unique gradient vector at \\(x\\)</label>
-                <label><input type="radio" name="q2" value="d"> D) The second derivative at \\(x\\)</label>
+                <label><input type="radio" name="q2" value="a"> A) The set of all gradients at \(x\)</label>
+                <label><input type="radio" name="q2" value="b"> B) The set of all subgradients at \(x\)</label>
+                <label><input type="radio" name="q2" value="c"> C) The unique gradient vector at \(x\)</label>
+                <label><input type="radio" name="q2" value="d"> D) The second derivative at \(x\)</label>
             </div>
             <div class="explanation" style="display: none;">
                 <strong>Correct answer: B) The set of all subgradients at $$x$$</strong><br>
@@ -424,12 +424,12 @@ This multiple-choice quiz tests your understanding of subgradients, subdifferent
 
         <!-- Question 3 -->
         <div class="question" id="q3" style="display: none;">
-            <h3>Question 3: The subgradients of \\(f(x) = |x|\\) at \\(x = 0\\) are:</h3>
+            <h3>Question 3: The subgradients of \(f(x) = |x|\) at \(x = 0\) are:</h3>
             <div class="options">
-                <label><input type="radio" name="q3" value="a"> A) \\(\{0\}\\)</label>
-                <label><input type="radio" name="q3" value="b"> B) \\(\{1, -1\}\\)</label>
-                <label><input type="radio" name="q3" value="c"> C) \\([-1, 1]\\)</label>
-                <label><input type="radio" name="q3" value="d"> D) \\(\mathbb{R}\\)</label>
+                <label><input type="radio" name="q3" value="a"> A) \(\{0\}\)</label>
+                <label><input type="radio" name="q3" value="b"> B) \(\{1, -1\}\)</label>
+                <label><input type="radio" name="q3" value="c"> C) \([-1, 1]\)</label>
+                <label><input type="radio" name="q3" value="d"> D) \(\mathbb{R}\)</label>
             </div>
             <div class="explanation" style="display: none;">
                 <strong>Correct answer: C) $$[-1, 1]$$</strong><br>
@@ -439,11 +439,11 @@ This multiple-choice quiz tests your understanding of subgradients, subdifferent
 
         <!-- Question 4 -->
         <div class="question" id="q4" style="display: none;">
-            <h3>Question 4: If a convex function \\(f\\) is differentiable at \\(x\\), then \\(\partial f(x)\\) equals:</h3>
+            <h3>Question 4: If a convex function \(f\) is differentiable at \(x\), then \(\partial f(x)\) equals:</h3>
             <div class="options">
-                <label><input type="radio" name="q4" value="a"> A) \\(\{\nabla f(x)\}\\)</label>
-                <label><input type="radio" name="q4" value="b"> B) \\(\emptyset\\)</label>
-                <label><input type="radio" name="q4" value="c"> C) \\(\mathbb{R}^n\\)</label>
+                <label><input type="radio" name="q4" value="a"> A) \(\{\nabla f(x)\}\)</label>
+                <label><input type="radio" name="q4" value="b"> B) \(\emptyset\)</label>
+                <label><input type="radio" name="q4" value="c"> C) \(\mathbb{R}^n\)</label>
                 <label><input type="radio" name="q4" value="d"> D) An infinite set of vectors</label>
             </div>
             <div class="explanation" style="display: none;">
@@ -454,12 +454,12 @@ This multiple-choice quiz tests your understanding of subgradients, subdifferent
 
         <!-- Question 5 -->
         <div class="question" id="q5" style="display: none;">
-            <h3>Question 5: A necessary and sufficient condition for \\(x^*\\) to be a global minimizer of a convex function \\(f\\) is:</h3>
+            <h3>Question 5: A necessary and sufficient condition for \(x^*\) to be a global minimizer of a convex function \(f\) is:</h3>
             <div class="options">
-                <label><input type="radio" name="q5" value="a"> A) \\(\nabla f(x^*) = 0\\)</label>
-                <label><input type="radio" name="q5" value="b"> B) \\(0 \in \partial f(x^*)\\)</label>
-                <label><input type="radio" name="q5" value="c"> C) \\(f(x^*) = 0\\)</label>
-                <label><input type="radio" name="q5" value="d"> D) \\(\partial f(x^*) = \mathbb{R}^n\\)</label>
+                <label><input type="radio" name="q5" value="a"> A) \(\nabla f(x^*) = 0\)</label>
+                <label><input type="radio" name="q5" value="b"> B) \(0 \in \partial f(x^*)\)</label>
+                <label><input type="radio" name="q5" value="c"> C) \(f(x^*) = 0\)</label>
+                <label><input type="radio" name="q5" value="d"> D) \(\partial f(x^*) = \mathbb{R}^n\)</label>
             </div>
             <div class="explanation" style="display: none;">
                 <strong>Correct answer: B) $$0 \in \partial f(x^*)$$</strong><br>

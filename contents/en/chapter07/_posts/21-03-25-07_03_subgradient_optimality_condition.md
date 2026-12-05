@@ -20,16 +20,16 @@ In smooth unconstrained calculus, the crown jewel is Fermat's rule: $$f'(x^\star
 
 ### Worked example: Solving a Constrained Nonsmooth Problem via $$0 \in \partial f + N_C$$
 
-Minimize $$f(x) = |x - 3|$$ subject to $$x \in C = [-1, 2]$$.
+Minimize $$f(x) = \vert x - 3\vert$$ subject to $$x \in C = [-1, 2]$$.
 
-1. **Convert to unconstrained form using $$I_C(x)$$**: Minimize $$F(x) = |x - 3| + I_{[-1, 2]}(x)$$, so optimality requires $$0 \in \partial |x^\star - 3| + N_{[-1, 2]}(x^\star)$$.
+1. **Convert to unconstrained form using $$I_C(x)$$**: Minimize $$F(x) = \vert x - 3\vert + I_{[-1, 2]}(x)$$, so optimality requires $$0 \in \partial \vert x^\star - 3\vert + N_{[-1, 2]}(x^\star)$$.
 2. **Test the interior $$x \in (-1, 2)$$**:
-   - Here $$x < 3$$, so $$\partial |x - 3| = \{-1\}$$, and since $$x$$ is interior to $$C$$, $$N_C(x) = \{0\}$$.
+   - Here $$x < 3$$, so $$\partial \vert x - 3\vert = \{-1\}$$, and since $$x$$ is interior to $$C$$, $$N_C(x) = \{0\}$$.
    - Sum: $$\{-1\} + \{0\} = \{-1\} \not\ni 0$$ (no interior optimum).
 3. **Test the right boundary $$x^\star = 2$$**:
-   - Here $$2 < 3$$, so $$\partial |x - 3|\big|_{x=2} = \{-1\}$$.
+   - Here $$2 < 3$$, so $$\partial \vert x - 3\vert\big\vert_{x=2} = \{-1\}$$.
    - The normal cone at the right endpoint of $$[-1, 2]$$ is $$N_{[-1, 2]}(2) = [0, +\infty)$$.
    - Sum: $$\{-1\} + [0, +\infty) = [-1, +\infty) \ni 0$$! (Explicitly, $$-1 + (+1) = 0$$ with $$+1 \in N_C(2)$$.)
-4. **Conclusion**: $$x^\star = 2$$ is certified as the global minimizer, with $$f^\star = |2 - 3| = 1$$.
+4. **Conclusion**: $$x^\star = 2$$ is certified as the global minimizer, with $$f^\star = \vert2 - 3\vert = 1$$.
 
 In this section, we examine optimality conditions using subgradients, and provide several examples to illustrate their application and usefulness.

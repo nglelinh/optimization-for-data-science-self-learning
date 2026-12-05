@@ -20,7 +20,7 @@ When you first replace $$\nabla f(x^{(k-1)})$$ with a subgradient $$g^{(k-1)} \i
 
 ### Worked example: Why $$-g$$ Can Fail to Be a Descent Direction for Every $$t > 0$$
 
-Consider $$f(x_1, x_2) = \max\{ x_1 + 2x_2,\; x_1 - 2x_2 \}$$, which simplifies to $$f(x_1, x_2) = x_1 + 2|x_2|$$.
+Consider $$f(x_1, x_2) = \max\{ x_1 + 2x_2,\; x_1 - 2x_2 \}$$, which simplifies to $$f(x_1, x_2) = x_1 + 2\vert x_2\vert$$.
 
 1. **Evaluate at $$x^{(0)} = (0, 0)$$:** Here $$f(0, 0) = 0$$, and both linear pieces achieve the maximum simultaneously.
 2. **Identify the subdifferential:** By the pointwise-maximum rule, $$\partial f(0, 0) = \operatorname{conv}\{(1, 2), (1, -2)\} = \{ (1, v) : v \in [-2, 2] \}$$.

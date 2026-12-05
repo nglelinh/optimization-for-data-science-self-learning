@@ -24,7 +24,7 @@ Consider $$f(x) = \sum_{i=1}^{2k} f_i(x)$$ with $$m = 2k$$ terms where the first
 
 1. **Cyclic ordering (all $$+x$$ first, then all $$-x$$):**
    - After the first $$k = m/2$$ steps, every subgradient is $$+1$$, so $$x^{(k)} = 0 - k t = -\frac{m}{2} t$$.
-   - The peak displacement from $$x^{(0)}$$ is $$\left|x^{(k)} - x^{(0)}\right| = \frac{m}{2} t$$, and the squared displacement scales as $$\Theta(m^2 t^2)$$.
+   - The peak displacement from $$x^{(0)}$$ is $$\left\vert x^{(k)} - x^{(0)}\right\vert = \frac{m}{2} t$$, and the squared displacement scales as $$\Theta(m^2 t^2)$$.
    - Over the remaining $$k$$ steps, all subgradients are $$-1$$, returning to $$x^{(2k)} = 0$$, but the huge intermediate drift $$\Theta(m t)$$ injects $$\Theta(m^2 G^2 t)$$ bias whenever $$f_i$$ is nonlinear.
 2. **Randomized ordering ($$i_j$$ uniform in $$\{1, \dots, 2k\}$$):**
    - Each step adds $$\pm t$$ independently with probability $$1/2$$ (a 1D symmetric random walk).

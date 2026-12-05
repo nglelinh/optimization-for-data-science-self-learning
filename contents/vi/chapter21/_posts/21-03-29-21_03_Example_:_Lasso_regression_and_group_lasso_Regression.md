@@ -24,7 +24,7 @@ Trong thống kê hiện đại, **Lasso** chọn từng đặc trưng đơn l�
 
 Giả sử trong một bước cập nhật $$\alpha^{(k)}$$ của ADMM, ta nhận được vector đầu vào $$v = \beta^{(k)} + w^{(k-1)} = (3, \; 4)^T$$ (thuộc cùng một nhóm $$g$$ kích thước 2) với ngưỡng hiệu dụng $$\tau = \lambda / \rho = 2$$:
 
-1. **Nếu dùng Lasso (phạt $$\lambda(|v_1| + |v_2|)$$ — xử lý độc lập từng tọa độ):**
+1. **Nếu dùng Lasso (phạt $$\lambda(\vert v_1\vert + \vert v_2\vert)$$ — xử lý độc lập từng tọa độ):**
    - $$\alpha_1 = S_2(3) = \max(3 - 2, 0) = 1.0$$.
    - $$\alpha_2 = S_2(4) = \max(4 - 2, 0) = 2.0$$.
    - Kết quả: $$\alpha_{\text{Lasso}} = (1.0, \; 2.0)^T$$. Nếu tăng ngưỡng lên $$\tau = 3.5$$, tọa độ 1 bị triệt tiêu ($$0$$) nhưng tọa độ 2 vẫn sống sót ($$0.5$$).
@@ -43,7 +43,7 @@ Hãy xét cách giải bài toán hồi quy Lasso bằng ADMM.
 Cho $$y\in \mathbb{R}^{n}$$ và $$X\in \mathbb{R}^{n\times p}$$, bài toán Lasso được phát biểu là:
 >$$
 >\begin{align}
->\min_{\beta}\frac{1}{2}||y-X\beta||^{2}_{2}+\lambda||\beta||_{1}
+>\min_{\beta}\frac{1}{2}||y-X\beta||^{2}_{2}+\lambda\Vert\beta\Vert_{1}
 >\end{align}
 >$$
 
@@ -52,7 +52,7 @@ Cho $$y\in \mathbb{R}^{n}$$ và $$X\in \mathbb{R}^{n\times p}$$, bài toán Lass
 Tương tự như khi xây dựng bài toán đối ngẫu, hiệu năng của ADMM phụ thuộc đáng kể vào cách chọn biến phụ. Trong các cách tách biến có thể dùng, dạng sau thường mang lại hiệu quả tính toán tốt nhất:
 >$$
 >\begin{align}
->&\min_{\beta, \alpha} &&\frac{1}{2}||y-X\beta||^{2}_{2}+\lambda||\alpha||_{1}\\\\
+>&\min_{\beta, \alpha} &&\frac{1}{2}||y-X\beta||^{2}_{2}+\lambda\Vert\alpha\Vert_{1}\\\\
 >&\text{subject to} &&\beta-\alpha= 0.
 >\end{align}
 >$$
@@ -62,9 +62,9 @@ Tương tự như khi xây dựng bài toán đối ngẫu, hiệu năng của A
 Với cách tách biến trên, bước cập nhật $$\beta$$ là bài toán cực tiểu hóa hàm bậc hai trơn nên có thể giải trực tiếp bằng điều kiện đạo hàm bằng không. Bước cập nhật $$\alpha$$ tương tự bài toán ở [Chương 7 (07-03-04)]({% multilang_post_url contents/chapter07/21-03-25-07_03_04_example_soft-thresholding %}), cho nghiệm đóng dưới dạng toán tử co ngưỡng mềm (soft-thresholding):
 >$$
 >\begin{align}
->\beta^{+} &= \underset{\beta}{\operatorname{argmin}}\frac{1}{2}||y-X\beta||^{2}_{2}+\frac{\rho}{2}||\beta-\alpha+w||^{2}_{2}\\\\
+>\beta^{+} &= \underset{\beta}{\operatorname{argmin}}\frac{1}{2}||y-X\beta||^{2}_{2}+\frac{\rho}{2}||\beta-\alpha+w\Vert^{2}_{2}\\\\
 >&= (X^{T}X+\rho I)^{-1}(X^{T}y+\rho (\alpha-w))\\\\
->\alpha^{+} &= \underset{\alpha}{\operatorname{argmin}}\lambda||\alpha||_{1}+\frac{\rho}{2}||\beta^{+}-\alpha+w||^{2}_{2}\\\\
+>\alpha^{+} &= \underset{\alpha}{\operatorname{argmin}}\lambda\Vert\alpha\Vert_{1}+\frac{\rho}{2}\Vert\beta^{+}-\alpha+w\Vert^{2}_{2}\\\\
 >&= S_{\frac{\lambda}{\rho}}(\beta^{+}+w)\\\\
 >w^{+} &=w+\beta^{+}-\alpha^{+}
 >\end{align}
@@ -100,14 +100,14 @@ Tương tự, ta áp dụng ADMM cho bài toán hồi quy Group Lasso với $$y\
 
 >$$
 >\begin{align}
->\min_{\beta}\frac{1}{2}||y-X\beta||^{2}_{2}+\lambda\sum^{G}_{g=1} c_{g}||\beta_{(g)}||_{2}.
+>\min_{\beta}\frac{1}{2}||y-X\beta||^{2}_{2}+\lambda\sum^{G}_{g=1} c_{g}||\beta_{(g)}\Vert_{2}.
 >\end{align}
 >$$
 
 Tách biến tương tự như trường hợp Lasso, ta viết lại bài toán thành:
 >$$
 >\begin{align}
->&\min_{\beta,\alpha} &&\frac{1}{2}||y-X\beta||^{2}_{2}+\lambda\sum^{G}_{g=1} c_{g}||\alpha_{(g)}||_{2}\\\\
+>&\min_{\beta,\alpha} &&\frac{1}{2}||y-X\beta||^{2}_{2}+\lambda\sum^{G}_{g=1} c_{g}||\alpha_{(g)}\Vert_{2}\\\\
 >&\text{subject to} &&\beta-\alpha=0.
 >\end{align}
 >$$

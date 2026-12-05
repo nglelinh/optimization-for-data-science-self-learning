@@ -9,13 +9,13 @@ categories:
 lang: en
 ---
 
-When Robert Tibshirani introduced the Lasso in 1996, it was initially solved with generic quadratic programming—painfully slow once $$p$$ grew beyond a few hundred features. Everything changed when statisticians realized that the $$\ell_1$$ penalty $$\lambda \|\beta\|_1 = \lambda \sum_{i=1}^p |\beta_i|$$ is *perfectly separable* across coordinates. That single property turns every 1D coordinate subproblem into a closed-form soft-thresholding formula, allowing Coordinate Descent to solve Lasso problems with tens of thousands of predictors in milliseconds.
+When Robert Tibshirani introduced the Lasso in 1996, it was initially solved with generic quadratic programming—painfully slow once $$p$$ grew beyond a few hundred features. Everything changed when statisticians realized that the $$\ell_1$$ penalty $$\lambda \|\beta\|_1 = \lambda \sum_{i=1}^p \vert\beta_i\vert$$ is *perfectly separable* across coordinates. That single property turns every 1D coordinate subproblem into a closed-form soft-thresholding formula, allowing Coordinate Descent to solve Lasso problems with tens of thousands of predictors in milliseconds.
 
 ## Key ideas: Soft-Thresholding and Coordinate Descent for Lasso
 
-- **Separable Composite Structure:** The Lasso objective $$\frac{1}{2}\|y - X\beta\|_2^2 + \lambda \sum_{i=1}^p |\beta_i|$$ satisfies Tseng’s theorem exactly: the smooth data-fidelity term is convex and differentiable, and the nonsmooth $$\ell_1$$ norm splits cleanly by coordinate.
-- **1D Subgradient Optimality & Soft-Thresholding:** Setting $$0 \in -X_i^\top(r^{(-i)} - X_i \beta_i) + \lambda \partial |\beta_i|$$ yields the exact closed-form update $$\beta_i^+ = \frac{S_\lambda(X_i^\top r^{(-i)})}{\|X_i\|_2^2}$$, where $$S_\lambda(z) = \operatorname{sign}(z)\max(|z| - \lambda, 0)$$.
-- **Automatic Zero-Locking (Sparsity):** Whenever the correlation $$|X_i^\top r^{(-i)}| \le \lambda$$, soft-thresholding snaps $$\beta_i^+$$ to *exact* zero—requiring no residual update ($$0$$ flops!) and accelerating sweeps dramatically once most features drop out.
+- **Separable Composite Structure:** The Lasso objective $$\frac{1}{2}\|y - X\beta\|_2^2 + \lambda \sum_{i=1}^p \vert\beta_i\vert$$ satisfies Tseng’s theorem exactly: the smooth data-fidelity term is convex and differentiable, and the nonsmooth $$\ell_1$$ norm splits cleanly by coordinate.
+- **1D Subgradient Optimality & Soft-Thresholding:** Setting $$0 \in -X_i^\top(r^{(-i)} - X_i \beta_i) + \lambda \partial \vert\beta_i\vert$$ yields the exact closed-form update $$\beta_i^+ = \frac{S_\lambda(X_i^\top r^{(-i)})}{\|X_i\|_2^2}$$, where $$S_\lambda(z) = \operatorname{sign}(z)\max(\vert z\vert - \lambda, 0)$$.
+- **Automatic Zero-Locking (Sparsity):** Whenever the correlation $$\vert X_i^\top r^{(-i)}\vert \le \lambda$$, soft-thresholding snaps $$\beta_i^+$$ to *exact* zero—requiring no residual update ($$0$$ flops!) and accelerating sweeps dramatically once most features drop out.
 - **Empirical Dominance Over Proximal Gradient:** Just as in OLS, one CD sweep matches one Proximal Gradient (ISTA/FISTA) step in $$O(np)$$ cost, yet CD’s Gauss–Seidel updates and per-coordinate scaling typically converge in a fraction of the iterations.
 
 ### Worked example: One Coordinate Descent Cycle on a 2-Feature Lasso
@@ -44,7 +44,7 @@ Let's examine the lasso regression problem, which has the form of an objective f
 >\min_{\beta} \frac{1}{2} \| y - X\beta \|_2^2 + \lambda \|\beta\|_1
 >$$
 
-**Note:** $$\|\beta\|_1 = \sum_{i=1}^p | \beta_i |$$
+**Note:** $$\|\beta\|_1 = \sum_{i=1}^p \vert \beta_i \vert$$
 
 When $$\beta_j, j \neq i$$ are fixed values, let's find $$\beta_i$$ that minimizes the given objective function.
 

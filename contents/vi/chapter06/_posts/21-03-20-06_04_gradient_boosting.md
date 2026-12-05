@@ -17,10 +17,10 @@ Trong các cuộc thi dữ liệu dạng bảng (tabular data) như Kaggle, hay 
 
 Ba trụ cột sau làm sáng tỏ bản chất tối ưu hóa của Gradient Boosting:
 
-- **Hạ Gradient trong Không gian Hàm (Functional Gradient Descent):** Coi bộ dự đoán hiện tại $$F = (F(x_1), \dots, F(x_n))$$ như một điểm trong $$\mathbb{R}^n$$. Hướng giảm nhanh nhất cho hàm mất mát $$\sum_{i=1}^n L(y_i, F(x_i))$$ chính là vector âm gradient $$r_i^{(m)} = -\left.\frac{\partial L(y_i, F)}{\partial F}\right|_{F = F_{m-1}(x_i)}$$.
+- **Hạ Gradient trong Không gian Hàm (Functional Gradient Descent):** Coi bộ dự đoán hiện tại $$F = (F(x_1), \dots, F(x_n))$$ như một điểm trong $$\mathbb{R}^n$$. Hướng giảm nhanh nhất cho hàm mất mát $$\sum_{i=1}^n L(y_i, F(x_i))$$ chính là vector âm gradient $$r_i^{(m)} = -\left.\frac{\partial L(y_i, F)}{\partial F}\right\vert_{F = F_{m-1}(x_i)}$$.
 - **Pseudo-Residual (Phần dư giả):**
   - Với hàm mất mát bình phương $$L(y, F) = \frac{1}{2}(y - F)^2$$: âm gradient chính là phần dư thông thường $$r_i = y_i - F(x_i)$$!
-  - Với hàm mất mát trị tuyệt đối $$L(y, F) = |y - F|$$: âm gradient là $$\operatorname{sign}(y_i - F(x_i))$$!
+  - Với hàm mất mát trị tuyệt đối $$L(y, F) = \vert y - F\vert$$: âm gradient là $$\operatorname{sign}(y_i - F(x_i))$$!
   - Với hàm mất mát Cross-Entropy (phân loại): âm gradient là $$y_i - \hat{p}_i$$!
 - **Khớp cây yếu & Tốc độ học (Shrinkage $$\eta$$):** Vì không thể lưu riêng từng số $$r_i$$ cho dữ liệu mới chưa gặp, ta huấn luyện một cây quyết định nông $$h_m(x)$$ khớp với $$r_i^{(m)}$$, rồi cập nhật $$F_m(x) = F_{m-1}(x) + \eta h_m(x)$$. Hệ số $$\eta \in (0, 1)$$ đóng vai trò hệt như tốc độ học trong GD để chống quá khớp!
 

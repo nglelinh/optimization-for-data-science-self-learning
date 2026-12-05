@@ -18,7 +18,7 @@ Mastering Newton's method means being able to move effortlessly between algebra 
 
 - **Pillar 1 — Matrix Calculus Discipline:** For $$f(x) = \frac{1}{2}x^T Q x + c^T x$$ with symmetric $$Q$$, $$\nabla f(x) = Qx + c$$ and $$\nabla^2 f(x) = Q$$; for log-sum-exp or logistic losses, express $$\nabla^2 f(x) = X^T W X$$ to see positive semidefiniteness immediately.
 - **Pillar 2 — Newton Decrement & Stopping Rules:** Always verify $$\lambda(x)^2 = -\nabla f(x)^T \Delta x_{\text{nt}} > 0$$ as a built-in sign check—if you ever get a negative value for a convex function, you dropped a minus sign!
-- **Pillar 3 — Verifying Self-Concordance:** For multivariate functions, restrict to a line $$g(t) = f(x + tv)$$ and check $$|g'''(t)| \le 2 g''(t)^{3/2}$$ (or decompose $$f$$ into known self-concordant sums and affine compositions).
+- **Pillar 3 — Verifying Self-Concordance:** For multivariate functions, restrict to a line $$g(t) = f(x + tv)$$ and check $$\vert g'''(t)\vert \le 2 g''(t)^{3/2}$$ (or decompose $$f$$ into known self-concordant sums and affine compositions).
 - **Pillar 4 — KKT Systems for Equality Constraints:** Write $$\nabla^2 f(x)\,\Delta x + A^T w = -\nabla f(x)$$ and $$A\Delta x = 0$$; eliminate $$\Delta x = -H^{-1}(\nabla f + A^T w)$$ via the Schur complement $$A H^{-1} A^T w = -A H^{-1}\nabla f$$ when $$H$$ is easily invertible.
 
 ### Worked example: Computing a Newton Step for 1D Logistic Regression

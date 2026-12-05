@@ -20,7 +20,7 @@ What happens when $$g(x)$$ has $$p = 50{,}000$$ variables, so computing and stor
 
 ### Worked example: One Proximal-BFGS Step Without Second Derivatives
 
-Minimize $$f(x) = g(x) + |x_1| + |x_2|$$ where we only observe gradients of $$g$$. Suppose from step 0 we recorded $$s_0 = (1, 0)^T$$ and $$y_0 = \nabla g(x^1) - \nabla g(x^0) = (4, 0)^T$$ starting from $$B_0 = I_2$$, and at $$x^1 = (1, 1)^T$$ the gradient is $$\nabla g(x^1) = (3, 2)^T$$.
+Minimize $$f(x) = g(x) + \vert x_1\vert + \vert x_2\vert$$ where we only observe gradients of $$g$$. Suppose from step 0 we recorded $$s_0 = (1, 0)^T$$ and $$y_0 = \nabla g(x^1) - \nabla g(x^0) = (4, 0)^T$$ starting from $$B_0 = I_2$$, and at $$x^1 = (1, 1)^T$$ the gradient is $$\nabla g(x^1) = (3, 2)^T$$.
 
 1. **Update the Hessian approximation $$B_1$$ via BFGS (no second derivatives!):**
    With $$s_0^T B_0 s_0 = 1$$ and $$y_0^T s_0 = 4 > 0$$:

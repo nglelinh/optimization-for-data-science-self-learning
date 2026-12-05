@@ -24,7 +24,7 @@ Hai mươi năm sau, chính von Neumann và Dantzig nhận ra một bí mật tu
 
 Xét ma trận chi trả (J trả cho R) kích thước $$2 \times 2$$:
 $$P = \begin{pmatrix} 3 & 0 \\ 1 & 2 \end{pmatrix}.$$
-(Kiểm tra nhanh không có điểm yên ngựa thuần túy: min hàng là $$0, 1 \Rightarrow \max\min = 1$; max cột là $$3, 2 \Rightarrow \min\max = 2$; vì $$1 < 2$$ nên cần chiến lược hỗn hợp!)
+(Kiểm tra nhanh không có điểm yên ngựa thuần túy: min hàng là $$0, 1 \Rightarrow \max\min = 1$$; max cột là $$3, 2 \Rightarrow \min\max = 2$$; vì $$1 < 2$$ nên cần chiến lược hỗn hợp!)
 
 1. **Bài toán gốc — J chọn $$x = (x_1, 1 - x_1)$$ để tối thiểu hóa mức lỗ xấu nhất:**
    - Nếu R chọn cột 1, J trả: $$3x_1 + 1(1 - x_1) = 1 + 2x_1$$.
@@ -57,7 +57,7 @@ Trong bài này, chúng ta xét bài toán chiến lược hỗn hợp (mixed st
 </p>
 </figure>
 
-Phần tử $$P_{ij}$$ của ma trận chi trả biểu thị số tiền mà $$J$$ phải trả cho $$R$$ khi $$J$$ chọn chiến lược $$i$$ (hàng) và $$R$$ chọn chiến lược $$j$$ (cột). Nếu $$P_{ij} > 0$$, $$J$$ trả cho $$R$$ một khoản bằng $$P_{ij}$$; nếu $$P_{ij} < 0$$, $$R$$ trả cho $$J$$ một khoản bằng $$|P_{ij}|$$.
+Phần tử $$P_{ij}$$ của ma trận chi trả biểu thị số tiền mà $$J$$ phải trả cho $$R$$ khi $$J$$ chọn chiến lược $$i$$ (hàng) và $$R$$ chọn chiến lược $$j$$ (cột). Nếu $$P_{ij} > 0$$, $$J$$ trả cho $$R$$ một khoản bằng $$P_{ij}$$; nếu $$P_{ij} < 0$$, $$R$$ trả cho $$J$$ một khoản bằng $$\vert P_{ij}\vert$$.
 
 Đây là trò chơi tổng bằng không (zero-sum): gọi phần thưởng của $$R$$ là $$r_R$$ và của $$J$$ là $$r_J$$, thì ở mọi ván đấu ta luôn có $$r_R = -r_J$$, tức tổng phần thưởng của hai người chơi bằng $$0$$.
 

@@ -23,7 +23,7 @@ Duality exercises in Chapter 16 focus on the deeper geometric and economic meani
 
 ### Worked example: Sensitivity Analysis (Shadow Price) on a Constrained Quadratic
 
-Minimize $$f(x) = \frac{1}{2}(x - 5)^2$$ subject to $$h(x) = x - 2 \le u$$ (i.e., $$x \le 2 + u$$). Compute $$p^*(u)$$ and verify $$\lambda^\star = -\frac{dp^*}{du}\big|_{u=0}$$.
+Minimize $$f(x) = \frac{1}{2}(x - 5)^2$$ subject to $$h(x) = x - 2 \le u$$ (i.e., $$x \le 2 + u$$). Compute $$p^*(u)$$ and verify $$\lambda^\star = -\frac{dp^*}{du}\big\vert_{u=0}$$.
 
 1. **Solve the perturbed primal for every $$u \in \mathbb{R}$$:**
    - Unconstrained minimizer is $$x = 5$$.

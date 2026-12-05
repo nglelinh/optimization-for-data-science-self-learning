@@ -23,7 +23,7 @@ The best way to internalize ADMM is to derive a splitting from scratch, check ev
 
 ### Worked example: Hand-Tracing Two Scaled ADMM Steps on 1D Lasso
 
-Solve $$\min_x \frac{1}{2}(x - 3)^2 + |x|$$ (exact optimum $$x^\star = S_1(3) = 2$$) via the Lasso split $$\min \frac{1}{2}(x - 3)^2 + |z|$$ s.t. $$x - z = 0$$ with $$\rho = 1$$, starting from $$z^0 = 0, \; w^0 = 0$$.
+Solve $$\min_x \frac{1}{2}(x - 3)^2 + \vert x\vert$$ (exact optimum $$x^\star = S_1(3) = 2$$) via the Lasso split $$\min \frac{1}{2}(x - 3)^2 + \vert z\vert$$ s.t. $$x - z = 0$$ with $$\rho = 1$$, starting from $$z^0 = 0, \; w^0 = 0$$.
 
 1. **Write the three scaled updates:**
    - $$x^k = \frac{3 + (z^{k-1} - w^{k-1})}{2}$$,
@@ -215,9 +215,9 @@ with $$\mu = 10$$, $$\tau = 2$$.
 
 | Problem | $$f(x)$$ | $$g(z)$$ | Use case |
 |---------|----------|----------|----------|
-| LASSO | $$\frac{1}{2}\|Ax-b\|^2$$ | $$\lambda\|z\|_1$$ | Sparse regression |
-| Total variation | $$\frac{1}{2}\|x-b\|^2$$ | $$\lambda\|z\|_1$$ | Image denoising |
-| Robust PCA | $$\|L\|_*$$ | $$\lambda\|S\|_1$$ | Outlier removal |
+| LASSO | $$\frac{1}{2}\vert Ax-b\vert ^2$$ | $$\lambda\vert z\vert _1$$ | Sparse regression |
+| Total variation | $$\frac{1}{2}\vert x-b\vert ^2$$ | $$\lambda\vert z\vert _1$$ | Image denoising |
+| Robust PCA | $$\vert L\vert _*$$ | $$\lambda\vert S\vert _1$$ | Outlier removal |
 | Consensus | $$\sum f_i(x_i)$$ | $$0$$ | Distributed |
 
 ---

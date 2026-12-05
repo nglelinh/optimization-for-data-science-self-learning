@@ -16,7 +16,7 @@ Cái giá của sự phóng khoáng về giả thiết thể hiện ngay trong k
 
 ## Kiến thức cần nhớ: Bốn giả thiết và cơ chế hội tụ
 
-- **Tính liên tục Lipschitz của hàm $$f$$ (thay vì của $$\nabla f$$):** Điều kiện $$|f(x) - f(y)| \le G\|x - y\|_2$$ tương đương với mọi subgradient đều bị chặn chuẩn: $$\|g\|_2 \le G$$ với mọi $$g \in \partial f(x)$$. Lưu ý rằng các hàm bậc hai như $$f(x) = x^2$$ không Lipschitz toàn cục trên $$\mathbb{R}$$, nhưng vẫn Lipschitz trên mọi miền bị chặn chứa quỹ đạo lặp.
+- **Tính liên tục Lipschitz của hàm $$f$$ (thay vì của $$\nabla f$$):** Điều kiện $$\vert f(x) - f(y)\vert \le G\|x - y\|_2$$ tương đương với mọi subgradient đều bị chặn chuẩn: $$\|g\|_2 \le G$$ với mọi $$g \in \partial f(x)$$. Lưu ý rằng các hàm bậc hai như $$f(x) = x^2$$ không Lipschitz toàn cục trên $$\mathbb{R}$$, nhưng vẫn Lipschitz trên mọi miền bị chặn chứa quỹ đạo lặp.
 - **Phân rã cận sai số thành hai thành phần:** Từ bất đẳng thức cơ bản với bước cố định $$t$$:
   $$f_{\text{best}}^{(k)} - f^* \le \underbrace{\frac{R^2}{2kt}}_{\text{sai số khởi điểm (giảm về } 0\text{)}} + \underbrace{\frac{G^2 t}{2}}_{\text{sàn dao động (không giảm)}}.$$
   Nhìn vào hai số hạng này, ta thấy ngay vì sao tăng $$k \to \infty$$ chỉ xóa được phần thứ nhất mà không xóa được phần thứ hai.

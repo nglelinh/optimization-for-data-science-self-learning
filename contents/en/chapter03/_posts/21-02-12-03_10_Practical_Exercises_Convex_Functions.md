@@ -18,12 +18,12 @@ Real fluency with convex functions happens when you move seamlessly between symb
 
 - **Multi-Method Convexity Proofs:** Choosing the fastest proof per problem—Hessian test for smooth low-dimensional functions, composition/perspective rules for structured functions, and definition/epigraph for nonsmooth functions.
 - **Conjugate Derivation Recipe:** Set $$\nabla_x(y^T x - f(x)) = 0$$ when smooth, check boundary/infinity cases carefully to find $$\text{dom}\,f^*$$, and verify with Fenchel's inequality.
-- **Subdifferentials & Nonsmooth Optimality:** At a kink (like $$|x - c|$$), replace $$\nabla f(x^*) = 0$$ with $$0 \in \partial f(x^*)$$—the exact foundation of Lasso soft-thresholding.
+- **Subdifferentials & Nonsmooth Optimality:** At a kink (like $$\vert x - c\vert$$), replace $$\nabla f(x^*) = 0$$ with $$0 \in \partial f(x^*)$$—the exact foundation of Lasso soft-thresholding.
 - **Quasiconvex & Log-Concave Checks:** Clear positive denominators to expose convex sublevel sets, and take logarithms before differentiating to test log-concavity.
 
 ### Worked example: Solving a Nonsmooth Convex Problem via Subdifferentials
 
-Minimize $$f(x) = |x - 1| + \frac{1}{2}(x - 4)^2$$ over $$x \in \mathbb{R}$$.
+Minimize $$f(x) = \vert x - 1\vert + \frac{1}{2}(x - 4)^2$$ over $$x \in \mathbb{R}$$.
 
 1. **Write the subdifferential $$\partial f(x)$$ in three regions:**
    - For $$x > 1$$: $$f'(x) = +1 + (x - 4) = x - 3$$.
@@ -33,7 +33,7 @@ Minimize $$f(x) = |x - 1| + \frac{1}{2}(x - 4)^2$$ over $$x \in \mathbb{R}$$.
    - At $$x = 1$$: $$0 \notin [-4, -2]$$, so the kink is not optimal.
    - For $$x < 1$$: $$x - 5 = 0 \implies x = 5 \not< 1$$ (invalid).
    - For $$x > 1$$: $$x - 3 = 0 \implies x^* = 3 > 1$$ (valid!).
-3. **Verify strictly lower cost:** $$f(3) = |3 - 1| + \frac{1}{2}(3 - 4)^2 = 2 + 0.5 = 2.5$$, compared to $$f(1) = 0 + 4.5 = 4.5$$ and $$f(4) = 3 + 0 = 3.0$$. Notice how the $$\ell_1$$ term pulls the unconstrained quadratic minimum from $$4$$ toward $$1$$ by exactly $$1$$ unit (soft-thresholding!).
+3. **Verify strictly lower cost:** $$f(3) = \vert3 - 1\vert + \frac{1}{2}(3 - 4)^2 = 2 + 0.5 = 2.5$$, compared to $$f(1) = 0 + 4.5 = 4.5$$ and $$f(4) = 3 + 0 = 3.0$$. Notice how the $$\ell_1$$ term pulls the unconstrained quadratic minimum from $$4$$ toward $$1$$ by exactly $$1$$ unit (soft-thresholding!).
 
 # Practical Exercises - Convex Functions
 
@@ -52,7 +52,7 @@ d) $$f(x) = -\log x$$ on $$\mathbb{R}_{++}$$
 
 e) $$f(x) = x^p$$ with $$p \geq 1$$ on $$\mathbb{R}_+$$
 
-f) $$f(x) = |x|^p$$ with $$p \geq 1$$ on $$\mathbb{R}$$
+f) $$f(x) = \vert x\vert^p$$ with $$p \geq 1$$ on $$\mathbb{R}$$
 
 **Task:**
 1. Verify using the definition of convexity
@@ -293,7 +293,7 @@ $$f^*(y) = \begin{cases} 0 & \text{if } y \geq 0, \sum y_i = 1 \\ +\infty & \tex
 **Problem:** (Exercise 3.4 from Boyd & Vandenberghe)
 Compute the subdifferential $$\partial f(x) = \{g : f(y) \geq f(x) + g^T(y - x), \forall y\}$$ for:
 
-a) $$f(x) = |x|$$ at different points
+a) $$f(x) = \vert x\vert$$ at different points
 
 b) $$f(x) = \max\{0, x\}$$ (ReLU function)
 
@@ -375,7 +375,7 @@ $$f\left(\sum_{i=1}^n \lambda_i x_i\right) \leq \sum_{i=1}^n \lambda_i f(x_i)$$
 
 b) Use Jensen's inequality to prove:
    - Arithmetic-geometric mean: $$\frac{x_1 + \cdots + x_n}{n} \geq \sqrt[n]{x_1 \cdots x_n}$$
-   - Hölder's inequality: $$\sum_{i=1}^n |x_i y_i| \leq \left(\sum_{i=1}^n |x_i|^p\right)^{1/p} \left(\sum_{i=1}^n |y_i|^q\right)^{1/q}$$
+   - Hölder's inequality: $$\sum_{i=1}^n \vert x_i y_i\vert \leq \left(\sum_{i=1}^n \vert x_i\vert^p\right)^{1/p} \left(\sum_{i=1}^n \vert y_i\vert^q\right)^{1/q}$$
 
 c) Derive log-sum inequality
 
@@ -866,7 +866,7 @@ $$\log \frac{x_i}{y_i} + 1 + (A^T \lambda)_i - \mu_i = 0$$ (with $$\mu \geq 0$$ 
 | **Exponential** | $$e^{ax}$$ | $$\mathbb{R}$$ | ✓ |
 | **Powers** | $$x^a$$ | $$\mathbb{R}_{++}$$ | ✓ ($$a \geq 1$$ or $$a \leq 0$$) |
 | **Logarithm** | $$-\log x$$ | $$\mathbb{R}_{++}$$ | ✓ |
-| **Norms** | $$\|\|x\|\|_p$$ | $$\mathbb{R}^n$$ | ✓ |
+| **Norms** | $$\vert \vert x\vert \vert _p$$ | $$\mathbb{R}^n$$ | ✓ |
 | **Max** | $$\max\{x_1, \ldots, x_n\}$$ | $$\mathbb{R}^n$$ | ✓ |
 | **Quadratic** | $$x^TQx$$ | $$\mathbb{R}^n$$ | ✓ (if $$Q \succeq 0$$) |
 | **Log-sum-exp** | $$\log(\sum e^{x_i})$$ | $$\mathbb{R}^n$$ | ✓ |

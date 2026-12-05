@@ -18,21 +18,21 @@ Thách thức duy nhất khiến LMS ít được dùng chính xác trong suốt
 Để hiểu trọn vẹn công thức MILP của bài toán LQS, hãy nắm chắc bốn trụ cột sau:
 
 - **Điểm sụp đổ (Breakdown Point) và Độ bền vững:** LS (chuẩn $$\ell_2$$) bị kéo lệch vô hạn bởi 1 điểm ngoại lai; LAD (chuẩn $$\ell_1$$) bền vững với ngoại lai ở nhãn $$y$$ nhưng vẫn dễ bị phá bởi điểm đòn bẩy cao ở $$X$$; LMS/LQS chỉ quan tâm tới phần dư nhỏ thứ $$q$$ nên miễn nhiễm ngay cả khi gần một nửa mẫu vừa hỏng $$X$$ vừa hỏng $$y$$.
-- **Mã hóa thống kê thứ tự $$|r_{(q)}|$$ bằng biến nhị phân:** Muốn giá trị $$\gamma$$ lớn hơn hoặc bằng ít nhất $$q$$ phần dư tuyệt đối, ta gắn biến nhị phân $$z_i \in \{0, 1\}$$ cho mỗi mẫu $$i$$ với ràng buộc $$\sum_{i=1}^n z_i \ge q$$ và $$|r_i| \le \gamma + M(1 - z_i)$$. Khi $$z_i = 1$$ (mẫu sạch được chọn), phần dư bị ép $$|r_i| \le \gamma$$; khi $$z_i = 0$$ (mẫu ngoại lai), ràng buộc được nới lỏng bởi hằng số lớn $$M$$.
+- **Mã hóa thống kê thứ tự $$\vert r_{(q)}\vert$$ bằng biến nhị phân:** Muốn giá trị $$\gamma$$ lớn hơn hoặc bằng ít nhất $$q$$ phần dư tuyệt đối, ta gắn biến nhị phân $$z_i \in \{0, 1\}$$ cho mỗi mẫu $$i$$ với ràng buộc $$\sum_{i=1}^n z_i \ge q$$ và $$\vert r_i\vert \le \gamma + M(1 - z_i)$$. Khi $$z_i = 1$$ (mẫu sạch được chọn), phần dư bị ép $$\vert r_i\vert \le \gamma$$; khi $$z_i = 0$$ (mẫu ngoại lai), ràng buộc được nới lỏng bởi hằng số lớn $$M$$.
 - **Tối ưu phân rã hàm hiệu hai hàm lồi (Difference-of-Convex / First-Order Heuristic):** Vì tổng $$q$$ phần dư nhỏ nhất có thể viết dưới dạng hiệu của hai hàm lồi, thuật toán bậc nhất lặp luân phiên giữa tuyến tính hóa phần lõm (chọn tập $$q$$ mẫu có phần dư nhỏ nhất) và giải bài toán lồi con để tạo điểm khởi động nóng cực tốt.
 - **Chứng nhận toàn cục qua MIP Gap:** Khác với các thuật toán chọn ngẫu nhiên cổ điển (như `lqs` trong R chỉ lấy mẫu vài tổ hợp và không biết mình cách tối ưu bao xa), khung MILP cho biết chính xác khoảng cách tới nghiệm toàn cục.
 
 ### Giải thích: Tính tay mô hình MILP của LQS trên dữ liệu có ngoại lai cực đoan
 
-Xét bài toán ước lượng hằng số vị trí $$\beta \in \mathbb{R}$$ (tức mô hình $$r_i = y_i - \beta$$) cho 3 quan sát $$y = (1,\; 2,\; 100)^T$$, với phân vị trung vị $$q = 2$$ (tối thiểu hóa phần dư nhỏ thứ 2, tức $$|r_{(2)}|$$).
+Xét bài toán ước lượng hằng số vị trí $$\beta \in \mathbb{R}$$ (tức mô hình $$r_i = y_i - \beta$$) cho 3 quan sát $$y = (1,\; 2,\; 100)^T$$, với phân vị trung vị $$q = 2$$ (tối thiểu hóa phần dư nhỏ thứ 2, tức $$\vert r_{(2)}\vert$$).
 
 1. **Thiết lập bài toán MILP với $$M = 200$$:**
    Ta cần tìm $$\beta \in \mathbb{R}$$, $$\gamma \ge 0$$ và $$z_1, z_2, z_3 \in \{0, 1\}$$ sao cho:
    $$\min\ \gamma \qquad \text{s.t. } |y_i - \beta| \le \gamma + 200(1 - z_i) \; (i = 1, 2, 3), \quad z_1 + z_2 + z_3 \ge 2.$$
 2. **Xét tổ hợp chọn 2 điểm sạch $$z = (1, 1, 0)$$:**
-   - Ràng buộc hiệu lực cho $$i = 1, 2$$: $$|1 - \beta| \le \gamma$$ và $$|2 - \beta| \le \gamma$$.
-   - Ràng buộc cho điểm ngoại lai $$i = 3$$ ($$z_3 = 0$$): $$|100 - \beta| \le \gamma + 200$$ (tự động thỏa mãn thoải mái!).
-   - Để cực tiểu hóa $$\gamma = \max(|1 - \beta|,\; |2 - \beta|)$$, ta chọn $$\beta$$ nằm chính giữa $$1$$ và $$2$$: $$\beta^\star = 1.5$$, cho ra $$\gamma^\star = 0.5$$!
+   - Ràng buộc hiệu lực cho $$i = 1, 2$$: $$\vert1 - \beta\vert \le \gamma$$ và $$\vert2 - \beta\vert \le \gamma$$.
+   - Ràng buộc cho điểm ngoại lai $$i = 3$$ ($$z_3 = 0$$): $$\vert100 - \beta\vert \le \gamma + 200$$ (tự động thỏa mãn thoải mái!).
+   - Để cực tiểu hóa $$\gamma = \max(\vert1 - \beta\vert,\; \vert2 - \beta\vert)$$, ta chọn $$\beta$$ nằm chính giữa $$1$$ và $$2$$: $$\beta^\star = 1.5$$, cho ra $$\gamma^\star = 0.5$$!
 3. **So sánh với hai tổ hợp còn lại và các chuẩn khác:**
    - Nếu chọn $$z = (1, 0, 1)$$ (gồm $$1$$ và $$100$$): $$\gamma = \frac{100 - 1}{2} = 49.5 \gg 0.5$$.
    - Nếu chọn $$z = (0, 1, 1)$$ (gồm $$2$$ và $$100$$): $$\gamma = \frac{100 - 2}{2} = 49.0 \gg 0.5$$.

@@ -69,7 +69,7 @@ $$\lVert \theta x + (1-\theta) y \rVert_2 \leq \theta \lVert x \rVert_2 + (1-\th
 
 $$\Rightarrow$$ Convex
 
-**b) $$\ell_\infty$$ ball:** $$S_2 = \{x : \max_i |x_i| \leq 1\}$$
+**b) $$\ell_\infty$$ ball:** $$S_2 = \{x : \max_i \vert x_i\vert \leq 1\}$$
 
 $$\max_i |\theta x_i + (1-\theta) y_i| \leq \max_i (\theta |x_i| + (1-\theta) |y_i|) \leq \theta \max_i |x_i| + (1-\theta) \max_i |y_i| \leq 1$$
 
@@ -298,7 +298,7 @@ a) $$K_1 = \mathbb{R}_+^n = \{x \in \mathbb{R}^n : x_i \geq 0, \forall i\}$$
 
 b) $$K_2 = \{x \in \mathbb{R}^n : \lVert (x_1, \ldots, x_{n-1}) \rVert_2 \leq x_n\}$$ (second-order cone)
 
-c) $$K_3 = \{x \in \mathbb{R}^n : \sum_{i=1}^{n-1} |x_i| \leq x_n\}$$ ($$\ell_1$$ cone)
+c) $$K_3 = \{x \in \mathbb{R}^n : \sum_{i=1}^{n-1} \vert x_i\vert \leq x_n\}$$ ($$\ell_1$$ cone)
 
 d) $$K_4 = \{X \in \mathbb{S}^n : X \succeq 0\}$$ (positive semidefinite cone)
 
@@ -764,7 +764,7 @@ $$C = \{x : \lVert x \rVert_2 \leq 1\}$$
 | **Cone** | $$\theta x \in C$$ $$\forall x \in C, \theta \geq 0$$ | Nonnegative orthant |
 | **Polyhedron** | $$\{x : Ax \leq b, Cx = d\}$$ | Intersection of halfspaces |
 | **Ellipsoid** | $$\{x : (x-x_c)^TP^{-1}(x-x_c) \leq 1\}$$ | $$P \succ 0$$ |
-| **Norm ball** | $$\{x : \|\|x - x_c\|\| \leq r\}$$ | $$\ell_1, \ell_2, \ell_\infty$$ balls |
+| **Norm ball** | $$\{x : \vert \vert x - x_c\vert \vert  \leq r\}$$ | $$\ell_1, \ell_2, \ell_\infty$$ balls |
 
 ### **Operations Preserving Convexity:**
 

@@ -55,7 +55,7 @@ b) $$S_2 = \{x \in \mathbb{R}^n : \lVert x \rVert_\infty \leq 1\}$$
 
 c) $$S_3 = \{x \in \mathbb{R}^n : x^T P x \leq 1\}$$ với $$P \succeq 0$$
 
-d) $$S_4 = \{x \in \mathbb{R}^n : |x_i| \leq a_i, i = 1,\ldots,n\}$$ (với $$a_i \ge 0$$)
+d) $$S_4 = \{x \in \mathbb{R}^n : \vert x_i\vert \leq a_i, i = 1,\ldots,n\}$$ (với $$a_i \ge 0$$)
 
 **Yêu cầu:**
 1. Chứng minh tính lồi bằng định nghĩa
@@ -75,7 +75,7 @@ $$\lVert \theta x + (1-\theta) y \rVert_2 \leq \theta \lVert x \rVert_2 + (1-\th
 
 $$\Rightarrow$$ $$S_1$$ là tập lồi.
 
-**b) Hình cầu $$\ell_\infty$$:** $$S_2 = \{x : \max_i |x_i| \leq 1\}$$
+**b) Hình cầu $$\ell_\infty$$:** $$S_2 = \{x : \max_i \vert x_i\vert \leq 1\}$$
 
 $$\max_i |\theta x_i + (1-\theta) y_i| \leq \max_i (\theta |x_i| + (1-\theta) |y_i|) \leq \theta \max_i |x_i| + (1-\theta) \max_i |y_i| \leq 1$$
 
@@ -300,7 +300,7 @@ a) $$K_1 = \mathbb{R}_+^n = \{x \in \mathbb{R}^n : x_i \geq 0, \forall i\}$$
 
 b) $$K_2 = \{x \in \mathbb{R}^n : \lVert (x_1, \ldots, x_{n-1}) \rVert_2 \leq x_n\}$$ (hình nón bậc hai)
 
-c) $$K_3 = \{x \in \mathbb{R}^n : \sum_{i=1}^{n-1} |x_i| \leq x_n\}$$ (hình nón $$\ell_1$$)
+c) $$K_3 = \{x \in \mathbb{R}^n : \sum_{i=1}^{n-1} \vert x_i\vert \leq x_n\}$$ (hình nón $$\ell_1$$)
 
 d) $$K_4 = \{X \in \mathbb{S}^n : X \succeq 0\}$$ (hình nón nửa xác định dương)
 
@@ -754,7 +754,7 @@ $$C = \{x : \lVert x \rVert_2 \leq 1\}$$
 | **Hình nón** | $$\theta x \in C$$ $$\forall x \in C, \theta \geq 0$$ | Góc phần tư không âm |
 | **Đa diện** | $$\{x : Ax \leq b, Cx = d\}$$ | Giao của các nửa không gian và siêu phẳng |
 | **Ellipsoid** | $$\{x : (x-x_c)^TP^{-1}(x-x_c) \leq 1\}$$ | $$P \succ 0$$ |
-| **Hình cầu chuẩn** | $$\{x : \|x - x_c\| \leq r\}$$ | Hình cầu $$\ell_1, \ell_2, \ell_\infty$$ |
+| **Hình cầu chuẩn** | $$\{x : \vert x - x_c\vert  \leq r\}$$ | Hình cầu $$\ell_1, \ell_2, \ell_\infty$$ |
 
 ### **Các phép toán bảo toàn tính lồi:**
 

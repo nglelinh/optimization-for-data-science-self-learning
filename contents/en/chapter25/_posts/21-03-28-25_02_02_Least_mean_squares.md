@@ -14,8 +14,8 @@ A single corrupted sensor reading with a massive leverage value can drag Ordinar
 ## Key ideas: Order Statistics, Robustness, and MIP for LQS
 
 - **Breakdown Point & Leverage Immunity:** OLS has breakdown point $$0\%$$ (one bad point ruins the fit). Minimizing the $$q$$-th smallest squared residual $$r_{(q)}^2$$ with $$q = \lfloor n/2 \rfloor + 1$$ completely ignores up to $$n - q$$ arbitrarily extreme outliers—even in both $$X$$ and $$y$$.
-- **Modeling Order Statistics with Binary Variables:** Saying that the $$q$$-th smallest absolute residual is at most $$\gamma$$ is equivalent to requiring *at least* $$q$$ observations to satisfy $$|y_i - x_i^\top \beta| \le \gamma$$—leaving the remaining $$n - q$$ observations unconstrained via big-$$M$$ switches $$z_i \in \{0, 1\}$$!
-- **Exact MILP Formulation:** Minimize $$\gamma$$ subject to $$|y_i - x_i^\top \beta| \le \gamma + M(1 - z_i)$$ for $$i = 1, \dots, n$$ and $$\sum_{i=1}^n z_i = q$$, $$z_i \in \{0, 1\}$$. Notice that the objective $$\gamma$$ and every constraint are **purely linear**!
+- **Modeling Order Statistics with Binary Variables:** Saying that the $$q$$-th smallest absolute residual is at most $$\gamma$$ is equivalent to requiring *at least* $$q$$ observations to satisfy $$\vert y_i - x_i^\top \beta\vert \le \gamma$$—leaving the remaining $$n - q$$ observations unconstrained via big-$$M$$ switches $$z_i \in \{0, 1\}$$!
+- **Exact MILP Formulation:** Minimize $$\gamma$$ subject to $$\vert y_i - x_i^\top \beta\vert \le \gamma + M(1 - z_i)$$ for $$i = 1, \dots, n$$ and $$\sum_{i=1}^n z_i = q$$, $$z_i \in \{0, 1\}$$. Notice that the objective $$\gamma$$ and every constraint are **purely linear**!
 - **First-Order Warm Starts via Difference-of-Convex / Alternating Minimization:** Fixing $$\beta$$ immediately gives the optimal $$z$$ (pick the $$q$$ smallest residuals), and fixing $$z$$ solves a Chebyshev ($$\ell_\infty$$) fit on those $$q$$ inliers—providing fast primal incumbents for the MILP.
 
 ### Worked example: Why LMS Defeats OLS on a 4-Point Dataset with 1 Outlier
@@ -25,11 +25,11 @@ Fit a constant model $$y \approx \beta \in \mathbb{R}$$ to four measurements $$y
 1. **Ordinary Least Squares (OLS):**
    $$\hat{\beta}_{\text{OLS}} = \frac{1 + 2 + 3 + 100}{4} = 26.5.$$
    The single outlier drags OLS completely away from the clean cluster $$\{1, 2, 3\}$$!
-2. **Exact LQS / LMS MILP formulation ($$q = 3$$):** Minimize $$\gamma$$ subject to $$|y_i - \beta| \le \gamma + M(1 - z_i)$$ and $$z_1 + z_2 + z_3 + z_4 = 3$$.
+2. **Exact LQS / LMS MILP formulation ($$q = 3$$):** Minimize $$\gamma$$ subject to $$\vert y_i - \beta\vert \le \gamma + M(1 - z_i)$$ and $$z_1 + z_2 + z_3 + z_4 = 3$$.
    - Choose the 3 tightest inliers $$z = (1, 1, 1, 0)$$ (ignoring $$y_4 = 100$$).
-   - We need $$|1 - \beta| \le \gamma$$, $$|2 - \beta| \le \gamma$$, $$|3 - \beta| \le \gamma$$.
+   - We need $$\vert1 - \beta\vert \le \gamma$$, $$\vert2 - \beta\vert \le \gamma$$, $$\vert3 - \beta\vert \le \gamma$$.
    - The minimax center of $$\{1, 2, 3\}$$ is $$\hat{\beta}_{\text{LQS}} = \frac{1 + 3}{2} = 2$$, achieving $$\gamma^\star = 1$$!
-3. **Check the outlier constraint:** For $$i = 4$$, $$z_4 = 0$$ activates $$M$$, so $$|100 - 2| = 98 \le 1 + M$$ holds cleanly for $$M = 100$$. The outlier has **zero** influence on $$\hat{\beta}_{\text{LQS}} = 2$$!
+3. **Check the outlier constraint:** For $$i = 4$$, $$z_4 = 0$$ activates $$M$$, so $$\vert100 - 2\vert = 98 \le 1 + M$$ holds cleanly for $$M = 100$$. The outlier has **zero** influence on $$\hat{\beta}_{\text{LQS}} = 2$$!
 
 So far, we have solved regression problems by minimizing the $$l_2$$ norm or $$l_1$$ norm of residuals. Is there a more robust method than these methods?
 
@@ -53,7 +53,7 @@ The Least Quantile of Squares problem, which generalizes the Least Median of Squ
 ### Key step in the formulation
 Now let's reformulate the Least Quantile of Squares problem as Integer Programming. Here, for each entry $$i$$ of $$r$$, we use the following binary variables.
 
->$$ \lvert r_{i} \rvert \le \lvert r_{(q)} \rvert$ or $\lvert r_{i} \rvert \ge \lvert r_{(q)} \rvert $$
+>$$ \lvert r_{i} \rvert \le \lvert r_{(q)} \rvert$$ or $$\lvert r_{i} \rvert \ge \lvert r_{(q)} \rvert $$
 
 ### Integer programming formulation
 $$\bar{\mu_{i}}$$ and $$\mu_{i}$$ are thresholds, with $$k$$ and $$n-k$$ of each respectively.

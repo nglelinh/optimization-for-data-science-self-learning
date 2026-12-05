@@ -42,7 +42,7 @@ Given $$S=X^{T}X, X\in \mathbb{R}^{n\times p}$$, consider the problem of finding
 
 >$$
 >\begin{align}
->&\min_{P} &&||X-XP||^{2}_{F}\\\\
+>&\min_{P} &&||X-XP\Vert^{2}_{F}\\\\
 >&\text{subject to} &&\text{rank(P)=k where P is a projection matrix}
 >\end{align}
 >$$
@@ -59,7 +59,7 @@ This problem is non-convex because the set of projection matrices is not a conve
 [VCLR13] discusses solving the sparse version (with added L1 norm) of the subspace estimation problem. For detailed derivation, please refer to the corresponding paper.
 >$$
 >\begin{align}
->&\max_{Y} &&tr(SY)-\lambda ||Y||_{1}\\\\
+>&\max_{Y} &&tr(SY)-\lambda \Vert Y\Vert_{1}\\\\
 >&\text{subject to } &&Y\in F_{k} 
 >\end{align}
 >$$
@@ -75,7 +75,7 @@ This problem has an SDP form and can be solved using interior point methods. How
 To solve this problem with ADMM, we reformulate it as follows:
 >$$
 >\begin{align}
->&\min_{Y,Z} &&-tr(SY)+I_{F_{k}}(Y) + \lambda||Z||_{1}\\\\
+>&\min_{Y,Z} &&-tr(SY)+I_{F_{k}}(Y) + \lambda\Vert Z\Vert_{1}\\\\
 >&\text{subject to } &&Y = Z.
 >\end{align}
 >$$
@@ -85,10 +85,10 @@ To solve this problem with ADMM, we reformulate it as follows:
 Summarizing the problem, the ADMM steps are as follows: 
  >$$
  >\begin{align}
- >Y^{+} &=  \underset{Y}{\operatorname{argmin}} -tr(SY) + I_{F_{k}}(Y)+\frac{\rho}{2}||Y-Z+W||^{2}_{F}\\\\
- >&=\underset{Y\in F_{k}}{\operatorname{argmin}} \frac{1}{2}||Y-Z+W-\frac{S}{\rho}||^{2}_{F}\\\\
+ >Y^{+} &=  \underset{Y}{\operatorname{argmin}} -tr(SY) + I_{F_{k}}(Y)+\frac{\rho}{2}||Y-Z+W\Vert^{2}_{F}\\\\
+ >&=\underset{Y\in F_{k}}{\operatorname{argmin}} \frac{1}{2}\Vert Y-Z+W-\frac{S}{\rho}\Vert^{2}_{F}\\\\
  >&=P_{F_{k}}(Z-W+\frac{S}{\rho})\\\\
- >Z^{+} & = \underset{Z}{\operatorname{argmin}}\lambda||Z||_{1}+\frac{\rho}{2}||Y^{+}-Z+W||^{2}_{F}\\\\
+ >Z^{+} & = \underset{Z}{\operatorname{argmin}}\lambda\Vert Z\Vert_{1}+\frac{\rho}{2}\Vert Y^{+}-Z+W\Vert^{2}_{F}\\\\
  >&=S_{\frac{\lambda}{\rho}}(Y^{+}+W)\\\\
  >W^{+} &=W+Y^{+}-Z^{+}.
  >\end{align}
@@ -107,7 +107,7 @@ where each $$\sigma_{i}(\theta) = \min\left\{\max\left\{\sigma_{i}-\theta,0\righ
 Given $$M\in \mathbb{R}^{n\times m}$$, the sparse plus low rank decomposition problem is as follows [[CLMW09]({% multilang_post_url contents/chapter21/21-03-29-21_00_Alternating_Direction_Method_of_Multipliers %})]:
 >$$
 >\begin{align}
->&\min_{L,S} &&||L||_{tr}+\lambda||S||_{1}\\\\
+>&\min_{L,S} &&||L||_{tr}+\lambda\Vert S\Vert_{1}\\\\
 >&\text{subject to } &&L+S=M
 >\end{align}
 >$$

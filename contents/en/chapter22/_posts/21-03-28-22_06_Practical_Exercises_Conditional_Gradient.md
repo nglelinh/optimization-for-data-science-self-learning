@@ -23,7 +23,7 @@ Reading convergence proofs for Frank–Wolfe gives you the blueprint, but the re
 
 ### Worked example: Warm-Up Verification Before Exercise 1
 
-Before tackling Exercise 1, let us trace a tiny 2D quadratic on the $$\ell_1$$ diamond $$C = \{x \in \mathbb{R}^2 : |x_1| + |x_2| \le 1\}$$ with $$f(x) = \frac{1}{2}\bigl((x_1 - 2)^2 + (x_2 - 1)^2\bigr)$$ starting at $$x_0 = (0, 0)^\top$$.
+Before tackling Exercise 1, let us trace a tiny 2D quadratic on the $$\ell_1$$ diamond $$C = \{x \in \mathbb{R}^2 : \vert x_1\vert + \vert x_2\vert \le 1\}$$ with $$f(x) = \frac{1}{2}\bigl((x_1 - 2)^2 + (x_2 - 1)^2\bigr)$$ starting at $$x_0 = (0, 0)^\top$$.
 
 1. **Iteration 0 gradient:** $$\nabla f(x_0) = (-2, -1)^\top$$.
 2. **LMO on the $$\ell_1$$ diamond:** $$\arg\min_{\|s\|_1 \le 1} (-2 s_1 - s_2)$$ picks $$s_0 = (1, 0)^\top$$ (value $$-2$$).

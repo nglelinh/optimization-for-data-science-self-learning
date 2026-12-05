@@ -104,7 +104,7 @@ The pointwise maximum of functions is defined as follows and is convex:
 If $$f(x, y)$$ is convex in $$x$$ for each $$y \in A$$, then $$g(x) = \sup_{y\in A} f(x, y)$$ is convex.
 
 >$$f(x, y)$$ is convex in $$x$$ for each $$y \in A$$
->$$\Rightarrow g(x) = \sup_{y\in A} f(x, y)$$ with $$\text{dom } g = \{x | (x, y) \in \text{dom} f \text{ for all } y \in A, \sup < \infty \}$$ is convex in $$x$$
+>$$\Rightarrow g(x) = \sup_{y\in A} f(x, y)$$ with $$\text{dom } g = \{x \vert (x, y) \in \text{dom} f \text{ for all } y \in A, \sup < \infty \}$$ is convex in $$x$$
 
 ## Perspective
 If function $$f: \mathbb{R}^n \rightarrow \mathbb{R}$$ is convex, then the perspective operation $$g: \mathbb{R}^{n+1} \mapsto \mathbb{R}$$ preserves convexity.
@@ -122,4 +122,4 @@ If function $$f$$ is convex, then $$g$$ is also convex.
 When relative entropy $$g(x,t) =t\log t − t\log x$$ is convex on $$\mathbb{R}_{++}^2$$, then $$f(x)=−\log x$$ is convex.
 
 • If $$f$$ is convex, then $$g(x)=(c^Tx+d)f\left(\frac{Ax+b}{c^Tx+d}\right)$$ is convex under the following condition:
-> $$\left\{x \left| c^Tx+d>0, \frac{Ax+b}{c^Tx+d} \in \text{dom } f\right.\right\}$$
+> $$\left\{x \left\vert c^Tx+d>0, \frac{Ax+b}{c^Tx+d} \in \text{dom } f\right.\right\}$$

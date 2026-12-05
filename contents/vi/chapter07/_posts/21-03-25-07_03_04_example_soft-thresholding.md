@@ -17,10 +17,10 @@ Toán tử này xuất hiện ngay khi ta giải trường hợp đơn giản nh
 
 Ba trụ cột sau làm rõ cấu trúc và ứng dụng rộng lớn của Soft-Thresholding:
 
-- **Công thức tách tọa độ (Separability):** Vì $$\frac{1}{2}\|y - \beta\|_2^2 + \lambda\|\beta\|_1 = \sum_{i=1}^p \left(\frac{1}{2}(y_i - \beta_i)^2 + \lambda|\beta_i|\right)$$, ta tối ưu độc lập từng tọa độ $$\beta_i$$!
-- **Nghiệm đóng Ngưỡng mềm (Soft-Thresholding Operator):** Giải điều kiện $$y_i - \beta_i \in \lambda \partial|\beta_i|$$ cho đúng ba miền:
+- **Công thức tách tọa độ (Separability):** Vì $$\frac{1}{2}\|y - \beta\|_2^2 + \lambda\|\beta\|_1 = \sum_{i=1}^p \left(\frac{1}{2}(y_i - \beta_i)^2 + \lambda\vert\beta_i\vert\right)$$, ta tối ưu độc lập từng tọa độ $$\beta_i$$!
+- **Nghiệm đóng Ngưỡng mềm (Soft-Thresholding Operator):** Giải điều kiện $$y_i - \beta_i \in \lambda \partial\vert\beta_i\vert$$ cho đúng ba miền:
   $$\beta_i^\star = S_\lambda(y_i) = \begin{cases} y_i - \lambda & \text{nếu } y_i > \lambda \\ 0 & \text{nếu } |y_i| \le \lambda \\ y_i + \lambda & \text{nếu } y_i < -\lambda \end{cases} = \operatorname{sign}(y_i)\max(|y_i| - \lambda,\; 0).$$
-- **Ngưỡng mềm (Soft) vs. Ngưỡng cứng (Hard) & Toán tử Proximal:** Khác với ngưỡng cứng (giữ nguyên $$y_i$$ khi $$|y_i| > \lambda$$ nên bị nhảy gián đoạn tại $$\pm \lambda$$), ngưỡng mềm là hàm **liên tục** kéo mọi giá trị về gần 0 một khoảng $$\lambda$$ và dập tắt hoàn toàn mọi nhiễu nằm trong "vùng chết" $$[-\lambda, \lambda]$$. Đây chính là **toán tử proximal** $$\operatorname{prox}_{\lambda\|\cdot\|_1}(y)$$ dùng trong xử lý ảnh wavelet và thuật toán ISTA!
+- **Ngưỡng mềm (Soft) vs. Ngưỡng cứng (Hard) & Toán tử Proximal:** Khác với ngưỡng cứng (giữ nguyên $$y_i$$ khi $$\vert y_i\vert > \lambda$$ nên bị nhảy gián đoạn tại $$\pm \lambda$$), ngưỡng mềm là hàm **liên tục** kéo mọi giá trị về gần 0 một khoảng $$\lambda$$ và dập tắt hoàn toàn mọi nhiễu nằm trong "vùng chết" $$[-\lambda, \lambda]$$. Đây chính là **toán tử proximal** $$\operatorname{prox}_{\lambda\|\cdot\|_1}(y)$$ dùng trong xử lý ảnh wavelet và thuật toán ISTA!
 
 ### Giải thích: Áp dụng Soft-Thresholding bằng tay lên một vector tín hiệu có nhiễu
 

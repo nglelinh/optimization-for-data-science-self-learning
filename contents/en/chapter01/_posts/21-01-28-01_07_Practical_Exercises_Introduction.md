@@ -98,7 +98,7 @@ b) **Weighted least squares:** $$\min_x (Ax - b)^T W (Ax - b)$$ with $$W \succ 0
 
 c) **Regularized least squares:** $$\min_x \lVert Ax - b \rVert_2^2 + \lambda \lVert x \rVert_2^2$$
 
-d) **Robust least squares:** $$\min_x \sum_{i=1}^m \phi((Ax - b)_i)$$ with $$\phi(u) = \begin{cases} u^2 & |u| \leq M \\ 2M|u| - M^2 & |u| > M \end{cases}$$
+d) **Robust least squares:** $$\min_x \sum_{i=1}^m \phi((Ax - b)_i)$$ with $$\phi(u) = \begin{cases} u^2 & \vert u\vert \leq M \\ 2M\vert u\vert - M^2 & \vert u\vert > M \end{cases}$$
 
 **Task:**
 1. Find the analytical solution for cases a, b, c
@@ -608,18 +608,18 @@ Strong duality holds for LP whenever both the primal and the dual are feasible (
 | **LP** | Linear | Linear | $$\min c^Tx$$, $$Ax \leq b$$ |
 | **QP** | Quadratic | Linear | $$\min \frac{1}{2}x^TQx + c^Tx$$ |
 | **QCQP** | Quadratic | Quadratic | Portfolio with risk constraints |
-| **SOCP** | Linear | $$\ell_2$$ norm | $$\|\|Ax-b\|\|_2 \leq c^Tx$$ |
+| **SOCP** | Linear | $$\ell_2$$ norm | $$\vert \vert Ax-b\vert \vert _2 \leq c^Tx$$ |
 | **SDP** | Linear | PSD matrix | $$\min \text{tr}(CX)$$, $$X \succeq 0$$ |
 
 ### **Least Squares Variants:**
 
 | Method | Objective | Characteristics |
 |--------|-----------|----------|
-| Ordinary LS | $$\|\|Ax-b\|\|_2^2$$ | Closed-form solution |
+| Ordinary LS | $$\vert \vert Ax-b\vert \vert _2^2$$ | Closed-form solution |
 | Weighted LS | $$(Ax-b)^TW(Ax-b)$$ | Weights for observations |
-| Regularized LS | $$\|\|Ax-b\|\|_2^2 + \lambda\|\|x\|\|_2^2$$ | Ridge regression |
+| Regularized LS | $$\vert \vert Ax-b\vert \vert _2^2 + \lambda\vert \vert x\vert \vert _2^2$$ | Ridge regression |
 | Robust LS | $$\sum \phi((Ax-b)_i)$$ | Resistant to outliers |
-| LASSO | $$\|\|Ax-b\|\|_2^2 + \lambda\|\|x\|\|_1$$ | Sparse solutions |
+| LASSO | $$\vert \vert Ax-b\vert \vert _2^2 + \lambda\vert \vert x\vert \vert _1$$ | Sparse solutions |
 
 ### **Duality Concepts:**
 

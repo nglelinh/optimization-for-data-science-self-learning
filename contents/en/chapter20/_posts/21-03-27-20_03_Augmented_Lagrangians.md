@@ -26,7 +26,7 @@ Consider the 1D linear program $$\min_{x \in \mathbb{R}} 2x$$ subject to $$x = 3
    The ordinary Lagrangian is $$L(x, u) = (2 + u)x - 3u$$. For *any* $$u \neq -2$$, $$\inf_x L(x, u) = -\infty$$! Plain dual ascent cannot even take step 1 unless you already guessed $$u^0 = -2$$!
 2. **Now apply the Augmented Lagrangian Method with $$\rho = 1$$ from $$u^0 = 0$$:**
    $$L_1(x, u) = 2x + u(x - 3) + \frac{1}{2}(x - 3)^2.$$
-   - **$$x$$-update:** Differentiate with respect to $$x$: $$2 + u^0 + (x^1 - 3) = 0 \implies x^1 = 3 - 2 - 0 = 1$$ (well-defined and finite!).
+   - **$$x$$-update:** Differentiate with respect to $$x$$: $$2 + u^0 + (x^1 - 3) = 0 \implies x^1 = 3 - 2 - 0 = 1$$ (well-defined and finite!).
    - **$$u$$-update:** $$u^1 = u^0 + \rho(x^1 - 3) = 0 + 1(1 - 3) = -2 = u^\star$$!
 3. **Check Iteration 2 at $$u^1 = -2$$:**
    - **$$x$$-update:** $$2 + (-2) + (x^2 - 3) = 0 \implies x^2 = 3 = x^\star$$!

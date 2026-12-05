@@ -42,7 +42,7 @@ Let's solve the Lasso regression problem using ADMM.
 Given $$y\in \mathbb{R}^{n}, X\in \mathbb{R}^{n\times p}$$, the Lasso problem is:
 >$$
 >\begin{align}
->\min_{\beta}\frac{1}{2}||y-X\beta||^{2}_{2}+\lambda||\beta||_{1}
+>\min_{\beta}\frac{1}{2}||y-X\beta||^{2}_{2}+\lambda\Vert\beta\Vert_{1}
 >\end{align}
 >$$
 
@@ -51,7 +51,7 @@ In previous chapters, we have solved the Lasso problem using various methods, in
 As with deriving the dual formulation, the performance of the ADMM algorithm depends on how we set up the auxiliary variables. Among many ways to set auxiliary variables, the following form is known to be one of the most effective:
 >$$
 >\begin{align}
->&\min_{\beta, \alpha} &&||y-X\beta||^{2}_{2}+\lambda||\alpha||_{1}\\\\
+>&\min_{\beta, \alpha} &&||y-X\beta||^{2}_{2}+\lambda\Vert\alpha\Vert_{1}\\\\
 >&\text{subject to} &&\beta-\alpha= 0.
 >\end{align}
 >$$
@@ -61,9 +61,9 @@ As with deriving the dual formulation, the performance of the ADMM algorithm dep
 The ADMM updates for this formulation are derived as follows. The $$\beta$$ update involves a quadratic function, so we can find the minimum by differentiation. The $$\alpha$$ update is similar to the problem covered in [Chapter 7 (07-03-04)]({% multilang_post_url contents/chapter07/21-03-25-07_03_04_example_soft-thresholding %}), which has a soft-thresholding solution.
 >$$
 >\begin{align}
->\beta^{+} &= \underset{\beta}{\operatorname{argmin}}\frac{1}{2}||y-X\beta||^{2}_{2}+\frac{\rho}{2}||\beta-\alpha+w||^{2}_{2}\\\\
+>\beta^{+} &= \underset{\beta}{\operatorname{argmin}}\frac{1}{2}||y-X\beta||^{2}_{2}+\frac{\rho}{2}||\beta-\alpha+w\Vert^{2}_{2}\\\\
 >&= (X^{T}X+\rho I)^{-1}(X^{T}y+\rho (\alpha-w))\\\\
->\alpha^{+} &= \underset{\alpha}{\operatorname{argmin}}\lambda||\alpha||_{1}+\frac{\rho}{2}||\beta^{+}-\alpha+w||^{2}_{2}\\\\
+>\alpha^{+} &= \underset{\alpha}{\operatorname{argmin}}\lambda\Vert\alpha\Vert_{1}+\frac{\rho}{2}\Vert\beta^{+}-\alpha+w\Vert^{2}_{2}\\\\
 >&= S_{\frac{\lambda}{\rho}}(\beta^{+}+w)\\\\
 >w^{+} &=w+\beta^{+}-\alpha^{+}
 >\end{align}
@@ -99,14 +99,14 @@ Similarly, let's examine solving the Group Lasso regression problem with ADMM. T
 
 >$$
 >\begin{align}
->\min_{\beta}\frac{1}{2}||y-X\beta||^{2}_{2}+\lambda\sum^{G}_{g=1} c_{g}||\beta_{(g)}||_{2}.
+>\min_{\beta}\frac{1}{2}||y-X\beta||^{2}_{2}+\lambda\sum^{G}_{g=1} c_{g}||\beta_{(g)}\Vert_{2}.
 >\end{align}
 >$$
 
 As with Lasso regression, we can reformulate the problem:
 >$$
 >\begin{align}
->&\min_{\beta,\alpha} &&\frac{1}{2}||y-X\beta||^{2}_{2}+\lambda\sum^{G}_{g=1} c_{g}||\alpha_{(g)}||_{2}\\\\
+>&\min_{\beta,\alpha} &&\frac{1}{2}||y-X\beta||^{2}_{2}+\lambda\sum^{G}_{g=1} c_{g}||\alpha_{(g)}\Vert_{2}\\\\
 >&\text{subject to} &&\beta-\alpha=0.
 >\end{align}
 >$$

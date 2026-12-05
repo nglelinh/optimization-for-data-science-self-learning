@@ -99,15 +99,14 @@ Lý thuyết xác suất cung cấp khung toán học chặt chẽ để phân t
 Mọi độ đo xác suất P đều phải thỏa mãn ba tiên đề sau:
 
 #### Tiên đề 1: Tính không âm
-$$P(A) \geq 0 	ext{ với mọi biến cố } A$$
+$$P(A) \geq 0 \text{ với mọi biến cố } A$$
 
 #### Tiên đề 2: Chuẩn hóa
 $$P(\Omega) = 1$$
 
 #### Tiên đề 3: Tính cộng đếm được
 Với mọi dãy biến cố đôi một xung khắc $$A_1, A_2, \ldots$$:
-$$P\left(igcup_{i=1}^{\infty} A_i
-ight) = \sum_{i=1}^{\infty} P(A_i)$$
+$$P\left(\bigcup_{i=1}^{\infty} A_i\right) = \sum_{i=1}^{\infty} P(A_i)$$
 
 ### 3. Tính chất và quy tắc cơ bản
 
@@ -125,7 +124,7 @@ $$P(A \cap B) = P(A|B) \cdot P(B) = P(B|A) \cdot P(A)$$
 
 Xác suất của biến cố A khi biết biến cố B đã xảy ra:
 
-$$P(A|B) = rac{P(A \cap B)}{P(B)}, \quad P(B) > 0$$
+$$P(A|B) = \frac{P(A \cap B)}{P(B)}, \quad P(B) > 0$$
 
 **Diễn giải**: Xác suất có điều kiện cập nhật mức độ tin cậy về A khi ta có thêm thông tin rằng B đã xảy ra.
 
@@ -180,15 +179,14 @@ Hai biến cố A và B được gọi là **độc lập** nếu:
 $$P(A \cap B) = P(A) \cdot P(B)$$
 
 Tương đương (khi các xác suất khác 0):
-$$P(A|B) = P(A) \quad 	ext{và} \quad P(B|A) = P(B)$$
+$$P(A|B) = P(A) \quad \text{và} \quad P(B|A) = P(B)$$
 
 **Diễn giải**: Thông tin về việc một biến cố đã xảy ra không làm thay đổi xác suất của biến cố còn lại.
 
 ### 6. Biến ngẫu nhiên
 
 **Biến ngẫu nhiên** X là một hàm ánh xạ mỗi kết quả trong không gian mẫu thành một số thực:
-$$X: \Omega 
-ightarrow \mathbb{R}$$
+$$X: \Omega \rightarrow \mathbb{R}$$
 
 #### Các loại biến ngẫu nhiên
 
@@ -205,11 +203,11 @@ Lý thuyết xác suất gắn liền với tối ưu hóa qua nhiều bài toá
 
 #### Ước lượng hợp lý tối đa
 Tìm tham số θ để cực đại hóa hàm hợp lý (likelihood):
-$$\hat{	heta} = rg\max_	heta P(	ext{dữ liệu}|	heta)$$
+$$\hat{\theta} = \arg\max_\theta P(\text{dữ liệu}|\theta)$$
 
 #### Tối ưu hóa giá trị kỳ vọng
 Cực tiểu hóa giá trị kỳ vọng của hàm mất mát:
-$$\min_	heta \mathbb{E}[L(Y, f(X; 	heta))]$$
+$$\min_\theta \mathbb{E}[L(Y, f(X; \theta))]$$
 
 #### Tối ưu hóa Bayes
 Sử dụng phân phối xác suất để mô hình hóa tính bất định của hàm mục tiêu và định hướng tìm kiếm nghiệm tối ưu.

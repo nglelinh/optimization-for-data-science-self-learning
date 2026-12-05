@@ -19,7 +19,7 @@ Bài học này đi sâu vào bản chất hình học và giải tích của Gr
 Ba trụ cột dưới đây giải thích trọn vẹn sức mạnh và giới hạn của Gradient Descent chuẩn:
 
 - **Hướng dốc xuống nhanh nhất (Steepest Descent Direction):** Theo khai triển Taylor bậc nhất $$f(x + \Delta x) \approx f(x) + \nabla f(x)^T \Delta x$$. Với độ dài bước cố định $$\|\Delta x\|_2 = \epsilon$$, bất đẳng thức Cauchy-Schwarz khẳng định $$\nabla f(x)^T \Delta x \ge -\|\nabla f(x)\|_2 \|\Delta x\|_2$$, dấu bằng đạt được duy nhất khi $$\Delta x$$ ngược chiều $$\nabla f(x)$$!
-- **Tốc độ học $$t$$ (Step Size / Learning Rate):** Quyết định trực tiếp hành vi hội tụ. Với hàm bậc hai $$f(x) = \frac{1}{2} x^T Q x$$, sai số dọc theo mỗi trục riêng $$\lambda_i$$ nhân với thừa số $$(1 - t\lambda_i)$$. Để hội tụ, bắt buộc $$|1 - t\lambda_{\max}| < 1 \iff t < \frac{2}{\lambda_{\max}}$$.
+- **Tốc độ học $$t$$ (Step Size / Learning Rate):** Quyết định trực tiếp hành vi hội tụ. Với hàm bậc hai $$f(x) = \frac{1}{2} x^T Q x$$, sai số dọc theo mỗi trục riêng $$\lambda_i$$ nhân với thừa số $$(1 - t\lambda_i)$$. Để hội tụ, bắt buộc $$\vert1 - t\lambda_{\max}\vert < 1 \iff t < \frac{2}{\lambda_{\max}}$$.
 - **Hội tụ toàn cục nhờ Tính Lồi:** Trên hàm phi lồi, Gradient Descent có thể kẹt ở cực tiểu địa phương hoặc điểm yên ngựa. Trên hàm lồi khả vi, mọi điểm dừng $$\nabla f(x^\star) = 0$$ đều là cực tiểu toàn cục — nên chỉ cần bước hợp lý, GD chắc chắn tiến về đáy toàn cục!
 
 ### Giải thích: Chạy tay 2 bước Gradient Descent trên hàm 2 biến dạng thung lũng hẹp

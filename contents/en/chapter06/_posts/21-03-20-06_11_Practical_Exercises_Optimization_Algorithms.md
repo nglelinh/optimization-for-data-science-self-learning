@@ -19,7 +19,7 @@ Reading convergence proofs builds intuition, but actually computing Hessian eige
 1. **Exact Quadratic Diagnostics**: For $$f(x) = \frac{1}{2}x^T Q x + c^T x$$, immediately extract $$L = \lambda_{\max}(Q)$$, $$m = \lambda_{\min}(Q)$$, $$\kappa = L/m$$, stability limit $$2/L$$, and optimal fixed step $$t^\star = \frac{2}{L + m}$$.
 2. **Step-by-Step Line Search Verification**: Always write the Armijo RHS $$f(x_k) - \alpha t \|\nabla f(x_k)\|_2^2$$ explicitly as a function of $$t$$ before testing $$t = 1, \beta, \beta^2, \dots$$ so each trial is a single clean comparison.
 3. **SGD & Momentum Tuning Checks**: Track both bias (mean iterate) and variance (spread across random draws) for SGD, and verify that momentum $$\beta \in [0, 1)$$ stays below the stability ceiling $$\beta < 1$$ with $$t < \frac{2(1 + \beta)}{L}$$.
-4. **Regularization Path Analysis**: When comparing Ridge vs. Lasso, check the optimality condition at $$w = 0$$ (whether $$|g_j(0)| \le \lambda$$) to predict which features drop out to exact zero.
+4. **Regularization Path Analysis**: When comparing Ridge vs. Lasso, check the optimality condition at $$w = 0$$ (whether $$\vert g_j(0)\vert \le \lambda$$) to predict which features drop out to exact zero.
 
 ### Worked example: Warm-Up Convergence Rate Calculation
 

@@ -75,7 +75,7 @@ Bài toán đối ngẫu Lasso trong mục [13-04-01]({% multilang_post_url cont
 
 | Đối tượng Chương 13 | Ứng dụng giai đoạn 2022–2026 |
 | --- | --- |
-| Chuẩn đối ngẫu $$\|g\|_*$$ | Bước tấn công đối kháng $$\ell_p$$ và RobustBench |
+| Chuẩn đối ngẫu $$\vert g\vert _*$$ | Bước tấn công đối kháng $$\ell_p$$ và RobustBench |
 | Đối ngẫu và khoảng cách đối ngẫu Lasso | Sàng lọc đặc trưng trong skglm và GLM thưa conformal |
 | Hàm liên hợp $$f^\star$$ và đẳng thức Moreau | Toán tử prox trong OSQP, SCS, Clarabel và CVXPY |
 | Nón đối ngẫu $$K^*$$ | Chứng chỉ LP/SDP trong kiểm chứng mạng nơ-ron |

@@ -23,12 +23,12 @@ In Chapter 10, taking the dual of an LP twice brought us right back to the origi
 ### Worked example: Computing $$f^{\star\star}$$ on a Convex vs. Nonconvex Function
 
 1. **Convex case: $$f(x) = \frac{1}{2}x^2$$ on $$\mathbb{R}$$:**
-   - First conjugate: $$f^\star(y) = \sup_x (yx - \frac{1}{2}x^2)$$. Setting $$y - x = 0 \implies x = y$, so $$f^\star(y) = \frac{1}{2}y^2$$.
+   - First conjugate: $$f^\star(y) = \sup_x (yx - \frac{1}{2}x^2)$$. Setting $$y - x = 0 \implies x = y$$, so $$f^\star(y) = \frac{1}{2}y^2$$.
    - Second conjugate: $$f^{\star\star}(x) = \sup_y (xy - \frac{1}{2}y^2) = \frac{1}{2}x^2 = f(x)$$. Exact recovery!
 2. **Nonconvex case: $$f(x) = (x^2 - 1)^2$$ (a double-well potential with minima at $$x = \pm 1$$ and a hump $$f(0) = 1$$ at the origin):**
    - For $$y = 0$$, $$f^\star(0) = \sup_x (-(x^2 - 1)^2) = 0$$ (attained at $$x = \pm 1$$).
    - For any $$x \in [-1, 1]$$, every affine lower bound $$yx - f^\star(y)$$ that stays $$\le 0$$ at both $$x = -1$$ and $$x = +1$$ must stay $$\le 0$$ on the entire interval $$[-1, 1]$$! Meanwhile $$y = 0$$ gives the lower bound $$0 \cdot x - 0 = 0$$.
-   - Therefore, $$f^{\star\star}(x) = 0$$ for all $$x \in [-1, 1]$$, and $$f^{\star\star}(x) = (x^2 - 1)^2$$ for $$|x| > 1$$!
+   - Therefore, $$f^{\star\star}(x) = 0$$ for all $$x \in [-1, 1]$$, and $$f^{\star\star}(x) = (x^2 - 1)^2$$ for $$\vert x\vert > 1$$!
    - **Takeaway:** Taking the dual twice completely flattened the nonconvex middle hump $$f(0) = 1$$ down to $$f^{\star\star}(0) = 0$$—recovering the exact convex envelope rather than the original nonconvex function!
 
 In the previous chapter, we saw that for Linear Programming the property "the dual of the dual is the primal" always holds. Does this property still hold for general convex optimization problems? This lesson clarifies the question.
@@ -78,9 +78,9 @@ $$
 $$
 
 where:
-- $f_0, f_1, \ldots, f_m$ are convex functions
-- $h_1, \ldots, h_p$ are affine functions
-- $x \in \mathbb{R}^n$ is the decision variable
+- $$f_0, f_1, \ldots, f_m$$ are convex functions
+- $$h_1, \ldots, h_p$$ are affine functions
+- $$x \in \mathbb{R}^n$$ is the decision variable
 
 ---
 
@@ -95,8 +95,8 @@ $$
 $$
 
 with:
-- $\lambda \in \mathbb{R}^m$, $\lambda \geq 0$: Lagrange multipliers for the inequalities
-- $\nu \in \mathbb{R}^p$: Lagrange multipliers for the equalities
+- $$\lambda \in \mathbb{R}^m$$, $$\lambda \geq 0$$: Lagrange multipliers for the inequalities
+- $$\nu \in \mathbb{R}^p$$: Lagrange multipliers for the equalities
 
 ### **The Dual Function**
 
@@ -139,8 +139,8 @@ $$
 ### **Important Conditions**
 
 **Slater's Condition:** There exists a strictly feasible point:
-- $f_i(\tilde{x}) < 0$ for all $i = 1, \ldots, m$
-- $h_j(\tilde{x}) = 0$ for all $j = 1, \ldots, p$
+- $$f_i(\tilde{x}) < 0$$ for all $$i = 1, \ldots, m$$
+- $$h_j(\tilde{x}) = 0$$ for all $$j = 1, \ldots, p$$
 
 **Important note:** This does **not always hold** for non-convex problems!
 
@@ -176,9 +176,9 @@ LP has special properties that make "dual of the dual = primal" always true:
 
 ### **3. Perfectly Symmetric Structure**
 
-- Matrix: $(A^T)^T = A$
+- Matrix: $$(A^T)^T = A$$
 - Transposing twice returns the original
-- Swapping $(b, c)$ twice returns $(b, c)$
+- Swapping $$(b, c)$$ twice returns $$(b, c)$$
 
 ### **4. Constraint Qualification**
 
@@ -199,7 +199,7 @@ $$
 \end{align}
 $$
 
-with $Q \succ 0$ (positive definite).
+with $$Q \succ 0$$ (positive definite).
 
 **Properties:**
 - The objective is strictly convex
@@ -215,22 +215,22 @@ $$
 $$
 
 **The problem:**
-- The objective $-x^2$ is concave, not convex
+- The objective $$-x^2$$ is concave, not convex
 - Strong duality fails
 - **Dual of the dual ≠ Primal** ✗
 
 **Demonstration:**
 
-Primal optimal: $x^* = 1$, $p^* = -1$
+Primal optimal: $$x^* = 1$$, $$p^* = -1$$
 
-Dual (with $\lambda_1 \geq 0$ for the constraint $-x \leq 0$ and $\lambda_2 \geq 0$ for the constraint $x - 1 \leq 0$):
+Dual (with $$\lambda_1 \geq 0$$ for the constraint $$-x \leq 0$$ and $$\lambda_2 \geq 0$$ for the constraint $$x - 1 \leq 0$$):
 $$
 g(\lambda_1, \lambda_2) = \inf_{x \in \mathbb{R}} \left( -x^2 - \lambda_1 x + \lambda_2 (x - 1) \right) = -\infty \quad \text{for all } \lambda_1, \lambda_2 \geq 0,
 $$
-because $-x^2 \to -\infty$ as $|x| \to \infty$.
+because $$-x^2 \to -\infty$$ as $$|x| \to \infty$$.
 
-- The dual problem has optimal value $d^* = -\infty$
-- $d^* = -\infty < p^* = -1$
+- The dual problem has optimal value $$d^* = -\infty$$
+- $$d^* = -\infty < p^* = -1$$
 
 → The duality gap is positive (in fact infinite), and the dual of the dual does not return to the primal
 
@@ -243,13 +243,13 @@ $$
 
 **Analysis:**
 - The objective is convex ✓
-- The feasible region consists of a single point: $x = 0$
+- The feasible region consists of a single point: $$x = 0$$
 - There is no strictly feasible point
 - **Slater's condition fails** ✗
 
 **Result:**
-- Primal: $p^* = 0$
-- Dual: $d^* = 0$ 
+- Primal: $$p^* = 0$$
+- Dual: $$d^* = 0$$ 
 - Strong duality still holds (by luck)
 - But the structure is not perfectly symmetric
 
@@ -285,19 +285,19 @@ This property helps:
 
 For the following problems, check Slater's condition and decide whether the dual of the dual equals the primal:
 
-a) $\min x^2 + y^2$ s.t. $x + y \geq 2$
+a) $$\min x^2 + y^2$$ s.t. $$x + y \geq 2$$
 
-b) $\min e^x$ s.t. $x \geq 0$
+b) $$\min e^x$$ s.t. $$x \geq 0$$
 
-c) $\min -\log x$ s.t. $x \leq 1$, $x > 0$
+c) $$\min -\log x$$ s.t. $$x \leq 1$$, $$x > 0$$
 
 ### **Exercise 2: Comparing LP and QP**
 
 Consider the two problems:
 
-**LP:** $\min c^T x$ s.t. $Ax \leq b$
+**LP:** $$\min c^T x$$ s.t. $$Ax \leq b$$
 
-**QP:** $\min \frac{1}{2}x^T Q x$ s.t. $Ax \leq b$ with $Q \succ 0$
+**QP:** $$\min \frac{1}{2}x^T Q x$$ s.t. $$Ax \leq b$$ with $$Q \succ 0$$
 
 a) Construct the dual of each problem
 

@@ -64,7 +64,7 @@ Một hàm $$f : \mathbb{R}^{n}\rightarrow \mathbb{R}$$ được gọi là tự 
 Ta có thể dễ dàng kiểm tra rằng hàm một biến $$f(t) = -\log{t}$$ là tự hài hòa. Hơn nữa, tổng của các hàm tự hài hòa cũng là hàm tự hài hòa: với hai hàm tự hài hòa $$f_{1}, f_{2} : \mathbb{R}\rightarrow \mathbb{R}$$, ta có [3]:
 >$$
 >\begin{align}
->|f_{1}^{'''}(x)+f_{2}^{'''}(x)|  \leq & |f^{'''}_{1}(x)|+|f^{'''}_{2}(x)|\\\\
+>|f_{1}^{'''}(x)+f_{2}^{'''}(x)|  \leq & |f^{'''}_{1}(x)|+|f^{'''}_{2}(x)\vert\\\\
 > \leq &2\big( f^{''}_{1}(x)^{3/2}+f^{''}_{2}(x)^{3/2}\big)\\\\
 >\leq &2\big( f^{''}_{1}(x)+f^{''}_{2}(x) \big)^{3/2}.
 >\end{align}

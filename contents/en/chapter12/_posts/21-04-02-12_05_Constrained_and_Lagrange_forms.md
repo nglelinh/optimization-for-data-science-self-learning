@@ -25,10 +25,10 @@ Let $$f(x) = \frac{1}{2}(x - 4)^2$$ and $$h(x) = \frac{1}{2}x^2$$.
 1. **Solve the Lagrange Form (L) for any $$\lambda \ge 0$$:**
    $$\min_x\; \frac{1}{2}(x - 4)^2 + \frac{\lambda}{2} x^2 \implies (x - 4) + \lambda x = 0 \implies x_L^\star(\lambda) = \frac{4}{1 + \lambda}.$$
    - For $$\lambda = 1$$: $$x_L^\star(1) = \frac{4}{2} = 2$$, with $$h(2) = \frac{1}{2}(2^2) = 2$$.
-2. **Solve the Constrained Form (C) with budget $$t = 2$$ (i.e., $$\frac{1}{2}x^2 \le 2 \iff |x| \le 2$$):**
+2. **Solve the Constrained Form (C) with budget $$t = 2$$ (i.e., $$\frac{1}{2}x^2 \le 2 \iff \vert x\vert \le 2$$):**
    - Since the unconstrained minimum $$x = 4$$ lies outside $$[-2, 2]$$, the constraint binds at $$x_C^\star(2) = 2$$!
    - KKT stationarity: $$(2 - 4) + \lambda^\star (2) = 0 \implies \lambda^\star = 1$$—recovering the exact Lagrange parameter!
-3. **Check the non-binding regime ($$t = 12 \implies |x| \le \sqrt{24} \approx 4.90$$):**
+3. **Check the non-binding regime ($$t = 12 \implies \vert x\vert \le \sqrt{24} \approx 4.90$$):**
    - Now $$x = 4$$ is strictly feasible ($$h(4) = 8 < 12$$), so complementary slackness forces $$\lambda^\star = 0$$ for *every* $$t \ge 8$$—confirming that $$\lambda(t) = \max\!\left(0,\; \frac{4}{\sqrt{2t}} - 1\right)$$ maps $$t \in (0, 8]$$ bijectively onto $$\lambda \in [0, \infty)$$ and collapses all $$t \ge 8$$ onto $$\lambda = 0$$!
 
 <script type="text/x-mathjax-config">

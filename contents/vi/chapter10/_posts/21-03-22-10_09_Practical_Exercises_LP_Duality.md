@@ -603,7 +603,7 @@ Kiểm tra điều kiện bảo toàn luồng tại các nút trung gian:
 - Nút $$b$$: $$8 + 0 - 8 = 0$$ ✓
 - Nút $$c$$: $$2 + 8 - 10 = 0$$ ✓
 
-Giá trị luồng: $$|f| = 10 + 8 = 18$$.
+Giá trị luồng: $$\vert f\vert = 10 + 8 = 18$$.
 
 **c) Lát cắt:**
 

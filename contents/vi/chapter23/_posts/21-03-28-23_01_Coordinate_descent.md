@@ -18,7 +18,7 @@ Nếu mặt địa hình trơn láng (khả vi), câu trả lời chắc chắn 
 Ba câu hỏi Q1–Q2–Q3 trong bài chính là ba nấc thang dẫn tới kết quả kinh điển của Paul Tseng (2001):
 
 - **Trường hợp trơn (Smooth Convex Functions):** Khi $$f$$ khả vi trên $$\mathbb{R}^n$$, cực tiểu theo từng trục tọa độ suy ra mọi đạo hàm riêng $$\frac{\partial f}{\partial x_i}(x) = 0$$, đồng nghĩa $$\nabla f(x) = 0$$ — điều kiện đủ cho cực tiểu toàn cục của hàm lồi.
-- **Trường hợp không trơn không tách được (Non-Separable Nonsmooth):** Khi xuất hiện một hạng tử không trơn ghép nhiều biến với nhau (như $$|x_1 - x_2|$$ hoặc $$\max(x_1, x_2)$$), dưới vi phân $$\partial f(x)$$ không phân rã thành tích Descartes của các dưới vi phân riêng lẻ; điểm tối ưu theo từng trục có thể không phải cực tiểu toàn cục.
+- **Trường hợp không trơn không tách được (Non-Separable Nonsmooth):** Khi xuất hiện một hạng tử không trơn ghép nhiều biến với nhau (như $$\vert x_1 - x_2\vert$$ hoặc $$\max(x_1, x_2)$$), dưới vi phân $$\partial f(x)$$ không phân rã thành tích Descartes của các dưới vi phân riêng lẻ; điểm tối ưu theo từng trục có thể không phải cực tiểu toàn cục.
 - **Cấu trúc hợp thành tách được (Composite Separable Structure):** Khi hàm mục tiêu có dạng $$f(x) = g(x) + \sum_{i=1}^n h_i(x_i)$$ với $$g$$ lồi khả vi và từng $$h_i$$ lồi (có thể không trơn nhưng chỉ phụ thuộc riêng vào $$x_i$$), mọi góc nhọn đều **song song với các trục tọa độ**. Nhờ đó, định lý Tseng đảm bảo cực tiểu theo từng tọa độ luôn là cực tiểu toàn cục — chiếc chìa khóa mở cửa cho Lasso và hàng loạt mô hình thưa!
 
 ### Giải thích: Phản ví dụ tính tay — điểm bị "kẹt" trên hàm lồi không tách được
@@ -41,7 +41,7 @@ tại điểm $$x = (0, 0)$$, nơi giá trị hàm là $$f(0, 0) = (-2)^2 + 0 = 
 3. **Thế nhưng $$(0, 0)$$ KHÔNG phải cực tiểu toàn cục:**
    Thử bước chéo dọc đường $$x_1 = x_2$$ tới điểm $$(1, 1)$$:
    $$f(1, 1) = (1 + 1 - 2)^2 + 5|1 - 1| = 0 < 4 = f(0, 0)!$$
-4. **Kết luận trực giác:** Vết gấp không trơn của $$5|x_1 - x_2|$$ chạy dọc theo đường chéo $$x_1 = x_2$$ (chéo $$45^\circ$$ so với các trục). Khi Coordinate Descent chỉ được phép đi ngang hoặc đi dọc, nó bị kẹt cứng tại $$(0, 0)$$ dù đáy thung lũng $$f = 0$$ nằm ngay trước mặt! Ngược lại, nếu thay $$5|x_1 - x_2|$$ bằng chuẩn $$\ell_1$$ tách được $$5|x_1| + 5|x_2|$$, mọi vết gấp đều nằm dọc trục tọa độ nên hiện tượng kẹt này không bao giờ xảy ra.
+4. **Kết luận trực giác:** Vết gấp không trơn của $$5\vert x_1 - x_2\vert$$ chạy dọc theo đường chéo $$x_1 = x_2$$ (chéo $$45^\circ$$ so với các trục). Khi Coordinate Descent chỉ được phép đi ngang hoặc đi dọc, nó bị kẹt cứng tại $$(0, 0)$$ dù đáy thung lũng $$f = 0$$ nằm ngay trước mặt! Ngược lại, nếu thay $$5\vert x_1 - x_2\vert$$ bằng chuẩn $$\ell_1$$ tách được $$5\vert x_1\vert + 5\vert x_2\vert$$, mọi vết gấp đều nằm dọc trục tọa độ nên hiện tượng kẹt này không bao giờ xảy ra.
 
 Chương này giới thiệu phương pháp hạ theo tọa độ (coordinate descent) — một thuật toán tối ưu đơn giản, hiệu quả và có khả năng mở rộng tốt. Trước khi đi vào công thức, hãy bắt đầu với ba câu hỏi nền tảng về điều kiện tối ưu theo từng trục tọa độ.
 
@@ -58,7 +58,7 @@ $$
 <figure class="image" style="align: center;">
 <p align="center">
   <img src="{{ site.baseurl }}/img/chapter_img/chapter23/smooth_function.png" alt="[Hình 1] Hàm lồi trơn f [3]">
-  <figcaption style="text-align: center;">$$[Hình 1] \; Hàm \; lồi \; trơn \; f \; [3]$$ </figcaption>
+  <figcaption style="text-align: center;">[Hình 1] Hàm lồi trơn $f$ [3] </figcaption>
 </p>
 </figure>
 
@@ -74,7 +74,7 @@ Quan sát các đường đồng mức bên phải ở Hình 2: dù điểm đá
 <figure class="image" style="align: center;">
 <p align="center">
   <img src="{{ site.baseurl }}/img/chapter_img/chapter23/non-smooth_function.png" alt="[Hình 2] Phản ví dụ: hàm lồi không trơn f [3]">
-  <figcaption style="text-align: center;">$$[Hình 2] \; Phản \; ví \; dụ: \; hàm \; lồi \; không \; trơn \; f \; [3]$$ </figcaption>
+  <figcaption style="text-align: center;">[Hình 2] Phản ví dụ: hàm lồi không trơn $f$ [3] </figcaption>
 </p>
 </figure>
 <br/>
@@ -114,7 +114,7 @@ Theo [định nghĩa của dưới đạo hàm (subgradient)]({% multilang_post_
 <figure class="image" style="align: center;">
 <p align="center">
   <img src="{{ site.baseurl }}/img/chapter_img/chapter23/separable_non-smooth.png" alt="[Hình 3] Hàm lồi f có các phần không trơn tách được [3]">
-  <figcaption style="text-align: center;">$$[Hình 3] \; Hàm \; lồi \; f \; có \; các \; phần \; không \; trơn \; tách \; được \; [3]$$ </figcaption>
+  <figcaption style="text-align: center;">[Hình 3] Hàm lồi $f$ có các phần không trơn tách được [3] </figcaption>
 </p>
 </figure>
 <br/>

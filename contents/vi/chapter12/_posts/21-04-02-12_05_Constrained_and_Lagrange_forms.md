@@ -33,8 +33,8 @@ Xét bài toán Ridge 1D với nghiệm không ràng buộc là $$x_{\text{OLS}}
    Đạo hàm $$(x - 5) + \lambda x = 0 \implies x^*(\lambda) = \frac{5}{1 + \lambda}$$.
 2. **Tìm ngân sách $$t$$ tương ứng cho từng giá trị $$\lambda$$:**
    - Chọn $$\lambda = 1.5$$: nghiệm là $$x^* = \frac{5}{1 + 1.5} = 2.0$$. Đặt ngân sách $$t = \frac{1}{2}(2.0)^2 = 2.0$$.
-   - Kiểm tra ngược dạng ràng buộc (C) với $$t = 2.0$$ (tức $$|x| \le 2$$): để $$(x - 5)^2$$ nhỏ nhất trên $$[-2, 2]$$, hiển nhiên chọn $$x^* = 2.0$$ — trùng khít! Và nhân tử KKT tại $$x^* = 2$$ là $$u^* = -\frac{2 - 5}{2} = 1.5 = \lambda$$!
-3. **Trường hợp ràng buộc lỏng ($$t \ge 12.5$$, tức $$|x| \ge 5$$):**
+   - Kiểm tra ngược dạng ràng buộc (C) với $$t = 2.0$$ (tức $$\vert x\vert \le 2$$): để $$(x - 5)^2$$ nhỏ nhất trên $$[-2, 2]$$, hiển nhiên chọn $$x^* = 2.0$$ — trùng khít! Và nhân tử KKT tại $$x^* = 2$$ là $$u^* = -\frac{2 - 5}{2} = 1.5 = \lambda$$!
+3. **Trường hợp ràng buộc lỏng ($$t \ge 12.5$$, tức $$\vert x\vert \ge 5$$):**
    Với mọi $$t \ge 12.5$$, nghiệm dạng (C) luôn đứng yên tại $$x^* = 5$$, và tất cả các giá trị $$t \in [12.5, \infty)$$ đều ánh xạ vào duy nhất một giá trị $$\lambda = 0$$!
 
 <script type="text/x-mathjax-config">

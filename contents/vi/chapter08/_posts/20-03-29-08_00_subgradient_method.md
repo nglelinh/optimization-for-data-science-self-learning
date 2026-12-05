@@ -24,7 +24,7 @@ Chương 08 mở ra cánh cửa bước qua ranh giới khả vi bằng một ý
 
 ### Giải thích: Trượt xuống đáy chữ V không trơn trên một ví dụ tính tay
 
-Xét hàm lồi không khả vi một biến $$f(x) = |x - 1| + \frac{1}{2}x^2$$. Điểm gấp khúc nằm ngay tại $$x = 1$$.
+Xét hàm lồi không khả vi một biến $$f(x) = \vert x - 1\vert + \frac{1}{2}x^2$$. Điểm gấp khúc nằm ngay tại $$x = 1$$.
 
 1. **Kiểm tra điều kiện tối ưu bằng dưới vi phân:**
    Với $$x > 1$$, $$f'(x) = 1 + x > 2 > 0$$. Với $$x < 1$$, $$f'(x) = -1 + x < 0$$.

@@ -17,9 +17,9 @@ Friedman, Hastie, Hoefling và Tibshirani (2007, 2009) đã nghĩ ra một chi�
 
 Để hiểu vì sao giải **cả 100 giá trị $$\lambda$$** theo đường chính quy hóa lại có thể nhanh hơn giải **một giá trị $$\lambda$$ nhỏ duy nhất** từ điểm khởi tạo 0, hãy nắm ba trụ cột sau:
 
-- **Ngưỡng triệt tiêu $$\lambda_{\max}$$ từ điều kiện KKT:** Từ điều kiện tối ưu $$X_j^T(y - X\beta) = \lambda v_j$$ với $$|v_j| \le 1$$, nghiệm $$\beta = 0$$ là tối ưu khi và chỉ khi $$\lambda \ge \max_{1 \le j \le p} |X_j^T y|$$. Đây là điểm neo khởi đầu hoàn hảo cho toàn bộ đường nghiệm, không cần đoán mò.
+- **Ngưỡng triệt tiêu $$\lambda_{\max}$$ từ điều kiện KKT:** Từ điều kiện tối ưu $$X_j^T(y - X\beta) = \lambda v_j$$ với $$\vert v_j\vert \le 1$$, nghiệm $$\beta = 0$$ là tối ưu khi và chỉ khi $$\lambda \ge \max_{1 \le j \le p} \vert X_j^T y\vert$$. Đây là điểm neo khởi đầu hoàn hảo cho toàn bộ đường nghiệm, không cần đoán mò.
 - **Khởi động nóng (Warm Starts) trên lưới logarit:** Đường nghiệm $$\beta^\star(\lambda)$$ là một hàm liên tục (thực tế là tuyến tính từng khúc) theo $$\lambda$$. Khi giảm từ $$\lambda_k$$ sang $$\lambda_{k+1}$$ đủ gần nhau, $$\beta^\star(\lambda_k)$$ đã nằm rất sát $$\beta^\star(\lambda_{k+1})$$, giúp vòng lặp hội tụ chỉ sau vài lượt quét.
-- **Tập hoạt động (Active Set) và Kiểm tra KKT:** Ở vùng $$\lambda$$ lớn đến trung bình, hầu hết tọa độ đều bằng $$0$$. Thuật toán chỉ lặp đi lặp lại trên tập nhỏ các tọa độ khác $$0$$ cho đến khi hội tụ, sau đó mới quét 1 lượt duy nhất qua các tọa độ ngoài tập hoạt động để kiểm tra điều kiện KKT $$|X_j^T(y - X\beta)| \le \lambda$$. Nếu không tọa độ nào vi phạm, ta chắc chắn 100% đã tìm đúng nghiệm toàn cục!
+- **Tập hoạt động (Active Set) và Kiểm tra KKT:** Ở vùng $$\lambda$$ lớn đến trung bình, hầu hết tọa độ đều bằng $$0$$. Thuật toán chỉ lặp đi lặp lại trên tập nhỏ các tọa độ khác $$0$$ cho đến khi hội tụ, sau đó mới quét 1 lượt duy nhất qua các tọa độ ngoài tập hoạt động để kiểm tra điều kiện KKT $$\vert X_j^T(y - X\beta)\vert \le \lambda$$. Nếu không tọa độ nào vi phạm, ta chắc chắn 100% đã tìm đúng nghiệm toàn cục!
 
 ### Giải thích: Tính tay 2 nấc của Pathwise Coordinate Descent + kiểm tra KKT
 

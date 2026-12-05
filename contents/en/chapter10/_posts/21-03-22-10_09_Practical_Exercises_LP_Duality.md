@@ -625,7 +625,7 @@ Check conservation:
 - Node b: $$8 + 0 - 8 = 0$$ ✓
 - Node c: $$2 + 8 - 10 = 0$$ ✓
 
-Flow value: $$|f| = 10 + 8 = 18$$
+Flow value: $$\vert f\vert = 10 + 8 = 18$$
 
 **c) Cut:**
 

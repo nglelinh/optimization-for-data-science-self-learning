@@ -24,7 +24,7 @@ Mọi định lý lớn về hội tụ trong chương này — từ bước c�
 
 ### Giải thích: Kiểm chứng từng số hạng của bất đẳng thức cơ bản bằng tay
 
-Xét $$f(x) = |x|$$ ($$x^* = 0$$, $$f^* = 0$$, $$G = 1$$), bắt đầu tại $$x^{(0)} = 1.5$$ (nên $$R = 1.5$$, $$R^2 = 2.25$$) và dùng bước cố định $$\alpha_0 = \alpha_1 = 1$$ trong $$k = 2$$ bước.
+Xét $$f(x) = \vert x\vert$$ ($$x^* = 0$$, $$f^* = 0$$, $$G = 1$$), bắt đầu tại $$x^{(0)} = 1.5$$ (nên $$R = 1.5$$, $$R^2 = 2.25$$) và dùng bước cố định $$\alpha_0 = \alpha_1 = 1$$ trong $$k = 2$$ bước.
 
 1. **Tính quỹ đạo thực tế:**
    - Tại $$x^{(0)} = 1.5$$: $$f(x^{(0)}) = 1.5$$, $$g^{(0)} = 1$$. Cập nhật $$x^{(1)} = 1.5 - 1(1) = 0.5$$.

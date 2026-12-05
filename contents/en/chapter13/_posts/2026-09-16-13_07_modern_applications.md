@@ -26,7 +26,7 @@ Every time an AI safety researcher reports that an image classifier survives an 
 Suppose a classifier's loss gradient at an input image pixel vector $$x$$ is $$g = (0.3,\ -1.2,\ 0.4)^T$$, and the attacker has a perturbation budget $$\varepsilon = 0.1$$.
 
 1. **$$\ell_\infty$$ attack ball ($$\|v\|_\infty \le 0.1$$):**
-   - Dual norm is $$\ell_1$$: $$\|g\|_1 = |0.3| + |-1.2| + |0.4| = 1.9$$.
+   - Dual norm is $$\ell_1$$: $$\|g\|_1 = \vert0.3\vert + \vert-1.2\vert + \vert0.4\vert = 1.9$$.
    - Maximum first-order loss increase: $$\varepsilon \|g\|_1 = 0.1 \times 1.9 = 0.19$$.
    - Optimal FGSM perturbation: $$v^\star_\infty = \varepsilon \operatorname{sign}(g) = (0.1,\ -0.1,\ 0.1)^T$$.
    - Check: $$g^T v^\star_\infty = 0.03 + 0.12 + 0.04 = 0.19$$.
@@ -70,7 +70,7 @@ A dual-cone membership $$z\in K^*$$ is the inequality that turns a primal cone p
 
 | Object in Chapter 13 | 2022–2026 use |
 | --- | --- |
-| Dual norm $$\|g\|_*$$ | $$\ell_p$$ attack step and RobustBench |
+| Dual norm $$\vert g\vert _*$$ | $$\ell_p$$ attack step and RobustBench |
 | Lasso dual / gap | skglm screening and conformal sparse GLMs |
 | Conjugate $$f^\star$$ and Moreau | Prox in OSQP / SCS / Clarabel / CVXPY |
 | Dual cone $$K^*$$ | LP/SDP certificates for NN verification |

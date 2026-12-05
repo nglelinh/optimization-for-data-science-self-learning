@@ -16,7 +16,7 @@ At first glance, the Lasso objective $$\frac{1}{2}\|y - X\beta\|_2^2 + \lambda\|
 - **Pillar 1 — Variable Splitting Creates a Nontrivial Dual:** Introducing $$z = X\beta$$ decouples the smooth quadratic fit $$\frac{1}{2}\|y-z\|_2^2$$ from the nonsmooth sparsity penalty $$\lambda\|\beta\|_1$$.
 - **Pillar 2 — Conjugate of Quadratic + Conjugate of $$\ell_1$$ Norm:** Minimizing over $$z$$ yields the shifted quadratic $$\frac{1}{2}\|y\|_2^2 - \frac{1}{2}\|y-u\|_2^2$$, while minimizing over $$\beta$$ produces the indicator constraint $$\|X^T u\|_\infty \le \lambda$$.
 - **Pillar 3 — Geometric Projection View:** Maximizing $$\frac{1}{2}\|y\|_2^2 - \frac{1}{2}\|y-u\|_2^2$$ over $$\|X^T u\|_\infty \le \lambda$$ is identical to finding the Euclidean projection of $$y$$ onto the dual polytope $$\mathcal{P}_\lambda = \{u : \|X^T u\|_\infty \le \lambda\}$$.
-- **Pillar 4 — Primal–Dual Residual Link ($$X\beta^\star = y - u^\star$$):** Stationarity in $$z$$ gives $$u^\star = y - X\beta^\star$$, so the optimal dual vector is literally the Lasso fit's residual vector, and active features correspond to facets of $$\mathcal{P}_\lambda$$ where $$|x_j^T u^\star| = \lambda$$.
+- **Pillar 4 — Primal–Dual Residual Link ($$X\beta^\star = y - u^\star$$):** Stationarity in $$z$$ gives $$u^\star = y - X\beta^\star$$, so the optimal dual vector is literally the Lasso fit's residual vector, and active features correspond to facets of $$\mathcal{P}_\lambda$$ where $$\vert x_j^T u^\star\vert = \lambda$$.
 
 ### Worked example: Solving a 2-Observation, 1-Feature Lasso via Its Dual
 
@@ -24,14 +24,14 @@ Let $$y = \begin{bmatrix} 3 \\ 1 \end{bmatrix}$$, $$X = \begin{bmatrix} 1 \\ 1 \
 
 1. **Write the primal Lasso problem:**
    $$\min_{\beta \in \mathbb{R}} \frac{1}{2}\big((3-\beta)^2 + (1-\beta)^2\big) + 2|\beta|.$$
-2. **Write the dual projection problem:** We minimize $$\frac{1}{2}\|y - u\|_2^2$$ subject to $$|X^T u| \le 2$$, i.e., $$-2 \le u_1 + u_2 \le 2$$.
+2. **Write the dual projection problem:** We minimize $$\frac{1}{2}\|y - u\|_2^2$$ subject to $$\vert X^T u\vert \le 2$$, i.e., $$-2 \le u_1 + u_2 \le 2$$.
 3. **Project $$y = (3, 1)^T$$ onto the slab $$u_1 + u_2 \le 2$$:**
    - Check feasibility of $$y$$: $$3 + 1 = 4 > 2$$, so $$y$$ is outside the slab and projects onto the hyperplane $$u_1 + u_2 = 2$$ along the normal $$X = (1,1)^T$$:
      $$u^\star = y - \frac{X^T y - 2}{\|X\|_2^2} X = \begin{bmatrix} 3 \\ 1 \end{bmatrix} - \frac{4 - 2}{2}\begin{bmatrix} 1 \\ 1 \end{bmatrix} = \begin{bmatrix} 2 \\ 0 \end{bmatrix}.$$
 4. **Recover the primal fit and $$\beta^\star$$ from $$X\beta^\star = y - u^\star$$:**
    $$X\beta^\star = \begin{bmatrix} 3 \\ 1 \end{bmatrix} - \begin{bmatrix} 2 \\ 0 \end{bmatrix} = \begin{bmatrix} 1 \\ 1 \end{bmatrix} \implies \beta^\star = 1.$$
 5. **Verify zero duality gap:**
-   - Primal objective at $$\beta^\star = 1$$: $$\frac{1}{2}((3-1)^2 + (1-1)^2) + 2|1| = \frac{1}{2}(4) + 2 = 4$$.
+   - Primal objective at $$\beta^\star = 1$$: $$\frac{1}{2}((3-1)^2 + (1-1)^2) + 2\vert1\vert = \frac{1}{2}(4) + 2 = 4$$.
    - Dual objective at $$u^\star = (2,0)^T$$: $$\frac{1}{2}\|y\|_2^2 - \frac{1}{2}\|y - u^\star\|_2^2 = \frac{1}{2}(10) - \frac{1}{2}(2) = 5 - 1 = 4$$. Exact match!
 
 Let’s look at the lasso problem for $$y \in \mathbb{R}^n, X \in \mathbb{R}^{n\times p}$$:
@@ -74,8 +74,10 @@ The dual function of the transformed problem is:
 > &= - \lambda \left( \| \frac{u^Tx}{\lambda} \|_\infty \leq 1 \right) \\
 > &= - \lambda \left( \| u^Tx \|_\infty \leq \lambda \right) \\
 > \end{align}$$
+> $$\begin{align}
 > \therefore g(u) = -\frac{1}{2} \| y - u \|^2_2 + \frac{1}{2} \| y \|^2_2 + - \lambda \left( \| u^Tx \|_\infty \leq \lambda \right)
 > = \frac{1}{2} \| y \|^2_2 - \frac{1}{2} \| y-u \|^2_2 - I_{\{ v : \| v \|_\infty \leq 1 \}}(X^Tu/\lambda)
+> \end{align}$$
 
 Therefore, the lasso dual problem is:
 

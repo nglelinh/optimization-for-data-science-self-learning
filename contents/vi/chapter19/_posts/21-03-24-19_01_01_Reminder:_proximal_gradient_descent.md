@@ -25,7 +25,7 @@ Xét bài toán Lasso 1 chiều:
 
 $$\min_{x \in \mathbb{R}} \; f(x) = \underbrace{\frac{1}{2}(x - 3)^2}_{g(x)} + \underbrace{1.5 |x|}_{h(x)}.$$
 
-Ta có $$\nabla g(x) = x - 3$$ (hằng số Lipschitz $$L = 1$$). Nghiệm tối ưu chính xác thỏa mãn $$0 \in (x^\star - 3) + 1.5\,\partial|x^\star| \implies x^\star = 1.5$$. Hãy chạy tay PGD từ $$x^{(0)} = 0$$ với hai lựa chọn bước học:
+Ta có $$\nabla g(x) = x - 3$$ (hằng số Lipschitz $$L = 1$$). Nghiệm tối ưu chính xác thỏa mãn $$0 \in (x^\star - 3) + 1.5\,\partial\vert x^\star\vert \implies x^\star = 1.5$$. Hãy chạy tay PGD từ $$x^{(0)} = 0$$ với hai lựa chọn bước học:
 
 1. **Với bước học $$t = 0.5$$ (nhỏ hơn $$1/L = 1$$):**
    - Gradient tại $$x^{(0)} = 0$$ là $$\nabla g(0) = -3$$.

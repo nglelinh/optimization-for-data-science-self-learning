@@ -21,14 +21,14 @@ Nobody computes ordinary derivatives of complicated expressions by taking $$\lim
 
 ### Worked example: Combining Affine Composition and Addition
 
-Compute the subdifferential of $$f(x_1, x_2) = 3|x_1 - x_2| + \frac{1}{2}x_1^2$$ at the kink point $$x = (2, 2)$$.
+Compute the subdifferential of $$f(x_1, x_2) = 3\vert x_1 - x_2\vert + \frac{1}{2}x_1^2$$ at the kink point $$x = (2, 2)$$.
 
 1. **Decompose $$f = f_1 + f_2$$**:
-   - $$f_1(x) = 3|a^T x|$$ where $$a = (1, -1)^T$$ (scaling + affine composition of $$|\cdot|$$).
+   - $$f_1(x) = 3\vert a^T x\vert$$ where $$a = (1, -1)^T$$ (scaling + affine composition of $$\vert\cdot\vert$$).
    - $$f_2(x) = \frac{1}{2}x_1^2$$ (smooth convex function).
 2. **Compute $$\partial f_1(2, 2)$$ via affine composition and scaling**:
    - Evaluate $$a^T x = 2 - 2 = 0$$.
-   - Since $$\partial |\cdot|(0) = [-1, 1]$$, the affine composition rule gives $$\partial |a^T x|\big|_{(2,2)} = \{s a : s \in [-1, 1]\}$$.
+   - Since $$\partial \vert\cdot\vert(0) = [-1, 1]$$, the affine composition rule gives $$\partial \vert a^T x\vert\big\vert_{(2,2)} = \{s a : s \in [-1, 1]\}$$.
    - Scaling by $$3 > 0$$ gives
      $$\partial f_1(2, 2) = \left\{\begin{bmatrix} 3s \\ -3s \end{bmatrix} : s \in [-1, 1]\right\}$$
      (the line segment connecting $$(-3, 3)$$ and $$(3, -3)$$).
@@ -36,7 +36,7 @@ Compute the subdifferential of $$f(x_1, x_2) = 3|x_1 - x_2| + \frac{1}{2}x_1^2$$
    - Since $$f_2$$ is differentiable, $$\partial f_2(2, 2) = \{\nabla f_2(2, 2)\} = \{(2, 0)^T\}$$.
 4. **Add the two sets (Minkowski sum)**:
    $$\partial f(2, 2) = \left\{\begin{bmatrix} 2 + 3s \\ -3s \end{bmatrix} : s \in [-1, 1]\right\},$$
-   which is the line segment from $$(-1, 3)$$ to $$(5, -3)$$. (Notice $$(0, 0)$$ is *not* on this segment because setting $$-3s = 0 \implies s = 0$ gives $$(2, 0) \neq (0, 0)$$, proving $$(2, 2)$$ is not the minimizer.)
+   which is the line segment from $$(-1, 3)$$ to $$(5, -3)$$. (Notice $$(0, 0)$$ is *not* on this segment because setting $$-3s = 0 \implies s = 0$$ gives $$(2, 0) \neq (0, 0)$$, proving $$(2, 2)$$ is not the minimizer.)
 
 The following basic rules hold for the subdifferential of convex functions:
 
@@ -45,8 +45,8 @@ The following basic rules hold for the subdifferential of convex functions:
 >
 $$
 \eqalign{
-	ext{if } & a>0, \\
-	ext{then } &\partial (af) = a\cdot \partial f
+\text{if } & a>0, \\
+\text{then } &\partial (af) = a\cdot \partial f
 }
 $$
 
@@ -62,8 +62,8 @@ Here, the sum of two sets $$A+B= \{a+b:a\in A, b \in B\}$$ is defined as the set
 >
 $$
 \eqalign{
-	ext{if } & g(x)=f(Ax+b), \\
-	ext{then } & \partial g(x) = A^T \partial f(Ax+b)
+\text{if } & g(x)=f(Ax+b), \\
+\text{then } & \partial g(x) = A^T \partial f(Ax+b)
 }
 $$
 
@@ -72,8 +72,8 @@ $$
 >
 $$
 \eqalign{
-	ext{if } & f(x)=\max_{i=1,\dots,m} f_i(x), \\
-	ext{then } & \partial f(x) = \text{conv}\left(\bigcup_{i:f_i(x)=f(x)} \partial f_i(x)\right)
+\text{if } & f(x)=\max_{i=1,\dots,m} f_i(x), \\
+\text{then } & \partial f(x) = \text{conv}\left(\bigcup_{i:f_i(x)=f(x)} \partial f_i(x)\right)
 }
 $$
 
@@ -83,8 +83,8 @@ That is, $$\partial f(x)$$ is defined as the convex hull of the union of the sub
 
 >$$
 \eqalign{
-	ext{if } & f(x) = \max_{s \in S} f_s(x),\\ 
-	ext{then } & \partial f(x) \supseteq cl \left \{ \text{conv} \left(\bigcup_{s:f_s(x)=f(x)} \partial f_s(x)\right) \right\}
+\text{if } & f(x) = \max_{s \in S} f_s(x),\\ 
+\text{then } & \partial f(x) \supseteq cl \left \{ \text{conv} \left(\bigcup_{s:f_s(x)=f(x)} \partial f_s(x)\right) \right\}
 }
 $$
 

@@ -30,8 +30,8 @@ This quiz brings together the entire duality arc of the course—Lagrangian min�
    - Dual: $$\max_v -\frac{1}{2}\|A^T v\|_2^2 + b^T v$$.
 3. **Barrier dual slack check:** On the LP central path at $$t = 20$$, if $$x_1(20) = 0.25$$, what is the corresponding dual slack $$s_1(20) = (c - A^T y(20))_1$$?
    - From $$x_1 s_1 = 1/t$$, $$s_1(20) = \frac{1}{20 \times 0.25} = \frac{1}{5} = 0.20$$.
-4. **Perturbation sensitivity check:** If the optimal value function $$p^*(u)$$ for constraint $$h(x) \le u$$ has derivative $$\frac{dp^*}{du}\big|_{u=0} = -3$$, what is the optimal Lagrange multiplier $$\lambda^\star$$?
-   - By sensitivity analysis, $$\lambda^\star = -\frac{dp^*}{du}\big|_{u=0} = 3 \ge 0$$ (relaxing $$u > 0$$ lowers the minimum cost at rate $$3$$).
+4. **Perturbation sensitivity check:** If the optimal value function $$p^*(u)$$ for constraint $$h(x) \le u$$ has derivative $$\frac{dp^*}{du}\big\vert_{u=0} = -3$$, what is the optimal Lagrange multiplier $$\lambda^\star$$?
+   - By sensitivity analysis, $$\lambda^\star = -\frac{dp^*}{du}\big\vert_{u=0} = 3 \ge 0$$ (relaxing $$u > 0$$ lowers the minimum cost at rate $$3$$).
 
 ## 📚 Theory Review
 

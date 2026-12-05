@@ -200,7 +200,7 @@ $$
 g(\lambda_1, \lambda_2) = \inf_{x \in \mathbb{R}} \left( -x^2 - \lambda_1 x + \lambda_2 (x - 1) \right) = -\infty \quad \text{với mọi } \lambda_1, \lambda_2 \geq 0,
 $$
 
-vì $$-x^2 \to -\infty$$ khi $$|x| \to \infty$$.
+vì $$-x^2 \to -\infty$$ khi $$\vert x\vert \to \infty$$.
 
 - Giá trị tối ưu đối ngẫu là $$d^* = -\infty < p^* = -1$$. Khoảng cách đối ngẫu bằng vô hạn, đối ngẫu mạnh không xảy ra và đối ngẫu kép không quay về bài toán gốc ✗.
 

@@ -26,8 +26,8 @@ Let $$y = (3, -1, 0.4)^\top$$ and step size $$t = 0.5$$. Evaluate $$\operatornam
 1. **$$h(x) = 2\|x\|_1$$ (Lasso regularizer):**
    - Effective threshold is $$\lambda t = 2 \cdot 0.5 = 1.0$$.
    - Coordinate 1: $$3 - 1.0 = 2.0$$.
-   - Coordinate 2: $$|-1| \le 1.0 \implies 0$$.
-   - Coordinate 3: $$|0.4| \le 1.0 \implies 0$$.
+   - Coordinate 2: $$\vert-1\vert \le 1.0 \implies 0$$.
+   - Coordinate 3: $$\vert0.4\vert \le 1.0 \implies 0$$.
    - Result: $$\operatorname{prox}_{t h}(y) = (2, 0, 0)^\top$$.
 2. **$$h(x) = I_{\mathbb{R}_+^3}(x)$$ (Nonnegativity constraint $$x \ge 0$$):**
    - Projection clips negative entries to $$0$$: $$\operatorname{prox}_{t h}(y) = (3, 0, 0.4)^\top$$.
@@ -252,11 +252,11 @@ A significant improvement over ISTA and the subgradient method
 
 ### 💡 **Illustrative Examples**
 
-#### **Problem:** $$\min_x \frac{1}{2}(x-2)^2 + |x|$$
+#### **Problem:** $$\min_x \frac{1}{2}(x-2)^2 + \vert x\vert$$
 
 **Decomposition:**
 - $$g(x) = \frac{1}{2}(x-2)^2$$, $$\nabla g(x) = x-2$$
-- $$h(x) = |x|$$
+- $$h(x) = \vert x\vert$$
 
 **Proximal mapping:**
 $$\text{prox}_t(x) = S_t(x) = \begin{cases}

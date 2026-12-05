@@ -217,7 +217,7 @@ $$x^{(k)} = x^{(k-1)} - t_k g^{(k-1)} + \beta(x^{(k-1)} - x^{(k-2)})$$
 
 ### 🎯 **Illustrative Examples**
 
-#### **Problem:** $$\min_x |x - 2| + |x + 1|$$
+#### **Problem:** $$\min_x \vert x - 2\vert + \vert x + 1\vert$$
 
 **Step 1:** Compute a subgradient
 $$\partial f(x) = \partial |x - 2| + \partial |x + 1|$$

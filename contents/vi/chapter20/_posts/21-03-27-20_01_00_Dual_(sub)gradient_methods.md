@@ -35,7 +35,7 @@ Nghiệm tối ưu dễ thấy là $$x^\star = 2, u^\star = -2$$. Chạy thuật
    - **Bước gốc:** $$x^{(2)} = \arg\min_x \left(\frac{1}{2}x^2 - 1 \cdot x\right) = 1$$.
    - **Phần dư ràng buộc:** $$r^{(2)} = x^{(2)} - 2 = 1 - 2 = -1$$ (sai số ràng buộc giảm đúng một nửa!).
    - **Bước đối ngẫu:** $$u^{(2)} = -1 + 0.5(-1) = -1.5$$.
-3. **Quan sát quy luật hội tụ:** Ở mỗi bước, sai số $$|x^{(k)} - 2|$$ và $$|u^{(k)} - (-2)|$$ đều giảm đúng theo cấp số nhân $$0.5^k$$! Nếu chọn bước học $$t = 1$$ (đúng bằng hằng số lồi mạnh $$d = 1$$ chia cho $$\|A\|_2^2 = 1$$), ta nhảy thẳng từ $$u^{(0)} = 0$$ tới $$u^{(1)} = -2 = u^\star$$ và $$x^{(2)} = 2 = x^\star$$ ngay tức thì!
+3. **Quan sát quy luật hội tụ:** Ở mỗi bước, sai số $$\vert x^{(k)} - 2\vert$$ và $$\vert u^{(k)} - (-2)\vert$$ đều giảm đúng theo cấp số nhân $$0.5^k$$! Nếu chọn bước học $$t = 1$$ (đúng bằng hằng số lồi mạnh $$d = 1$$ chia cho $$\|A\|_2^2 = 1$$), ta nhảy thẳng từ $$u^{(0)} = 0$$ tới $$u^{(1)} = -2 = u^\star$$ và $$x^{(2)} = 2 = x^\star$$ ngay tức thì!
 
 ---
 

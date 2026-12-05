@@ -46,10 +46,10 @@ Indeed, we assume that the target variable and input variables are related throu
 
 $$y_i = \mathbf{w}^\top \mathbf{x}_i + \epsilon_i$$
 
-where $\epsilon_i$ represents the random error that any equation has. These are factors that cannot be explained by the model. Since our estimate is unbiased, this random error is assumed to satisfy the properties according to the Gauss-Markov hypothesis:
+where $$\epsilon_i$$ represents the random error that any equation has. These are factors that cannot be explained by the model. Since our estimate is unbiased, this random error is assumed to satisfy the properties according to the Gauss-Markov hypothesis:
 
 #### Assumption 1: Zero Mean Error
-The errors $\epsilon_i$ are random variables with zero expectation:
+The errors $$\epsilon_i$$ are random variables with zero expectation:
 
 $$\mathbb{E}(\epsilon_i) = 0$$
 
@@ -64,25 +64,25 @@ The variance of the random error is invariant:
 $$\text{Var}(\epsilon_i) = \sigma^2$$
 
 #### Assumption 4: Independence of Errors and Features
-The random error $\epsilon_i$ and the input variables $\mathbf{x}_i$ have no correlation:
+The random error $$\epsilon_i$$ and the input variables $$\mathbf{x}_i$$ have no correlation:
 
 $$\text{Cov}(\mathbf{x}_i, \epsilon_i) = 0, \quad \forall i = 1, \dots, p$$
 
 ### 2. Gaussian Distribution of Errors
 
-Under these assumptions, the random errors $\epsilon_i$ form a Gaussian (normal) distribution with mean 0 and variance $\sigma^2$, denoted as $\epsilon_i \sim \mathcal{N}(0, \sigma^2)$. The probability density function at each point $\epsilon_i$ is:
+Under these assumptions, the random errors $$\epsilon_i$$ form a Gaussian (normal) distribution with mean 0 and variance $$\sigma^2$$, denoted as $$\epsilon_i \sim \mathcal{N}(0, \sigma^2)$$. The probability density function at each point $$\epsilon_i$$ is:
 
 $$p(\epsilon_i) = \frac{1}{\sqrt{2\pi \sigma^2}} \exp \left( -\frac{\epsilon_i^2}{2\sigma^2} \right)$$
 
-Substituting $\epsilon_i = y_i - \mathbf{w}^\top \mathbf{x}_i$ into the probability density function, we get:
+Substituting $$\epsilon_i = y_i - \mathbf{w}^\top \mathbf{x}_i$$ into the probability density function, we get:
 
 $$p(y_i \mid \mathbf{x}_i; \mathbf{w}) = \frac{1}{\sqrt{2\pi \sigma^2}} \exp \left( -\frac{(y_i - \mathbf{w}^\top \mathbf{x}_i)^2}{2\sigma^2} \right)$$
 
-The notation $p(y_i \mid \mathbf{x}_i; \mathbf{w})$ indicates the probability of $y_i$ corresponding to $\mathbf{x}_i$, parameterized by $\mathbf{w}$. Here, $\mathbf{w}$ is known and is not considered as a condition of $y_i$, hence we use ; instead of ,.
+The notation $$p(y_i \mid \mathbf{x}_i; \mathbf{w})$$ indicates the probability of $$y_i$$ corresponding to $$\mathbf{x}_i$$, parameterized by $$\mathbf{w}$$. Here, $$\mathbf{w}$$ is known and is not considered as a condition of $$y_i$$, hence we use ; instead of ,.
 
 ### 3. Maximum Likelihood Estimation
 
-From a probabilistic perspective, $p(y_i \mid \mathbf{x}_i; \mathbf{w})$ is a function dependent on the input data $\mathbf{x}_i$ when the weight $\mathbf{w}$ is known. When viewing probability from the perspective of a function with respect to $\mathbf{w}$, we call it the likelihood function:
+From a probabilistic perspective, $$p(y_i \mid \mathbf{x}_i; \mathbf{w})$$ is a function dependent on the input data $$\mathbf{x}_i$$ when the weight $$\mathbf{w}$$ is known. When viewing probability from the perspective of a function with respect to $$\mathbf{w}$$, we call it the likelihood function:
 
 $$L(\mathbf{w}) = L(\mathbf{w}; \mathbf{X}, \mathbf{y}) = p(\mathbf{y} \mid \mathbf{X}; \mathbf{w})$$
 
@@ -93,7 +93,7 @@ L(\mathbf{w}) &= \prod_{i=1}^{n} p(y_i \mid \mathbf{x}_i; \mathbf{w}) \\
 &= \prod_{i=1}^{n} \frac{1}{\sqrt{2\pi \sigma^2}} \exp \left( -\frac{\epsilon_i^2}{2\sigma^2} \right)
 \end{align}$$
 
-The likelihood function reflects the probabilistic relationship between $\mathbf{y}$ and $\mathbf{X}$. To find $\mathbf{w}$ such that this relationship is most appropriate, according to Maximum Likelihood Estimation, we choose $\mathbf{w}$ such that $L(\mathbf{w})$ is maximized.
+The likelihood function reflects the probabilistic relationship between $$\mathbf{y}$$ and $$\mathbf{X}$$. To find $$\mathbf{w}$$ such that this relationship is most appropriate, according to Maximum Likelihood Estimation, we choose $$\mathbf{w}$$ such that $$L(\mathbf{w})$$ is maximized.
 
 ### 4. Log-Likelihood Optimization
 
@@ -107,7 +107,7 @@ $$\begin{align}
 &= \arg \max \left[ -\frac{1}{2\sigma^2} \sum_{i=1}^{n} \epsilon_i^2 - n \log \sqrt{2\pi \sigma^2} \right]
 \end{align}$$
 
-Since $\sigma^2$ and $2\pi$ are constants, optimizing the above function is equivalent to minimizing:
+Since $$\sigma^2$$ and $$2\pi$$ are constants, optimizing the above function is equivalent to minimizing:
 
 $$\sum_{i=1}^{n} \epsilon_i^2 = \sum_{i=1}^{n} (y_i - \mathbf{w}^\top \mathbf{x}_i)^2$$
 

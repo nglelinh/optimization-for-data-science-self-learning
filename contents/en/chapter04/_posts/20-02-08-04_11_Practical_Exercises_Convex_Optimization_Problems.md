@@ -771,7 +771,7 @@ While uncovered elements exist:
 
 a) **Logistic regression:** $$\min_w \sum_{i=1}^n \log(1 + e^{-y_i w^T x_i}) + \lambda \lVert w \rVert_2^2$$
 
-b) **Support vector regression:** $$\min_{w,b} \frac{1}{2}\lVert w \rVert_2^2 + C\sum_{i=1}^n \max(0, |y_i - w^T x_i - b| - \epsilon)$$
+b) **Support vector regression:** $$\min_{w,b} \frac{1}{2}\lVert w \rVert_2^2 + C\sum_{i=1}^n \max(0, \vert y_i - w^T x_i - b\vert - \epsilon)$$
 
 c) **Matrix completion:** $$\min_X \lVert X \rVert_* \quad \text{s.t.} \quad X_{ij} = M_{ij}, (i,j) \in \Omega$$
 

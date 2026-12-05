@@ -28,7 +28,7 @@ Let $$f(x) = x^4 - 4x + 5$$ at $$x = 2$$. We construct both the Newton surrogate
    - $$f''(2) = 12(2)^2 = 48$$.
 2. **Write the exact local quadratic surrogate:**
    $$f_{\text{approx}}(y) = 13 + 28(y - 2) + \frac{1}{2}(48)(y - 2)^2 = 13 + 28(y - 2) + 24(y - 2)^2.$$
-3. **Minimize $$f_{\text{approx}}(y)$$:** Set $$f'_{\text{approx}}(y) = 28 + 48(y - 2) = 0$:
+3. **Minimize $$f_{\text{approx}}(y)$$:** Set $$f'_{\text{approx}}(y) = 28 + 48(y - 2) = 0$$:
    $$y_{\text{NT}} = 2 - \frac{28}{48} = 2 - \frac{7}{12} = \frac{17}{12} \approx 1.4167.$$
    (Note: the true minimum of $$f$$ is at $$x^\star = 1$$, so one Newton step cuts the distance to $$x^\star$$ by more than half, from $$1.0$$ to $$0.4167$$.)
 4. **Compare with the GD surrogate ($$\frac{1}{t} = 50$$):**
@@ -47,8 +47,8 @@ The second-order Taylor approximation (quadratic approximation) of function $$f$
 
 >$$
 >\begin{align}
->f(y)	\approx f(x) + \nabla f(x)^{T}(y-x) +\frac{1}{2}(y-x)^{T}\nabla^{2}f(x)(y-x),\\\\
->f_{approx}(y)	= f(x) + \nabla f(x)^{T}(y-x) +\frac{1}{2}(y-x)^{T}\nabla^{2}f(x)(y-x).
+>f(y)\t\approx f(x) + \nabla f(x)^{T}(y-x) +\frac{1}{2}(y-x)^{T}\nabla^{2}f(x)(y-x),\\\\
+>f_{approx}(y)\t= f(x) + \nabla f(x)^{T}(y-x) +\frac{1}{2}(y-x)^{T}\nabla^{2}f(x)(y-x).
 >\end{align}
 >$$
 
@@ -58,7 +58,7 @@ We want to find the input $$y$$ that minimizes this $$f_{approx}$$, i.e., the qu
 
 >$$
 >\begin{align}
->\nabla f_{approx}(y)	&= \nabla f(x) +\frac{1}{2} \Big((\nabla^{2} f(x))^{T}(y-x)+(y-x)^{T}\nabla^{2}f(x)\Big)\\\\
+>\nabla f_{approx}(y)\t&= \nabla f(x) +\frac{1}{2} \Big((\nabla^{2} f(x))^{T}(y-x)+(y-x)^{T}\nabla^{2}f(x)\Big)\\\\
 >&=\nabla f(x) +\nabla^{2} f(x)(y-x)\\\\
 >& = 0,\\\\
 >\Leftrightarrow y &= x-(\nabla^{2}f(x))^{-1}\nabla f(x).
@@ -70,8 +70,8 @@ In gradient descent, we use the second-order Taylor approximation terms of funct
 
 >$$
 >\begin{align}
->f(y)	\approx f(x) + \nabla f(x)^{T}(y-x) +\frac{1}{2t}\|{y-x}\|_{2}^{2},\\\\
->f_{approx}(y)	= f(x) + \nabla f(x)^{T}(y-x) +\frac{1}{2t}\|{y-x}\|_{2}^{2}.\\\\
+>f(y)\t\approx f(x) + \nabla f(x)^{T}(y-x) +\frac{1}{2t}\|{y-x}\|_{2}^{2},\\\\
+>f_{approx}(y)\t= f(x) + \nabla f(x)^{T}(y-x) +\frac{1}{2t}\|{y-x}\|_{2}^{2}.\\\\
 >\end{align}
 >$$
 

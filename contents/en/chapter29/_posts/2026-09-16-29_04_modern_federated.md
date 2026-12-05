@@ -16,7 +16,7 @@ Once Lesson 29-02 exposed client drift under non-IID data, the 2020–2026 feder
 
 - **FedProx (Proximal Leash):** Adds $$\frac{\mu}{2}\|w - w_t\|_2^2$$ to each client’s local objective, penalizing local iterates from wandering too far from the global broadcast $$w_t$$—simple, stateless, and tolerant of variable local work across heterogeneous devices.
 - **SCAFFOLD (Control Variates for Client Drift):** Borrows Chapter 26’s SVRG trick directly into federated learning! Each client maintains a local control variate $$c_i$$ and receives the global average $$c = \frac{1}{P}\sum_j c_j$$, correcting every local gradient to $$\nabla F_i(w) - c_i + c$$—eliminating client drift completely!
-- **FedOpt / FedAdam (Server-Side Adaptivity):** Treats the averaged client weight delta $$\Delta_t = \frac{1}{|\mathcal{S}_t|}\sum_{i \in \mathcal{S}_t}(w_{t+1}^{(i)} - w_t)$$ as a *pseudo-gradient* on the server and feeds $$-\Delta_t$$ into Adam or Yogi—stabilizing training on non-IID vision and language tasks without extra client memory.
+- **FedOpt / FedAdam (Server-Side Adaptivity):** Treats the averaged client weight delta $$\Delta_t = \frac{1}{\vert\mathcal{S}_t\vert}\sum_{i \in \mathcal{S}_t}(w_{t+1}^{(i)} - w_t)$$ as a *pseudo-gradient* on the server and feeds $$-\Delta_t$$ into Adam or Yogi—stabilizing training on non-IID vision and language tasks without extra client memory.
 - **Cross-Silo Healthcare & Privacy Governance:** In multi-hospital radiology and EHR consortiums (10–100 reliable institutions), cross-silo FL pairs FedProx/FedAdam with secure aggregation and differential privacy to satisfy HIPAA/GDPR while pooling statistical power across rare diseases.
 
 ### Worked example: How SCAFFOLD Cancels Non-IID Client Drift in One Step

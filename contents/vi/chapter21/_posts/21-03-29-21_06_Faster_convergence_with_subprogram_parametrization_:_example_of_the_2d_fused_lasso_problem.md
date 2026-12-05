@@ -49,7 +49,7 @@ Xét bài toán fused lasso 2D (hay khử nhiễu biến phân toàn phần 2D �
 
 >$$
 >\begin{align}
->\min_{\Theta}\frac{1}{2}||Y-\Theta||^{2}_{F}+\lambda \sum_{i,j}(|\Theta_{i,j}-\Theta_{i+1,j}|+|\Theta_{i,j}-\Theta_{i,j+1}|).
+>\min_{\Theta}\frac{1}{2}||Y-\Theta||^{2}_{F}+\lambda \sum_{i,j}(|\Theta_{i,j}-\Theta_{i+1,j}|+|\Theta_{i,j}-\Theta_{i,j+1}\vert).
 >\end{align}
 >$$
 
@@ -69,7 +69,7 @@ Xét bài toán fused lasso 2D (hay khử nhiễu biến phân toàn phần 2D �
 Viết gọn số hạng phạt bằng một toán tử tuyến tính, bài toán có dạng:
 >$$
 >\begin{align}
->\min_{\theta}\frac{1}{2}||y-\theta||^{2}_{2} + \lambda||D\theta||_{1}.
+>\min_{\theta}\frac{1}{2}||y-\theta||^{2}_{2} + \lambda\Vert D\theta\Vert_{1}.
 >\end{align}
 >$$
 
@@ -105,7 +105,7 @@ Bước cập nhật $$\theta$$ đòi hỏi giải hệ phương trình tuyến 
 Cách thứ hai giữ nguyên cấu trúc ma trận của bài toán gốc và tách thành phần sai phân dọc cho $$\Theta$$, sai phân ngang cho $$Z$$:
 >$$
 >\begin{align}
->&\min_{\Theta, Z} &&\frac{1}{2}||Y-\Theta||^{2}_{F}+\lambda\sum_{i,j}(|\Theta_{i,j}-\Theta_{i+1,j}|+|Z_{i,j}-Z_{i,j+1}|)\\\\
+>&\min_{\Theta, Z} &&\frac{1}{2}||Y-\Theta||^{2}_{F}+\lambda\sum_{i,j}(|\Theta_{i,j}-\Theta_{i+1,j}|+|Z_{i,j}-Z_{i,j+1}\vert)\\\\
 >&\text{subject to } &&\Theta = Z
 >\end{align}
 >$$

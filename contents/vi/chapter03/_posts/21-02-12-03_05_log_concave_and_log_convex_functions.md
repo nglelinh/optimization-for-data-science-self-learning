@@ -9,7 +9,7 @@ categories:
 lang: vi
 ---
 
-Hãy nhìn vào đường cong hình chuông của phân phối chuẩn Gauss $$p(x) = \frac{1}{\sqrt{2\pi}} e^{-x^2/2}$$: nó cong xuống quanh đỉnh $$x = 0$$ nhưng lại cong lên ở hai phần đuôi $$|x| > 1$$, tức nó **không lồi cũng không lõm**! Thế nhưng chỉ cần đeo "chiếc kính logarit" vào, $$\log p(x) = -\frac{1}{2}x^2 - \frac{1}{2}\log(2\pi)$$ lập tức biến thành một parabol **lõm chặt** hoàn hảo! Đó chính là sức mạnh của **hàm log-lõm** và **hàm log-lồi** — chiếc cầu nối trực tiếp giữa xác suất thống kê với tối ưu hóa lồi.
+Hãy nhìn vào đường cong hình chuông của phân phối chuẩn Gauss $$p(x) = \frac{1}{\sqrt{2\pi}} e^{-x^2/2}$$: nó cong xuống quanh đỉnh $$x = 0$$ nhưng lại cong lên ở hai phần đuôi $$\vert x\vert > 1$$, tức nó **không lồi cũng không lõm**! Thế nhưng chỉ cần đeo "chiếc kính logarit" vào, $$\log p(x) = -\frac{1}{2}x^2 - \frac{1}{2}\log(2\pi)$$ lập tức biến thành một parabol **lõm chặt** hoàn hảo! Đó chính là sức mạnh của **hàm log-lõm** và **hàm log-lồi** — chiếc cầu nối trực tiếp giữa xác suất thống kê với tối ưu hóa lồi.
 
 Bài học này trình bày định nghĩa, điều kiện đạo hàm cấp hai và hàng loạt tính chất bảo toàn tuyệt đẹp (như phép nhân, tích phân và tích chập!) của họ hàm log-lõm / log-lồi.
 

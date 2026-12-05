@@ -20,7 +20,7 @@ At first sight, the proximal Newton subproblem looks much messier than proximal 
 
 ### Worked example: Computing $$\operatorname{prox}_H$$ and Verifying $$H$$-Non-Expansiveness
 
-Let $$h(z) = |z_1| + |z_2|$$ and $$H = \begin{bmatrix} 1 & 0 \\ 0 & 4 \end{bmatrix} \succ 0$$. Evaluate $$\operatorname{prox}_H$$ at $$x = (2, 1)^T$$ and $$y = (0, 0)^T$$.
+Let $$h(z) = \vert z_1\vert + \vert z_2\vert$$ and $$H = \begin{bmatrix} 1 & 0 \\ 0 & 4 \end{bmatrix} \succ 0$$. Evaluate $$\operatorname{prox}_H$$ at $$x = (2, 1)^T$$ and $$y = (0, 0)^T$$.
 
 1. **Write out the scaled proximal subproblem at $$x = (2, 1)^T$$:**
    $$\operatorname{prox}_H(x) = \arg\min_{z_1, z_2} \left[\frac{1}{2}(1)(z_1 - 2)^2 + |z_1|\right] + \left[\frac{1}{2}(4)(z_2 - 1)^2 + |z_2|\right].$$

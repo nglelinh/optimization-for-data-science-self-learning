@@ -17,9 +17,9 @@ Chính phát hiện này đã đưa Lasso từ một khái niệm học thuật 
 
 Để hiểu trọn vẹn công thức cập nhật chỉ vỏn vẹn một dòng của bài học này, hãy nắm vững ba trụ cột sau:
 
-- **Dưới đạo hàm của giá trị tuyệt đối (Subdifferential of $$|\beta_i|$$):** Tại $$\beta_i \neq 0$$, đạo hàm là $$\operatorname{sign}(\beta_i)$$; còn tại điểm gấp khúc $$\beta_i = 0$$, dưới vi phân là cả đoạn $$[-1, 1]$$. Chính đoạn $$[-1, 1]$$ này tạo ra "vùng chết" (*dead zone*): nếu tương quan giữa cột $$X_i$$ và phần dư đủ nhỏ ($$\le \lambda$$), hệ số $$\beta_i$$ bị kéo hẳn về $$0$$.
-- **Toán tử co ngưỡng mềm (Soft-Thresholding Operator):** Định nghĩa $$S_\tau(z) = \operatorname{sign}(z)\max(|z| - \tau, 0)$$. Nghiệm tối ưu theo từng tọa độ của Lasso chỉ gồm hai thao tác liên tiếp: (1) tính nghiệm hồi quy bình phương tối thiểu 1 biến trên phần dư riêng, rồi (2) kéo nó về phía $$0$$ một đoạn bằng đúng $$\tau_i = \lambda / \|X_i\|_2^2$$.
-- **Định lý Tseng và Tính thưa tức thì:** Nhờ $$\sum_{i=1}^p |\beta_i|$$ tách được hoàn toàn theo từng biến, Coordinate Descent được đảm bảo hội tụ tới nghiệm tối ưu toàn cục của Lasso. Hơn thế, nhiều hệ số lập tức bằng $$0$$ ngay từ các vòng đầu, mở đường cho kỹ thuật bỏ qua biến không hoạt động (*active set*) ở bài sau.
+- **Dưới đạo hàm của giá trị tuyệt đối (Subdifferential of $$\vert\beta_i\vert$$):** Tại $$\beta_i \neq 0$$, đạo hàm là $$\operatorname{sign}(\beta_i)$$; còn tại điểm gấp khúc $$\beta_i = 0$$, dưới vi phân là cả đoạn $$[-1, 1]$$. Chính đoạn $$[-1, 1]$$ này tạo ra "vùng chết" (*dead zone*): nếu tương quan giữa cột $$X_i$$ và phần dư đủ nhỏ ($$\le \lambda$$), hệ số $$\beta_i$$ bị kéo hẳn về $$0$$.
+- **Toán tử co ngưỡng mềm (Soft-Thresholding Operator):** Định nghĩa $$S_\tau(z) = \operatorname{sign}(z)\max(\vert z\vert - \tau, 0)$$. Nghiệm tối ưu theo từng tọa độ của Lasso chỉ gồm hai thao tác liên tiếp: (1) tính nghiệm hồi quy bình phương tối thiểu 1 biến trên phần dư riêng, rồi (2) kéo nó về phía $$0$$ một đoạn bằng đúng $$\tau_i = \lambda / \|X_i\|_2^2$$.
+- **Định lý Tseng và Tính thưa tức thì:** Nhờ $$\sum_{i=1}^p \vert\beta_i\vert$$ tách được hoàn toàn theo từng biến, Coordinate Descent được đảm bảo hội tụ tới nghiệm tối ưu toàn cục của Lasso. Hơn thế, nhiều hệ số lập tức bằng $$0$$ ngay từ các vòng đầu, mở đường cho kỹ thuật bỏ qua biến không hoạt động (*active set*) ở bài sau.
 
 ### Giải thích: Tính tay 1 chu trình CD cho Lasso và quan sát ngưỡng sinh tính thưa
 
@@ -51,7 +51,7 @@ Xét bài toán hồi quy Lasso dưới dạng tổng của một hàm lồi kh�
 > \min_{\beta} \frac{1}{2} \| y - X\beta \|_2^2 + \lambda \|\beta\|_1
 > $$
 
-**Lưu ý:** $$\|\beta\|_1 = \sum_{i=1}^p | \beta_i |$$.
+**Lưu ý:** $$\|\beta\|_1 = \sum_{i=1}^p \vert \beta_i \vert$$.
 
 Giữ cố định các thành phần $$\beta_j$$ ($$j \neq i$$), ta tìm $$\beta_i$$ cực tiểu hóa hàm mục tiêu từ điều kiện tối ưu bậc nhất với dưới đạo hàm:
 

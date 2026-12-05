@@ -113,7 +113,7 @@ Hình 1 trình bày kết quả thực nghiệm cho bài toán chọn tập con 
 <figure class="image" style="align: center;">
 <p align="center">
   <img src="{{ site.baseurl }}/img/chapter_img/chapter25/25_01_03_subset_results1.png" alt="[Hình 1] Tập dữ liệu n=350, p = 64, k=6 [3]">
-  <figcaption style="text-align: center;">$$[Hình 1] \; Dữ \; liệu \; n=350, p = 64, k=6 \; [3]$$</figcaption>
+  <figcaption style="text-align: center;">[Hình 1] Dữ liệu $n=350,\ p=64,\ k=6$ [3]</figcaption>
 </p>
 </figure>
 <br>

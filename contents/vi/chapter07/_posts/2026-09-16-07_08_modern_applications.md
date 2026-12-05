@@ -21,7 +21,7 @@ Bài đọc chuyên đề hiện đại này nối trực tiếp khái niệm $$
 Để đọc hiểu sâu các chủ đề ứng dụng trong bài, hãy gắn chúng vào ba trụ cột lý thuyết Chương 07:
 
 - **Vi phân tự động không trơn (Nonsmooth Autograd & Conservative Fields):** Với mạng ReLU sâu (phi lồi & không trơn), quy tắc dây chuyền cổ điển không còn đúng hoàn toàn tại tập điểm độ đo 0. Lý thuyết *conservative set-valued fields* (Bolte & Pauwels) tổng quát hóa subdifferential để chứng minh vì sao PyTorch/JAX chọn đạo hàm bằng $$0$$ (hoặc $$1$$) tại $$z = 0$$ vẫn hội tụ hợp lệ!
-- **Quy tắc sàng lọc an toàn cho Lasso/Elastic Net (Safe Screening Rules):** Nhờ điều kiện subgradient $$|X_j^T(y - X\beta^\star)| \le \lambda \implies \beta_j^\star = 0$$, các thư viện như `glmnet` và `celer` có thể **loại bỏ trước hàng trăm nghìn đặc trưng chắc chắn bằng 0** ngay từ vòng lặp đầu mà không cần tối ưu trên chúng!
+- **Quy tắc sàng lọc an toàn cho Lasso/Elastic Net (Safe Screening Rules):** Nhờ điều kiện subgradient $$\vert X_j^T(y - X\beta^\star)\vert \le \lambda \implies \beta_j^\star = 0$$, các thư viện như `glmnet` và `celer` có thể **loại bỏ trước hàng trăm nghìn đặc trưng chắc chắn bằng 0** ngay từ vòng lặp đầu mà không cần tối ưu trên chúng!
 - **Hàm mất mát Pinball & Hồi quy Phân vị (Quantile Regression):** Thay vì dự báo giá trị trung bình ($$\ell_2$$) hay trung vị ($$\ell_1$$), hàm mất mát pinball không trơn $$\rho_\tau(u) = \max(\tau u,\; (\tau - 1)u)$$ (với $$\tau \in (0, 1)$$) dùng đúng điều kiện $$0 \in \partial \sum \rho_\tau(y_i - \hat{y}_i)$$ để ước lượng phân vị thứ $$\tau$$ (ví dụ 90% hay 95%) cho bài toán định lượng bất định (Conformal Prediction)!
 
 ### Giải thích: Dùng điều kiện subgradient chứng minh Pinball Loss tìm đúng phân vị thứ $$\tau$$
@@ -71,7 +71,7 @@ $$
 \min_\beta\ \tfrac12\|y-X\beta\|_2^2+\lambda\|\beta\|_1
 $$
 
-là ví dụ xuyên suốt chương này: điều kiện dừng là $$X^\top(y-X\beta)=\lambda v$$ với $$v\in\partial\|\beta\|_1$$, nghĩa là $$v_j=\operatorname{sign}(\beta_j)$$ trên tập giá và $$|v_j|\le 1$$ ngoài tập giá ([07-03-03 Điều kiện tối ưu Lasso]({% multilang_post_url contents/chapter07/21-03-25-07_03_03_example_lasso_optimality_condition %})). Chính điều kiện bao hàm này là cơ sở để `glmnet` và `skglm` xác định tọa độ nào bằng không.
+là ví dụ xuyên suốt chương này: điều kiện dừng là $$X^\top(y-X\beta)=\lambda v$$ với $$v\in\partial\|\beta\|_1$$, nghĩa là $$v_j=\operatorname{sign}(\beta_j)$$ trên tập giá và $$\vert v_j\vert\le 1$$ ngoài tập giá ([07-03-03 Điều kiện tối ưu Lasso]({% multilang_post_url contents/chapter07/21-03-25-07_03_03_example_lasso_optimality_condition %})). Chính điều kiện bao hàm này là cơ sở để `glmnet` và `skglm` xác định tọa độ nào bằng không.
 
 Tay, Narasimhan và Hastie (2023) mở rộng đường chính quy hóa elastic net trong **glmnet 4.1+** cho *mọi* họ mô hình tuyến tính tổng quát (GLM) và mô hình Cox phân tầng — công cụ quen thuộc cho điểm số đa gene, phân tích sống còn và dự báo lâm sàng nhiều chiều. Bertrand, Klopfenstein, Bannier, Gidel và Massias (2022) phát triển **skglm**, bộ giải tương thích scikit-learn sử dụng chiến lược tập làm việc (working set) kết hợp kiểm định khoảng cách đối ngẫu (dual gap, cũng dựa trên bao hàm vi phân dưới) để khớp các GLM thưa với hàng triệu đặc trưng chỉ trong vài giây. Guha, Ndiaye và Huo (2023) sử dụng kỹ thuật đồng luân (homotopy) của Lasso — bám theo đúng các bước chuyển tập hoạt động suy ra từ $$\partial\|\cdot\|_1$$ — để xây dựng **tập dự báo conformal** cho GLM thưa mà không cần huấn luyện lại cho từng giá trị đầu ra ứng viên.
 
@@ -106,7 +106,7 @@ Việc thay đổi giá trị chọn tại điểm gấp khúc không làm thay 
 
 Gradient dưới là chứng chỉ tối ưu cho các mô hình lồi không trơn, và một lựa chọn bảo toàn của nó chính là đối tượng mà các thư viện vi phân tự động hiện đại tính toán. Khi các bài báo đề cập đến việc huấn luyện mạng ReLU, GLM-Lasso hay hồi quy phân vị, đối tượng bậc nhất đằng sau đều quay về khái niệm được định nghĩa trong chương này.
 
-**Câu hỏi.** Nếu một tọa độ trong bài toán Lasso thỏa mãn $$|X_j^\top(y-X\hat\beta)|<\lambda$$, vì sao ta có thể loại bỏ cột $$j$$ mà không làm thay đổi nghiệm $$\hat\beta$$? Về mặt hình học, hiện tượng này tương đồng như thế nào với một đơn vị ReLU không kích hoạt?
+**Câu hỏi.** Nếu một tọa độ trong bài toán Lasso thỏa mãn $$\vert X_j^\top(y-X\hat\beta)\vert<\lambda$$, vì sao ta có thể loại bỏ cột $$j$$ mà không làm thay đổi nghiệm $$\hat\beta$$? Về mặt hình học, hiện tượng này tương đồng như thế nào với một đơn vị ReLU không kích hoạt?
 
 ## Nguồn
 

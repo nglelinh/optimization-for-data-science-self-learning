@@ -26,12 +26,12 @@ Hãy tưởng tượng bạn thả một viên bi vào một chiếc bát đáy 
 
 Xét hai bài toán trên cùng tập khả thi hình vuông $$\mathcal{F} = \{(x_1, x_2) : 0 \le x_1 \le 2,\; 0 \le x_2 \le 2\}$$:
 
-**Bài toán A (Lồi nhưng không lồi chặt):** $$\min_{(x_1, x_2) \in \mathcal{F}} \; f_A(x_1, x_2) = |x_1 + x_2 - 2|.$$
+**Bài toán A (Lồi nhưng không lồi chặt):** $$\min_{(x_1, x_2) \in \mathcal{F}} \; f_A(x_1, x_2) = \vert x_1 + x_2 - 2\vert.$$
 1. Vì $$f_A(x) \ge 0$$ với mọi $$x$$, giá trị nhỏ nhất có thể là $$f_A^\star = 0$$ khi $$x_1 + x_2 = 2$$.
 2. Kiểm tra hai nghiệm phân biệt $$x^{(1)} = (2, 0)$$ và $$x^{(2)} = (0, 2)$$: cả hai đều thuộc $$\mathcal{F}$$ và cho $$f_A = 0$$.
-3. Lấy trung điểm $$z = 0.5 x^{(1)} + 0.5 x^{(2)} = (1, 1)$$: ta có $$z \in \mathcal{F}$$ và $$f_A(1, 1) = |1 + 1 - 2| = 0 = f_A^\star$$. Tập nghiệm $$X_{\text{opt}}$$ là cả đoạn thẳng nối $$(2,0)$$ đến $$(0,2)$$ — một tập lồi có vô số điểm!
+3. Lấy trung điểm $$z = 0.5 x^{(1)} + 0.5 x^{(2)} = (1, 1)$$: ta có $$z \in \mathcal{F}$$ và $$f_A(1, 1) = \vert1 + 1 - 2\vert = 0 = f_A^\star$$. Tập nghiệm $$X_{\text{opt}}$$ là cả đoạn thẳng nối $$(2,0)$$ đến $$(0,2)$$ — một tập lồi có vô số điểm!
 
-**Bài toán B (Thêm điều chuẩn lồi chặt):** $$\min_{(x_1, x_2) \in \mathcal{F}} \; f_B(x_1, x_2) = |x_1 + x_2 - 2| + 0.1(x_1^2 + x_2^2).$$
+**Bài toán B (Thêm điều chuẩn lồi chặt):** $$\min_{(x_1, x_2) \in \mathcal{F}} \; f_B(x_1, x_2) = \vert x_1 + x_2 - 2\vert + 0.1(x_1^2 + x_2^2).$$
 1. Thành phần $$0.1(x_1^2 + x_2^2)$$ có Hessian $$0.2 I \succ 0$$ nên $$f_B$$ là hàm **lồi chặt**.
 2. Thử tính giá trị trên đoạn thẳng $$x_1 + x_2 = 2$$: tại $$(2, 0)$$ và $$(0, 2)$$, $$f_B = 0 + 0.1(4 + 0) = 0.4$$. Nhưng tại trung điểm $$(1, 1)$$, $$f_B(1, 1) = 0 + 0.1(1 + 1) = 0.2 < 0.4$$!
 3. Vì $$f_B$$ lồi chặt, nghiệm tối ưu toàn cục là duy nhất (thực tế nằm tại $$x_1 = x_2 = \frac{1}{1.1} \approx 0.9091$$ nếu tính đạo hàm dọc đường $$x_1 = x_2$$, nhưng trên vùng $$x_1 + x_2 < 2$$ ta có $$f_B(t,t) = (2-2t) + 0.2t^2$$ giảm cho tới $$t=1$$ vì đạo hàm $$-2 + 0.4t < 0$$ với $$t \le 1$$, nên nghiệm duy nhất đúng là $$(1, 1)$$ với $$f_B^\star = 0.2$$!).

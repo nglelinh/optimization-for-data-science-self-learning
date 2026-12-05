@@ -108,8 +108,8 @@ Ta tiếp tục tham số hóa lại bài toán bằng các ràng buộc đồng
 Từ đó thu được các bước cập nhật ADMM phân rã được:
 >$$
 >\begin{align}
->x_{i}^{(k)} &= \underset{x_{i}}{\operatorname{argmin}}f_{i}(a_{i}^{T}x_{i}+b_{i})+\frac{\rho}{2}||x_{i}-x^{(k-1)}+w_{i}^{(k-1)}||^{2}_{2}\\\\
->x^{(k)}&=\underset{x}{\operatorname{argmin}} \frac{B\rho}{2}||x-\overline{x}^{(k)}-\overline{w}^{(k-1)}||^{2}_{2}+g(x)\\\\
+>x_{i}^{(k)} &= \underset{x_{i}}{\operatorname{argmin}}f_{i}(a_{i}^{T}x_{i}+b_{i})+\frac{\rho}{2}||x_{i}-x^{(k-1)}+w_{i}^{(k-1)}\Vert^{2}_{2}\\\\
+>x^{(k)}&=\underset{x}{\operatorname{argmin}} \frac{B\rho}{2}\Vert x-\overline{x}^{(k)}-\overline{w}^{(k-1)}\Vert^{2}_{2}+g(x)\\\\
 >w_{i}^{(k)}&=w_{i}^{(k-1)}+x_{i}^{(k)}-x^{(k)}, i=1,...B
 >\end{align}
 >$$ 

@@ -28,7 +28,7 @@ Câu trả lời là công thức ngắn gọn đến mức trông như một ph
    $$t_1 = \frac{f(4) - f^*}{|g^{(0)}|^2} = \frac{6 - 0}{2^2} = 1.5.$$
 3. Cập nhật: $$x^{(1)} = 4 - 1.5 \times 2 = 1.0 = x^*$$! Vì nhánh hoạt động là hàm tuyến tính, siêu phẳng đỡ trùng đúng với đồ thị nhánh và cắt mức $$0$$ ngay tại nghiệm.
 
-**Ví dụ 2 (2D — thu hẹp khoảng cách chắc chắn):** Xét $$f(x_1, x_2) = |x_1| + 2|x_2|$$ ($$f^* = 0$$, $$x^* = (0, 0)$$) từ $$x^{(0)} = (2, 1)$$.
+**Ví dụ 2 (2D — thu hẹp khoảng cách chắc chắn):** Xét $$f(x_1, x_2) = \vert x_1\vert + 2\vert x_2\vert$$ ($$f^* = 0$$, $$x^* = (0, 0)$$) từ $$x^{(0)} = (2, 1)$$.
 1. Tính giá trị và subgradient: $$f(2, 1) = 2 + 2(1) = 4$$; $$g^{(0)} = (1, 2)$$ nên $$\|g^{(0)}\|_2^2 = 1^2 + 2^2 = 5$$.
 2. Bước Polyak: $$t_1 = \frac{4 - 0}{5} = 0.8$$.
 3. Điểm mới: $$x^{(1)} = (2, 1) - 0.8(1, 2) = (1.2, -0.6)$$.

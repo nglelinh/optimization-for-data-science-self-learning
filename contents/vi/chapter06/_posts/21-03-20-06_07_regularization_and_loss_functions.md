@@ -37,7 +37,7 @@ Xét bài toán cực tiểu hóa 1 biến với dữ liệu chuẩn hóa $$y = 
    Với $$w > 0$$, đạo hàm $$w - 3 + 1 = 0 \implies w_{\text{Lasso}}^\star = 3 - 1 = 2$$ (dịch về 0 đúng $$\lambda = 1$$ đơn vị).
    Bây giờ thử với một đặc trưng yếu có $$y = 0.7 < \lambda = 1$$:
    - Ridge vẫn cho $$w_{\text{Ridge}}^\star = \frac{0.7}{2} = 0.35 \neq 0$$.
-   - Lasso ép **chính xác về $$w_{\text{Lasso}}^\star = 0$$** (ngưỡng mềm: $$\operatorname{sign}(y)\max(|y| - \lambda, 0) = 0$$)! Đó là lý do Lasso tự động loại bỏ đặc trưng nhiễu!
+   - Lasso ép **chính xác về $$w_{\text{Lasso}}^\star = 0$$** (ngưỡng mềm: $$\operatorname{sign}(y)\max(\vert y\vert - \lambda, 0) = 0$$)! Đó là lý do Lasso tự động loại bỏ đặc trưng nhiễu!
 
 ---
 
@@ -51,12 +51,12 @@ Trong học máy, một thách thức phổ biến là hiện tượng **quá kh
 ### Vì sao cần Điều chuẩn?
 
 Xét bài toán hồi quy tuyến tính cơ bản:
-$$\min_{\mathbf{w}} rac{1}{2n} \|\mathbf{X}\mathbf{w} - \mathbf{y}\|_2^2$$
+$$\min_{\mathbf{w}} \frac{1}{2n} \|\mathbf{X}\mathbf{w} - \mathbf{y}\|_2^2$$
 
 **Vấn đề**: Khi số lượng đặc trưng lớn hoặc số mẫu ít, mô hình có thể đạt sai số huấn luyện gần bằng 0 nhưng lại cho sai số lớn trên dữ liệu kiểm tra.
 
 **Giải pháp**: Bổ sung một **số hạng điều chuẩn (regularization term)** để phạt các trọng số có độ lớn quá cao:
-$$\min_{\mathbf{w}} rac{1}{2n} \|\mathbf{X}\mathbf{w} - \mathbf{y}\|_2^2 + \lambda R(\mathbf{w})$$
+$$\min_{\mathbf{w}} \frac{1}{2n} \|\mathbf{X}\mathbf{w} - \mathbf{y}\|_2^2 + \lambda R(\mathbf{w})$$
 
 trong đó:
 - $$\lambda > 0$$ là **tham số điều chuẩn** (kiểm soát mức độ phạt).
@@ -68,18 +68,18 @@ trong đó:
 
 Hồi quy Ridge sử dụng bình phương chuẩn L2 làm số hạng điều chuẩn:
 
-$$\min_{\mathbf{w}} rac{1}{2n} \|\mathbf{X}\mathbf{w} - \mathbf{y}\|_2^2 + rac{\lambda}{2} \|\mathbf{w}\|_2^2$$
+$$\min_{\mathbf{w}} \frac{1}{2n} \|\mathbf{X}\mathbf{w} - \mathbf{y}\|_2^2 + \frac{\lambda}{2} \|\mathbf{w}\|_2^2$$
 
 **Các thành phần của hàm mục tiêu:**
-- **Hàm mất mát**: $$rac{1}{2n} \|\mathbf{X}\mathbf{w} - \mathbf{y}\|_2^2$$ đo độ lệch giữa giá trị dự đoán và giá trị thực.
-- **Số hạng điều chuẩn**: $$rac{\lambda}{2} \|\mathbf{w}\|_2^2 = rac{\lambda}{2} \sum_{j=1}^p w_j^2$$ phạt các trọng số có độ lớn cao.
+- **Hàm mất mát**: $$\frac{1}{2n} \|\mathbf{X}\mathbf{w} - \mathbf{y}\|_2^2$$ đo độ lệch giữa giá trị dự đoán và giá trị thực.
+- **Số hạng điều chuẩn**: $$\frac{\lambda}{2} \|\mathbf{w}\|_2^2 = \frac{\lambda}{2} \sum_{j=1}^p w_j^2$$ phạt các trọng số có độ lớn cao.
 - **Cường độ điều chuẩn**: $$\lambda$$ điều chỉnh sự đánh đổi giữa độ khớp dữ liệu và độ nhỏ của trọng số.
 
 ### Nghiệm Giải tích
 
 Hồi quy Ridge có nghiệm dạng đóng:
 $$\mathbf{w}^* = (\mathbf{X}^T\mathbf{X} + n\lambda \mathbf{I})^{-1} \mathbf{X}^T \mathbf{y}$$
-(Nếu bỏ hệ số $$rac{1}{n}$$ ở hàm mất mát, nghiệm có dạng gọn là $$\mathbf{w}^* = (\mathbf{X}^T\mathbf{X} + \lambda \mathbf{I})^{-1} \mathbf{X}^T \mathbf{y}$$.)
+(Nếu bỏ hệ số $$\frac{1}{n}$$ ở hàm mất mát, nghiệm có dạng gọn là $$\mathbf{w}^* = (\mathbf{X}^T\mathbf{X} + \lambda \mathbf{I})^{-1} \mathbf{X}^T \mathbf{y}$$.)
 
 **Ưu điểm của nghiệm này:**
 - Ma trận $$(\mathbf{X}^T\mathbf{X} + n\lambda \mathbf{I})$$ luôn khả nghịch với mọi $$\lambda > 0$$.
@@ -139,11 +139,11 @@ $$\mathbf{w}^* = (\mathbf{X}^T\mathbf{X} + n\lambda \mathbf{I})^{-1} \mathbf{X}^
 
 Xét bài toán tối ưu hóa danh mục đầu tư:
 
-$$\min_{\mathbf{w}} rac{1}{2} \mathbf{w}^T \mathbf{Q} \mathbf{w} - \mathbf{\mu}^T \mathbf{w} + rac{\lambda}{2} \|\mathbf{w}\|_2^2$$
+$$\min_{\mathbf{w}} \frac{1}{2} \mathbf{w}^T \mathbf{Q} \mathbf{w} - \mathbf{\mu}^T \mathbf{w} + \frac{\lambda}{2} \|\mathbf{w}\|_2^2$$
 
 trong đó:
 - $$\mathbf{w} \in \mathbb{R}^n$$: vector trọng số đầu tư cho $$n$$ tài sản.
-- $$\mathbf{Q} \in \mathbb{R}^{n 	imes n}$$: ma trận hiệp phương sai (đo rủi ro).
+- $$\mathbf{Q} \in \mathbb{R}^{n \times n}$$: ma trận hiệp phương sai (đo rủi ro).
 - $$\mathbf{\mu} \in \mathbb{R}^n$$: vector lợi suất kỳ vọng.
 - $$\lambda > 0$$: tham số điều chuẩn (phản ánh mức độ ngại rủi ro hoặc ổn định hóa trọng số).
 
@@ -151,13 +151,11 @@ trong đó:
 
 #### 1. Gradient của Hàm Mục tiêu
 
-$$
-abla f(\mathbf{w}) = \mathbf{Q}\mathbf{w} - \mathbf{\mu} + \lambda \mathbf{w} = (\mathbf{Q} + \lambda \mathbf{I})\mathbf{w} - \mathbf{\mu}$$
+$$\nabla f(\mathbf{w}) = \mathbf{Q}\mathbf{w} - \mathbf{\mu} + \lambda \mathbf{w} = (\mathbf{Q} + \lambda \mathbf{I})\mathbf{w} - \mathbf{\mu}$$
 
 #### 2. Ma trận Hessian
 
-$$
-abla^2 f(\mathbf{w}) = \mathbf{Q} + \lambda \mathbf{I}$$
+$$\nabla^2 f(\mathbf{w}) = \mathbf{Q} + \lambda \mathbf{I}$$
 
 **Nhận xét quan trọng**:
 - Khi $$\lambda > 0$$ và $$\mathbf{Q}$$ nửa xác định dương, ma trận Hessian $$\mathbf{Q} + \lambda \mathbf{I}$$ luôn xác định dương.
@@ -240,17 +238,14 @@ $$\mathbf{w}^* = (\mathbf{Q} + \lambda \mathbf{I})^{-1} \mathbf{\mu}$$
 
 Với hàm mục tiêu bậc hai có điều chuẩn, bước lặp gradient descent có dạng:
 
-$$\mathbf{w}^{(k+1)} = \mathbf{w}^{(k)} - lpha [(\mathbf{Q} + \lambda \mathbf{I})\mathbf{w}^{(k)} - \mathbf{\mu}]$$
+$$\mathbf{w}^{(k+1)} = \mathbf{w}^{(k)} - \alpha [(\mathbf{Q} + \lambda \mathbf{I})\mathbf{w}^{(k)} - \mathbf{\mu}]$$
 
 #### Phân tích Tốc độ Hội tụ
 
 - **Phân rã trị riêng**: $$\mathbf{Q} + \lambda \mathbf{I} = \mathbf{V} \mathbf{\Lambda} \mathbf{V}^T$$
-- **Hệ số co**: $$
-ho = \max_i \left|1 - lpha \lambda_i
-ight|$$, trong đó $$\lambda_i$$ là các trị riêng của $$\mathbf{Q} + \lambda \mathbf{I}$$.
-- **Kích thước bước tối ưu**: $$lpha^* = rac{2}{\lambda_{\min} + \lambda_{\max}}$$.
-- **Hệ số hội tụ tối ưu**: $$
-ho^* = rac{\kappa - 1}{\kappa + 1}$$, trong đó $$\kappa = rac{\lambda_{\max}}{\lambda_{\min}}$$ là chỉ số điều kiện.
+- **Hệ số co**: $$\rho = \max_i \left\vert1 - \alpha \lambda_i\right\vert$$, trong đó $$\lambda_i$$ là các trị riêng của $$\mathbf{Q} + \lambda \mathbf{I}$$.
+- **Kích thước bước tối ưu**: $$\alpha^* = \frac{2}{\lambda_{\min} + \lambda_{\max}}$$.
+- **Hệ số hội tụ tối ưu**: $$\rho^* = \frac{\kappa - 1}{\kappa + 1}$$, trong đó $$\kappa = \frac{\lambda_{\max}}{\lambda_{\min}}$$ là chỉ số điều kiện.
 
 ### Ảnh hưởng của Điều chuẩn lên Tốc độ Hội tụ
 
@@ -301,11 +296,11 @@ ho^* = rac{\kappa - 1}{\kappa + 1}$$, trong đó $$\kappa = rac{\lambda_{\max}
 
 Xét ma trận đặc trưng $$\mathbf{X}$$ có các cột gần như phụ thuộc tuyến tính:
 
-$$\mathbf{X} = egin{bmatrix}
+$$\mathbf{X} = \begin{bmatrix}
 1 & 1 & 1.001 \
 1 & 2 & 2.001 \
 1 & 3 & 3.001 \
-dots & dots & dots
+\vdots & \vdots & \vdots
 \end{bmatrix}$$
 
 **Hệ phương trình chuẩn (normal equations)**: $$\mathbf{X}^T\mathbf{X} \mathbf{w} = \mathbf{X}^T \mathbf{y}$$
@@ -327,14 +322,14 @@ $$(\mathbf{X}^T\mathbf{X} + \lambda \mathbf{I}) \mathbf{w} = \mathbf{X}^T \mathb
 
 Đối với hồi quy Ridge:
 
-$$	ext{MSE} = 	ext{Bias}^2 + 	ext{Variance} + 	ext{Noise}$$
+$$\text{MSE} = \text{Bias}^2 + \text{Variance} + \text{Noise}$$
 
 - **Độ chệch (Bias)**: $$\mathbb{E}[\hat{\mathbf{w}}] - \mathbf{w}^* = -\lambda (\mathbf{X}^T\mathbf{X} + \lambda \mathbf{I})^{-1} \mathbf{w}^*$$
-- **Phương sai (Variance)**: $$	ext{Var}[\hat{\mathbf{w}}] = \sigma^2 (\mathbf{X}^T\mathbf{X} + \lambda \mathbf{I})^{-1} \mathbf{X}^T\mathbf{X} (\mathbf{X}^T\mathbf{X} + \lambda \mathbf{I})^{-1}$$
+- **Phương sai (Variance)**: $$\text{Var}[\hat{\mathbf{w}}] = \sigma^2 (\mathbf{X}^T\mathbf{X} + \lambda \mathbf{I})^{-1} \mathbf{X}^T\mathbf{X} (\mathbf{X}^T\mathbf{X} + \lambda \mathbf{I})^{-1}$$
 
 #### 2. Bậc Tự do Hiệu dụng (Effective Degrees of Freedom)
 
-$$	ext{df}(\lambda) = 	ext{tr}[\mathbf{X}(\mathbf{X}^T\mathbf{X} + \lambda \mathbf{I})^{-1}\mathbf{X}^T] = \sum_{i=1}^p rac{\sigma_i^2}{\sigma_i^2 + \lambda}$$
+$$\text{df}(\lambda) = \text{tr}[\mathbf{X}(\mathbf{X}^T\mathbf{X} + \lambda \mathbf{I})^{-1}\mathbf{X}^T] = \sum_{i=1}^p \frac{\sigma_i^2}{\sigma_i^2 + \lambda}$$
 
 trong đó $$\sigma_i$$ là các giá trị kỳ dị của $$\mathbf{X}$$ (và $$\sigma_i^2$$ là các trị riêng của $$\mathbf{X}^T\mathbf{X}$$).
 
@@ -356,7 +351,7 @@ trong đó $$\sigma_i$$ là các giá trị kỳ dị của $$\mathbf{X}$$ (và 
 
 #### 2. Tiền điều kiện hóa (Preconditioning)
 
-- **Tiền điều kiện Jacobi**: $$\mathbf{P} = 	ext{diag}(\mathbf{Q} + \lambda \mathbf{I})$$.
+- **Tiền điều kiện Jacobi**: $$\mathbf{P} = \text{diag}(\mathbf{Q} + \lambda \mathbf{I})$$.
 - **Hệ sau tiền điều kiện**: $$\mathbf{P}^{-1}(\mathbf{Q} + \lambda \mathbf{I})\mathbf{w} = \mathbf{P}^{-1}\mathbf{\mu}$$.
 - **Lợi ích**: Cải thiện chỉ số điều kiện của hệ phương trình, giúp phương pháp lặp hội tụ nhanh hơn.
 
@@ -366,9 +361,9 @@ trong đó $$\sigma_i$$ là các giá trị kỳ dị của $$\mathbf{X}$$ (và 
 
 Lasso (Least Absolute Shrinkage and Selection Operator) sử dụng chuẩn L1 làm số hạng điều chuẩn:
 
-$$\min_{\mathbf{w}} rac{1}{2n} \|\mathbf{X}\mathbf{w} - \mathbf{y}\|_2^2 + \lambda \|\mathbf{w}\|_1$$
+$$\min_{\mathbf{w}} \frac{1}{2n} \|\mathbf{X}\mathbf{w} - \mathbf{y}\|_2^2 + \lambda \|\mathbf{w}\|_1$$
 
-trong đó $$\|\mathbf{w}\|_1 = \sum_{j=1}^p |w_j|$$.
+trong đó $$\|\mathbf{w}\|_1 = \sum_{j=1}^p \vert w_j\vert$$.
 
 ### Đặc điểm Chính của Lasso
 
@@ -442,13 +437,12 @@ trong đó $$\|\mathbf{w}\|_1 = \sum_{j=1}^p |w_j|$$.
 
 Elastic Net kết hợp đồng thời hai số hạng phạt L1 và L2:
 
-$$\min_{\mathbf{w}} rac{1}{2n} \|\mathbf{X}\mathbf{w} - \mathbf{y}\|_2^2 + \lambda \left[ lpha \|\mathbf{w}\|_1 + rac{1-lpha}{2} \|\mathbf{w}\|_2^2 
-ight]$$
+$$\min_{\mathbf{w}} \frac{1}{2n} \|\mathbf{X}\mathbf{w} - \mathbf{y}\|_2^2 + \lambda \left[ \alpha \|\mathbf{w}\|_1 + \frac{1-\alpha}{2} \|\mathbf{w}\|_2^2 \right]$$
 
-**Vai trò tham số trộn $$lpha \in [0, 1]$$:**
-- $$lpha = 1$$: Trở về hồi quy Lasso thuần túy.
-- $$lpha = 0$$: Trở về hồi quy Ridge thuần túy.
-- $$0 < lpha < 1$$: Kết hợp cả hai cơ chế.
+**Vai trò tham số trộn $$\alpha \in [0, 1]$$:**
+- $$\alpha = 1$$: Trở về hồi quy Lasso thuần túy.
+- $$\alpha = 0$$: Trở về hồi quy Ridge thuần túy.
+- $$0 < \alpha < 1$$: Kết hợp cả hai cơ chế.
 
 **Ưu điểm:**
 - Kết hợp tính thưa của Lasso với độ ổn định của Ridge.
@@ -460,7 +454,7 @@ ight]$$
 ### 1. Hàm Mất mát cho Hồi quy
 
 #### Sai số Bình phương Trung bình (MSE)
-$$L_{MSE}(\mathbf{w}) = rac{1}{n} \sum_{i=1}^n (y_i - \mathbf{w}^T \mathbf{x}_i)^2$$
+$$L_{MSE}(\mathbf{w}) = \frac{1}{n} \sum_{i=1}^n (y_i - \mathbf{w}^T \mathbf{x}_i)^2$$
 
 **Đặc điểm:**
 - Trơn và khả vi tại mọi điểm.
@@ -468,7 +462,7 @@ $$L_{MSE}(\mathbf{w}) = rac{1}{n} \sum_{i=1}^n (y_i - \mathbf{w}^T \mathbf{x}_i
 - Tạo thành bài toán tối ưu lồi.
 
 #### Sai số Tuyệt đối Trung bình (MAE)
-$$L_{MAE}(\mathbf{w}) = rac{1}{n} \sum_{i=1}^n |y_i - \mathbf{w}^T \mathbf{x}_i|$$
+$$L_{MAE}(\mathbf{w}) = \frac{1}{n} \sum_{i=1}^n |y_i - \mathbf{w}^T \mathbf{x}_i|$$
 
 **Đặc điểm:**
 - Bền vững hơn trước các điểm ngoại lai.
@@ -476,9 +470,9 @@ $$L_{MAE}(\mathbf{w}) = rac{1}{n} \sum_{i=1}^n |y_i - \mathbf{w}^T \mathbf{x}_i
 - Lồi nhưng cần phương pháp dưới gradient (subgradient) hoặc quy hoạch tuyến tính.
 
 #### Hàm Mất mát Huber (Huber Loss)
-$$L_{Huber}(\mathbf{w}) = rac{1}{n} \sum_{i=1}^n egin{cases}
-rac{1}{2}(y_i - \mathbf{w}^T \mathbf{x}_i)^2 & 	ext{nếu } |y_i - \mathbf{w}^T \mathbf{x}_i| \leq \delta \
-\delta |y_i - \mathbf{w}^T \mathbf{x}_i| - rac{1}{2}\delta^2 & 	ext{ngược lại}
+$$L_{Huber}(\mathbf{w}) = \frac{1}{n} \sum_{i=1}^n \begin{cases}
+\frac{1}{2}(y_i - \mathbf{w}^T \mathbf{x}_i)^2 & \text{nếu } |y_i - \mathbf{w}^T \mathbf{x}_i| \leq \delta \
+\delta |y_i - \mathbf{w}^T \mathbf{x}_i| - \frac{1}{2}\delta^2 & \text{ngược lại}
 \end{cases}$$
 
 **Đặc điểm:**
@@ -489,10 +483,10 @@ $$L_{Huber}(\mathbf{w}) = rac{1}{n} \sum_{i=1}^n egin{cases}
 ### 2. Hàm Mất mát cho Phân lớp
 
 #### Hàm Mất mát Logistic (Cross-Entropy)
-$$L_{logistic}(\mathbf{w}) = rac{1}{n} \sum_{i=1}^n \log(1 + \exp(-y_i \mathbf{w}^T \mathbf{x}_i))$$
+$$L_{logistic}(\mathbf{w}) = \frac{1}{n} \sum_{i=1}^n \log(1 + \exp(-y_i \mathbf{w}^T \mathbf{x}_i))$$
 
 #### Hàm Mất mát Hinge (SVM)
-$$L_{hinge}(\mathbf{w}) = rac{1}{n} \sum_{i=1}^n \max(0, 1 - y_i \mathbf{w}^T \mathbf{x}_i)$$
+$$L_{hinge}(\mathbf{w}) = \frac{1}{n} \sum_{i=1}^n \max(0, 1 - y_i \mathbf{w}^T \mathbf{x}_i)$$
 
 ### Minh họa Tương tác: So sánh Các Hàm Mất mát
 

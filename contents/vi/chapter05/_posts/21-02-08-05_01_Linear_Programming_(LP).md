@@ -60,7 +60,7 @@ Một bài toán tối ưu được gọi là tuyến tính khi:
 
 Xét một ví dụ trực quan: một nông dân có 100 mẫu đất và muốn trồng ngô và lúa mì để tối đa hóa lợi nhuận:
 
-- **Ngô:** Lợi nhuận $300 mỗi mẫu, cần 2 giờ lao động mỗi mẫu.
+- **Ngô:** Lợi nhuận \\$300 mỗi mẫu, cần 2 giờ lao động mỗi mẫu.
 - **Lúa mì:** Lợi nhuận $200 mỗi mẫu, cần 1 giờ lao động mỗi mẫu.
 - **Quỹ lao động sẵn có:** Tổng cộng 150 giờ.
 
@@ -168,7 +168,7 @@ $$ x = x^{+} - x^{-} $$, trong đó $$ x^{+}, \; x^{-} \succeq 0 $$.
 >     & &&{x^{+} \succeq 0}, \; {x^{-} \succeq 0}.
 > \end{align} $$
 
-**Bước 3.** Định nghĩa các vectơ và ma trận khối $$ 	ilde{x} $$, $$ 	ilde{c} $$, $$ 	ilde{b} $$ và $$ 	ilde{A} $$:
+**Bước 3.** Định nghĩa các vectơ và ma trận khối $$ \tilde{x} $$, $$ \tilde{c} $$, $$ \tilde{b} $$ và $$ \tilde{A} $$:
 
 > $$\tilde{x} =
 > \begin{bmatrix}
@@ -196,7 +196,7 @@ $$ x = x^{+} - x^{-} $$, trong đó $$ x^{+}, \; x^{-} \succeq 0 $$.
 > \end{bmatrix}
 > $$
 
-**Bước 4.** Thay $$ 	ilde{x} $$, $$ 	ilde{c} $$, $$ 	ilde{b} $$ và $$ 	ilde{A} $$ vào bài toán ở Bước 2 để thu được dạng chuẩn:
+**Bước 4.** Thay $$ \tilde{x} $$, $$ \tilde{c} $$, $$ \tilde{b} $$ và $$ \tilde{A} $$ vào bài toán ở Bước 2 để thu được dạng chuẩn:
 
 > $$ \begin{align}
 >     &\text{minimize}_{\tilde{x}} &&{\tilde{c}^T \tilde{x} + d} \\\\
@@ -217,7 +217,7 @@ Bài toán khẩu phần ăn là một ứng dụng kinh điển của quy hoạ
 > \end{align} $$
 
 **Biến và tham số:**
-* $$ c_j $$: giá tiền trên mỗi đơn vị thực phẩm $$j$$ ($/đơn vị).
+* $$ c_j $$: giá tiền trên mỗi đơn vị thực phẩm $$j$$ (\\$/đơn vị).
 * $$ d_i $$: mức tiêu thụ tối thiểu khuyến nghị cho chất dinh dưỡng $$i$$ (đơn vị/ngày).
 * $$ D_{ij} $$: hàm lượng chất dinh dưỡng $$i$$ trong một đơn vị thực phẩm $$j$$.
 * $$ x_j $$: lượng thực phẩm $$j$$ trong khẩu phần ăn (đơn vị/ngày).

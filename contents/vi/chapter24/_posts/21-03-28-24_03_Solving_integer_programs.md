@@ -19,7 +19,7 @@ Bài học này đặt ra kiến trúc tổng quát mà mọi bộ giải quy ho
 
 - **Tính NP-khó và Lý do không có công thức cục bộ:** Quy hoạch nguyên 0–1 có thể mã hóa bài toán 3-SAT, nên trong trường hợp xấu nhất không tồn tại thuật toán thời gian đa thức (nếu $$\text{P} \neq \text{NP}$$). Do đó, chứng nhận tối ưu phải mang tính *toàn cục* thông qua cận dưới.
 - **Cận gốc $$\bar{z}$$ (Primal / Upper Bound cho bài toán cực tiểu):** Bất kỳ nghiệm nguyên khả thi $$x \in X$$ nào tìm được (nhờ heuristic, làm tròn thông minh, hay nghiệm nguyên từ cây tìm kiếm) đều cho ngay một cận trên $$\bar{z} = f(x) \ge z^\star$$. Cận trên càng giảm nhanh, bộ giải càng cắt tỉa được nhiều nhánh.
-- **Cận đối ngẫu $$\underline{z}$$ (Dual / Lower Bound cho bài toán cực tiểu):** Thu được từ các phép nới lỏng (LP, lồi, Lagrange) hoặc mặt phẳng cắt. Khi khoảng cách tương đối (*MIP gap*) $$\frac{\bar{z} - \underline{z}}{|\bar{z}|}$$ đạt $$0$$ (hoặc nhỏ hơn ngưỡng $$\varepsilon$$, ví dụ $$0.01\%$$), thuật toán dừng với bằng chứng toán học chặt chẽ về chất lượng nghiệm.
+- **Cận đối ngẫu $$\underline{z}$$ (Dual / Lower Bound cho bài toán cực tiểu):** Thu được từ các phép nới lỏng (LP, lồi, Lagrange) hoặc mặt phẳng cắt. Khi khoảng cách tương đối (*MIP gap*) $$\frac{\bar{z} - \underline{z}}{\vert\bar{z}\vert}$$ đạt $$0$$ (hoặc nhỏ hơn ngưỡng $$\varepsilon$$, ví dụ $$0.01\%$$), thuật toán dừng với bằng chứng toán học chặt chẽ về chất lượng nghiệm.
 
 ### Giải thích: Khép gọng kìm cận gốc – cận đối ngẫu bằng tay
 

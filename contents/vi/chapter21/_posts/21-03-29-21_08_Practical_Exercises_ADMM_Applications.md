@@ -216,9 +216,9 @@ thường chọn $$\mu = 10$$ và $$\tau = 2$$.
 
 | Bài toán | $$f(x)$$ | $$g(z)$$ | Ứng dụng |
 |----------|----------|----------|----------|
-| Lasso | $$\frac{1}{2}\|Ax-b\|^2$$ | $$\lambda\|z\|_1$$ | Hồi quy thưa |
-| Biến phân toàn phần (TV) | $$\frac{1}{2}\|x-b\|^2$$ | $$\lambda\|z\|_1$$ | Khử nhiễu ảnh |
-| Robust PCA | $$\|L\|_*$$ | $$\lambda\|S\|_1$$ | Loại bỏ nhiễu ngoại lai |
+| Lasso | $$\frac{1}{2}\vert Ax-b\vert ^2$$ | $$\lambda\vert z\vert _1$$ | Hồi quy thưa |
+| Biến phân toàn phần (TV) | $$\frac{1}{2}\vert x-b\vert ^2$$ | $$\lambda\vert z\vert _1$$ | Khử nhiễu ảnh |
+| Robust PCA | $$\vert L\vert _*$$ | $$\lambda\vert S\vert _1$$ | Loại bỏ nhiễu ngoại lai |
 | Đồng thuận | $$\sum f_i(x_i)$$ | $$0$$ | Tối ưu phân tán |
 
 ---

@@ -23,7 +23,7 @@ When you move from 1D textbook examples to 2D or $$p$$-dimensional composite pro
 
 ### Worked example: One Coordinate-Descent Sweep on a Coupled 2D Scaled Prox
 
-Suppose at $$x = (0, 0)^T$$ we must solve the coupled proximal Newton subproblem with $$\nabla g(0) = (-3, -3)^T$$, $$H = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$$, and $$h(v) = |v_1| + |v_2|$$:
+Suppose at $$x = (0, 0)^T$$ we must solve the coupled proximal Newton subproblem with $$\nabla g(0) = (-3, -3)^T$$, $$H = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$$, and $$h(v) = \vert v_1\vert + \vert v_2\vert$$:
 $$\min_{v_1, v_2} \; -3v_1 - 3v_2 + v_1^2 + v_1 v_2 + v_2^2 + |v_1| + |v_2|.$$
 
 1. **Update coordinate $$v_1$$ (holding $$v_2 = 0$$):**
@@ -42,7 +42,7 @@ The exercises are adapted from Lee et al. (2014) and Rakotomamonjy et al. (2016)
 
 ## 📝 **Exercise 1: Proximal Newton Step**
 
-Given $$f(x) + g(x)$$ with $$f(x) = x^2$$, $$g(x) = |x|$$.
+Given $$f(x) + g(x)$$ with $$f(x) = x^2$$, $$g(x) = \vert x\vert$$.
 
 **Tasks:**  
 a) Write the proximal Newton subproblem  

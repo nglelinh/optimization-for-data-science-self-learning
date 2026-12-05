@@ -16,7 +16,7 @@ What do packing a cargo plane, matching Uber drivers to riders, choosing warehou
 - **Knapsack & Resource Packing:** Binary selection $$x_j \in \{0, 1\}$$ maximizes total value $$\sum v_j x_j$$ subject to a single capacity budget $$\sum w_j x_j \le C$$—the atomic building block of resource allocation and cutting-plane theory.
 - **Assignment & Total Unimodularity:** Matching $$n$$ workers to $$n$$ tasks with $$\sum_j x_{ij} = 1$$ and $$\sum_i x_{ij} = 1$$ has a totally unimodular constraint matrix, meaning every vertex of its LP relaxation is *already integral*—an extraordinary case where LP solves the IP exactly!
 - **Facility Location (Uncapacitated):** Pairs binary open/close decisions $$y_i \in \{0, 1\}$$ with assignment fractions $$x_{ij} \ge 0$$ via linking constraints $$x_{ij} \le y_i$$, balancing fixed infrastructure costs against variable transport distances.
-- **Combinatorial Statistics (Best Subset & LMS):** Binary support variables $$z_j \in \{0, 1\}$$ with $$\sum z_j \le k$$ and big-$$M$$ bounds $$|\beta_j| \le M z_j$$ formulate exact $$\ell_0$$-constrained regression, while binary outlier switches formulate breakdown-proof Least Median of Squares.
+- **Combinatorial Statistics (Best Subset & LMS):** Binary support variables $$z_j \in \{0, 1\}$$ with $$\sum z_j \le k$$ and big-$$M$$ bounds $$\vert\beta_j\vert \le M z_j$$ formulate exact $$\ell_0$$-constrained regression, while binary outlier switches formulate breakdown-proof Least Median of Squares.
 
 ### Worked example: Solving a 3-Item 0–1 Knapsack and Checking LP Relaxation
 
@@ -105,7 +105,7 @@ Clustering is the process of dividing data into similar groups. The K-means algo
 
 $$ \sum_{i = 1}^{K} \sum_{j \in S_{i}} \| x^{(j)} - \mu^{(i)} \|^{2} $$
 
-where $$ \mu^{(i)} :  = \frac{1}{| S_{i} |} \sum_{j \in S_{i}} x^{(i)} $$,
+where $$ \mu^{(i)} :  = \frac{1}{\vert S_{i} \vert} \sum_{j \in S_{i}} x^{(i)} $$,
 $$ \mu^{(i)} $$ represents the centroid of cluster $$i$$.
 
 A method that is more robust to outliers than computing centroids by averaging (K-means) is K-medoids clustering, which sets the center value as the data point closest to the cluster center instead of computing the center values of K clusters using arithmetic mean.
@@ -139,7 +139,7 @@ The K-medoids problem can be defined as an optimization problem as follows:
 > \end{align}
 > $$
 
-The first constraint means that after the centroid is first determined, we will determine whether $x_{j}$ belongs to $x_{i}$ or not.
+The first constraint means that after the centroid is first determined, we will determine whether $$x_{j}$$ belongs to $$x_{i}$$ or not.
 
 ## Best subset selection
 When the conditions $$X = [x^{1} \quad \dotsc \quad x^{p}] \in \mathbb{R}^{n×p}, \quad y \in \mathbb{R}^{n}$$ are given, the Best subset selection problem is as follows:
@@ -159,7 +159,7 @@ Since $$ \| \beta \|_{0} $$ is a non-convex constraint, the problem can be solve
 > $$
 > \begin{align}
 > &\min_{\beta, z} && \frac{1}{2} \| y - X\beta \|^{2} \\\\
-> &\text{subject to } && | \beta_{i} | \leq Mz_{i} \quad i = 1 \dotsc n \\\\
+> &\text{subject to } && \vert \beta_{i} \vert \leq Mz_{i} \quad i = 1 \dotsc n \\\\
 > &&&z_{ji} \in \lbrace 0, 1 \rbrace \quad i = 1 \dotsc n \\\\
 > &&&\sum_{i = 1}^{p} z_{i} \leq k
 > \end{align}
@@ -168,4 +168,4 @@ Since $$ \| \beta \|_{0} $$ is a non-convex constraint, the problem can be solve
 ## Least median of squares regression
 When the conditions $$X = [x^{1} \quad \dotsc \quad x^{p}] \in \mathbb{R}^{n×p}, \quad y \in \mathbb{R}^{n}$$, and $$\beta \in \mathbb{R}^{p}$$ are given, if we define $$r : = y - X\beta$$, the Least median of squares regression problem is as follows:
 
-> $$\beta_{LMS} : = \arg\min_{\beta} (median | r_{i} | ).$$
+> $$\beta_{LMS} : = \arg\min_{\beta} (median \vert r_{i} \vert ).$$

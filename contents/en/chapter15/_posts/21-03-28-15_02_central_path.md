@@ -31,7 +31,7 @@ Consider the 1D LP $$\min x$$ subject to $$0 \le x \le 1$$ (so $$h_1(x) = -x$$, 
    - **At $$t = 2$$:** $$x^*(2) = \frac{4 - \sqrt{8}}{4} = 1 - \frac{\sqrt{2}}{2} \approx 0.293$$.
    - **As $$t \to \infty$$:** $$\sqrt{t^2 + 4} \approx t + \frac{2}{t}$$, so $$x^*(t) \approx \frac{2}{2t} = \frac{1}{t} \to 0 = x^\star$$!
 
-If we denote the solution to the following barrier problem ($$t > 0$$) as $$x^*(t)$$, then the **central path** is the set $$\{x^*(t) | t > 0 \}$$.
+If we denote the solution to the following barrier problem ($$t > 0$$) as $$x^*(t)$$, then the **central path** is the set $$\{x^*(t) \vert t > 0 \}$$.
 
 >$$\begin{align}
 > &\min_{x} \ &&  tf(x) + \phi(x) \\

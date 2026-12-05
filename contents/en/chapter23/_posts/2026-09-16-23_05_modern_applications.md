@@ -26,11 +26,11 @@ Suppose we are solving Lasso $$\min_\beta \frac{1}{2}\|y - X\beta\|_2^2 + \lambd
 1. **Compute the safe sphere radius:** The classic Gap-Safe sphere (Fercoq, Gramfort, Salmon 2015) certifies that the optimal dual variable $$\theta^\star$$ lies within Euclidean radius
    $$R = \sqrt{\frac{2 G(\beta, \theta)}{\lambda^2}} = \sqrt{\frac{2(0.08)}{2^2}} = \sqrt{0.04} = 0.2$$
    of the current dual vector $$\theta$$.
-2. **Apply Cauchy–Schwarz to test feature $$j$$:** By KKT optimality, if $$|X_j^\top \theta^\star| < 1$$, then necessarily $$\beta_j^\star = 0$$. Using the triangle inequality and Cauchy–Schwarz,
+2. **Apply Cauchy–Schwarz to test feature $$j$$:** By KKT optimality, if $$\vert X_j^\top \theta^\star\vert < 1$$, then necessarily $$\beta_j^\star = 0$$. Using the triangle inequality and Cauchy–Schwarz,
    $$|X_j^\top \theta^\star| \le |X_j^\top \theta| + \|X_j\|_2 \cdot \|\theta^\star - \theta\|_2 \le |X_j^\top \theta| + (1)(0.2).$$
 3. **Screen two candidate features:**
-   - **Feature A** has $$|X_A^\top \theta| = 0.65$$: upper bound is $$0.65 + 0.20 = 0.85 < 1$$. **Safely screened out!** We can delete column $$A$$ immediately with mathematical certainty that $$\beta_A^\star = 0$$.
-   - **Feature B** has $$|X_B^\top \theta| = 0.90$$: upper bound is $$0.90 + 0.20 = 1.10 \ge 1$$. Keep feature $$B$$ in the active pool until $$G$$ shrinks further.
+   - **Feature A** has $$\vert X_A^\top \theta\vert = 0.65$$: upper bound is $$0.65 + 0.20 = 0.85 < 1$$. **Safely screened out!** We can delete column $$A$$ immediately with mathematical certainty that $$\beta_A^\star = 0$$.
+   - **Feature B** has $$\vert X_B^\top \theta\vert = 0.90$$: upper bound is $$0.90 + 0.20 = 1.10 \ge 1$$. Keep feature $$B$$ in the active pool until $$G$$ shrinks further.
 
 Pathwise coordinate descent is the reason the Lasso is a *default button* in applied statistics rather than a research prototype. Friedman, Hastie, and Tibshirani’s **glmnet** (JSS 2010) still ships in R; scikit-learn’s `lasso_path` / `enet_path` are the same idea in Cython. This optional note updates that story to 2023–2026: glmnet for *every* GLM family, screening and working sets at a million features, and the dual CD solver that still trains linear SVMs in production.
 

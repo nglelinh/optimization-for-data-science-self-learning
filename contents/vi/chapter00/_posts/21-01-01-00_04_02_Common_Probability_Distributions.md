@@ -17,7 +17,7 @@ Bài học này giúp bạn không chỉ nhớ công thức các phân phối r�
 ## Kiến thức cần nhớ: Họ phân phối và hàm mất mát tương ứng
 
 - **Phân phối rời rạc (Bernoulli, Nhị thức, Poisson, Categorical):** Mô hình hóa dữ liệu đếm và phân loại nhãn. Âm log-hợp lý của Bernoulli/Categorical chính là hàm mất mát **Binary/Multi-class Cross-Entropy** — một hàm lồi đẹp theo tham số tuyến tính.
-- **Phân phối liên tục một biến (Đều, Mũ, Chuẩn Gauss, Laplace):** Phân phối Gauss có đuôi giảm theo $$e^{-x^2}$$ (tạo phạt bình phương nhạy với ngoại lai), còn Laplace có đuôi giảm theo $$e^{-|x|}$$ (tạo phạt $$\ell_1$$ bền vững và khuyến khích độ thưa).
+- **Phân phối liên tục một biến (Đều, Mũ, Chuẩn Gauss, Laplace):** Phân phối Gauss có đuôi giảm theo $$e^{-x^2}$$ (tạo phạt bình phương nhạy với ngoại lai), còn Laplace có đuôi giảm theo $$e^{-\vert x\vert}$$ (tạo phạt $$\ell_1$$ bền vững và khuyến khích độ thưa).
 - **Phân phối chuẩn đa biến ($$\mathcal{N}(\mu, \Sigma)$$):** Mở rộng Gauss lên $$\mathbb{R}^n$$ với mật độ tỉ lệ với $$\exp\left(-\frac{1}{2}(x-\mu)^T \Sigma^{-1}(x-\mu)\right)$$. Đường đồng mức của mật độ chính là các **ellipsoid** — đối tượng lồi quen thuộc của Chương 02.
 - **Tính log-lõm (Log-concavity):** Hầu hết các phân phối kinh điển (Gauss, Mũ, Laplace, Gamma với $$\alpha \ge 1$$) đều có log-mật độ là hàm lõm, nhờ đó bài toán ước lượng tham số tự động trở thành **bài toán tối ưu hóa lồi**!
 
@@ -33,8 +33,8 @@ Cho $$3$$ quan sát độc lập $$x_1 = 1,\ x_2 = 2,\ x_3 = 6$$. Ta muốn ư�
    Hàm mật độ $$p(x_i \mid \mu) = \frac{1}{2}\exp(-|x_i - \mu|)$$. Lấy tổng âm log-hợp lý (bỏ hằng số):
    $$\text{NLL}_{\text{Laplace}}(\mu) = |1-\mu| + |2-\mu| + |6-\mu|.$$
    Kiểm tra giá trị:
-   - Tại $$\mu = 2$$: $$|1-2| + |2-2| + |6-2| = 1 + 0 + 4 = 5$$.
-   - Tại $$\mu = 3$$: $$|1-3| + |2-3| + |6-3| = 2 + 1 + 3 = 6 > 5$$.
+   - Tại $$\mu = 2$$: $$\vert1-2\vert + \vert2-2\vert + \vert6-2\vert = 1 + 0 + 4 = 5$$.
+   - Tại $$\mu = 3$$: $$\vert1-3\vert + \vert2-3\vert + \vert6-3\vert = 2 + 1 + 3 = 6 > 5$$.
    Vậy $$\hat\mu_{\text{Laplace}} = 2$$ (trung vị). Chỉ cần đổi giả thiết phân phối nhiễu, bài toán tối ưu lập tức đổi từ chuẩn $$\ell_2$$ sang chuẩn $$\ell_1$$!
 
 ---
@@ -55,7 +55,7 @@ Mô hình hóa một phép thử đơn với hai kết quả có thể xảy ra 
 
 **Kỳ vọng**: $$\mathbb{E}[X] = p$$
 
-**Phương sai**: $$	ext{Var}(X) = p(1-p)$$
+**Phương sai**: $$\text{Var}(X) = p(1-p)$$
 
 **Ứng dụng**: phân loại nhị phân, tung đồng xu, kiểm định A/B.
 
@@ -65,11 +65,11 @@ Mô hình hóa số lần thành công trong $$n$$ phép thử Bernoulli độc 
 
 **Tham số**: $$n \in \mathbb{N}$$ (số phép thử), $$p \in [0,1]$$ (xác suất thành công)
 
-**PMF**: $$P(X = k) = inom{n}{k} p^k (1-p)^{n-k}$$ với $$k = 0,1,\ldots,n$$
+**PMF**: $$P(X = k) = \binom{n}{k} p^k (1-p)^{n-k}$$ với $$k = 0,1,\ldots,n$$
 
 **Kỳ vọng**: $$\mathbb{E}[X] = np$$
 
-**Phương sai**: $$	ext{Var}(X) = np(1-p)$$
+**Phương sai**: $$\text{Var}(X) = np(1-p)$$
 
 #### Phân phối Poisson
 
@@ -77,11 +77,11 @@ Mô hình hóa số sự kiện xảy ra trong một khoảng thời gian (hoặ
 
 **Tham số**: $$\lambda > 0$$ (tốc độ trung bình)
 
-**PMF**: $$P(X = k) = rac{\lambda^k e^{-\lambda}}{k!}$$ với $$k = 0,1,2,\ldots$$
+**PMF**: $$P(X = k) = \frac{\lambda^k e^{-\lambda}}{k!}$$ với $$k = 0,1,2,\ldots$$
 
 **Kỳ vọng**: $$\mathbb{E}[X] = \lambda$$
 
-**Phương sai**: $$	ext{Var}(X) = \lambda$$
+**Phương sai**: $$\text{Var}(X) = \lambda$$
 
 **Ứng dụng**: dữ liệu đếm, sự kiện hiếm, lý thuyết hàng đợi.
 
@@ -148,11 +148,11 @@ Mọi giá trị trong một đoạn cho trước đều có mật độ xác su
 
 **Tham số**: $$a, b \in \mathbb{R}$$ với $$a < b$$
 
-**PDF**: $$f(x) = rac{1}{b-a}$$ với $$x \in [a,b]$$, và bằng $$0$$ ở ngoài đoạn này
+**PDF**: $$f(x) = \frac{1}{b-a}$$ với $$x \in [a,b]$$, và bằng $$0$$ ở ngoài đoạn này
 
-**Kỳ vọng**: $$\mathbb{E}[X] = rac{a+b}{2}$$
+**Kỳ vọng**: $$\mathbb{E}[X] = \frac{a+b}{2}$$
 
-**Phương sai**: $$	ext{Var}(X) = rac{(b-a)^2}{12}$$
+**Phương sai**: $$\text{Var}(X) = \frac{(b-a)^2}{12}$$
 
 **Ứng dụng**: lấy mẫu ngẫu nhiên, khởi tạo tham số trong thuật toán.
 
@@ -162,12 +162,11 @@ Phân phối có vai trò trung tâm trong thống kê và tối ưu hóa.
 
 **Tham số**: $$\mu \in \mathbb{R}$$ (kỳ vọng), $$\sigma^2 > 0$$ (phương sai)
 
-**PDF**: $$f(x) = rac{1}{\sqrt{2\pi\sigma^2}} \exp\left(-rac{(x-\mu)^2}{2\sigma^2}
-ight)$$
+**PDF**: $$f(x) = \frac{1}{\sqrt{2\pi\sigma^2}} \exp\left(-\frac{(x-\mu)^2}{2\sigma^2}\right)$$
 
 **Kỳ vọng**: $$\mathbb{E}[X] = \mu$$
 
-**Phương sai**: $$	ext{Var}(X) = \sigma^2$$
+**Phương sai**: $$\text{Var}(X) = \sigma^2$$
 
 **Tính chất**:
 - Đối xứng quanh $$\mu$$.
@@ -183,9 +182,9 @@ Mô hình hóa thời gian chờ giữa hai sự kiện liên tiếp trong một
 
 **PDF**: $$f(x) = \lambda e^{-\lambda x}$$ với $$x \geq 0$$
 
-**Kỳ vọng**: $$\mathbb{E}[X] = rac{1}{\lambda}$$
+**Kỳ vọng**: $$\mathbb{E}[X] = \frac{1}{\lambda}$$
 
-**Phương sai**: $$	ext{Var}(X) = rac{1}{\lambda^2}$$
+**Phương sai**: $$\text{Var}(X) = \frac{1}{\lambda^2}$$
 
 **Tính chất**: tính không nhớ (memoryless).
 
@@ -193,13 +192,13 @@ Mô hình hóa thời gian chờ giữa hai sự kiện liên tiếp trong một
 
 Phân phối liên tục linh hoạt trên đoạn $$[0,1]$$, thường dùng để mô hình hóa xác suất hoặc tỷ lệ.
 
-**Tham số**: $$lpha, eta > 0$$ (các tham số hình dạng)
+**Tham số**: $$\alpha, \beta > 0$$ (các tham số hình dạng)
 
-**PDF**: $$f(x) = rac{\Gamma(lpha+eta)}{\Gamma(lpha)\Gamma(eta)} x^{lpha-1}(1-x)^{eta-1}$$ với $$x \in [0,1]$$
+**PDF**: $$f(x) = \frac{\Gamma(\alpha+\beta)}{\Gamma(\alpha)\Gamma(\beta)} x^{\alpha-1}(1-x)^{\beta-1}$$ với $$x \in [0,1]$$
 
-**Kỳ vọng**: $$\mathbb{E}[X] = rac{lpha}{lpha+eta}$$
+**Kỳ vọng**: $$\mathbb{E}[X] = \frac{\alpha}{\alpha+\beta}$$
 
-**Phương sai**: $$	ext{Var}(X) = rac{lphaeta}{(lpha+eta)^2(lpha+eta+1)}$$
+**Phương sai**: $$\text{Var}(X) = \frac{\alpha\beta}{(\alpha+\beta)^2(\alpha+\beta+1)}$$
 
 <div id="continuous-distributions-demo" style="border: 2px solid #ddd; padding: 20px; margin: 20px 0; border-radius: 10px; background-color: #f9f9f9;">
     <h4 style="text-align: center; color: #333;">Phân phối liên tục tương tác</h4>
@@ -290,10 +289,9 @@ Phân phối liên tục linh hoạt trên đoạn $$[0,1]$$, thường dùng đ
 
 Tổng quát hóa phân phối chuẩn sang không gian nhiều chiều.
 
-**Tham số**: $$oldsymbol{\mu} \in \mathbb{R}^d$$ (vector kỳ vọng), $$oldsymbol{\Sigma} \in \mathbb{R}^{d 	imes d}$$ (ma trận hiệp phương sai đối xứng xác định dương)
+**Tham số**: $$\boldsymbol{\mu} \in \mathbb{R}^d$$ (vector kỳ vọng), $$\boldsymbol{\Sigma} \in \mathbb{R}^{d \times d}$$ (ma trận hiệp phương sai đối xứng xác định dương)
 
-**PDF**: $$f(\mathbf{x}) = rac{1}{(2\pi)^{d/2}|oldsymbol{\Sigma}|^{1/2}} \exp\left(-rac{1}{2}(\mathbf{x}-oldsymbol{\mu})^Toldsymbol{\Sigma}^{-1}(\mathbf{x}-oldsymbol{\mu})
-ight)$$
+**PDF**: $$f(\mathbf{x}) = \frac{1}{(2\pi)^{d/2}\vert\boldsymbol{\Sigma}\vert^{1/2}} \exp\left(-\frac{1}{2}(\mathbf{x}-\boldsymbol{\mu})^T\boldsymbol{\Sigma}^{-1}(\mathbf{x}-\boldsymbol{\mu})\right)$$
 
 **Tính chất**:
 - Các phân phối biên đều là phân phối chuẩn.
@@ -359,12 +357,12 @@ ight)$$
 #### Ước lượng hợp lý tối đa
 Nhiều bài toán tối ưu hóa tìm bộ tham số làm cực đại hàm hợp lý của dữ liệu quan sát dưới một phân phối giả định:
 
-$$\hat{	heta} = rg\max_	heta \prod_{i=1}^n f(x_i; 	heta)$$
+$$\hat{\theta} = \arg\max_\theta \prod_{i=1}^n f(x_i; \theta)$$
 
 #### Tối ưu hóa Bayes
 Phân phối tiên nghiệm (prior) mã hóa tri thức ban đầu về tham số trước khi quan sát dữ liệu:
 
-$$p(	heta|dữ\ liệu) \propto p(dữ\ liệu|	heta) \cdot p(	heta)$$
+$$p(\theta|dữ\ liệu) \propto p(dữ\ liệu|\theta) \cdot p(\theta)$$
 
 #### Điều chuẩn (Regularization)
 Các phân phối tiên nghiệm tương ứng trực tiếp với các thành phần điều chuẩn trong tối ưu hóa:

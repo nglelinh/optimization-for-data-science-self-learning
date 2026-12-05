@@ -50,40 +50,32 @@ Trước khi làm bài tập, hãy điểm lại các khái niệm chính trong 
 ### 🔢 **Giải tích cơ bản**
 
 **Đạo hàm và đạo hàm riêng:**
-- Đạo hàm: $$f'(x) = \lim_{h 	o 0} rac{f(x+h) - f(x)}{h}$$
-- Đạo hàm riêng: $$rac{\partial f}{\partial x_i}$$ — đạo hàm theo $$x_i$$ khi các biến còn lại được giữ cố định.
+- Đạo hàm: $$f'(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}$$
+- Đạo hàm riêng: $$\frac{\partial f}{\partial x_i}$$ — đạo hàm theo $$x_i$$ khi các biến còn lại được giữ cố định.
 
 **Gradient và đạo hàm theo hướng:**
-- Gradient: $$
-abla f = egin{pmatrix} rac{\partial f}{\partial x_1} \ dots \ rac{\partial f}{\partial x_n} \end{pmatrix}$$ — vector chỉ theo hướng tăng nhanh nhất của hàm số.
-- Đạo hàm theo hướng: $$D_{\mathbf{u}}f = 
-abla f \cdot \mathbf{u} = \|
-abla f\| \cos 	heta$$
+- Gradient: $$\nabla f = \begin{pmatrix} \frac{\partial f}{\partial x_1} \ \vdots \ \frac{\partial f}{\partial x_n} \end{pmatrix}$$ — vector chỉ theo hướng tăng nhanh nhất của hàm số.
+- Đạo hàm theo hướng: $$D_{\mathbf{u}}f = \nabla f \cdot \mathbf{u} = \|\nabla f\| \cos \theta$$
 
 **Chuỗi Taylor:**
-- Bậc 1: $$f(\mathbf{x}) pprox f(\mathbf{x}_0) + 
-abla f(\mathbf{x}_0)^T (\mathbf{x} - \mathbf{x}_0)$$
-- Bậc 2: $$f(\mathbf{x}) pprox f(\mathbf{x}_0) + 
-abla f(\mathbf{x}_0)^T (\mathbf{x} - \mathbf{x}_0) + rac{1}{2} (\mathbf{x} - \mathbf{x}_0)^T 
-abla^2 f(\mathbf{x}_0) (\mathbf{x} - \mathbf{x}_0)$$
+- Bậc 1: $$f(\mathbf{x}) \approx f(\mathbf{x}_0) + \nabla f(\mathbf{x}_0)^T (\mathbf{x} - \mathbf{x}_0)$$
+- Bậc 2: $$f(\mathbf{x}) \approx f(\mathbf{x}_0) + \nabla f(\mathbf{x}_0)^T (\mathbf{x} - \mathbf{x}_0) + \frac{1}{2} (\mathbf{x} - \mathbf{x}_0)^T \nabla^2 f(\mathbf{x}_0) (\mathbf{x} - \mathbf{x}_0)$$
 
 ### 📐 **Đại số tuyến tính**
 
 **Vector và không gian vector:**
-- Vector: bộ có thứ tự gồm các số thực $$\mathbf{v} = egin{pmatrix} v_1 \ dots \ v_n \end{pmatrix}$$
+- Vector: bộ có thứ tự gồm các số thực $$\mathbf{v} = \begin{pmatrix} v_1 \ \vdots \ v_n \end{pmatrix}$$
 - Không gian $$\mathbb{R}^n$$: tập hợp mọi vector có $$n$$ thành phần thực.
 
 **Các phép toán vector:**
-- Cộng vector: $$\mathbf{u} + \mathbf{v} = egin{pmatrix} u_1 + v_1 \ dots \ u_n + v_n \end{pmatrix}$$
-- Nhân vô hướng: $$c\mathbf{v} = egin{pmatrix} cv_1 \ dots \ cv_n \end{pmatrix}$$
-- Tích vô hướng: $$\mathbf{u} \cdot \mathbf{v} = \sum_{i=1}^n u_i v_i = \|\mathbf{u}\| \|\mathbf{v}\| \cos 	heta$$
+- Cộng vector: $$\mathbf{u} + \mathbf{v} = \begin{pmatrix} u_1 + v_1 \ \vdots \ u_n + v_n \end{pmatrix}$$
+- Nhân vô hướng: $$c\mathbf{v} = \begin{pmatrix} cv_1 \ \vdots \ cv_n \end{pmatrix}$$
+- Tích vô hướng: $$\mathbf{u} \cdot \mathbf{v} = \sum_{i=1}^n u_i v_i = \|\mathbf{u}\| \|\mathbf{v}\| \cos \theta$$
 
 **Chuẩn vector:**
 - Chuẩn $$L_2$$ (Euclid): $$\|\mathbf{x}\|_2 = \sqrt{\sum_{i=1}^n x_i^2}$$
-- Chuẩn $$L_1$$ (Manhattan): $$\|\mathbf{x}\|_1 = \sum_{i=1}^n \lvert x_i 
-vert$$
-- Chuẩn $$L_\infty$$ (cực đại): $$\|\mathbf{x}\|_\infty = \max_i \lvert x_i 
-vert$$
+- Chuẩn $$L_1$$ (Manhattan): $$\|\mathbf{x}\|_1 = \sum_{i=1}^n \lvert x_i \rvert$$
+- Chuẩn $$L_\infty$$ (cực đại): $$\|\mathbf{x}\|_\infty = \max_i \lvert x_i \rvert$$
 
 **Ma trận:**
 - Phép nhân ma trận: $$(AB)_{ij} = \sum_{k} A_{ik} B_{kj}$$
@@ -91,8 +83,7 @@ vert$$
 - Định thức: $$\det(A)$$ — đo hệ số thay đổi thể tích dưới phép biến đổi tuyến tính.
 
 **Giá trị riêng và vector riêng:**
-- $$A\mathbf{v} = \lambda \mathbf{v}$$ với $$\mathbf{v} 
-eq \mathbf{0}$$
+- $$A\mathbf{v} = \lambda \mathbf{v}$$ với $$\mathbf{v} \neq \mathbf{0}$$
 - $$\lambda$$: giá trị riêng (eigenvalue), $$\mathbf{v}$$: vector riêng (eigenvector) tương ứng.
 
 ### 📊 **Lý thuyết tập hợp và giải tích thực**
@@ -103,10 +94,8 @@ eq \mathbf{0}$$
 - Tập compact: vừa đóng vừa bị chặn trong $$\mathbb{R}^n$$.
 
 **Tính liên tục:**
-- Hàm liên tục tại $$x_0$$: $$\lim_{x 	o x_0} f(x) = f(x_0)$$
-- Liên tục đều: $$orall \epsilon > 0, \exists \delta > 0$$ sao cho $$\lvert x-y 
-vert < \delta \Rightarrow \lvert f(x)-f(y) 
-vert < \epsilon$$
+- Hàm liên tục tại $$x_0$$: $$\lim_{x \to x_0} f(x) = f(x_0)$$
+- Liên tục đều: $$\forall \epsilon > 0, \exists \delta > 0$$ sao cho $$\lvert x-y \rvert < \delta \Rightarrow \lvert f(x)-f(y) \rvert < \epsilon$$
 
 ### 🎲 **Xác suất cơ bản**
 
@@ -118,7 +107,7 @@ vert < \epsilon$$
 **Một số phân phối thông dụng:**
 - Phân phối chuẩn: $$X \sim N(\mu, \sigma^2)$$
 - Phân phối đều: $$X \sim U(a,b)$$
-- Phân phối Bernoulli: $$X \sim 	ext{Ber}(p)$$
+- Phân phối Bernoulli: $$X \sim \text{Ber}(p)$$
 
 ---
 

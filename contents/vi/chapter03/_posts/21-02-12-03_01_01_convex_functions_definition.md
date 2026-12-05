@@ -9,7 +9,7 @@ categories:
 lang: vi
 ---
 
-Không phải mọi hàm lồi đều "đẹp" như nhau dưới góc độ thuật toán. Hàm giá trị tuyệt đối $$|x|$$ lồi nhưng có đáy nhọn và có thể tạo ra cả một đoạn nghiệm tối ưu không duy nhất; hàm mũ $$e^x$$ lồi chặt nhưng càng đi về $$-\infty$$ càng dẹt phẳng dần khiến Gradient Descent bò chậm; chỉ đến **hàm lồi mạnh** (strongly convex) ta mới có bảo đảm đáy cong chặt toàn cục, nghiệm duy nhất và tốc độ hội tụ tuyến tính thần tốc!
+Không phải mọi hàm lồi đều "đẹp" như nhau dưới góc độ thuật toán. Hàm giá trị tuyệt đối $$\vert x\vert$$ lồi nhưng có đáy nhọn và có thể tạo ra cả một đoạn nghiệm tối ưu không duy nhất; hàm mũ $$e^x$$ lồi chặt nhưng càng đi về $$-\infty$$ càng dẹt phẳng dần khiến Gradient Descent bò chậm; chỉ đến **hàm lồi mạnh** (strongly convex) ta mới có bảo đảm đáy cong chặt toàn cục, nghiệm duy nhất và tốc độ hội tụ tuyến tính thần tốc!
 
 Bài học này phân biệt rạch ròi chuỗi bao hàm quan trọng bậc nhất của tối ưu hóa: **lồi mạnh $$\implies$$ lồi chặt $$\implies$$ lồi**, cùng khái niệm hàm lõm đối xứng.
 
@@ -26,7 +26,7 @@ Bài học này phân biệt rạch ròi chuỗi bao hàm quan trọng bậc nh�
 
 Hãy kiểm tra trực tiếp từng nấc trên ba hàm cụ thể:
 
-1. **Lồi nhưng KHÔNG lồi chặt — $$f_1(x) = |x|$$:**
+1. **Lồi nhưng KHÔNG lồi chặt — $$f_1(x) = \vert x\vert$$:**
    Chọn $$x = 1,\ y = 3,\ \theta = 0.5$$ (trung điểm $$2$$):
    $$f_1(2) = 2 = 0.5\cdot f_1(1) + 0.5\cdot f_1(3) = 0.5(1) + 0.5(3) = 2.$$
    Dấu bằng xảy ra dù $$x \ne y$$, nên $$|x|$$ không lồi chặt.

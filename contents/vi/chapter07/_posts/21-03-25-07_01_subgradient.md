@@ -21,7 +21,7 @@ Nhà toán học R. Tyrrell Rockafellar và các bậc tiền bối đã lật n
 - **Định nghĩa toàn cục bằng bất đẳng thức tuyến tính:** $$g \in \mathbb{R}^n$$ là subgradient của $$f$$ tại $$x$$ nếu $$f(y) \ge f(x) + g^T(y - x)$$ với mọi $$y \in \mathbb{R}^n$$. Dù định nghĩa này có thể viết cho mọi hàm, với hàm **lồi** trên phần trong miền xác định, subgradient *luôn luôn tồn tại*!
 - **Trùng khớp hoàn toàn tại điểm khả vi:** Nếu $$f$$ lồi và khả vi tại $$x$$, thì subgradient tồn tại duy nhất và bằng chính $$\nabla f(x)$$.
 - **Bốn ví dụ khuôn mẫu bắt buộc nhớ:**
-  1. Giá trị tuyệt đối $$|x|$$: $$g = \operatorname{sign}(x)$$ khi $$x \neq 0$$, và $$g \in [-1, 1]$$ khi $$x = 0$$.
+  1. Giá trị tuyệt đối $$\vert x\vert$$: $$g = \operatorname{sign}(x)$$ khi $$x \neq 0$$, và $$g \in [-1, 1]$$ khi $$x = 0$$.
   2. Chuẩn Euclidean $$\|x\|_2$$: $$g = x / \|x\|_2$$ khi $$x \neq 0$$, và $$\|g\|_2 \le 1$$ khi $$x = 0$$.
   3. Chuẩn $$\ell_1$$ $$\|x\|_1$$: từng tọa độ $$g_i = \operatorname{sign}(x_i)$$ nếu $$x_i \neq 0$$, và $$g_i \in [-1, 1]$$ nếu $$x_i = 0$$.
   4. Hàm cực đại $$f(x) = \max(f_1(x), f_2(x))$$: tại điểm giao $$f_1(x) = f_2(x)$$, mọi tổ hợp lồi của $$\nabla f_1(x)$$ và $$\nabla f_2(x)$$ đều là subgradient!

@@ -16,7 +16,7 @@ If an integer program with 100 binary variables has $$2^{100} \approx 1.26 \time
 - **NP-Hardness in Worst Case vs. Tractability in Practice:** Integer linear programming is NP-complete (Karp 1972), meaning no known polynomial-time algorithm works for all instances. Yet structured real-world instances yield rapidly to strong relaxations and aggressive pruning.
 - **Primal Bounds (Upper Bounds for Minimization):** Any feasible integer point $$\hat{x} \in \mathcal{F}$$ immediately certifies $$f^\star \le f(\hat{x}) = U$$. Solvers generate primal bounds via rounding, feasibility pumps, local search, and integer relaxation solutions.
 - **Dual Bounds (Lower Bounds for Minimization):** Solving any relaxation over a superset $$\tilde{\mathcal{F}} \supseteq \mathcal{F}$$ (or minimizing a lower-bounding objective $$\tilde{f} \le f$$) certifies $$L = \tilde{f}^\star \le f^\star$$.
-- **Optimality Gap & Certified Termination:** The relative MIP gap $$\frac{U - L}{|U|}$$ measures exact worst-case suboptimality. Stopping at a $$0.1\%$$ gap delivers a solution provably within $$0.1\%$$ of global optimality without spending hours proving the last decimal place.
+- **Optimality Gap & Certified Termination:** The relative MIP gap $$\frac{U - L}{\vert U\vert}$$ measures exact worst-case suboptimality. Stopping at a $$0.1\%$$ gap delivers a solution provably within $$0.1\%$$ of global optimality without spending hours proving the last decimal place.
 
 ### Worked example: Tracking Primal/Dual Bounds and the MIP Gap
 

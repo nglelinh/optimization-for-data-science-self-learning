@@ -20,7 +20,7 @@ Before generalizing proximal gradient descent to use Hessians, it pays to pause 
 
 ### Worked example: One Proximal Gradient Step via Both Views
 
-Solve the 1D Lasso $$\min_x f(x) = \underbrace{\frac{1}{2}(2x - 6)^2}_{g(x)} + \underbrace{2|x|}_{h(x)}$$ starting from $$x^0 = 0$$.
+Solve the 1D Lasso $$\min_x f(x) = \underbrace{\frac{1}{2}(2x - 6)^2}_{g(x)} + \underbrace{2\vert x\vert}_{h(x)}$$ starting from $$x^0 = 0$$.
 
 1. **Compute derivatives and smoothness constant $$L$$:**
    $$g'(x) = 2(2x - 6) = 4x - 12, \qquad g''(x) = 4 \implies L = 4, \; t = \frac{1}{L} = \frac{1}{4}.$$

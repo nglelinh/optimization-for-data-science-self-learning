@@ -47,53 +47,47 @@ Trước khi làm bài tập, hãy ôn lại các khái niệm chính trong chư
 ### 🎯 **Gradient Descent Cơ bản**
 
 **Bài toán tối ưu:**
-$$\min_x f(x), \quad f 	ext{ khả vi và } 	ext{dom}(f) = \mathbb{R}^n$$
+$$\min_x f(x), \quad f \text{ khả vi và } \text{dom}(f) = \mathbb{R}^n$$
 
 <div class="textbook-statement" markdown="1">
 **Quy tắc cập nhật:**
-$$x^{(k)} = x^{(k-1)} - t 
-abla f(x^{(k-1)}), \quad k = 1, 2, 3, \ldots$$
+$$x^{(k)} = x^{(k-1)} - t \nabla f(x^{(k-1)}), \quad k = 1, 2, 3, \ldots$$
 </div>
 
 **Mã giả:**
-1. **Cho điểm khởi tạo** $$x \in 	ext{dom}(f)$$
+1. **Cho điểm khởi tạo** $$x \in \text{dom}(f)$$
 2. **Lặp lại:**
-   - Xác định hướng giảm: $$\Delta x = -
-abla f(x)$$
+   - Xác định hướng giảm: $$\Delta x = -\nabla f(x)$$
    - Tìm kiếm đường: chọn kích thước bước $$t > 0$$
    - Cập nhật: $$x = x + t \Delta x$$
 3. **Cho đến khi** tiêu chuẩn dừng được thỏa mãn
 
 **Diễn giải hình học:**
-- Gradient $$
-abla f(x)$$ chỉ hướng tăng dốc nhất.
-- Gradient âm $$-
-abla f(x)$$ chỉ hướng giảm dốc nhất.
-- Tại điểm cực tiểu không ràng buộc: $$
-abla f(x^*) = 0$$.
+- Gradient $$\nabla f(x)$$ chỉ hướng tăng dốc nhất.
+- Gradient âm $$-\nabla f(x)$$ chỉ hướng giảm dốc nhất.
+- Tại điểm cực tiểu không ràng buộc: $$\nabla f(x^*) = 0$$.
 
 ### 📏 **Cách Chọn Kích thước Bước**
 
 #### **1. Kích thước bước cố định**
-$$t = 	ext{const} > 0$$
+$$t = \text{const} > 0$$
 
 - **Ưu điểm:** Đơn giản, chi phí mỗi bước thấp.
 - **Nhược điểm:** Khó chọn trước giá trị phù hợp cho mọi bài toán.
 
 #### **2. Tìm kiếm đường lùi (Backtracking Line Search)**
 **Điều kiện Armijo:**
-$$f(x + t\Delta x) \le f(x) + lpha t 
-abla f(x)^T \Delta x$$
+$$f(x + t\Delta x) \le f(x) + \alpha t \nabla f(x)^T \Delta x$$
 
 **Thuật toán:**
 - Khởi tạo $$t = t_0$$.
-- Nếu điều kiện Armijo chưa thỏa mãn: giảm $$t := eta t$$ (với $$0 < eta < 1$$).
+- Nếu điều kiện Armijo chưa thỏa mãn: giảm $$t := \beta t$$ (với $$0 < \beta < 1$$).
 - Lặp lại cho đến khi điều kiện được đáp ứng.
 
-**Tham số thường dùng:** $$lpha = 0.01 \div 0.3$$, $$eta = 0.1 \div 0.8$$.
+**Tham số thường dùng:** $$\alpha = 0.01 \div 0.3$$, $$\beta = 0.1 \div 0.8$$.
 
 #### **3. Tìm kiếm đường chính xác (Exact Line Search)**
-$$t^* = rg\min_{t > 0} f(x + t\Delta x)$$
+$$t^* = \arg\min_{t > 0} f(x + t\Delta x)$$
 
 - **Ưu điểm:** Tối ưu theo hướng hiện tại.
 - **Nhược điểm:** Tốn kém về tính toán với hàm phi tuyến tổng quát.
@@ -101,33 +95,23 @@ $$t^* = rg\min_{t > 0} f(x + t\Delta x)$$
 ### 📊 **Phân tích Hội tụ**
 
 #### **Điều kiện Lipschitz**
-Gradient $$
-abla f$$ liên tục Lipschitz với hằng số $$L > 0$$:
-$$\lVert 
-abla f(x) - 
-abla f(y) 
-Vert_2 \le L \lVert x - y 
-Vert_2$$
+Gradient $$\nabla f$$ liên tục Lipschitz với hằng số $$L > 0$$:
+$$\lVert \nabla f(x) - \nabla f(y) \rVert_2 \le L \lVert x - y \rVert_2$$
 
 #### **Định lý hội tụ cho hàm lồi**
-Với kích thước bước cố định $$t \le rac{1}{L}$$:
-$$f(x^{(k)}) - f^* \le rac{\lVert x^{(0)} - x^* 
-Vert_2^2}{2tk}$$
+Với kích thước bước cố định $$t \le \frac{1}{L}$$:
+$$f(x^{(k)}) - f^* \le \frac{\lVert x^{(0)} - x^* \rVert_2^2}{2tk}$$
 
 **Tốc độ hội tụ:** $$O(1/k)$$ — hội tụ dưới tuyến tính (sublinear).
 
 #### **Định lý hội tụ cho hàm lồi mạnh**
 Nếu $$f$$ lồi mạnh với hằng số $$m > 0$$:
-$$f(x^{(k)}) - f^* \le \left(1 - rac{m}{L}
-ight)^k \left(f(x^{(0)}) - f^*
-ight) \quad (t = 1/L)$$
+$$f(x^{(k)}) - f^* \le \left(1 - \frac{m}{L}\right)^k \left(f(x^{(0)}) - f^*\right) \quad (t = 1/L)$$
 
-**Tốc độ hội tụ:** $$O(
-ho^k)$$ với $$
-ho < 1$$ — hội tụ tuyến tính (linear).
+**Tốc độ hội tụ:** $$O(\rho^k)$$ với $$\rho < 1$$ — hội tụ tuyến tính (linear).
 
 #### **Chỉ số điều kiện**
-$$\kappa = rac{L}{m}$$ — tỉ số giữa hằng số Lipschitz và hằng số lồi mạnh:
+$$\kappa = \frac{L}{m}$$ — tỉ số giữa hằng số Lipschitz và hằng số lồi mạnh:
 - $$\kappa$$ nhỏ: hội tụ nhanh.
 - $$\kappa$$ lớn: hội tụ chậm (bài toán điều kiện xấu).
 
@@ -137,13 +121,11 @@ $$\kappa = rac{L}{m}$$ — tỉ số giữa hằng số Lipschitz và hằng s�
 $$\min_x f(x) = \min_x \sum_{i=1}^m f_i(x)$$
 
 #### **Batch Gradient Descent**
-$$x^{(k)} = x^{(k-1)} - t_k \sum_{i=1}^m 
-abla f_i(x^{(k-1)})$$
+$$x^{(k)} = x^{(k-1)} - t_k \sum_{i=1}^m \nabla f_i(x^{(k-1)})$$
 **Chi phí:** $$O(m)$$ lần tính gradient trên mỗi bước lặp.
 
 #### **Stochastic Gradient Descent**
-$$x^{(k)} = x^{(k-1)} - t_k 
-abla f_{i_k}(x^{(k-1)})$$
+$$x^{(k)} = x^{(k-1)} - t_k \nabla f_{i_k}(x^{(k-1)})$$
 **Chi phí:** $$O(1)$$ lần tính gradient trên mỗi bước lặp.
 
 #### **Chiến lược chọn chỉ số**
@@ -151,27 +133,24 @@ abla f_{i_k}(x^{(k-1)})$$
 - **Quy tắc ngẫu nhiên:** Chọn $$i_k$$ ngẫu nhiên đều từ $$\{1, 2, \ldots, m\}$$.
 
 #### **Mini-batch SGD**
-$$x^{(k)} = x^{(k-1)} - t_k rac{1}{b} \sum_{i \in \mathcal{B}_k} 
-abla f_i(x^{(k-1)})$$
+$$x^{(k)} = x^{(k-1)} - t_k \frac{1}{b} \sum_{i \in \mathcal{B}_k} \nabla f_i(x^{(k-1)})$$
 trong đó $$\mathcal{B}_k$$ là mini-batch gồm $$b$$ mẫu.
 
 ### ⚡ **Gradient Descent có Momentum**
 
 #### **Momentum cổ điển**
-$$egin{align}
-v^{(k)} &= eta v^{(k-1)} + 
-abla f(x^{(k-1)}) \
+$$\begin{align}
+v^{(k)} &= \beta v^{(k-1)} + \nabla f(x^{(k-1)}) \
 x^{(k)} &= x^{(k-1)} - t v^{(k)}
 \end{align}$$
 
 #### **Nesterov Accelerated Gradient (NAG)**
-$$egin{align}
-v^{(k)} &= eta v^{(k-1)} + 
-abla f(x^{(k-1)} - teta v^{(k-1)}) \
+$$\begin{align}
+v^{(k)} &= \beta v^{(k-1)} + \nabla f(x^{(k-1)} - t\beta v^{(k-1)}) \
 x^{(k)} &= x^{(k-1)} - t v^{(k)}
 \end{align}$$
 
-**Tham số thường dùng:** $$eta = 0.9$$.
+**Tham số thường dùng:** $$\beta = 0.9$$.
 
 **Ưu điểm:**
 - Tăng tốc độ hội tụ dọc theo các hướng nhất quán.
@@ -190,8 +169,7 @@ x^{(k)} &= x^{(k-1)} - t v^{(k)}
 ### 🛠️ **Các Kỹ thuật Thực tế**
 
 #### **Lập lịch tốc độ học (Learning Rate Scheduling)**
-- **Giảm theo bậc (Step decay):** $$t_k = t_0 \cdot \gamma^{\lfloor k/s 
-floor}$$
+- **Giảm theo bậc (Step decay):** $$t_k = t_0 \cdot \gamma^{\lfloor k/s \rfloor}$$
 - **Giảm theo hàm mũ (Exponential decay):** $$t_k = t_0 \cdot e^{-\lambda k}$$
 - **Giảm theo đa thức (Polynomial decay):** $$t_k = t_0 \cdot (1 + \lambda k)^{-p}$$
 
@@ -201,17 +179,14 @@ floor}$$
 - **Adam:** Kết hợp momentum và tốc độ học thích ứng.
 
 #### **Điều chuẩn (Regularization)**
-- **Điều chuẩn L1:** $$f(x) + \lambda \lVert x 
-Vert_1$$
-- **Điều chuẩn L2:** $$f(x) + rac{\lambda}{2} \lVert x 
-Vert_2^2$$
+- **Điều chuẩn L1:** $$f(x) + \lambda \lVert x \rVert_1$$
+- **Điều chuẩn L2:** $$f(x) + \frac{\lambda}{2} \lVert x \rVert_2^2$$
 - **Dropout:** Tắt ngẫu nhiên các nút trong mạng nơ-ron khi huấn luyện.
 
 ### 📈 **Ứng dụng Thực tế**
 
 #### **Học máy (Machine Learning)**
-- **Hồi quy tuyến tính:** $$\min_w \lVert Xw - y 
-Vert_2^2$$
+- **Hồi quy tuyến tính:** $$\min_w \lVert Xw - y \rVert_2^2$$
 - **Hồi quy logistic:** $$\min_w \sum_i \log(1 + e^{-y_i w^T x_i})$$
 - **Mạng nơ-ron:** Lan truyền ngược (backpropagation) kết hợp SGD.
 
@@ -228,16 +203,13 @@ Vert_2^2$$
 ### 🔍 **Tiêu chí Dừng**
 
 #### **Theo chuẩn gradient**
-$$\lVert 
-abla f(x^{(k)}) 
-Vert_2 < \epsilon$$
+$$\lVert \nabla f(x^{(k)}) \rVert_2 < \epsilon$$
 
 #### **Theo độ thay đổi giá trị hàm**
 $$|f(x^{(k)}) - f(x^{(k-1)})| < \epsilon$$
 
 #### **Theo độ thay đổi tham số**
-$$\lVert x^{(k)} - x^{(k-1)} 
-Vert_2 < \epsilon$$
+$$\lVert x^{(k)} - x^{(k-1)} \rVert_2 < \epsilon$$
 
 #### **Theo số lần lặp tối đa**
 $$k > k_{\max}$$

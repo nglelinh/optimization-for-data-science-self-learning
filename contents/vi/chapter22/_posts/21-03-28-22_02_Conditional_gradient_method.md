@@ -24,7 +24,7 @@ Bài học này đặt nền móng cho toàn bộ Chương 22 thông qua bốn t
 
 ### Giải thích: Tính tay Frank–Wolfe trên quả cầu $$\ell_1$$ và kiểm tra khoảng cách đối ngẫu
 
-Xét bài toán cực tiểu hóa $$f(x_1, x_2) = \frac{1}{2}(x_1 - 2)^2 + \frac{1}{2}(x_2 - 0.5)^2$$ trên quả cầu $$\ell_1$$ đơn vị $$C = \{(x_1, x_2) : |x_1| + |x_2| \le 1\}$$, khởi tạo từ $$x^{(0)} = (0, 0)$$.
+Xét bài toán cực tiểu hóa $$f(x_1, x_2) = \frac{1}{2}(x_1 - 2)^2 + \frac{1}{2}(x_2 - 0.5)^2$$ trên quả cầu $$\ell_1$$ đơn vị $$C = \{(x_1, x_2) : \vert x_1\vert + \vert x_2\vert \le 1\}$$, khởi tạo từ $$x^{(0)} = (0, 0)$$.
 
 1. **Tính gradient tại $$x^{(0)} = (0, 0)$$:**
    $$\nabla f(0, 0) = (-2,\; -0.5)$$. Giá trị hàm mục tiêu ban đầu là $$f(0, 0) = \frac{1}{2}(4 + 0.25) = 2.125$$.
@@ -111,7 +111,7 @@ Xét bài toán **chính quy hóa $$l_1$$**:
 Áp dụng công thức trên với chuẩn đối ngẫu là chuẩn $$l_\infty$$, ta có $$s^{(k−1)} \in −t\partial \|\nabla f(x^{(k−1)}) \|_\infty$$. Bước cập nhật Frank-Wolfe trở thành:
 
 >$$\begin{array}{rcl}
->i_{k−1} & \in & \arg\max_{i=1,...,p} |\nabla_i f(x^{(k−1)})| \\
+>i_{k−1} & \in & \arg\max_{i=1,...,p} |\nabla_i f(x^{(k−1)})\vert \\
 >x^{(k)} & = & (1 − \gamma_k)x^{(k−1)} − \gamma_kt \cdot \text{sign}(\nabla_{i_{k−1}} f(x^{(k−1)})) \cdot e_{i_{k−1}}
 >\end{array}$$
 
@@ -127,7 +127,7 @@ Xét bài toán chính quy hóa $$l_p$$:
 
 Với $$1 \leq p \leq \infty$$ và $$q$$ là số mũ liên hợp của $$p$$ (thỏa mãn $$1/p + 1/q = 1$$), ta có $$s^{(k−1)} \in −t\partial \| \nabla f(x^{(k−1)}) \|_{q}$$. Ta có thể chọn tường minh:
 
->$$s_i^{(k−1)} = −\alpha \cdot \text{sign}(\nabla f_i(x^{(k−1)})) \cdot \left| \nabla f_i(x^{(k−1)}) \right|^{q-1}, \quad i = 1, \ldots, n$$
+>$$s_i^{(k−1)} = −\alpha \cdot \text{sign}(\nabla f_i(x^{(k−1)})) \cdot \left\vert \nabla f_i(x^{(k−1)}) \right\vert^{q-1}, \quad i = 1, \ldots, n$$
 
 trong đó $$\alpha$$ là hằng số chuẩn hóa sao cho $$\| s^{(k−1)} \|_{p} = t$$, sau đó thực hiện bước tổ hợp lồi Frank-Wolfe như bình thường.
 

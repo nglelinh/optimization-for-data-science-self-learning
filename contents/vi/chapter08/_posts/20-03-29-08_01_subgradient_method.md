@@ -23,10 +23,10 @@ Tại sao hướng âm của một subgradient lại có thể đưa bạn *leo 
 
 ### Giải thích: Ví dụ tính tay chứng minh $$-g$$ làm hàm tăng nhưng vẫn kéo gần $$x^*$$
 
-Xét hàm lồi không trơn hai biến $$f(x_1, x_2) = 3|x_1| + |x_2|$$, có nghiệm tối ưu duy nhất $$x^* = (0, 0)$$ với $$f^* = 0$$.
+Xét hàm lồi không trơn hai biến $$f(x_1, x_2) = 3\vert x_1\vert + \vert x_2\vert$$, có nghiệm tối ưu duy nhất $$x^* = (0, 0)$$ với $$f^* = 0$$.
 
 1. **Chọn điểm xuất phát trên sống gãy:** Lấy $$x^{(0)} = (0, 1)$$, giá trị hàm là $$f(0, 1) = 3(0) + 1 = 1$$, khoảng cách bình phương tới nghiệm là $$\|x^{(0)} - x^*\|_2^2 = 0^2 + 1^2 = 1$$.
-2. **Tìm một subgradient hợp lệ:** Tại $$x_1 = 0$$, $$\partial (3|x_1|)\big|_{0} = [-3, 3]$$; tại $$x_2 = 1$$, đạo hàm của $$|x_2|$$ là $$1$$. Vậy $$g^{(0)} = (3, 1)$$ là một subgradient hoàn toàn hợp lệ trong $$\partial f(0, 1)$$.
+2. **Tìm một subgradient hợp lệ:** Tại $$x_1 = 0$$, $$\partial (3\vert x_1\vert)\big\vert_{0} = [-3, 3]$$; tại $$x_2 = 1$$, đạo hàm của $$\vert x_2\vert$$ là $$1$$. Vậy $$g^{(0)} = (3, 1)$$ là một subgradient hoàn toàn hợp lệ trong $$\partial f(0, 1)$$.
 3. **Đi một bước nhỏ tùy ý $$t \in (0, 1)$$ theo hướng $$-g^{(0)} = (-3, -1)$$:**
    $$x^{(1)} = (0, 1) - t(3, 1) = (-3t, 1 - t).$$
    Tính giá trị hàm mới:

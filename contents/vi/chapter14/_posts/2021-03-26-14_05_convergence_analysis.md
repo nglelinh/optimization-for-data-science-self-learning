@@ -210,7 +210,7 @@ Bây giờ giả sử $$\|\nabla f(x)\|_{2} < \eta$$. Chứng minh gồm hai ph�
 >$$
 >\begin{align}
 >\|\nabla^{2}f(x+t\Delta x_{nt})-\nabla^{2}f(x)\|_{2} \leq tM \|\Delta x_{nt} \|_{2},\\\\
->| \Delta x_{nt}^{T} \big( \nabla^{2}f(x+t\Delta x_{nt})-\nabla^{2}f(x) \big) \Delta x_{nt}| \leq tM \|\Delta x_{nt} \|_{2}^{3}.
+>| \Delta x_{nt}^{T} \big( \nabla^{2}f(x+t\Delta x_{nt})-\nabla^{2}f(x) \big) \Delta x_{nt}\vert \leq tM \|\Delta x_{nt} \|_{2}^{3}.
 >\end{align}
 >$$
 >

@@ -22,14 +22,14 @@ A high-degree polynomial can pass through every single training point with zero 
 
 ### Worked example: Ridge vs. Lasso on a 1D Estimation Problem
 
-Minimize $$\frac{1}{2}(w - 3)^2 + R(w)$$ with regularization strength $$\lambda = 1$$ under (a) Ridge $$R(w) = \frac{1}{2}w^2$$ and (b) Lasso $$R(w) = |w|$$, and repeat when the data target is small ($$y = 0.6$$ instead of $$3$$).
+Minimize $$\frac{1}{2}(w - 3)^2 + R(w)$$ with regularization strength $$\lambda = 1$$ under (a) Ridge $$R(w) = \frac{1}{2}w^2$$ and (b) Lasso $$R(w) = \vert w\vert$$, and repeat when the data target is small ($$y = 0.6$$ instead of $$3$$).
 
 1. **Ridge solution ($$w_{\mathrm{Ridge}} = \frac{y}{1 + \lambda}$$)**:
    - For $$y = 3, \lambda = 1$$: derivative $$(w - 3) + w = 0 \implies w_{\mathrm{Ridge}} = \frac{3}{2} = 1.5$$.
    - For $$y = 0.6, \lambda = 1$$: $$w_{\mathrm{Ridge}} = \frac{0.6}{2} = 0.3 \neq 0$$ (shrunk by 50%, never zero!).
-2. **Lasso solution (soft-thresholding $$w_{\mathrm{Lasso}} = \operatorname{sign}(y)\max(|y| - \lambda, 0)$$)**:
+2. **Lasso solution (soft-thresholding $$w_{\mathrm{Lasso}} = \operatorname{sign}(y)\max(\vert y\vert - \lambda, 0)$$)**:
    - For $$y = 3, \lambda = 1$$: for $$w > 0$$, derivative $$(w - 3) + 1 = 0 \implies w_{\mathrm{Lasso}} = 3 - 1 = 2.0$$.
-   - For $$y = 0.6, \lambda = 1$$: at $$w = 0$$, the data slope is $$-0.6$$ while the L1 penalty slope is $$\pm 1$$. Because $$|-0.6| \le 1$$, moving in *either* direction increases the objective! Hence $$w_{\mathrm{Lasso}} = 0$$ **exactly**!
+   - For $$y = 0.6, \lambda = 1$$: at $$w = 0$$, the data slope is $$-0.6$$ while the L1 penalty slope is $$\pm 1$$. Because $$\vert-0.6\vert \le 1$$, moving in *either* direction increases the objective! Hence $$w_{\mathrm{Lasso}} = 0$$ **exactly**!
 3. **Geometric takeaway**: Ridge shrinks every weight proportionally; Lasso subtracts a constant threshold $$\lambda$$ and snaps small noisy coefficients strictly to zero.
 
 <script src="../../../public/js/script.js"></script>
@@ -129,7 +129,7 @@ Lasso (Least Absolute Shrinkage and Selection Operator) uses the L1 norm:
 
 $$\min_{\mathbf{w}} \frac{1}{2n} \|\mathbf{X}\mathbf{w} - \mathbf{y}\|_2^2 + \lambda \|\mathbf{w}\|_1$$
 
-where $$\|\mathbf{w}\|_1 = \sum_{j=1}^p |w_j|$$
+where $$\|\mathbf{w}\|_1 = \sum_{j=1}^p \vert w_j\vert$$
 
 ### Key Properties of Lasso
 

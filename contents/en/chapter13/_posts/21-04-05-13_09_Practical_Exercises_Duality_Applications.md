@@ -25,12 +25,12 @@ Reading duality theorems feels smooth until a blank sheet of paper asks you to c
 
 Find the conjugate of $$f(x) = \frac{1}{2}\|x\|_2^2 + \|x\|_1$$ on $$\mathbb{R}^n$$ (the Elastic Net penalty with $$\alpha = 1$$).
 
-1. **Exploit separability:** Since $$f(x) = \sum_{i=1}^n \left(\frac{1}{2}x_i^2 + |x_i|\right)$$, its conjugate splits as $$f^*(y) = \sum_{i=1}^n \phi^*(y_i)$$, where $$\phi(t) = \frac{1}{2}t^2 + |t|$$.
-2. **Compute the 1D conjugate $$\phi^*(s) = \max_{t \in \mathbb{R}} \left(st - \frac{1}{2}t^2 - |t|\right)$$:**
-   - **Case $$|s| \le 1$$:** For any $$t$$, $$st - |t| \le (|s|-1)|t| \le 0$$, and $$-\frac{1}{2}t^2 \le 0$$, so the maximum is achieved at $$t^\star = 0$$ with $$\phi^*(s) = 0$$.
+1. **Exploit separability:** Since $$f(x) = \sum_{i=1}^n \left(\frac{1}{2}x_i^2 + \vert x_i\vert\right)$$, its conjugate splits as $$f^*(y) = \sum_{i=1}^n \phi^*(y_i)$$, where $$\phi(t) = \frac{1}{2}t^2 + \vert t\vert$$.
+2. **Compute the 1D conjugate $$\phi^*(s) = \max_{t \in \mathbb{R}} \left(st - \frac{1}{2}t^2 - \vert t\vert\right)$$:**
+   - **Case $$\vert s\vert \le 1$$:** For any $$t$$, $$st - \vert t\vert \le (\vert s\vert-1)\vert t\vert \le 0$$, and $$-\frac{1}{2}t^2 \le 0$$, so the maximum is achieved at $$t^\star = 0$$ with $$\phi^*(s) = 0$$.
    - **Case $$s > 1$$:** Optimum must have $$t > 0$$; setting $$s - t - 1 = 0$$ gives $$t^\star = s - 1$$ and $$\phi^*(s) = \frac{1}{2}(s-1)^2$$.
    - **Case $$s < -1$$:** Optimum must have $$t < 0$$; setting $$s - t + 1 = 0$$ gives $$t^\star = s + 1$$ and $$\phi^*(s) = \frac{1}{2}(s+1)^2$$.
-3. **Combine into a single closed form:** Using soft-thresholding $$S_1(s) = \operatorname{sign}(s)\max(|s|-1, 0)$$,
+3. **Combine into a single closed form:** Using soft-thresholding $$S_1(s) = \operatorname{sign}(s)\max(\vert s\vert-1, 0)$$,
    $$f^*(y) = \frac{1}{2}\sum_{i=1}^n \big(\max(|y_i| - 1, 0)\big)^2 = \frac{1}{2}\|S_1(y)\|_2^2.$$
 4. **Numerical verification:** At $$y = 3$$, $$t^\star = 2$$, $$f(2) = 2 + 2 = 4$$, $$f^*(3) = \frac{1}{2}(3-1)^2 = 2$$, and $$f(2) + f^*(3) = 6 = 2 \cdot 3 = t^\star y$$.
 
@@ -52,7 +52,7 @@ $$
 
 **Tasks:** Find the dual norm of the following norms:
 
-a) $$\|x\|_1 = \sum_{i=1}^n |x_i|$$  
+a) $$\|x\|_1 = \sum_{i=1}^n \vert x_i\vert$$  
 b) $$\|x\|_2 = \sqrt{\sum_{i=1}^n x_i^2}$$  
 c) $$\|x\|_\infty = \max_i |x_i|$$  
 d) $$\|x\|_p = (\sum_{i=1}^n |x_i|^p)^{1/p}$$ with $$p \geq 1$$

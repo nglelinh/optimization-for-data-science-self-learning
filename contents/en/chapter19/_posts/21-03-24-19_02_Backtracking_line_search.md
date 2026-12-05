@@ -9,7 +9,7 @@ categories:
 lang: en
 ---
 
-In Lesson 19-01-02 we saw that a pure unit proximal Newton step on $$e^x - 4x + |x|$$ can actually *increase* the objective when started far from the solution. Fixing that with backtracking line search raises an immediate design question: should we recompute the expensive scaled prox $$\operatorname{prox}_H$$ at every trial step size $$t$$, or compute the direction $$v$$ *once* and search along the straight ray $$x + tv$$? Computing $$v$$ once and backtracking along the ray saves massive computation while still guaranteeing global convergence and eventual unit-step acceptance!
+In Lesson 19-01-02 we saw that a pure unit proximal Newton step on $$e^x - 4x + \vert x\vert$$ can actually *increase* the objective when started far from the solution. Fixing that with backtracking line search raises an immediate design question: should we recompute the expensive scaled prox $$\operatorname{prox}_H$$ at every trial step size $$t$$, or compute the direction $$v$$ *once* and search along the straight ray $$x + tv$$? Computing $$v$$ once and backtracking along the ray saves massive computation while still guaranteeing global convergence and eventual unit-step acceptance!
 
 ## Key ideas: Composite Backtracking Without Repeated Prox Solves
 
@@ -18,9 +18,9 @@ In Lesson 19-01-02 we saw that a pure unit proximal Newton step on $$e^x - 4x + 
 - **Single-Prox Efficiency Advantage:** Unlike proximal gradient backtracking (which re-evaluates $$\operatorname{prox}_{t h}$$ for every shrunk $$t$$), proximal Newton solves the expensive scaled prox *only once* per outer iteration to get $$v$$, then only evaluates scalar function values $$f(x + tv)$$ during backtracking.
 - **Automatic Transition to Unit Steps:** Near $$x^\star$$, once $$\|x - x^\star\|$$ is small enough, the quadratic Taylor remainder becomes negligible compared to $$-\frac{1}{2} v^T H v$$, so $$t = 1$$ passes the Armijo check immediately for any $$\alpha \le 1/2$$.
 
-### Worked example: Executing Composite Backtracking on $$e^x - 4x + |x|$$
+### Worked example: Executing Composite Backtracking on $$e^x - 4x + \vert x\vert$$
 
-Resume directly from Lesson 19-01-02: $$f(x) = e^x - 4x + |x|$$ at $$x = 0$$ ($$f(0) = 1$$, $$g'(0) = -3$$), with the single precomputed proximal Newton direction $$v = +2$$. Choose backtracking parameters $$\alpha = 0.25$$ and $$\beta = 0.5$$.
+Resume directly from Lesson 19-01-02: $$f(x) = e^x - 4x + \vert x\vert$$ at $$x = 0$$ ($$f(0) = 1$$, $$g'(0) = -3$$), with the single precomputed proximal Newton direction $$v = +2$$. Choose backtracking parameters $$\alpha = 0.25$$ and $$\beta = 0.5$$.
 
 1. **Trial 1 ($$t = 1$$):**
    - Candidate point: $$x + 1 \cdot v = 2$$.

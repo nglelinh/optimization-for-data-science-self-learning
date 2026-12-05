@@ -21,7 +21,7 @@ lang: vi
 
 ### Giải thích: Chạy tay 3 vòng lặp Proximal ADMM và thấy vì sao cả hai phần dư đều quan trọng
 
-Xét bài toán $$\min_x \underbrace{\frac{1}{2}(x - 4)^2}_{f(x)} + \underbrace{|x|}_{g(x)}$$ (nghiệm chính xác là $$x^\star = 3$$ vì $$(3 - 4) + 1 = 0$$). Chọn $$\rho = 1$$ (nên $$1/\rho = 1$$), ta tính sẵn hai toán tử proximal:
+Xét bài toán $$\min_x \underbrace{\frac{1}{2}(x - 4)^2}_{f(x)} + \underbrace{\vert x\vert}_{g(x)}$$ (nghiệm chính xác là $$x^\star = 3$$ vì $$(3 - 4) + 1 = 0$$). Chọn $$\rho = 1$$ (nên $$1/\rho = 1$$), ta tính sẵn hai toán tử proximal:
 - $$\operatorname{prox}_{f, 1}(v) = \arg\min_x \left(\frac{1}{2}(x - 4)^2 + \frac{1}{2}(x - v)^2\right) = \frac{v + 4}{2}$$.
 - $$\operatorname{prox}_{g, 1}(v) = S_1(v)$$ (ngưỡng mềm với ngưỡng $$1$$).
 
@@ -78,7 +78,7 @@ trong đó $$\operatorname{prox}_{f,\frac{1}{\rho}}$$ và $$\operatorname{prox}_
 Nhắc lại rằng với một hàm lồi $$f$$, [toán tử proximal]({% multilang_post_url contents/chapter19/21-03-24-19_01_01_Reminder:_proximal_gradient_descent %}) được định nghĩa là:
 >$$
 >\begin{align}
->{\operatorname{prox}}_{f, \lambda}(v) = \underset{x}{\operatorname{argmin}}\left(f(x)+\frac{1}{2\lambda}||x-v||_{2}^{2}\right). 
+>{\operatorname{prox}}_{f, \lambda}(v) = \underset{x}{\operatorname{argmin}}\left(f(x)+\frac{1}{2\lambda}||x-v|\vert_{2}^{2}\right). 
 >\end{align}
 >$$
 
@@ -89,8 +89,8 @@ Gọi $$x^{+}, z^{+}, w^{+}$$ là các giá trị mới của $$x, z, w$$ sau m�
 ### Cập nhật cho $$x$$:
 >$$
 >\begin{align}
->x^{+}& = \underset{x}{\operatorname{argmin}}f(x)+\frac{\rho}{2}||x-z+w||^{2}_{2}\\\\
->& =\underset{x}{\operatorname{argmin}}\frac{1}{2\cdot\frac{1}{\rho}}||(z-w)-x||^{2}_{2}+f(x)\\\\
+>x^{+}& = \underset{x}{\operatorname{argmin}}f(x)+\frac{\rho}{2}||x-z+w\Vert^{2}_{2}\\\\
+>& =\underset{x}{\operatorname{argmin}}\frac{1}{2\cdot\frac{1}{\rho}}\Vert(z-w)-x\Vert^{2}_{2}+f(x)\\\\
 >& ={\operatorname{prox}}_{f,\frac{1}{\rho}}(z-w)
 >\end{align}
 >$$
@@ -98,8 +98,8 @@ Gọi $$x^{+}, z^{+}, w^{+}$$ là các giá trị mới của $$x, z, w$$ sau m�
 ### Cập nhật cho $$z$$:
 >$$
 >\begin{align}
->z^{+}& = \underset{z}{\operatorname{argmin}}g(z)+\frac{\rho}{2}||x^{+}-z+w||^{2}_{2}\\\\
->& =\underset{z}{\operatorname{argmin}}\frac{1}{2\cdot\frac{1}{\rho}}||(x^{+}+w)-z||^{2}_{2}+g(z)\\\\
+>z^{+}& = \underset{z}{\operatorname{argmin}}g(z)+\frac{\rho}{2}||x^{+}-z+w\Vert^{2}_{2}\\\\
+>& =\underset{z}{\operatorname{argmin}}\frac{1}{2\cdot\frac{1}{\rho}}\Vert(x^{+}+w)-z\Vert^{2}_{2}+g(z)\\\\
 >& ={\operatorname{prox}}_{g,\frac{1}{\rho}}(x^{+}+w)
 >\end{align}
 >$$

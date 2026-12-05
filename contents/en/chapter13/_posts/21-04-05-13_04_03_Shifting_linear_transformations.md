@@ -24,14 +24,14 @@ Minimize $$f(x) + g(Dx) = \frac{1}{2}\|x - y\|_2^2 + \|Dx\|_1$$ for $$y = \begin
 
 1. **Compute conjugates:**
    - $$f^*(w) = \frac{1}{2}\|w\|_2^2 + y^T w$$ (minimizer $$x = y + w$$).
-   - $$g^*(-u) = I_{\{|u| \le 1\}}(u)$$ for scalar $$u \in \mathbb{R}$$.
+   - $$g^*(-u) = I_{\{\vert u\vert \le 1\}}(u)$$ for scalar $$u \in \mathbb{R}$$.
 2. **Shift $$D$$ to $$f^*$$ in the dual:** Since $$D^T u = \begin{bmatrix} -u \\ u \end{bmatrix}$$,
    $$-f^*(D^T u) = -\frac{1}{2}\big((-u)^2 + u^2\big) - \big(0(-u) + 4u\big) = -u^2 - 4u.$$
    The dual problem is $$\max_{|u| \le 1} (-u^2 - 4u)$$.
 3. **Solve the 1D box-constrained quadratic:** The unconstrained peak of $$-u^2 - 4u$$ is at $$u = -2$$. Clipping to $$[-1, 1]$$ gives $$u^\star = -1$$, with dual value $$-(-1)^2 - 4(-1) = 3$$.
 4. **Recover $$x^\star = y + D^T u^\star$$:**
    $$x^\star = \begin{bmatrix} 0 \\ 4 \end{bmatrix} + \begin{bmatrix} 1 \\ -1 \end{bmatrix} = \begin{bmatrix} 1 \\ 3 \end{bmatrix}.$$
-5. **Verify strong duality:** Primal value at $$x^\star = (1,3)^T$$ is $$\frac{1}{2}((1-0)^2 + (3-4)^2) + |3-1| = 1 + 2 = 3$$, matching the dual value $$3$$!
+5. **Verify strong duality:** Primal value at $$x^\star = (1,3)^T$$ is $$\frac{1}{2}((1-0)^2 + (3-4)^2) + \vert3-1\vert = 1 + 2 = 3$$, matching the dual value $$3$$!
 
 The dual formulation helps with shifting linear transformations between parts of the objective function and other domains.
 

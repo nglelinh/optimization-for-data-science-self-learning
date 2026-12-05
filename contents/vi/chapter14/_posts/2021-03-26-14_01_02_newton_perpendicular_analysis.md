@@ -187,34 +187,27 @@ Trong bài học này, chúng ta xét một câu hỏi quan trọng trong tối 
 
 ### So sánh với Gradient Descent
 
-- **Gradient Descent**: Luôn di chuyển theo hướng $$-
-abla f$$, vuông góc với đường đồng mức.
+- **Gradient Descent**: Luôn di chuyển theo hướng $$-\nabla f$$, vuông góc với đường đồng mức.
 - **Phương pháp Newton**: Sử dụng thông tin đạo hàm bậc hai (ma trận Hessian) để điều chỉnh hướng di chuyển, nên hướng bước đi không còn vuông góc với đường đồng mức trong hệ tọa độ gốc.
 
 ## 2. Giải thích toán học
 
 ### Gradient Descent
 Hướng di chuyển trong gradient descent là:
-$$\mathbf{d}_{GD} = -
-abla f(\mathbf{x})$$
+$$\mathbf{d}_{GD} = -\nabla f(\mathbf{x})$$
 
 Hướng này luôn vuông góc với đường đồng mức vì gradient là vector pháp tuyến của đường đồng mức.
 
 ### Phương pháp Newton
 Hướng di chuyển trong phương pháp Newton là:
-$$\mathbf{d}_{Newton} = -[
-abla^2 f(\mathbf{x})]^{-1} 
-abla f(\mathbf{x})$$
+$$\mathbf{d}_{Newton} = -[\nabla^2 f(\mathbf{x})]^{-1} \nabla f(\mathbf{x})$$
 
 <div class="math-explanation">
-<strong>Giải thích:</strong> Ma trận Hessian $$
-abla^2 f$$ đóng vai trò biến đổi hình học không gian, làm cho hướng bước đi không còn vuông góc với đường đồng mức trong hệ tọa độ gốc. Phương pháp Newton thực chất đi theo hướng giảm nhanh nhất trong không gian đã được chuẩn hóa theo độ cong của Hessian.
+<strong>Giải thích:</strong> Ma trận Hessian $$\nabla^2 f$$ đóng vai trò biến đổi hình học không gian, làm cho hướng bước đi không còn vuông góc với đường đồng mức trong hệ tọa độ gốc. Phương pháp Newton thực chất đi theo hướng giảm nhanh nhất trong không gian đã được chuẩn hóa theo độ cong của Hessian.
 </div>
 
 ### Khi nào hướng Newton vuông góc với đường đồng mức?
-Khi ma trận Hessian tỉ lệ với ma trận đơn vị ($$
-abla^2 f = cI$$ với hằng số $$c > 0$$), bước Newton trùng hướng với gradient descent (với kích thước bước $$1/c$$) và vuông góc với đường đồng mức. Tổng quát hơn, bước Newton chỉ vuông góc với đường đồng mức tại các điểm mà $$
-abla f$$ là một vector riêng của Hessian (chẳng hạn dọc theo các trục tọa độ khi Hessian là ma trận đường chéo).
+Khi ma trận Hessian tỉ lệ với ma trận đơn vị ($$\nabla^2 f = cI$$ với hằng số $$c > 0$$), bước Newton trùng hướng với gradient descent (với kích thước bước $$1/c$$) và vuông góc với đường đồng mức. Tổng quát hơn, bước Newton chỉ vuông góc với đường đồng mức tại các điểm mà $$\nabla f$$ là một vector riêng của Hessian (chẳng hạn dọc theo các trục tọa độ khi Hessian là ma trận đường chéo).
 
 ## 3. Minh họa tương tác
 
@@ -292,10 +285,8 @@ abla f$$ là một vector riêng của Hessian (chẳng hạn dọc theo các tr
     <tbody>
         <tr>
             <td><strong>Hướng di chuyển</strong></td>
-            <td>$$-
-abla f$$ (vuông góc với đường đồng mức)</td>
-            <td>$$-H^{-1}
-abla f$$ (nhìn chung không vuông góc)</td>
+            <td>$$-\nabla f$$ (vuông góc với đường đồng mức)</td>
+            <td>$$-H^{-1}\nabla f$$ (nhìn chung không vuông góc)</td>
         </tr>
         <tr>
             <td><strong>Thông tin sử dụng</strong></td>
@@ -325,11 +316,9 @@ abla f$$ (nhìn chung không vuông góc)</td>
 Xét hàm $$f(x,y) = x^2 + 10y^2$$ có các đường đồng mức là các elip dẹt.
 
 **Tại điểm (1, 1):**
-- **Gradient**: $$
-abla f = (2, 20)$$ — vuông góc với đường elip.
-- **Hessian**: $$H = egin{pmatrix} 2 & 0 \ 0 & 20 \end{pmatrix}$$
-- **Hướng Newton**: $$\mathbf{d} = -H^{-1}
-abla f = -egin{pmatrix} 1/2 & 0 \ 0 & 1/20 \end{pmatrix} egin{pmatrix} 2 \ 20 \end{pmatrix} = (-1, -1)$$
+- **Gradient**: $$\nabla f = (2, 20)$$ — vuông góc với đường elip.
+- **Hessian**: $$H = \begin{pmatrix} 2 & 0 \ 0 & 20 \end{pmatrix}$$
+- **Hướng Newton**: $$\mathbf{d} = -H^{-1}\nabla f = -\begin{pmatrix} 1/2 & 0 \ 0 & 1/20 \end{pmatrix} \begin{pmatrix} 2 \ 20 \end{pmatrix} = (-1, -1)$$
 
 <div class="key-insight">
 <strong>Quan sát:</strong> Gradient descent đi theo hướng (-2, -20) (vuông góc với đường đồng mức), trong khi phương pháp Newton đi theo hướng (-1, -1) (cắt chéo qua các đường elip hướng thẳng về gốc tọa độ).
@@ -343,7 +332,7 @@ abla f = -egin{pmatrix} 1/2 & 0 \ 0 & 1/20 \end{pmatrix} egin{pmatrix} 2 \ 20 
 3. **Bất biến affine**: Quỹ đạo không phụ thuộc vào phép biến đổi affine của hệ tọa độ.
 
 ### Nhược điểm
-1. **Chi phí tính toán cao**: Cần tính ma trận Hessian và giải hệ tuyến tính cỡ $$n 	imes n$$.
+1. **Chi phí tính toán cao**: Cần tính ma trận Hessian và giải hệ tuyến tính cỡ $$n \times n$$.
 2. **Nhạy cảm với tính xác định dương**: Có thể không ổn định nếu Hessian không xác định dương.
 3. **Khó mở rộng với số chiều rất lớn**: Chi phí $$O(n^3)$$ mỗi bước trở nên tốn kém khi $$n$$ lớn.
 

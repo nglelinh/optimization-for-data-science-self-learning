@@ -28,7 +28,7 @@ $$\min_{X \in \mathbb{R}^{2 \times 2}} \; \frac{1}{2}\|Y - X\|_F^2 + \underbrace
 1. **Exact optimum (by symmetry of rows):**
    Both rows are identical (so vertical diffs are $$0$$!), and each row solves the 1D problem $$\min_{a,b} \frac{1}{2}a^2 + \frac{1}{2}(b - 4)^2 + |a - b|$$, giving $$a^\star = 1, \; b^\star = 3$$, so $$X^\star = \begin{bmatrix} 1 & 3 \\ 1 & 3 \end{bmatrix}$$.
 2. **Trace 1 iteration of Row–Column ADMM ($$X = Z$$, $$\rho = 1$$, $$Z^0 = Y, W^0 = 0$$):**
-   - **Row-wise $$X$$-update** (each row solves $$\min \frac{1}{2}\|Y_{i,:} - X_{i,:}\|^2 + \frac{1}{2}\|X_{i,:} - Z_{i,:}^0\|^2 + |X_{i,1} - X_{i,2}|$$):
+   - **Row-wise $$X$$-update** (each row solves $$\min \frac{1}{2}\|Y_{i,:} - X_{i,:}\|^2 + \frac{1}{2}\|X_{i,:} - Z_{i,:}^0\|^2 + \vert X_{i,1} - X_{i,2}\vert$$):
      For row 1: $$\min (a - 0)^2 + (b - 4)^2 + |a - b| \implies 2a - 1 = 0 \implies a = 0.5$$ and $$2(b - 4) + 1 = 0 \implies b = 3.5$$.
      Thus $$X^1 = \begin{bmatrix} 0.5 & 3.5 \\ 0.5 & 3.5 \end{bmatrix}$$ (propagating information across the full row immediately!).
    - **Column-wise $$Z$$-update** (each column solves 1D TV on $$X_{:,j}^1$$):
@@ -52,7 +52,7 @@ Let's examine the 2D fused lasso or 2D total variation denoising problem, which 
 
 >$$
 >\begin{align}
->\min_{\Theta}\frac{1}{2}||Y-\Theta||^{2}_{F}+\lambda \sum_{i,j}(|\Theta_{i,j}-\Theta_{i+1,j}|+|\Theta_{i,j}-\Theta_{\Theta_{i,j+1}}|).
+>\min_{\Theta}\frac{1}{2}||Y-\Theta||^{2}_{F}+\lambda \sum_{i,j}(|\Theta_{i,j}-\Theta_{i+1,j}|+|\Theta_{i,j}-\Theta_{\Theta_{i,j+1}}\vert).
 >\end{align}
 >$$
 
@@ -72,7 +72,7 @@ In this problem, there is a parameter for each pixel of the image, and this para
 Summarizing the penalty term as an operator, the problem becomes:
 >$$
 >\begin{align}
->\min_{\theta}\frac{1}{2}||y-\theta||^{2}_{F} + \lambda||D\theta||_{1}.
+>\min_{\theta}\frac{1}{2}||y-\theta||^{2}_{F} + \lambda\Vert D\theta\Vert_{1}.
 >\end{align}
 >$$
 
@@ -109,7 +109,7 @@ Solving for $$\theta$$ is equivalent to solving the linear system $$(I+\rho D^{T
 The second approach is to derive ADMM in matrix form, identical to the original problem definition.
 >$$
 >\begin{align}
->&\min_{\Theta, Z} &&\frac{1}{2}||Y-\Theta||^{2}_{F}+\lambda\sum_{i,j}(|\Theta_{i,j}-\Theta_{i+1,j}+|Z_{i+1,j}-Z_{i,j+1}|)\\\\
+>&\min_{\Theta, Z} &&\frac{1}{2}||Y-\Theta||^{2}_{F}+\lambda\sum_{i,j}(|\Theta_{i,j}-\Theta_{i+1,j}+|Z_{i+1,j}-Z_{i,j+1}\vert)\\\\
 >&\text{subject to } &&\Theta = Z
 >\end{align}
 >$$

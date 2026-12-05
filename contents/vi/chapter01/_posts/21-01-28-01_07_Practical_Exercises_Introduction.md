@@ -103,7 +103,7 @@ b) **Bình phương tối thiểu có trọng số (WLS):** $$\min_x (Ax - b)^T 
 
 c) **Bình phương tối thiểu có điều chuẩn (Ridge):** $$\min_x \lVert Ax - b \rVert_2^2 + \lambda \lVert x \rVert_2^2$$
 
-d) **Bình phương tối thiểu bền vững (Robust LS):** $$\min_x \sum_{i=1}^m \phi((Ax - b)_i)$$ với $$\phi(u) = \begin{cases} u^2 & |u| \leq M \\ 2M|u| - M^2 & |u| > M \end{cases}$$
+d) **Bình phương tối thiểu bền vững (Robust LS):** $$\min_x \sum_{i=1}^m \phi((Ax - b)_i)$$ với $$\phi(u) = \begin{cases} u^2 & \vert u\vert \leq M \\ 2M\vert u\vert - M^2 & \vert u\vert > M \end{cases}$$
 
 **Yêu cầu:**
 1. Tìm nghiệm giải tích (dạng đóng) cho các trường hợp a, b, c.
@@ -584,18 +584,18 @@ Với bài toán LP, đối ngẫu mạnh luôn đúng khi cả bài toán gốc
 | **LP** | Tuyến tính | Tuyến tính | $$\min c^Tx$$, $$Ax \leq b$$ |
 | **QP** | Bậc hai | Tuyến tính | $$\min \frac{1}{2}x^TQx + c^Tx$$ |
 | **QCQP** | Bậc hai | Bậc hai | Danh mục đầu tư có ràng buộc rủi ro |
-| **SOCP** | Tuyến tính | Chuẩn $$\ell_2$$ | $$\|\|Ax-b\|\|_2 \leq c^Tx$$ |
+| **SOCP** | Tuyến tính | Chuẩn $$\ell_2$$ | $$\vert \vert Ax-b\vert \vert _2 \leq c^Tx$$ |
 | **SDP** | Tuyến tính | Ma trận nửa xác định dương | $$\min \text{tr}(CX)$$, $$X \succeq 0$$ |
 
 ### **Các biến thể bình phương tối thiểu**
 
 | Phương pháp | Hàm mục tiêu | Đặc điểm |
 |-------------|--------------|----------|
-| Bình phương tối thiểu (OLS) | $$\|\|Ax-b\|\|_2^2$$ | Có nghiệm dạng đóng |
+| Bình phương tối thiểu (OLS) | $$\vert \vert Ax-b\vert \vert _2^2$$ | Có nghiệm dạng đóng |
 | Có trọng số (WLS) | $$(Ax-b)^TW(Ax-b)$$ | Gán trọng số khác nhau cho từng quan sát |
-| Có điều chuẩn (Ridge) | $$\|\|Ax-b\|\|_2^2 + \lambda\|\|x\|\|_2^2$$ | Giảm quá khớp, ổn định ma trận |
+| Có điều chuẩn (Ridge) | $$\vert \vert Ax-b\vert \vert _2^2 + \lambda\vert \vert x\vert \vert _2^2$$ | Giảm quá khớp, ổn định ma trận |
 | Bền vững (Robust LS) | $$\sum \phi((Ax-b)_i)$$ | Ít nhạy cảm với điểm ngoại lai |
-| LASSO | $$\|\|Ax-b\|\|_2^2 + \lambda\|\|x\|\|_1$$ | Tạo nghiệm thưa (sparse) |
+| LASSO | $$\vert \vert Ax-b\vert \vert _2^2 + \lambda\vert \vert x\vert \vert _1$$ | Tạo nghiệm thưa (sparse) |
 
 ### **Các khái niệm đối ngẫu cốt lõi**
 

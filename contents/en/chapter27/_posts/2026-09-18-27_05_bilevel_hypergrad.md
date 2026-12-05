@@ -33,7 +33,7 @@ Let $$L_{\text{train}}(w, \lambda) = \frac{1}{2}(w - 4)^2 + \frac{\lambda}{2} w^
 3. **Assemble the hypergradient:**
    $$\frac{d L_{\text{val}}}{d\lambda} = \frac{\partial L_{\text{val}}}{\partial w} \cdot \frac{\partial w^\star}{\partial \lambda} = (-1)(-1) = +1 > 0.$$
    Since the hypergradient is positive, gradient descent on $$\lambda$$ decreases $$\lambda$$—reducing shrinkage so $$w^\star$$ moves up from $$2$$ toward the validation target $$3$$!
-4. **Verify directly:** $$\frac{d}{d\lambda}\left[\frac{1}{2}\left(\frac{4}{1+\lambda} - 3\right)^2\right]\Big|_{\lambda=1} = (2 - 3)\cdot \frac{-4}{(1+1)^2} = (-1)(-1) = +1$$. Exact!
+4. **Verify directly:** $$\frac{d}{d\lambda}\left[\frac{1}{2}\left(\frac{4}{1+\lambda} - 3\right)^2\right]\Big\vert_{\lambda=1} = (2 - 3)\cdot \frac{-4}{(1+1)^2} = (-1)(-1) = +1$$. Exact!
 
 Chapters 26–27 trained a model by differentiating a *single* loss with respect to weights. A surprising amount of modern machine learning is a **nested** pair of optimizations: the weights are themselves the solution of an inner problem that depends on a hyperparameter, and we want to differentiate the *outer* objective through that solution. This optional lesson is one nested template — bilevel optimization and the **hypergradient** — at course depth. It is not a second autodiff lecture (27-01–27-03 already own JVP / VJP) and it is not a survey of every HPO library.
 

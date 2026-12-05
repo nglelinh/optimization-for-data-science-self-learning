@@ -32,7 +32,7 @@ Ta có $$g'(x) = \frac{-e^{-x}}{1 + e^{-x}} = -\frac{1}{1 + e^x}$$ và $$g''(x) 
    $$g'(0) = -\frac{1}{2} = -0.5, \qquad H^{(0)} = g''(0) = \frac{1}{4} = 0.25.$$
 2. **Thiết lập bài toán con tìm hướng $$v^{(1)}$$:**
    $$v^{(1)} = \arg\min_{v} \left\{ -0.5 v + \frac{1}{2}(0.25) v^2 + 0.2 |0 + v| \right\} = \arg\min_{v} \left\{ 0.125(v - 2)^2 + 0.2|v| \right\}.$$
-3. **Giải chính xác bài toán con bằng ngưỡng mềm:** Chia hàm mục tiêu con cho $$H^{(0)} = 0.25$$ cho dạng chuẩn $$\frac{1}{2}(v - 2)^2 + \frac{0.2}{0.25}|v| = \frac{1}{2}(v - 2)^2 + 0.8|v|$$. Suy ra:
+3. **Giải chính xác bài toán con bằng ngưỡng mềm:** Chia hàm mục tiêu con cho $$H^{(0)} = 0.25$$ cho dạng chuẩn $$\frac{1}{2}(v - 2)^2 + \frac{0.2}{0.25}\vert v\vert = \frac{1}{2}(v - 2)^2 + 0.8\vert v\vert$$. Suy ra:
    $$v^{(1)} = S_{0.8}(2) = 2 - 0.8 = 1.2.$$
 4. **Kiểm tra độ giảm hàm mục tiêu với bước đơn vị $$t_1 = 1$$ ($$x^{(1)} = 1.2$$):**
    - Tại $$x^{(0)} = 0$$: $$f(0) = \log(2) + 0 \approx 0.6931$$.

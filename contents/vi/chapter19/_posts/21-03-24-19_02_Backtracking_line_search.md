@@ -21,7 +21,7 @@ Cũng giống như phương pháp Newton cổ điển có thể "nhảy vọt" r
 
 ### Giải thích: Chạy tay backtracking line search trên hàm mũ có phạt $$\ell_1$$
 
-Xét bài toán $$f(x) = \underbrace{e^x - x}_{g(x)} + \underbrace{0.5 |x|}_{h(x)}$$ tại $$x = 2$$, với $$\alpha = 0.25, \beta = 0.5$$:
+Xét bài toán $$f(x) = \underbrace{e^x - x}_{g(x)} + \underbrace{0.5 \vert x\vert}_{h(x)}$$ tại $$x = 2$$, với $$\alpha = 0.25, \beta = 0.5$$:
 
 1. **Tính giá trị ban đầu và hướng Newton proximal $$v$$ tại $$x = 2$$:**
    - $$g(2) = e^2 - 2 \approx 5.3891$$, $$h(2) = 1.0 \implies f(2) \approx 6.3891$$.

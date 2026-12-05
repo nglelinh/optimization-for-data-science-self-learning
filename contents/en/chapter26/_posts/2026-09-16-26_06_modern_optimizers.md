@@ -22,7 +22,7 @@ AdamW has reigned as the default deep-learning optimizer since 2019, yet every f
 ### Worked example: One SAM Minimax Step vs. One Muon Polar Orthogonalization
 
 **Part A (SAM on a 1D asymmetric valley):** Suppose $$F(w)$$ has gradient $$F'(w_0) = 1.0$$ at $$w_0 = 0$$, and sharpness radius $$\rho = 0.2$$.
-1. Ascend to the adversarial perturbation: $$\hat{\epsilon} = \rho \frac{F'(0)}{|F'(0)|} = 0.2 \cdot (+1) = +0.2$$, giving $$w_{\text{adv}} = 0.2$$.
+1. Ascend to the adversarial perturbation: $$\hat{\epsilon} = \rho \frac{F'(0)}{\vert F'(0)\vert} = 0.2 \cdot (+1) = +0.2$$, giving $$w_{\text{adv}} = 0.2$$.
 2. Evaluate gradient at the perturbed point: suppose $$F'(0.2) = 3.0$$ (steep wall on the right!).
 3. Apply the SAM update ($$\eta = 0.1$$) from the *original* $$w_0$$:
    $$w_1 = w_0 - \eta F'(w_{\text{adv}}) = 0 - 0.1(3.0) = -0.3,$$

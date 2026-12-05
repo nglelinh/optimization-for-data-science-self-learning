@@ -17,7 +17,7 @@ Trước khi đi vào phép suy diễn đại số của SR1, hãy nắm rõ ba 
 
 - **Tính duy nhất của cập nhật đối xứng hạng 1:** Thay $$B^+ = B + auu^T$$ vào $$B^+ s = y$$ ép vector $$u$$ phải song song với vector sai lệch $$y - Bs$$. Khi mẫu số $$(y - Bs)^T s \ne 0$$, công thức $$B^+ = B + \frac{(y-Bs)(y-Bs)^T}{(y-Bs)^T s}$$ là nghiệm duy nhất.
 - **Tính bất biến qua phép nghịch đảo (Self-Duality):** Khi áp dụng công thức Sherman–Morrison để lấy nghịch đảo $$H^+ = (B^+)^{-1}$$, công thức cập nhật cho $$H$$ có hình dạng hoàn toàn y hệt công thức cho $$B$$ (chỉ đổi chỗ $$B \leftrightarrow H$$ và $$s \leftrightarrow y$$).
-- **Mất tính xác định dương và cơ chế bỏ qua bước (Skipping):** Ngay cả khi $$B \succ 0$$ và $$y^T s > 0$$, mẫu số $$(y - Bs)^T s$$ vẫn có thể âm (làm $$B^+$$ mất tính xác định dương) hoặc gần bằng $$0$$ (làm $$B^+$$ nổ lớn). Trong thực hành, ta bỏ qua cập nhật nếu $$|s^T(y - Bs)| < r \|s\| \|y - Bs\|$$ (thường $$r = 10^{-8}$$), và kết hợp SR1 với vùng tin cậy thay vì line search thuần túy.
+- **Mất tính xác định dương và cơ chế bỏ qua bước (Skipping):** Ngay cả khi $$B \succ 0$$ và $$y^T s > 0$$, mẫu số $$(y - Bs)^T s$$ vẫn có thể âm (làm $$B^+$$ mất tính xác định dương) hoặc gần bằng $$0$$ (làm $$B^+$$ nổ lớn). Trong thực hành, ta bỏ qua cập nhật nếu $$\vert s^T(y - Bs)\vert < r \|s\| \|y - Bs\|$$ (thường $$r = 10^{-8}$$), và kết hợp SR1 với vùng tin cậy thay vì line search thuần túy.
 
 ### Giải thích: Tính tay một bước SR1 trên ma trận $$2 \times 2$$ và kiểm chứng secant
 
@@ -52,7 +52,7 @@ Vì $$au^Ts$$ là một đại lượng vô hướng, vector $$u$$ phải cùng 
 
 Để đẳng thức trên đúng (khi $$y - Bs \neq 0$$ và $$s^T(y - Bs) \neq 0$$), ta cần chọn $$a$$ và $$\delta$$ như sau:
 
->$$a = \text{sign} \big[ s^T (y - Bs) \big], \quad \delta = \pm | s^T(y-Bs) |^{-1/2}. \quad \text{--- (2)}$$
+>$$a = \text{sign} \big[ s^T (y - Bs) \big], \quad \delta = \pm \vert s^T(y-Bs) \vert^{-1/2}. \quad \text{--- (2)}$$
 
 ## Công thức cập nhật SR1 duy nhất
 Thay $$u = \delta (y - Bs)$$ cùng các giá trị trong (2) vào $$B^+ = B + auu^T$$, ta thu được công thức cập nhật SR1 duy nhất ([14] mục 6.2):

@@ -27,7 +27,7 @@ Bộ bài tập này kiểm tra và rèn luyện đồng thời bốn kỹ năng
 
 ### Giải thích: Mẫu tính tay kết hợp LMO và Exact Line Search trên quả cầu $$\ell_1$$
 
-Để khởi động trước khi làm Bài tập 1 và Bài tập 3, hãy giải hoàn chỉnh 1 bước cho $$f(x) = \frac{1}{2}(x_1 - 0.3)^2 + \frac{1}{2}(x_2 - 0.4)^2$$ trên $$C = \{x \in \mathbb{R}^2 : |x_1| + |x_2| \le 1\}$$, xuất phát từ $$x^{(0)} = (1, 0)$$.
+Để khởi động trước khi làm Bài tập 1 và Bài tập 3, hãy giải hoàn chỉnh 1 bước cho $$f(x) = \frac{1}{2}(x_1 - 0.3)^2 + \frac{1}{2}(x_2 - 0.4)^2$$ trên $$C = \{x \in \mathbb{R}^2 : \vert x_1\vert + \vert x_2\vert \le 1\}$$, xuất phát từ $$x^{(0)} = (1, 0)$$.
 
 1. **Tính gradient tại $$x^{(0)} = (1, 0)$$:**
    $$\nabla f(x^{(0)}) = (1 - 0.3,\; 0 - 0.4) = (0.7,\; -0.4)$$.

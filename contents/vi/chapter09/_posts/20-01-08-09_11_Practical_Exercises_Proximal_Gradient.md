@@ -25,9 +25,9 @@ Năm bài tập thực hành dưới đây đưa bạn đi qua trọn bộ kỹ 
 - **Quy tắc biến đổi affine và tách biến (Separable Sum Rule):** Nếu $$h(x) = \sum_{j=1}^n h_j(x_j)$$, toán tử prox tách độc lập theo từng tọa độ $$j$$. Với chuẩn $$\ell_2$$ không bình phương $$\lambda\|x\|_2$$ (không tách biến), ta vẫn có công thức đóng gọi là *co ngưỡng khối* (block soft-thresholding): $$\left(1 - \frac{t\lambda}{\|v\|_2}\right)_+ v$$.
 - **Tiêu chuẩn dừng thực hành:** Thay vì chỉ dừng theo số vòng lặp, ta thường kiểm tra chuẩn độ dốc tổng quát $$\|G_t(x^{(k)})\|_2 = \frac{1}{t}\|x^{(k)} - x^{(k+1)}\|_2 \le \text{tol}$$ hoặc khoảng cách đối ngẫu (duality gap).
 
-### Giải thích: Kiểm chứng tay định lý phân rã Moreau cho $$h(x) = |x|$$
+### Giải thích: Kiểm chứng tay định lý phân rã Moreau cho $$h(x) = \vert x\vert$$
 
-Với $$h(x) = |x|$$ trên $$\mathbb{R}$$, hàm liên hợp lồi là hàm chỉ thị đoạn $$[-1, 1]$$:
+Với $$h(x) = \vert x\vert$$ trên $$\mathbb{R}$$, hàm liên hợp lồi là hàm chỉ thị đoạn $$[-1, 1]$$:
 $$h^*(y) = \sup_x (xy - |x|) = I_{[-1, 1]}(y) = \begin{cases} 0 & \text{nếu } |y| \le 1, \\ +\infty & \text{nếu } |y| > 1. \end{cases}$$
 Do đó $$\operatorname{prox}_h(v) = S_1(v)$$ (co ngưỡng mềm ngưỡng $$1$$) và $$\operatorname{prox}_{h^*}(v) = P_{[-1, 1]}(v) = \operatorname{clip}(v, -1, 1)$$.
 
@@ -208,9 +208,9 @@ $$x^{(k)} = \arg\min_x L(x, \nu^{(k)})$$
 
 | Hàm số | Toán tử gần kề |
 |--------|----------------|
-| $$\|\cdot\|_1$$ | Ngưỡng mềm (Soft-thresholding) |
-| $$\|\cdot\|_2$$ | Ngưỡng mềm theo khối (Block soft-thresholding) |
-| $$\|\cdot\|_*$$ | Ngưỡng mềm trên giá trị kỳ dị (SVD soft-thresholding) |
+| $$\vert \cdot\vert _1$$ | Ngưỡng mềm (Soft-thresholding) |
+| $$\vert \cdot\vert _2$$ | Ngưỡng mềm theo khối (Block soft-thresholding) |
+| $$\vert \cdot\vert _*$$ | Ngưỡng mềm trên giá trị kỳ dị (SVD soft-thresholding) |
 | $$I_C$$ | Phép chiếu $$\Pi_C$$ |
 | Hàm bậc hai | Nghịch đảo ma trận $$(I + tQ)^{-1}$$ |
 

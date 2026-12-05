@@ -29,8 +29,8 @@ Suppose we are solving a Lasso problem with $$\lambda = 10$$ and normalized feat
      $$\|\theta - \theta^\star\|_2 \le \sqrt{2G} = \sqrt{2(0.18)} = \sqrt{0.36} = 0.6.$$
 2. **Apply the gap-safe screening test to two candidate features:** By Cauchy–Schwarz,
    $$|x_j^T \theta^\star| \le |x_j^T \theta| + \|x_j\|_2 \|\theta - \theta^\star\|_2 \le |x_j^T \theta| + 1 \cdot 0.6.$$
-   - **Feature A** has $$|x_A^T \theta| = 9.1$$: upper bound is $$9.1 + 0.6 = 9.7 < \lambda = 10$$. Since $$|x_A^T \theta^\star| < \lambda$$ strictly, KKT optimality forces $$\beta_A^\star = 0$$—we can safely delete Feature A!
-   - **Feature B** has $$|x_B^T \theta| = 9.6$$: upper bound is $$9.6 + 0.6 = 10.2 \ge 10$$. Feature B might still be active, so we keep it in the working set.
+   - **Feature A** has $$\vert x_A^T \theta\vert = 9.1$$: upper bound is $$9.1 + 0.6 = 9.7 < \lambda = 10$$. Since $$\vert x_A^T \theta^\star\vert < \lambda$$ strictly, KKT optimality forces $$\beta_A^\star = 0$$—we can safely delete Feature A!
+   - **Feature B** has $$\vert x_B^T \theta\vert = 9.6$$: upper bound is $$9.6 + 0.6 = 10.2 \ge 10$$. Feature B might still be active, so we keep it in the working set.
 
 # Modern uses of conjugates, dual norms, and dual cones
 
@@ -66,7 +66,7 @@ A dual-cone membership $$z\in K^*$$ is the inequality that turns a primal cone p
 
 | Object in Chapter 13 | 2022–2026 use |
 | --- | --- |
-| Dual norm $$\|g\|_*$$ | $$\ell_p$$ attack step and RobustBench |
+| Dual norm $$\vert g\vert _*$$ | $$\ell_p$$ attack step and RobustBench |
 | Lasso dual / gap | skglm screening and conformal sparse GLMs |
 | Conjugate $$f^\star$$ and Moreau | Prox in OSQP / SCS / Clarabel / CVXPY |
 | Dual cone $$K^*$$ | LP/SDP certificates for NN verification |

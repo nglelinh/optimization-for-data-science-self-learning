@@ -22,7 +22,7 @@ Imagine you are auditing a complex supply-chain optimizer that claims its curren
 
 Consider minimizing the 1D convex objective $$f(x) = \frac{1}{2}x^2 - 4x$$ subject to $$x \ge 1$$ (written as $$h(x) = 1 - x \le 0$$).
 
-1. **Form the Lagrangian:** Introduce dual variable $$u \ge 0$:
+1. **Form the Lagrangian:** Introduce dual variable $$u \ge 0$$:
    $$L(x, u) = \frac{1}{2}x^2 - 4x + u(1 - x) = \frac{1}{2}x^2 - (4+u)x + u.$$
 2. **Minimize over $$x$$ to get the dual function $$g(u)$$:** Setting $$\frac{\partial L}{\partial x} = x - (4+u) = 0$$ gives $$x(u) = 4 + u$$. Substituting back:
    $$g(u) = \frac{1}{2}(4+u)^2 - (4+u)^2 + u = -\frac{1}{2}(4+u)^2 + u.$$

@@ -24,7 +24,7 @@ Let $$f(x_1, x_2) = \frac{1}{2}(x_1^2 + x_2^2)$$ (perfectly circular) and apply 
 
 1. **Gradient Descent ($$t = 0.2$$) in $$x$$-space vs. $$y$$-space:**
    - In $$x$$-space: $$\nabla f(2,2) = (2,2)^T \implies x^{(1)} = (2,2)^T - 0.2(2,2)^T = (1.6, 1.6)^T$$ (straight toward the origin).
-   - In $$y$$-space: $$\nabla g(1,4) = (4y_1, \frac{1}{4}y_2)^T = (4, 1)^T \implies y^{(1)} = (1,4)^T - 0.2(4,1)^T = (0.2, 3.8)^T$.
+   - In $$y$$-space: $$\nabla g(1,4) = (4y_1, \frac{1}{4}y_2)^T = (4, 1)^T \implies y^{(1)} = (1,4)^T - 0.2(4,1)^T = (0.2, 3.8)^T$$.
    - Map $$y^{(1)}$$ back to $$x$$-space: $$A y^{(1)} = (0.4, 1.9)^T \ne (1.6, 1.6)^T$$! The direction is completely distorted.
 2. **Newton's Method in $$x$$-space vs. $$y$$-space:**
    - In $$x$$-space: $$x^{(1)} = (2,2)^T - I^{-1}(2,2)^T = (0, 0)^T$$.

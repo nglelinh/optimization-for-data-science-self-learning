@@ -24,7 +24,7 @@ Bài đọc mở rộng này nhấn mạnh góc nhìn so sánh thuật toán tro
 
 ### Giải thích: Vì sao LMO của vận chuyển tối ưu 1 chiều chỉ tốn một bước sắp xếp?
 
-Để hiểu sức mạnh của công trình Séjourné và cộng sự (AISTATS 2022), hãy tự tay tính chi phí vận chuyển tối ưu 1 chiều giữa hai phân phối đều rời rạc trên 3 điểm: phân phối nguồn đặt khối lượng $$\frac{1}{3}$$ tại các vị trí $$a = (5,\; 0,\; 2)$$ và phân phối đích đặt khối lượng $$\frac{1}{3}$$ tại $$b = (3,\; 1,\; 4)$$, với hàm chi phí $$c(u, v) = |u - v|$$.
+Để hiểu sức mạnh của công trình Séjourné và cộng sự (AISTATS 2022), hãy tự tay tính chi phí vận chuyển tối ưu 1 chiều giữa hai phân phối đều rời rạc trên 3 điểm: phân phối nguồn đặt khối lượng $$\frac{1}{3}$$ tại các vị trí $$a = (5,\; 0,\; 2)$$ và phân phối đích đặt khối lượng $$\frac{1}{3}$$ tại $$b = (3,\; 1,\; 4)$$, với hàm chi phí $$c(u, v) = \vert u - v\vert$$.
 
 1. **Nếu giải bằng quy hoạch tuyến tính thông thường:**
    Ta phải thiết lập ma trận kế hoạch vận chuyển $$P \in \mathbb{R}^{3 \times 3}$$ gồm $$9$$ biến không âm thỏa mãn $$6$$ ràng buộc tổng hàng và tổng cột bằng $$\frac{1}{3}$$ — tổng cộng $$n^2$$ biến khi kích thước là $$n$$.

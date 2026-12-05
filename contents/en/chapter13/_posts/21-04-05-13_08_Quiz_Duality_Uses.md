@@ -30,7 +30,7 @@ Test yourself on four classic exam micro-calculations before taking the quiz:
 2. **Dual norm check:** For $$y = (-2, 5, -1)^T$$, compute $$(\|y\|_1)_*$$ and $$(\|y\|_\infty)_*$$.
    - $$(\|y\|_1)_* = \|y\|_\infty = 5$$; $$(\|y\|_\infty)_* = \|y\|_1 = 2 + 5 + 1 = 8$$.
 3. **Conjugate check:** For $$f(x) = \frac{1}{2}ax^2 + bx + c$$ ($$a > 0$$), compute $$f^*(y)$$.
-   - Set $$\frac{d}{dx}(yx - \frac{1}{2}ax^2 - bx - c) = y - ax - b = 0 \implies x^\star = \frac{y-b}{a}$.
+   - Set $$\frac{d}{dx}(yx - \frac{1}{2}ax^2 - bx - c) = y - ax - b = 0 \implies x^\star = \frac{y-b}{a}$$.
    - Substituting back: $$f^*(y) = \frac{(y-b)^2}{2a} - c$$.
 4. **Dual cone check:** Is $$y = (-1, 3)^T$$ in the dual of the first quadrant $$K = \mathbb{R}^2_+$$?
    - Test with $$x = (1, 0)^T \in K$$: $$y^T x = -1 < 0$$. So $$y \notin (\mathbb{R}^2_+)^* = \mathbb{R}^2_+$$.
@@ -379,12 +379,10 @@ $$\max_u -f^*(A^T u) \quad \text{s.t.} \quad u \in K^*$$
 
 <style>
 /* Fix alignment for MathJax inline math */
-.MathJax {
-    vertical-align: baseline !important;
+.MathJax {\rvertical-align: baseline !important;
 }
 
-mjx-container[jax="CHTML"][display="false"] {
-    vertical-align: baseline !important;
+mjx-container[jax="CHTML"][display="false"] {\rvertical-align: baseline !important;
     display: inline !important;
 }
 

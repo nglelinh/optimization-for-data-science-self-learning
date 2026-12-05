@@ -870,7 +870,7 @@ $$\sigma'(z) = \sigma(z)(1 - \sigma(z))$$
 #### **b) Symmetry**
 $$\sigma(-z) = 1 - \sigma(z)$$
 
-**Meaning:** If $$P(y=1|x) = 0.7$$ then $$P(y=1|-x) = 0.3$$ (for the model without a bias term)
+**Meaning:** If $$P(y=1\vert x) = 0.7$$ then $$P(y=1\vert-x) = 0.3$$ (for the model without a bias term)
 
 #### **c) A Natural Probabilistic Interpretation**
 - $$z = 0 \Rightarrow P = 0.5$$ (no bias)
@@ -912,7 +912,7 @@ $$\Phi^{-1}(p) = z \Leftrightarrow p = \Phi(z) = \int_{-\infty}^z \frac{1}{\sqrt
 - ❌ **No closed form**: requires numerical integration
 
 **Comparison with the Sigmoid:**
-- **Sigmoid**: exponentially decaying tails $$\sim e^{-|z|}$$
+- **Sigmoid**: exponentially decaying tails $$\sim e^{-\vert z\vert}$$
 - **Probit**: Gaussian decaying tails $$\sim e^{-z^2/2}$$ (faster)
 
 **Applications:** 
@@ -1322,7 +1322,7 @@ $$J(\mathbf{W}) = -\sum_{i=1}^n \sum_{k=1}^K y_{i,k} \log p_{i,k}$$
 
 with:
 - $$y_{i,k}$$: the one-hot encoding of sample $$i$$
-- $$p_{i,k} = P(y = k | \mathbf{x}_i)$$: the predicted probability
+- $$p_{i,k} = P(y = k \vert \mathbf{x}_i)$$: the predicted probability
 
 **Properties:**
 - **A natural extension** of binary cross-entropy

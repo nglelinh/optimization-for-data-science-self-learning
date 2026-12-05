@@ -31,7 +31,7 @@ Nghiệm tối ưu chính xác là $$x^* = 2$$ (vì $$g'(2) + h'(2) = (2 - 3) + 
    - Bước 3: $$x^{(3)} = 1.875$$... Càng gần $$x^*=2$$, phải chạy nhiều bước (và nếu $$x^* = 0$$, subgradient sẽ dao động qua lại mãi quanh $$0$$ mà không bao giờ đặt chính xác $$x = 0$$!).
 2. **Nếu tách cấu trúc (Proximal Gradient, Chương 09) với bước $$t = 1/L = 1$$:**
    - Bước gradient trên phần trơn $$g$$: $$z = x^{(0)} - 1 \cdot g'(0) = 0 - (-3) = 3$$.
-   - Áp dụng toán tử co ngưỡng mềm (prox của $$|x|$$ với ngưỡng $$t = 1$$):
+   - Áp dụng toán tử co ngưỡng mềm (prox của $$\vert x\vert$$ với ngưỡng $$t = 1$$):
      $$x^{(1)} = \operatorname{sign}(3)\max(|3| - 1, 0) = 2.0 = x^*!$$
    Chạm đúng nghiệm tối ưu trong **đúng 1 bước duy nhất**! Đó chính là sức mạnh của việc tôn trọng cấu trúc toán học thay vì coi hàm là hộp đen.
 

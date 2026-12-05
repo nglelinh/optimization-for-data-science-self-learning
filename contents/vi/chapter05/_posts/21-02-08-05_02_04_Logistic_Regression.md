@@ -876,7 +876,7 @@ $$\sigma'(z) = \sigma(z)(1 - \sigma(z))$$
 #### **b) Tính Đối xứng**
 $$\sigma(-z) = 1 - \sigma(z)$$
 
-**Ý nghĩa:** Nếu $$P(y=1|x) = 0.7$$ thì $$P(y=1|-x) = 0.3$$
+**Ý nghĩa:** Nếu $$P(y=1\vert x) = 0.7$$ thì $$P(y=1\vert-x) = 0.3$$
 
 #### **c) Giải thích Xác suất Tự nhiên**
 - $$z = 0 \Rightarrow P = 0.5$$ (không thiên vị)
@@ -917,7 +917,7 @@ $$\Phi^{-1}(p) = z \Leftrightarrow p = \Phi(z) = \int_{-\infty}^z \frac{1}{\sqrt
 - ❌ **Không có dạng đóng**: Cần tính tích phân số
 
 **So sánh với Sigmoid:**
-- **Sigmoid**: đuôi exponential decay $$\sim e^{-|z|}$$
+- **Sigmoid**: đuôi exponential decay $$\sim e^{-\vert z\vert}$$
 - **Probit**: đuôi Gaussian decay $$\sim e^{-z^2/2}$$ (nhanh hơn)
 
 **Ứng dụng:** 
@@ -1327,7 +1327,7 @@ $$J(\mathbf{W}) = -\sum_{i=1}^n \sum_{k=1}^K y_{i,k} \log p_{i,k}$$
 
 với:
 - $$y_{i,k}$$: one-hot encoding của sample $$i$$
-- $$p_{i,k} = P(y = k | \mathbf{x}_i)$$: xác suất dự đoán
+- $$p_{i,k} = P(y = k \vert \mathbf{x}_i)$$: xác suất dự đoán
 
 **Đặc điểm:**
 - **Mở rộng tự nhiên** từ binary cross-entropy

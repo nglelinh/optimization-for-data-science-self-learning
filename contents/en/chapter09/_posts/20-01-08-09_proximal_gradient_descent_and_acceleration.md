@@ -20,12 +20,12 @@ In Chapter 08, we hit a seemingly immovable speed limit: black-box subgradient m
 
 ### Worked example: Seeing Why Splitting $$g + h$$ Beats a Raw Subgradient Step
 
-Consider the 1D composite problem $$f(x) = g(x) + h(x) = \frac{1}{2}(x - 1)^2 + 2|x|$$ ($$L = 1$$ for $$\nabla g(x) = x - 1$$). Since $$0 \in (0 - 1) + 2[-1, 1] = [-3, 1]$$, the exact minimizer is $$x^\star = 0$$. Start at $$x^{(0)} = 0.5$$ with step size $$t = 1/L = 1$$.
+Consider the 1D composite problem $$f(x) = g(x) + h(x) = \frac{1}{2}(x - 1)^2 + 2\vert x\vert$$ ($$L = 1$$ for $$\nabla g(x) = x - 1$$). Since $$0 \in (0 - 1) + 2[-1, 1] = [-3, 1]$$, the exact minimizer is $$x^\star = 0$$. Start at $$x^{(0)} = 0.5$$ with step size $$t = 1/L = 1$$.
 
 1. **Gradient step on the smooth part $$g(x) = \frac{1}{2}(x - 1)^2$$:**
    - $$\nabla g(0.5) = 0.5 - 1 = -0.5$$.
    - Intermediate point: $$y = x^{(0)} - t \nabla g(x^{(0)}) = 0.5 - 1(-0.5) = 1.0$$.
-2. **Proximal step on the nonsmooth part $$h(x) = 2|x|$$ (soft-thresholding with threshold $$t\lambda = 1 \cdot 2 = 2$$):**
+2. **Proximal step on the nonsmooth part $$h(x) = 2\vert x\vert$$ (soft-thresholding with threshold $$t\lambda = 1 \cdot 2 = 2$$):**
    $$x^{(1)} = S_{2}(1.0) = \operatorname{sign}(1.0)\max(|1.0| - 2,\; 0) = 0.$$
 3. **Compare with a raw subgradient step from $$x^{(0)} = 0.5$$:**
    - Full subgradient at $$0.5$$ is $$(0.5 - 1) + 2 = +1.5$$.

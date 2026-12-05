@@ -63,7 +63,7 @@ $$
 \min_\beta\ \tfrac12\|y-X\beta\|_2^2+\lambda\|\beta\|_1
 $$
 
-is the running example of this chapter: stationarity is $$X^\top(y-X\beta)=\lambda v$$ with $$v\in\partial\|\beta\|_1$$, i.e. $$v_j=\operatorname{sign}(\beta_j)$$ on the support and $$|v_j|\le 1$$ off it ([07-03-03 Lasso optimality]({% multilang_post_url contents/chapter07/21-03-25-07_03_03_example_lasso_optimality_condition %})). That inclusion is still how `glmnet` and `skglm` decide which coordinates are zero.
+is the running example of this chapter: stationarity is $$X^\top(y-X\beta)=\lambda v$$ with $$v\in\partial\|\beta\|_1$$, i.e. $$v_j=\operatorname{sign}(\beta_j)$$ on the support and $$\vert v_j\vert\le 1$$ off it ([07-03-03 Lasso optimality]({% multilang_post_url contents/chapter07/21-03-25-07_03_03_example_lasso_optimality_condition %})). That inclusion is still how `glmnet` and `skglm` decide which coordinates are zero.
 
 Tay, Narasimhan, and Hastie (2023) extended elastic-net paths in **glmnet 4.1+** to *all* GLM families and to stratified Cox models — the workhorse for polygenic scores, survival analysis, and high-dimensional clinical prediction. Bertrand, Klopfenstein, Bannier, Gidel, and Massias (2022) released **skglm**, a scikit-learn solver that uses working sets and dual-gap tests (again, subdifferential inclusions) to fit sparse GLMs with millions of features in seconds. Guha, Ndiaye, and Huo (2023) then used the Lasso homotopy — the same active-set jumps you see from $$\partial\|\cdot\|_1$$ — to compute **conformal prediction sets** for sparse GLMs without refitting at every candidate response.
 
@@ -100,7 +100,7 @@ Changing the kink value does not change the convex inequality; it *does* change 
 
 The subgradient is the certificate that a nonsmooth convex model is optimal, and a conservative selection of it is what modern autodiff actually differentiates. When a paper says “we train a ReLU net / a Lasso-GLM / a quantile head,” the first-order object is the one defined in this chapter.
 
-**Question.** If a Lasso coordinate satisfies $$|X_j^\top(y-X\hat\beta)|<\lambda$$, why can you delete column $$j$$ without changing $$\hat\beta$$? How is that the same geometry as a ReLU unit that stays off?
+**Question.** If a Lasso coordinate satisfies $$\vert X_j^\top(y-X\hat\beta)\vert<\lambda$$, why can you delete column $$j$$ without changing $$\hat\beta$$? How is that the same geometry as a ReLU unit that stays off?
 
 ## Sources
 

@@ -28,7 +28,7 @@ Tuy nhiên, trong thực hành có một trở ngại quen thuộc: ta hiếm kh
 
 ### Giải thích: Kiểm chứng tay điều kiện backtracking và cận $$O(1/k)$$
 
-Xét $$g(x) = 2x^2$$ (nên $$\nabla g(x) = 4x$$ và $$L = 4$$, ngưỡng an toàn là $$1/L = 0.25$$) và $$h(x) = |x|$$ (nghiệm tối ưu $$x^* = 0, f^* = 0$$). Bắt đầu từ $$x^{(0)} = 1$$, giả sử ta *không biết* $$L = 4$$ và thử backtracking với $$t = 1.0$$, hệ số thu hẹp $$\beta = 0.5$$.
+Xét $$g(x) = 2x^2$$ (nên $$\nabla g(x) = 4x$$ và $$L = 4$$, ngưỡng an toàn là $$1/L = 0.25$$) và $$h(x) = \vert x\vert$$ (nghiệm tối ưu $$x^* = 0, f^* = 0$$). Bắt đầu từ $$x^{(0)} = 1$$, giả sử ta *không biết* $$L = 4$$ và thử backtracking với $$t = 1.0$$, hệ số thu hẹp $$\beta = 0.5$$.
 
 1. **Thử $$t = 1.0$$:**
    - $$v = x^{(0)} - 1.0 \cdot \nabla g(1) = 1 - 4 = -3$$.

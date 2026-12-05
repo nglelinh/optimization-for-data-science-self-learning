@@ -24,7 +24,7 @@ Consider minimizing $$f(x) = e^x + e^{-x} - 2x$$ (strictly convex, since $$f''(x
 
 1. **Iteration 1 (at $$x^{(0)} = 0$$):**
    - $$f'(0) = 1 - 1 - 2 = -2$$, $$\quad f''(0) = 1 + 1 = 2$$.
-   - Newton update: $$x^{(1)} = 0 - \frac{-2}{2} = 1.0$$. Error drops from $$0.8814$$ to $$|1.0 - 0.8814| = 0.1186$$.
+   - Newton update: $$x^{(1)} = 0 - \frac{-2}{2} = 1.0$$. Error drops from $$0.8814$$ to $$\vert1.0 - 0.8814\vert = 0.1186$$.
 2. **Iteration 2 (at $$x^{(1)} = 1.0$$):**
    - $$f'(1) = e - e^{-1} - 2 \approx 2.71828 - 0.36788 - 2 = 0.35040$$.
    - $$f''(1) = e + e^{-1} \approx 3.08616$$.

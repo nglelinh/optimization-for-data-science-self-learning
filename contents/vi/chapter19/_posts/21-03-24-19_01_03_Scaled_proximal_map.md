@@ -21,13 +21,13 @@ Một trong những nét thanh lịch nhất của giải tích lồi là khi ta
 
 ### Giải thích: Tính tay $$\operatorname{prox}_H(x)$$ và kiểm chứng tính không giãn trong chuẩn $$H$$
 
-Xét $$h(z) = \|z\|_1 = |z_1| + |z_2|$$ và ma trận độ cong đường chéo $$H = \begin{bmatrix} 2 & 0 \\ 0 & 8 \end{bmatrix} \succ 0$$.
+Xét $$h(z) = \|z\|_1 = \vert z_1\vert + \vert z_2\vert$$ và ma trận độ cong đường chéo $$H = \begin{bmatrix} 2 & 0 \\ 0 & 8 \end{bmatrix} \succ 0$$.
 
 1. **Tính $$\operatorname{prox}_H(x)$$ tại $$x = (1, 1)^T$$:**
    $$\operatorname{prox}_H(x) = \arg\min_{z_1, z_2} \left\{ \frac{1}{2}\left[2(z_1 - 1)^2 + 8(z_2 - 1)^2\right] + |z_1| + |z_2| \right\}.$$
    Bài toán tách theo từng tọa độ:
-   - Tọa độ 1: $$\min_{z_1} (z_1 - 1)^2 + |z_1| \iff \min_{z_1} \frac{1}{2}(z_1 - 1)^2 + \frac{1}{2}|z_1| \implies z_1^\star = S_{1/2}(1) = 0.5$$.
-   - Tọa độ 2: $$\min_{z_2} 4(z_2 - 1)^2 + |z_2| \iff \min_{z_2} \frac{1}{2}(z_2 - 1)^2 + \frac{1}{8}|z_2| \implies z_2^\star = S_{1/8}(1) = 0.875$$.
+   - Tọa độ 1: $$\min_{z_1} (z_1 - 1)^2 + \vert z_1\vert \iff \min_{z_1} \frac{1}{2}(z_1 - 1)^2 + \frac{1}{2}\vert z_1\vert \implies z_1^\star = S_{1/2}(1) = 0.5$$.
+   - Tọa độ 2: $$\min_{z_2} 4(z_2 - 1)^2 + \vert z_2\vert \iff \min_{z_2} \frac{1}{2}(z_2 - 1)^2 + \frac{1}{8}\vert z_2\vert \implies z_2^\star = S_{1/8}(1) = 0.875$$.
    Vậy $$\operatorname{prox}_H(1, 1) = (0.5, \; 0.875)^T$$. Chú ý: trục có độ cong lớn hơn ($$H_{22} = 8$$) có ngưỡng co nhỏ hơn gấp 4 lần ($$1/8$$ so với $$1/2$$)!
 2. **Kiểm chứng tính không giãn giữa $$x = (1, 1)^T$$ và $$y = (0, 0)^T$$:**
    - Ta có $$\operatorname{prox}_H(0, 0) = (0, 0)^T$$.

@@ -9,7 +9,7 @@ categories:
 lang: en
 ---
 
-Suppose a logistics team hands you a shipping schedule costing $4.2 million and claims it is the absolute cheapest plan possible. How could they *prove* to a skeptical CFO that no hidden route combination in a billion-variable network could shave off even $1? Checking every feasible plan is impossible, yet **Linear Programming (LP) duality** provides an astonishingly compact certificate: a set of nonnegative resource "shadow prices" whose weighted sum of constraints produces a mathematical lower bound equal to $4.2 million. Chapter 10 unpacks this primal–dual mirror world—from elementary lower bounds to max-flow/min-cut and von Neumann's minimax theorem.
+Suppose a logistics team hands you a shipping schedule costing \\$4.2 million and claims it is the absolute cheapest plan possible. How could they *prove* to a skeptical CFO that no hidden route combination in a billion-variable network could shave off even \\$1? Checking every feasible plan is impossible, yet **Linear Programming (LP) duality** provides an astonishingly compact certificate: a set of nonnegative resource "shadow prices" whose weighted sum of constraints produces a mathematical lower bound equal to $4.2 million. Chapter 10 unpacks this primal–dual mirror world—from elementary lower bounds to max-flow/min-cut and von Neumann's minimax theorem.
 
 ## Key ideas: The Architecture of LP Duality
 

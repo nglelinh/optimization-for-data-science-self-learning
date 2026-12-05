@@ -20,7 +20,7 @@ How can an algorithm that minimizes a *nondifferentiable* objective $$f = g + h$
 
 ### Worked example: Verifying the Generalized Gradient & Descent Bound
 
-Take $$g(x) = 2x^2$$ (so $$\nabla g(x) = 4x$$, Lipschitz constant $$L = 4$$) and $$h(x) = |x|$$ on $$\mathbb{R}$$ (minimizer $$x^\star = 0, f^\star = 0$$). Start at $$x^{(0)} = 1$$ with step size $$t = 1/L = 0.25$$.
+Take $$g(x) = 2x^2$$ (so $$\nabla g(x) = 4x$$, Lipschitz constant $$L = 4$$) and $$h(x) = \vert x\vert$$ on $$\mathbb{R}$$ (minimizer $$x^\star = 0, f^\star = 0$$). Start at $$x^{(0)} = 1$$ with step size $$t = 1/L = 0.25$$.
 
 1. **Compute the proximal gradient step:**
    - Smooth step: $$u = x^{(0)} - t\nabla g(x^{(0)}) = 1 - 0.25(4) = 0$$.
@@ -29,7 +29,7 @@ Take $$g(x) = 2x^2$$ (so $$\nabla g(x) = 4x$$, Lipschitz constant $$L = 4$$) and
    $$G_t(1) = \frac{x^{(0)} - x^{(1)}}{t} = \frac{1 - 0}{0.25} = 4.$$
 3. **Check the sufficient-decrease inequality $$f(x^{(1)}) \le f(x^{(0)}) - \frac{t}{2}\|G_t(x^{(0)})\|_2^2$$:**
    - Left-hand side: $$f(x^{(1)}) = f(0) = 0$$.
-   - Right-hand side: $$f(1) - \frac{0.25}{2}(4^2) = (2(1)^2 + |1|) - 0.125(16) = 3 - 2 = 1$$.
+   - Right-hand side: $$f(1) - \frac{0.25}{2}(4^2) = (2(1)^2 + \vert1\vert) - 0.125(16) = 3 - 2 = 1$$.
    - Indeed $$0 \le 1$$!
 4. **Check the $$O(1/k)$$ theorem bound at $$k = 1$$:**
    $$\frac{\|x^{(0)} - x^\star\|_2^2}{2kt} = \frac{(1 - 0)^2}{2 \cdot 1 \cdot 0.25} = \frac{1}{0.5} = 2 \ge 0 = f(x^{(1)}) - f^\star.$$

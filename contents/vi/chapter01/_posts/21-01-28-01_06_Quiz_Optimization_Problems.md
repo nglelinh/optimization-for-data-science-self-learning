@@ -50,9 +50,9 @@ Trước khi làm bài tập, hãy điểm lại các khái niệm chính trong 
 ### 🎯 **Bài toán tối ưu hóa tổng quát**
 
 **Dạng chuẩn:**
-$$egin{align*} 
+$$\begin{align*} 
 &\min_{x\in D}\ &&f(x) \
-&	ext{với điều kiện} && g_i(x) \le 0,\ i = 1, ..., m \
+&\text{với điều kiện} && g_i(x) \le 0,\ i = 1, ..., m \
 &&& h_j(x) = 0,\ j = 1,\ ..., r
 \end{align*}$$
 
@@ -64,37 +64,36 @@ $$egin{align*}
 - $$x^*$$: nghiệm tối ưu (optimal solution).
 
 **Miền xác định chung:**
-$$D = 	ext{dom}(f) \cap igcap_{i=1}^m 	ext{dom}(g_i) \cap igcap_{j=1}^r 	ext{dom}(h_j)$$
+$$D = \text{dom}(f) \cap \bigcap_{i=1}^m \text{dom}(g_i) \cap \bigcap_{j=1}^r \text{dom}(h_j)$$
 
 ### 🔵 **Tập lồi (Convex Sets)**
 
 <div class="textbook-definition" markdown="1">
 **Định nghĩa:**
-Tập $$C$$ là tập lồi nếu với mọi $$x_1, x_2 \in C$$ và $$0 \le 	heta \le 1$$:
-$$	heta x_1 + (1-	heta)x_2 \in C$$
+Tập $$C$$ là tập lồi nếu với mọi $$x_1, x_2 \in C$$ và $$0 \le \theta \le 1$$:
+$$\theta x_1 + (1-\theta)x_2 \in C$$
 </div>
 
-**Đoạn thẳng:** $$x = 	heta x_1 + (1 - 	heta) x_2$$ với $$0 \le 	heta \le 1$$
+**Đoạn thẳng:** $$x = \theta x_1 + (1 - \theta) x_2$$ với $$0 \le \theta \le 1$$
 
 **Tổ hợp lồi:** 
-$$x = \sum_{i=1}^k 	heta_i x_i$$ với $$\sum_{i=1}^k 	heta_i = 1, 	heta_i \ge 0$$
+$$x = \sum_{i=1}^k \theta_i x_i$$ với $$\sum_{i=1}^k \theta_i = 1, \theta_i \ge 0$$
 
 ### 📈 **Hàm lồi (Convex Functions)**
 
 <div class="textbook-definition" markdown="1">
 **Định nghĩa:**
-Hàm $$f: \mathbb{R}^n 
-ightarrow \mathbb{R}$$ là hàm lồi nếu:
-1. $$	ext{dom}(f)$$ là tập lồi.
-2. $$f(	heta x + (1 - 	heta)y) \le 	heta f(x) + (1-	heta)f(y)$$
-   với mọi $$x, y \in 	ext{dom}(f), 0 \le 	heta \le 1$$.
+Hàm $$f: \mathbb{R}^n \rightarrow \mathbb{R}$$ là hàm lồi nếu:
+1. $$\text{dom}(f)$$ là tập lồi.
+2. $$f(\theta x + (1 - \theta)y) \le \theta f(x) + (1-\theta)f(y)$$
+   với mọi $$x, y \in \text{dom}(f), 0 \le \theta \le 1$$.
 </div>
 
 **Biểu đồ trên (Epigraph):**
-$$	ext{epi } f = \{(x, t) \in \mathbb{R}^{n+1} \mid x \in 	ext{dom } f, f(x) \le t\}$$
+$$\text{epi } f = \{(x, t) \in \mathbb{R}^{n+1} \mid x \in \text{dom } f, f(x) \le t\}$$
 
 <div class="textbook-statement" markdown="1">
-**Tính chất quan trọng:** $$f$$ lồi ⟺ $$	ext{epi } f$$ là tập lồi.
+**Tính chất quan trọng:** $$f$$ lồi ⟺ $$\text{epi } f$$ là tập lồi.
 </div>
 
 ### 🏆 **Bài toán tối ưu hóa lồi**
@@ -117,7 +116,7 @@ Bài toán tối ưu hóa là bài toán lồi khi:
 ### 🔄 **Hàm lõm và hàm lồi**
 
 **Hàm lõm:** $$f$$ lõm ⟺ $$-f$$ lồi
-$$f(	heta x + (1 - 	heta)y) \ge 	heta f(x) + (1-	heta)f(y)$$
+$$f(\theta x + (1 - \theta)y) \ge \theta f(x) + (1-\theta)f(y)$$
 
 **Chuyển đổi:** Cực đại hóa hàm lõm $$f$$ tương đương cực tiểu hóa hàm lồi $$-f$$.
 

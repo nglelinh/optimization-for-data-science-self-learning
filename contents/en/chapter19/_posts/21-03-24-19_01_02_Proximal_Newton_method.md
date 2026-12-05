@@ -20,7 +20,7 @@ In statistics, minimizing a locally quadratic approximation to a log-likelihood 
 
 ### Worked example: One Proximal Newton Direction on a Non-Quadratic Objective
 
-Consider the 1D non-quadratic composite objective $$f(x) = \underbrace{e^x - 4x}_{g(x)} + \underbrace{|x|}_{h(x)}$$ starting at $$x^0 = 0$$ (where $$f(0) = 1$$). Note the exact optimum satisfies $$e^{x^\star} - 4 + 1 = 0 \implies x^\star = \ln 3 \approx 1.0986$$ with $$f(x^\star) = 3 - 3\ln 3 \approx -0.2958$$.
+Consider the 1D non-quadratic composite objective $$f(x) = \underbrace{e^x - 4x}_{g(x)} + \underbrace{\vert x\vert}_{h(x)}$$ starting at $$x^0 = 0$$ (where $$f(0) = 1$$). Note the exact optimum satisfies $$e^{x^\star} - 4 + 1 = 0 \implies x^\star = \ln 3 \approx 1.0986$$ with $$f(x^\star) = 3 - 3\ln 3 \approx -0.2958$$.
 
 1. **Compute local gradient and Hessian of $$g$$ at $$x^0 = 0$$:**
    $$g'(0) = e^0 - 4 = -3, \qquad H^{(0)} = g''(0) = e^0 = 1.$$

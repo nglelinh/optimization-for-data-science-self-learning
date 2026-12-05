@@ -23,9 +23,9 @@ Mỗi bài tập đều đại diện cho một hướng nâng cấp quan trọn
 - **Mirror Descent và hình học đơn hình xác suất:** Trên đơn hình $$\Delta_n = \{x \ge 0 : \sum x_i = 1\}$$, dùng hàm tạo entropy $$\psi(x) = \sum x_i \ln x_i$$ biến bước cập nhật thành quy tắc nhân trọng số (Exponentiated Gradient) $$x_i^{(k+1)} \propto x_i^{(k)} e^{-t_k g_i^{(k)}}$$, tránh hẳn phép chiếu đắt đỏ và tăng tốc mạnh theo số chiều $$n$$.
 - **Phương pháp mặt phẳng cắt (Cutting Plane / Kelley's Method):** Thay vì quên sạch các subgradient cũ sau mỗi bước, ta tích lũy chúng thành một hàm xấp xỉ tuyến tính từng khúc $$\hat{f}_k(x) = \max_{1 \le i \le k} \{f(x^{(i)}) + g^{(i)T}(x - x^{(i)})\}$$ — đây là tiền thân trực tiếp của phương pháp bó (bundle methods).
 
-### Giải thích: Tính tay sức mạnh của trung bình hóa Polyak–Ruppert trên hàm $$f(x) = |x|$$
+### Giải thích: Tính tay sức mạnh của trung bình hóa Polyak–Ruppert trên hàm $$f(x) = \vert x\vert$$
 
-Quay lại kịch bản dao động bất tận của $$f(x) = |x|$$ với bước cố định $$t = 1$$ từ $$x^{(0)} = 0.5$$:
+Quay lại kịch bản dao động bất tận của $$f(x) = \vert x\vert$$ với bước cố định $$t = 1$$ từ $$x^{(0)} = 0.5$$:
 
 1. **Quỹ đạo thô $$x^{(k)}$$ bị kẹt dao động:**
    - $$x^{(0)} = +0.5 \implies f(x^{(0)}) = 0.5$$

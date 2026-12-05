@@ -14,13 +14,13 @@ Can a function be strictly decreasing along no coordinate axis and yet still *no
 ## Key ideas: Optimality Conditions and Separability in Coordinate Descent
 
 - **Coordinate-Wise Optimality for Smooth Convex Functions:** If $$f$$ is convex and differentiable, $$\nabla_i f(x) = 0$$ for all $$i = 1, \dots, n$$ implies $$\nabla f(x) = 0$$, so coordinate-wise stationarity is equivalent to global optimality.
-- **Failure on Non-Separable Nonsmooth Functions:** When a nonsmooth term couples coordinates (such as $$|x_1 - x_2|$$), the subdifferential does not factor into a Cartesian product, allowing a point to sit at the bottom of every axis-aligned slice while a diagonal descent direction still exists.
+- **Failure on Non-Separable Nonsmooth Functions:** When a nonsmooth term couples coordinates (such as $$\vert x_1 - x_2\vert$$), the subdifferential does not factor into a Cartesian product, allowing a point to sit at the bottom of every axis-aligned slice while a diagonal descent direction still exists.
 - **Tseng’s Convergence Theorem (2001):** For $$f(x) = g(x) + \sum_{i=1}^n h_i(x_i)$$ with $$g$$ convex differentiable and each $$h_i$$ convex (possibly nonsmooth), cyclic coordinate descent converges to a global minimum because the nonsmooth kinks are aligned strictly with the coordinate axes.
 - **Block Coordinate Descent (BCD):** Generalizing single scalars $$x_i$$ to non-overlapping variable blocks $$x_{B_j}$$ preserves Tseng’s guarantee whenever the nonsmooth regularizer is block-separable (e.g., Group Lasso $$\sum_g \|x_g\|_2$$).
 
 ### Worked example: A Counterexample Where Coordinate Descent Gets Stuck
 
-Consider the convex, non-separable function $$f(x_1, x_2) = (x_1 + x_2)^2 + 2|x_1 - x_2| - 4(x_1 + x_2)$$ at the point $$x = (0, 0)^\top$$ (wait—let us check an even cleaner textbook point: $$f(x_1, x_2) = -x_1 - x_2 + 2|x_1 - x_2|$$ on $$[-1, 1]^2$$, or unconstrained $$f(x_1, x_2) = (x_1 + x_2 - 2)^2 + 4|x_1 - x_2|$$ at $$x = (0, 0)^\top$$). Let us test $$f(x_1, x_2) = (x_1 + x_2 - 2)^2 + 5|x_1 - x_2|$$ at $$x^{(0)} = (0, 0)^\top$$!
+Consider the convex, non-separable function $$f(x_1, x_2) = (x_1 + x_2)^2 + 2\vert x_1 - x_2\vert - 4(x_1 + x_2)$$ at the point $$x = (0, 0)^\top$$ (wait—let us check an even cleaner textbook point: $$f(x_1, x_2) = -x_1 - x_2 + 2\vert x_1 - x_2\vert$$ on $$[-1, 1]^2$$, or unconstrained $$f(x_1, x_2) = (x_1 + x_2 - 2)^2 + 4\vert x_1 - x_2\vert$$ at $$x = (0, 0)^\top$$). Let us test $$f(x_1, x_2) = (x_1 + x_2 - 2)^2 + 5\vert x_1 - x_2\vert$$ at $$x^{(0)} = (0, 0)^\top$$!
 
 1. **Evaluate at $$x^{(0)} = (0, 0)^\top$$:** $$f(0, 0) = (-2)^2 + 0 = 4$$.
 2. **Minimize along $$x_1$$ holding $$x_2 = 0$$ fixed:**
@@ -28,7 +28,7 @@ Consider the convex, non-separable function $$f(x_1, x_2) = (x_1 + x_2)^2 + 2|x_
    - For $$x_1 > 0$$: $$\phi_1'(x_1) = 2(x_1 - 2) + 5 = 2x_1 + 1 > 0$$ (strictly increasing!).
    - For $$x_1 < 0$$: $$\phi_1'(x_1) = 2(x_1 - 2) - 5 = 2x_1 - 9 < 0$$ (strictly decreasing!).
    Hence $$x_1 = 0$$ is the **unique** global minimizer along the $$x_1$$-axis!
-3. **Minimize along $$x_2$$ holding $$x_1 = 0$$ fixed:** By symmetry, $$\phi_2(x_2) = (x_2 - 2)^2 + 5|x_2|$$ is also uniquely minimized at $$x_2 = 0$$. Coordinate descent terminates at $$(0, 0)^\top$$ with $$f(0, 0) = 4$$.
+3. **Minimize along $$x_2$$ holding $$x_1 = 0$$ fixed:** By symmetry, $$\phi_2(x_2) = (x_2 - 2)^2 + 5\vert x_2\vert$$ is also uniquely minimized at $$x_2 = 0$$. Coordinate descent terminates at $$(0, 0)^\top$$ with $$f(0, 0) = 4$$.
 4. **Move diagonally along $$x_1 = x_2 = t$$:**
    $$f(t, t) = (2t - 2)^2 + 5|0| = 4(t - 1)^2,$$
    which achieves $$f(1, 1) = 0 < 4$$! Because $$|x_1 - x_2|$$ is **not separable**, coordinate descent stalls permanently at a suboptimal point—illustrating exactly why separability in Tseng’s theorem is indispensable.
@@ -48,7 +48,7 @@ $$
 <figure class="image" style="align: center;">
 <p align="center">
   <img src="{{ site.baseurl }}/img/chapter_img/chapter23/smooth_function.png" alt="[Fig1] Smooth convex function f [3]">
-  <figcaption style="text-align: center;">$$[Fig1] \; Smooth \; convex \; function \; f \; [3]$$ </figcaption>
+  <figcaption style="text-align: center;">[Fig1] Smooth convex function $f$ [3] </figcaption>
 </p>
 </figure>
 
@@ -64,7 +64,7 @@ Looking at the contour lines on the right side of the counterexample below, we c
 <figure class="image" style="align: center;">
 <p align="center">
   <img src="{{ site.baseurl }}/img/chapter_img/chapter23/non-smooth_function.png" alt="[Fig2] Counterexample: Non-smooth convex function f [3]">
-  <figcaption style="text-align: center;">$$[Fig2] \; Counterexample: Non \, smooth \; convex \; function \; f \; [3]$$ </figcaption>
+  <figcaption style="text-align: center;">[Fig2] Counterexample: Non-smooth convex function $f$ [3] </figcaption>
 </p>
 </figure>
 <br/>
@@ -103,7 +103,7 @@ By the [definition of subgradient]({% multilang_post_url contents/chapter07/21-0
 <figure class="image" style="align: center;">
 <p align="center">
   <img src="{{ site.baseurl }}/img/chapter_img/chapter23/separable_non-smooth.png" alt="[Fig3] Convex function f with separable non-smooth parts [3]">
-  <figcaption style="text-align: center;">$$[Fig3] \; Convex \; function \; f \; with \; separable \; non \,smooth \; parts \; [3]$$ </figcaption>
+  <figcaption style="text-align: center;">[Fig3] Convex function $f$ with separable non-smooth parts [3] </figcaption>
 </p>
 </figure>
 <br/>

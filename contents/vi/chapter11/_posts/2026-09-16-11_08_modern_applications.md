@@ -25,7 +25,7 @@ Nghe qua thì DRO bất khả thi về mặt tính toán vì bài toán bên tro
 
 ### Giải thích: Tính tay đối ngẫu Lagrange cho bài toán DRO 2 trạng thái
 
-Giả sử một quyết định đầu tư có 2 kịch bản mất mát là $$\ell_1 = 1$$ và $$\ell_2 = 5$$. Phân phối thực nghiệm hiện tại là $$\hat{p} = (0.5, 0.5)$$ (mất mát trung bình $$0.5(1) + 0.5(5) = 3.0$$). Ta muốn tìm **mất mát kỳ vọng xấu nhất** trên mọi phân phối $$q = (q_1, q_2)$$ cách $$\hat{p}$$ không quá $$\rho = 0.2$$ theo chuẩn $$\ell_1$$ (tức $$|q_1 - 0.5| + |q_2 - 0.5| \le 0.2$$, $$q_1 + q_2 = 1, q \ge 0$$).
+Giả sử một quyết định đầu tư có 2 kịch bản mất mát là $$\ell_1 = 1$$ và $$\ell_2 = 5$$. Phân phối thực nghiệm hiện tại là $$\hat{p} = (0.5, 0.5)$$ (mất mát trung bình $$0.5(1) + 0.5(5) = 3.0$$). Ta muốn tìm **mất mát kỳ vọng xấu nhất** trên mọi phân phối $$q = (q_1, q_2)$$ cách $$\hat{p}$$ không quá $$\rho = 0.2$$ theo chuẩn $$\ell_1$$ (tức $$\vert q_1 - 0.5\vert + \vert q_2 - 0.5\vert \le 0.2$$, $$q_1 + q_2 = 1, q \ge 0$$).
 
 1. **Giải trực tiếp bài toán gốc (vì chỉ có 2 trạng thái):**
    Để mất mát lớn nhất, ta chuyển tối đa xác suất từ kịch bản nhẹ ($$\ell_1 = 1$$) sang kịch bản nặng ($$\ell_2 = 5$$): với $$|q_1 - 0.5| + |q_2 - 0.5| = 2|q_2 - 0.5| \le 0.2 \implies q_2 \le 0.6$$.

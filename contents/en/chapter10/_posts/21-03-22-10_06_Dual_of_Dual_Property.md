@@ -80,9 +80,9 @@ $$
 $$
 
 Here:
-- $c = \begin{bmatrix} 2 \\ 3 \end{bmatrix}$
-- $A = \begin{bmatrix} 1 & 1 \\ 2 & 1 \end{bmatrix}$
-- $b = \begin{bmatrix} 4 \\ 5 \end{bmatrix}$
+- $$c = \begin{bmatrix} 2 \\ 3 \end{bmatrix}$$
+- $$A = \begin{bmatrix} 1 & 1 \\ 2 & 1 \end{bmatrix}$$
+- $$b = \begin{bmatrix} 4 \\ 5 \end{bmatrix}$$
 
 ---
 
@@ -100,7 +100,7 @@ $$
 \end{align}
 $$
 
-where $y \in \mathbb{R}^m$ is the vector of dual variables.
+where $$y \in \mathbb{R}^m$$ is the vector of dual variables.
 
 ### **Meaning:**
 
@@ -143,13 +143,13 @@ $$
 
 Applying the duality rules to this problem:
 
-- New dual variable: $z \in \mathbb{R}^n$ (same dimension as $x$ in the original primal problem)
-- New objective: maximize $(-c)^T z$ (that is, $-\min c^T z$; after flipping the sign back, we get minimize $c^T z$)
-- New constraints: from $-A^T y \geq -c$ and the duality rules, we get:
-  - The constraint matrix of the new dual is $(-A^T)^T = -A$
-  - The constraint becomes: $-A z \leq -b$
-  - Simplifying: $A z \geq b$
-- Non-negativity: $z \geq 0$
+- New dual variable: $$z \in \mathbb{R}^n$$ (same dimension as $$x$$ in the original primal problem)
+- New objective: maximize $$(-c)^T z$$ (that is, $$-\min c^T z$$; after flipping the sign back, we get minimize $$c^T z$$)
+- New constraints: from $$-A^T y \geq -c$$ and the duality rules, we get:
+  - The constraint matrix of the new dual is $$(-A^T)^T = -A$$
+  - The constraint becomes: $$-A z \leq -b$$
+  - Simplifying: $$A z \geq b$$
+- Non-negativity: $$z \geq 0$$
 
 ### **Step 3.3: The Result**
 
@@ -163,7 +163,7 @@ $$
 \end{align}
 $$
 
-**This is exactly the original primal problem!** (with $z$ simply being another name for $x$)
+**This is exactly the original primal problem!** (with $$z$$ simply being another name for $$x$$)
 
 ### **Example (continued):**
 
@@ -179,7 +179,7 @@ $$
 \text{minimize } -4y_1 - 5y_2 \text{ s.t. } -y_1 - 2y_2 \geq -2, \; -y_1 - y_2 \geq -3, \; y_1, y_2 \geq 0
 $$
 
-Its dual (with variables $z_1, z_2$) is the problem of maximizing $-2z_1 - 3z_2$ (equivalent to minimizing $2z_1 + 3z_2$ after flipping the sign of the objective):
+Its dual (with variables $$z_1, z_2$$) is the problem of maximizing $$-2z_1 - 3z_2$$ (equivalent to minimizing $$2z_1 + 3z_2$$ after flipping the sign of the objective):
 $$
 \begin{align}
 \text{minimize} \quad & 2z_1 + 3z_2 \\
@@ -205,12 +205,12 @@ $$
 \mathcal{L}(x, y) = c^T x - y^T (A x - b),
 $$
 
-where $y \geq 0$ are the Lagrange multipliers of the inequalities.
+where $$y \geq 0$$ are the Lagrange multipliers of the inequalities.
 
 ### **4.2. The Primal-Dual Relationship**
 
-- **Primal problem**: $\min_{x \geq 0} \sup_{y \geq 0} \mathcal{L}(x, y)$
-- **Dual problem**: $\max_{y \geq 0} \inf_{x \geq 0} \mathcal{L}(x, y)$
+- **Primal problem**: $$\min_{x \geq 0} \sup_{y \geq 0} \mathcal{L}(x, y)$$
+- **Dual problem**: $$\max_{y \geq 0} \inf_{x \geq 0} \mathcal{L}(x, y)$$
 
 The min-max theorem (for convex-concave functions such as this linear Lagrangian) gives a symmetry:
 
@@ -223,14 +223,14 @@ When we apply duality twice, we swap min and max twice and return to the startin
 ### **4.3. The Matrix View**
 
 The dualization process consists of:
-- Transposing the matrix: $A \to A^T$
-- Reversing the direction of the inequalities: $\geq$ becomes $\leq$ (or vice versa)
-- Swapping the roles of $b$ and $c$
+- Transposing the matrix: $$A \to A^T$$
+- Reversing the direction of the inequalities: $$\geq$$ becomes $$\leq$$ (or vice versa)
+- Swapping the roles of $$b$$ and $$c$$
 
 When applied twice:
-- $(A^T)^T = A$ (transposing twice returns the original matrix)
+- $$(A^T)^T = A$$ (transposing twice returns the original matrix)
 - Reversing the direction twice returns the original direction
-- Swapping $(b, c)$ twice returns $(b, c)$
+- Swapping $$(b, c)$$ twice returns $$(b, c)$$
 
 **Conclusion:** The mathematical structure returns to where it started!
 

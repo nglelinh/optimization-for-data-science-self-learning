@@ -26,7 +26,7 @@ Subgradient calculus only becomes second nature once you have computed subdiffer
 Minimize $$f(x) = \|x\|_1 + \frac{1}{2}\|x - a\|_2^2$$ where $$a = (0.5,\; -2.0)^T$$, and verify optimality directly via $$0 \in \partial f(x^\star)$$.
 
 1. **Apply coordinate-wise soft-thresholding with $$\lambda = 1$$**:
-   - Coordinate 1: $$|a_1| = 0.5 \le 1 \implies x_1^\star = 0$$.
+   - Coordinate 1: $$\vert a_1\vert = 0.5 \le 1 \implies x_1^\star = 0$$.
    - Coordinate 2: $$a_2 = -2.0 < -1 \implies x_2^\star = -2.0 + 1 = -1.0$$.
    - Candidate: $$x^\star = (0,\; -1)^T$$.
 2. **Compute $$\partial f(x^\star)$$ explicitly**:
@@ -47,7 +47,7 @@ The exercises are adapted from Boyd & Vandenberghe (2004) and Shor (1985).
 
 Compute the subgradients of the following functions at the given points:
 
-**a)** $$f(x) = |x|$$ at $$x = 0$$
+**a)** $$f(x) = \vert x\vert$$ at $$x = 0$$
 
 **b)** $$f(x) = \max\{x_1, x_2\}$$ at $$x = (1, 1)^T$$
 
@@ -123,7 +123,7 @@ $$\partial f(1, 0) = \{(2, -1)\}$$ (a singleton because only one function is act
 
 ### **Exercise 2: Convergence Analysis**
 
-Cho $$f(x) = |x - 2| + |x + 1|$$.
+Cho $$f(x) = \vert x - 2\vert + \vert x + 1\vert$$.
 
 **Tasks:**  
 a) Find $$x^*$$ (the minimizer)  

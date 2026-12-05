@@ -35,7 +35,7 @@ Hãy tính hai chỉ số dừng chuẩn (theo Boyd et al., 2011) tại vòng 1 
 2. **Tại vòng $$k = 2$$:**
    - Phần dư gốc: $$r^{(2)} = -0.5 - 0.0 = -0.5$$ (độ lớn giảm một nửa từ $$1.0$$ xuống $$0.5$$).
    - Phần dư đối ngẫu: $$s^{(2)} = (1)(1)(-1)(0.0 - 0.0) = 0.0$$!
-3. **Diễn giải:** Tại vòng 2, dù phần dư đối ngẫu đã bằng $$0$$ (chứng tỏ $$z$$ đã ổn định đúng vị trí $$0$$), phần dư gốc $$|r^{(2)}| = 0.5$$ vẫn còn lớn nên thuật toán chưa được dừng; chỉ khi cả $$|r^{(k)}| \le \epsilon_{\text{pri}}$$ và $$|s^{(k)}| \le \epsilon_{\text{dual}}$$ thì mới dừng an toàn!
+3. **Diễn giải:** Tại vòng 2, dù phần dư đối ngẫu đã bằng $$0$$ (chứng tỏ $$z$$ đã ổn định đúng vị trí $$0$$), phần dư gốc $$\vert r^{(2)}\vert = 0.5$$ vẫn còn lớn nên thuật toán chưa được dừng; chỉ khi cả $$\vert r^{(k)}\vert \le \epsilon_{\text{pri}}$$ và $$\vert s^{(k)}\vert \le \epsilon_{\text{dual}}$$ thì mới dừng an toàn!
 
 ---
 

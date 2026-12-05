@@ -201,9 +201,9 @@ $$x^{(k)} = \arg\min_x L(x, \nu^{(k)})$$
 
 | Function | Proximal Operator |
 |----------|-------------------|
-| $$\|\cdot\|_1$$ | Soft-thresholding |
-| $$\|\cdot\|_2$$ | Block soft-thresholding |
-| $$\|\cdot\|_*$$ | SVD soft-thresholding |
+| $$\vert \cdot\vert _1$$ | Soft-thresholding |
+| $$\vert \cdot\vert _2$$ | Block soft-thresholding |
+| $$\vert \cdot\vert _*$$ | SVD soft-thresholding |
 | $$I_C$$ | Projection $$\Pi_C$$ |
 | Quadratic | Matrix inversion |
 

@@ -20,12 +20,12 @@ Trước khi bắt tay giải các bài tập bên dưới, hãy kiểm tra nhan
 
 - **Thiết lập đúng bài toán con bậc hai tổng hợp:** Viết đầy đủ $$\nabla g(x^{(k)})^T v + \frac{1}{2}v^T H^{(k)} v + h(x^{(k)} + v)$$ và lưu ý biến tối ưu có thể viết theo độ dời $$v$$ hoặc trực tiếp theo biến mới $$z = x^{(k)} + v$$.
 - **Đưa bài toán con 1 chiều/đường chéo về ngưỡng mềm chuẩn:** Khi $$H$$ là số dương (hoặc đường chéo), luôn chia cả hai số hạng cho $$H$$ để thấy ngay điểm tâm $$x - H^{-1}\nabla g(x)$$ và ngưỡng co mới $$\lambda / H$$.
-- **Kiểm tra điều kiện tối ưu bậc nhất tổng hợp:** Điểm $$x^\star$$ là nghiệm tối ưu khi và chỉ khi $$0 \in \nabla g(x^\star) + \partial h(x^\star)$$; với $$h(x) = \lambda|x|$$, điều này có nghĩa $$|g'(x^\star)| \le \lambda$$ nếu $$x^\star = 0$$, và $$g'(x^\star) = -\lambda\operatorname{sign}(x^\star)$$ nếu $$x^\star \ne 0$$.
+- **Kiểm tra điều kiện tối ưu bậc nhất tổng hợp:** Điểm $$x^\star$$ là nghiệm tối ưu khi và chỉ khi $$0 \in \nabla g(x^\star) + \partial h(x^\star)$$; với $$h(x) = \lambda\vert x\vert$$, điều này có nghĩa $$\vert g'(x^\star)\vert \le \lambda$$ nếu $$x^\star = 0$$, và $$g'(x^\star) = -\lambda\operatorname{sign}(x^\star)$$ nếu $$x^\star \ne 0$$.
 - **Phân biệt rõ Newton proximal và Newton chiếu ngây thơ:** Luôn kiểm tra giá trị hàm $$f(x + tv)$$ sau mỗi bước để xác nhận hướng đi thực sự là hướng giảm.
 
 ### Giải thích: Khởi động bằng 1 bước Newton proximal trên hàm bậc 4 có phạt $$\ell_1$$
 
-Xét bài toán $$f(x) = \underbrace{\frac{1}{4}x^4}_{g(x)} + \underbrace{|x|}_{h(x)}$$ (nghiệm tối ưu duy nhất là $$x^\star = 0$$ vì $$0 \in g'(0) + [-1, 1]$$). Thử tính 1 bước Newton proximal từ $$x^{(0)} = 1$$:
+Xét bài toán $$f(x) = \underbrace{\frac{1}{4}x^4}_{g(x)} + \underbrace{\vert x\vert}_{h(x)}$$ (nghiệm tối ưu duy nhất là $$x^\star = 0$$ vì $$0 \in g'(0) + [-1, 1]$$). Thử tính 1 bước Newton proximal từ $$x^{(0)} = 1$$:
 
 1. **Tính đạo hàm bậc nhất và bậc hai của $$g$$ tại $$x^{(0)} = 1$$:**
    $$g'(1) = 1^3 = 1, \qquad H^{(0)} = g''(1) = 3(1)^2 = 3.$$
@@ -45,7 +45,7 @@ Các bài tập được tham khảo từ Lee et al. (2014) và Rakotomamonjy et
 
 ## 📝 **Bài tập 1: Bước Proximal Newton**
 
-Cho hàm mục tiêu tổng hợp $$f(x) + g(x)$$ với $$f(x) = x^2$$ và $$g(x) = |x|$$.
+Cho hàm mục tiêu tổng hợp $$f(x) + g(x)$$ với $$f(x) = x^2$$ và $$g(x) = \vert x\vert$$.
 
 **Yêu cầu:**  
 a) Viết bài toán con của phương pháp Proximal Newton.  

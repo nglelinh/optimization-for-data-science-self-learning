@@ -28,7 +28,7 @@ $$\min_{x \in \mathbb{R}} \; f(x) = \frac{d}{2}x^2 \quad (d = 4) \qquad \text{v�
 1. **Kiểm tra cặp tính chất đối ngẫu:**
    - Hàm gốc $$f(x) = 2x^2$$ có $$f''(x) = 4$$, nên lồi mạnh với tham số $$d = 4$$.
    - Hàm liên hợp là $$f^*(y) = \sup_x (yx - 2x^2) = \frac{y^2}{8}$$, có đạo hàm $$\nabla f^*(y) = \frac{y}{4}$$.
-   - Với mọi $$y_1, y_2$$: $$|\nabla f^*(y_1) - \nabla f^*(y_2)| = \frac{1}{4}|y_1 - y_2|$$ — hằng số Lipschitz đúng bằng $$\frac{1}{d} = \frac{1}{4}$$!
+   - Với mọi $$y_1, y_2$$: $$\vert\nabla f^*(y_1) - \nabla f^*(y_2)\vert = \frac{1}{4}\vert y_1 - y_2\vert$$ — hằng số Lipschitz đúng bằng $$\frac{1}{d} = \frac{1}{4}$$!
 2. **Tính hằng số Lipschitz của hàm đối ngẫu $$g(u)$$ và ngưỡng bước học:**
    - Với $$A = 2$$, ta có $$\|A\|_2^2 = 4$$, suy ra $$L_g = \frac{\|A\|_2^2}{d} = \frac{4}{4} = 1$$.
    - Công thức lý thuyết bảo đảm Dual Gradient Ascent hội tụ với mọi $$t \in (0, 2/L_g) = (0, 2)$$, và bước học chuẩn là $$t = 1/L_g = 1$$.

@@ -37,12 +37,12 @@ Khởi tạo tại $$x^{(0)} = (0, 0)^T$$.
    Điểm trung gian trước khi áp dụng prox:
    $$v^{(1)} = x^{(0)} - 1 \cdot \nabla g(x^{(0)}) = (2.5, -0.4)^T.$$
 2. **Nhịp 2 — Áp dụng toán tử gần kề (co ngưỡng mềm với ngưỡng $$t\lambda = 1.0$$):**
-   - Tọa độ 1: $$|2.5| > 1.0 \implies x_1^{(1)} = (+1)\cdot(2.5 - 1.0) = 1.5$$.
-   - Tọa độ 2: $$|-0.4| \le 1.0 \implies x_2^{(1)} = 0$$ (bị cắt sạch về đúng $$0$$!).
+   - Tọa độ 1: $$\vert2.5\vert > 1.0 \implies x_1^{(1)} = (+1)\cdot(2.5 - 1.0) = 1.5$$.
+   - Tọa độ 2: $$\vert-0.4\vert \le 1.0 \implies x_2^{(1)} = 0$$ (bị cắt sạch về đúng $$0$$!).
    Vậy $$x^{(1)} = (1.5, 0)^T$$.
 3. **Kiểm tra điều kiện tối ưu tại $$x^{(1)} = (1.5, 0)^T$$:**
    - Tọa độ 1: $$g_1'(1.5) + \lambda\operatorname{sign}(1.5) = (1.5 - 2.5) + 1 = 0$$.
-   - Tọa độ 2: $$g_2'(0) = 0 - (-0.4) = 0.4 \in [-1, 1] = -\partial(\lambda|x_2|)\big|_0$$.
+   - Tọa độ 2: $$g_2'(0) = 0 - (-0.4) = 0.4 \in [-1, 1] = -\partial(\lambda\vert x_2\vert)\big\vert_0$$.
    Điều kiện tối ưu thỏa mãn ở cả hai tọa độ! Nếu chạy thêm bước 2, ta sẽ thấy $$v^{(2)} = (1.5, 0) - (-1, 0.4) = (2.5, -0.4)$$ và $$x^{(2)} = (1.5, 0) = x^{(1)}$$ — điểm bất động chính xác!
 
 **Phương pháp gradient gần kề (proximal gradient descent)** là phương pháp tối ưu dựa trên việc phân tách hàm mục tiêu thành một phần khả vi và một phần không khả vi. Trong bài này, chúng ta trình bày cách xây dựng thuật toán và áp dụng nó cho bài toán Lasso.
@@ -156,7 +156,7 @@ Hình dưới đây minh họa sự khác biệt rõ rệt về tốc độ hộ
 <video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/prox-shrink_vi.mp4"></video>
 </div>
 
-Ánh xạ gần kề của $$\lambda\|x\|_1$$ đưa các thành phần nhỏ về đúng 0 và co các thành phần còn lại một đoạn $$\lambda$$: $$\operatorname{sign}(y)\max(|y|-\lambda,0)$$.
+Ánh xạ gần kề của $$\lambda\|x\|_1$$ đưa các thành phần nhỏ về đúng 0 và co các thành phần còn lại một đoạn $$\lambda$$: $$\operatorname{sign}(y)\max(\vert y\vert-\lambda,0)$$.
 
 ### Tự tay thử: ISTA trên một bài toán Lasso nhỏ
 

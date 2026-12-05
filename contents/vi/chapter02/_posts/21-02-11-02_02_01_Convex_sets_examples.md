@@ -71,13 +71,13 @@ Với siêu phẳng $$a^T x = b$$, nửa không gian $$a^T x \ge b$$ nằm về 
 
 ### Tính chất quan trọng: Nửa không gian là tập lồi
 
-Xét hai điểm bất kỳ $x_1$ và $x_2$ thuộc nửa không gian:
-- Cả hai điểm đều thỏa mãn $a^T x_1 \leq b$ và $a^T x_2 \leq b$.
+Xét hai điểm bất kỳ $$x_1$$ và $$x_2$$ thuộc nửa không gian:
+- Cả hai điểm đều thỏa mãn $$a^T x_1 \leq b$$ và $$a^T x_2 \leq b$$.
 
-Xét tổ hợp lồi bất kỳ $x_\theta = \theta x_1 + (1 - \theta)x_2$ với $\theta \in [0, 1]$. Ta kiểm tra điều kiện thuộc nửa không gian:
+Xét tổ hợp lồi bất kỳ $$x_\theta = \theta x_1 + (1 - \theta)x_2$$ với $$\theta \in [0, 1]$$. Ta kiểm tra điều kiện thuộc nửa không gian:
 $$a^T x_\theta = a^T(\theta x_1 + (1 - \theta)x_2) = \theta(a^T x_1) + (1 - \theta)(a^T x_2) \leq \theta b + (1 - \theta)b = b$$
 
-Vì $x_\theta$ thỏa mãn bất đẳng thức nên mọi điểm trên đoạn thẳng nối $x_1$ và $x_2$ đều nằm trong nửa không gian; suy ra nửa không gian là tập lồi.
+Vì $$x_\theta$$ thỏa mãn bất đẳng thức nên mọi điểm trên đoạn thẳng nối $$x_1$$ và $$x_2$$ đều nằm trong nửa không gian; suy ra nửa không gian là tập lồi.
 
 ## Hình cầu Euclidean
 
@@ -120,7 +120,7 @@ Hình cầu chuẩn là tập hợp các điểm cách tâm $$x_c$$ không quá 
 
 Với chuẩn $$\ell_p$$ được định nghĩa là:
 
-> $$ \| x  \|_{p} = \left( \sum_{i=1}^n |x_i|^{p} \right)^{1/p} \text{ với  } p \ge 1$$
+> $$ \| x  \|_{p} = \left( \sum_{i=1}^n \vert x_i\vert^{p} \right)^{1/p} \text{ với  } p \ge 1$$
 
 hình dạng của hình cầu chuẩn thay đổi tùy theo giá trị của $$p$$. Hình cầu chuẩn luôn lồi khi $$p \ge 1$$. Hai hình dưới đây lần lượt minh họa hình dạng hình cầu chuẩn trong không gian 3D và 2D ứng với các giá trị $$p$$ khác nhau.
 

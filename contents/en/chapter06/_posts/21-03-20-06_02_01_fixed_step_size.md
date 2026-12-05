@@ -14,7 +14,7 @@ Fixed step-size gradient descent—setting $$t_k = t$$ once and never touching i
 ## Key ideas: Stability and Speed of Fixed Step Sizes
 
 1. **The Sufficient-Decrease Guarantee ($$t \le 1/L$$)**: When $$\nabla f$$ is $$L$$-Lipschitz, every step with $$t \le 1/L$$ guarantees $$f(x_{k+1}) \le f(x_k) - \frac{t}{2}\|\nabla f(x_k)\|_2^2$$. Setting $$t = 1/L$$ maximizes this worst-case guaranteed single-step drop.
-2. **The Exact Stability Limit ($$t < 2/L$$)**: On a quadratic $$f(x) = \frac{1}{2}x^T Q x$$, the error along the steepest eigenvector scales by $$(1 - tL)$$ per step. For $$1/L < t < 2/L$$, the iterates oscillate across the valley but still decay ($$|1 - tL| < 1$$); at $$t = 2/L$$ they bounce forever; for $$t > 2/L$$ they diverge exponentially.
+2. **The Exact Stability Limit ($$t < 2/L$$)**: On a quadratic $$f(x) = \frac{1}{2}x^T Q x$$, the error along the steepest eigenvector scales by $$(1 - tL)$$ per step. For $$1/L < t < 2/L$$, the iterates oscillate across the valley but still decay ($$\vert1 - tL\vert < 1$$); at $$t = 2/L$$ they bounce forever; for $$t > 2/L$$ they diverge exponentially.
 3. **Why $$t = 1/L$$ Can Still Be Slow**: On ill-conditioned bowls like $$f(x) = \frac{1}{2}(10x_1^2 + x_2^2)$$, the steep coordinate forces $$t \le 0.1$$, so the flat coordinate only shrinks by $$(1 - 0.1) = 0.9$$ per iteration—requiring $$\approx 22$$ steps just to cut the flat error by $$10\times$$.
 4. **When Fixed Step Size Is Preferred**: Whenever $$L$$ is cheap to compute (e.g., $$L = \|X\|_2^2$$ in least squares or $$L = \frac{1}{4}\|X\|_2^2$$ in logistic regression), fixed $$t = 1/L$$ eliminates line-search overhead and is easy to parallelize.
 

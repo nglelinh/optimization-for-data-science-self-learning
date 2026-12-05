@@ -20,17 +20,17 @@ At first glance, proving **quadratic local convergence** for a nonsmooth functio
 
 ### Worked example: Verifying Local Quadratic Contraction Numerically
 
-Return to $$f(x) = e^x - 4x + |x|$$ (exact optimum $$x^\star = \ln 3 \approx 1.0986123$$), starting inside the local quadratic basin at $$x^0 = 1.0$$ (error $$e_0 = |x^0 - x^\star| \approx 0.0986123$$).
+Return to $$f(x) = e^x - 4x + \vert x\vert$$ (exact optimum $$x^\star = \ln 3 \approx 1.0986123$$), starting inside the local quadratic basin at $$x^0 = 1.0$$ (error $$e_0 = \vert x^0 - x^\star\vert \approx 0.0986123$$).
 
 1. **Compute Iteration 1 with unit step $$t = 1$$:**
    - $$g'(1.0) = e - 4 \approx -1.2817182$$, $$H_0 = g''(1.0) = e \approx 2.7182818$$.
    - Solving $$-1.2817182 + e v_0 + 1 = 0 \implies v_0 = \frac{3 - e}{e} \approx +0.1036383$$.
    - $$x^1 = 1.0 + 0.1036383 = 1.1036383$$.
-   - New error: $$e_1 = |x^1 - x^\star| \approx 0.0050260$$! (Error shrank by almost $$20\times$$ in one step!)
+   - New error: $$e_1 = \vert x^1 - x^\star\vert \approx 0.0050260$$! (Error shrank by almost $$20\times$$ in one step!)
 2. **Compute Iteration 2 with unit step $$t = 1$$:**
    - $$g'(1.1036383) = e^{1.1036383} - 4 \approx 3.015116 - 4 = -0.984884$$, $$H_1 = 3.015116$$.
    - $$v_1 = \frac{3 - 3.015116}{3.015116} \approx -0.0050134 \implies x^2 = 1.0986249$$.
-   - New error: $$e_2 = |x^2 - x^\star| \approx 0.0000126$$! (Error shrank by $$400\times$$—doubling the number of accurate decimal digits!)
+   - New error: $$e_2 = \vert x^2 - x^\star\vert \approx 0.0000126$$! (Error shrank by $$400\times$$—doubling the number of accurate decimal digits!)
 3. **Check against the theoretical bound $$e_{k+1} \le \frac{M}{2m} e_k^2$$:**
    On $$[1.0, 1.11]$$, $$m = e^{1.0} \approx 2.718$$ and $$M = \sup g'''(x) = e^{1.11} \approx 3.034$$, so $$\frac{M}{2m} \approx 0.558$$.
    - Predicted bound for $$e_1$$: $$0.558 \times (0.0986123)^2 \approx 0.00543 \ge 0.00503 = e_1$$ $$\checkmark$$.

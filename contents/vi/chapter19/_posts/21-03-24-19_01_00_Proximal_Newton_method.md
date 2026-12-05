@@ -21,7 +21,7 @@ Phần 19-01 dẫn dắt người học qua ba bước nâng cấp liên tiếp 
 
 ### Giải thích: Hình tròn vs. Elip trong bài toán con 2 chiều
 
-Xét hàm tổng hợp 2 chiều $$g(x_1, x_2) = \frac{1}{2}(x_1^2 + 10x_2^2) - x_1 - 10x_2$$ và $$h(x) = |x_1| + |x_2|$$. Độ cong dọc trục $$x_2$$ lớn gấp 10 lần trục $$x_1$$ ($$H = \operatorname{diag}(1, 10)$$, số điều kiện $$\kappa = 10$$). Tại điểm $$x = (2, 2)^T$$, ta có $$\nabla g(x) = (1, 10)^T$$:
+Xét hàm tổng hợp 2 chiều $$g(x_1, x_2) = \frac{1}{2}(x_1^2 + 10x_2^2) - x_1 - 10x_2$$ và $$h(x) = \vert x_1\vert + \vert x_2\vert$$. Độ cong dọc trục $$x_2$$ lớn gấp 10 lần trục $$x_1$$ ($$H = \operatorname{diag}(1, 10)$$, số điều kiện $$\kappa = 10$$). Tại điểm $$x = (2, 2)^T$$, ta có $$\nabla g(x) = (1, 10)^T$$:
 
 1. **Với Proximal Gradient:** Để hội tụ ổn định, bước học phải thỏa mãn $$t \le \frac{1}{L} = \frac{1}{10} = 0.1$$.
    - Theo trục $$x_2$$: $$x_2^+ = S_{0.1}(2 - 0.1 \times 10) = S_{0.1}(1) = 0.9$$ (tiến sát nghiệm tối ưu $$x_2^\star = 0.9$$ ngay!).

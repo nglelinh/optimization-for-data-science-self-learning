@@ -150,7 +150,6 @@ Tiếp theo, ta áp dụng cùng cách tiếp cận để suy ra bài toán đ�
 >    \mathop{\text{minimize}}_x &\quad \frac{1}{2} x^T Q x + c^Tx \\
 >    \text{subject to} &\quad Ax = b \\
 >    &\quad x \ge 0, \\
->
 >\end{align}$$
 >
 >$$\text{trong đó } Q \text{ là ma trận đối xứng và nửa xác định dương.}$$

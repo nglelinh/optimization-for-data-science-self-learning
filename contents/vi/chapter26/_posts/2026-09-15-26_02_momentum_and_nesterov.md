@@ -44,7 +44,7 @@ Xuất phát từ $$w_0 = (1,\; 1)$$ với tốc độ học $$\eta = 0.2$$ (lư
      $$w_2 = (0.8 - 0.26,\; -0.8 + 0.54) = (0.54,\; -0.26)!$$
 3. **So sánh ấn tượng sau đúng 2 bước:**
    - Dọc trục phẳng $$w_1$$: Momentum tiến về $$0$$ nhanh hơn ($$0.54$$ so với $$0.64$$ của GD) nhờ hai gradient cùng dấu cộng dồn!
-   - Dọc trục dốc $$w_2$$: Momentum dập tắt dao động ngoạn mục ($$|-0.26|$$ so với $$|0.64|$$ của GD — giảm hơn 2.4 lần biên độ lắc!) nhờ vận tốc cũ $$-0.9$$ triệt tiêu phần lớn cú bật ngược $$+1.44$$!
+   - Dọc trục dốc $$w_2$$: Momentum dập tắt dao động ngoạn mục ($$\vert-0.26\vert$$ so với $$\vert0.64\vert$$ của GD — giảm hơn 2.4 lần biên độ lắc!) nhờ vận tốc cũ $$-0.9$$ triệt tiêu phần lớn cú bật ngược $$+1.44$$!
 
 Trên các hàm bậc hai có số điều kiện xấu, gradient descent thường dao động zíc-zắc: kích thước bước đủ nhỏ để ổn định theo phương có độ cong lớn lại trở nên quá chậm theo phương phẳng. **Động lượng (Momentum)** duy trì một vector vận tốc nhằm tích lũy các thành phần gradient cùng hướng và triệt tiêu các thành phần đổi dấu liên tục. Bài này tập trung vào trực giác hình học theo phong cách Distill thay vì lặp lại biến đổi đại số của FISTA ở [09-05-01]({% multilang_post_url contents/chapter09/20-01-08-09_05_01_accelerated_proximal_gradient_method %}) hay hoạt họa ở [06-06]({% multilang_post_url contents/chapter06/21-03-20-06_06_gradent_descent_with_momentum %}). Bạn nên đọc song song bài viết của Goh, *[Why Momentum Really Works](https://distill.pub/2017/momentum/)* (Distill, 2017).
 

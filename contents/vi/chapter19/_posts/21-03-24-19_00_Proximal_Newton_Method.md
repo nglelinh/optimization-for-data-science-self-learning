@@ -22,15 +22,15 @@ Trước khi đi sâu vào các bài học của chương này, hãy xem bốn m
 
 ### Giải thích: So sánh 1 bước Proximal Gradient và 1 bước Proximal Newton trên cùng bài toán
 
-Xét bài toán hàm tổng hợp 1 chiều $$f(x) = g(x) + h(x)$$ với $$g(x) = 2x^2$$ (độ cong không đổi $$g''(x) = 4$$) và $$h(x) = |x|$$, có nghiệm tối ưu chính xác là $$x^\star = 0$$. Bắt đầu từ $$x^{(0)} = 1$$ ($$g'(1) = 4$$):
+Xét bài toán hàm tổng hợp 1 chiều $$f(x) = g(x) + h(x)$$ với $$g(x) = 2x^2$$ (độ cong không đổi $$g''(x) = 4$$) và $$h(x) = \vert x\vert$$, có nghiệm tối ưu chính xác là $$x^\star = 0$$. Bắt đầu từ $$x^{(0)} = 1$$ ($$g'(1) = 4$$):
 
 1. **Một bước Proximal Gradient với bước học bảo thủ $$t = 0.1$$:**
    - Bước gradient trơn: $$z = x^{(0)} - t g'(x^{(0)}) = 1 - 0.1(4) = 0.6$$.
    - Ngưỡng mềm (soft-thresholding) với ngưỡng $$t = 0.1$$: $$x^{(1)}_{\text{PGD}} = S_{0.1}(0.6) = 0.6 - 0.1 = 0.5$$.
    (Nghiệm mới chỉ đi được nửa đường về $$0$$.)
 2. **Một bước Proximal Newton với độ cong chính xác $$H = g''(1) = 4$$:**
-   - Giải bài toán con: $$v^{(1)} = \arg\min_v \left(4v + \frac{1}{2}(4)v^2 + |1 + v|\right)$$.
-   - Đặt $$y = 1 + v$$, bài toán viết lại thành $$\arg\min_y \left(2y^2 + |y|\right) = \operatorname{prox}_{|\cdot|/4}(0) = S_{0.25}(0) = 0$$!
+   - Giải bài toán con: $$v^{(1)} = \arg\min_v \left(4v + \frac{1}{2}(4)v^2 + \vert1 + v\vert\right)$$.
+   - Đặt $$y = 1 + v$$, bài toán viết lại thành $$\arg\min_y \left(2y^2 + \vert y\vert\right) = \operatorname{prox}_{\vert\cdot\vert/4}(0) = S_{0.25}(0) = 0$$!
    - Suy ra $$v^{(1)} = -1$$ và $$x^{(1)}_{\text{PN}} = 1 + (-1) = 0 = x^\star$$ — **chạm trúng nghiệm tối ưu chính xác chỉ sau 1 bước duy nhất!**
 
 ---

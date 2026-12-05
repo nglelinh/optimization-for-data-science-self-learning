@@ -27,11 +27,11 @@ Hãy ghi nhớ năm quy tắc cốt lõi sau cùng trực giác đi kèm:
 
 ### Giải thích: Áp dụng đồng thời 3 quy tắc để tính $$\partial f(x)$$ của một hàm hợp phức tạp
 
-Xét hàm $$f(x) = \max(0,\; 2x - 4) + 3|x - 2|$$ tại điểm gãy khúc kép $$x = 2$$:
+Xét hàm $$f(x) = \max(0,\; 2x - 4) + 3\vert x - 2\vert$$ tại điểm gãy khúc kép $$x = 2$$:
 
 1. **Bước 1 — Tách thành tổng $$f(x) = f_1(x) + f_2(x)$$ (Quy tắc 2):**
    - $$f_1(x) = \max(0,\; 2x - 4)$$.
-   - $$f_2(x) = 3|x - 2|$$.
+   - $$f_2(x) = 3\vert x - 2\vert$$.
 2. **Bước 2 — Tính $$\partial f_1(2)$$ bằng Quy tắc cực đại hữu hạn (Quy tắc 4):**
    Tại $$x = 2$$: nhánh 1 bằng $$0$$ (đạo hàm $$0$$), nhánh 2 bằng $$2(2) - 4 = 0$$ (đạo hàm $$2$$). Cả hai nhánh đều đạt cực đại!
    $$\partial f_1(2) = \operatorname{conv}\{0,\; 2\} = [0,\; 2].$$
@@ -51,8 +51,8 @@ Các quy tắc cơ bản sau đây áp dụng cho vi phân dưới của các h�
 >
 $$
 \eqalign{
-	\text{nếu } & a>0, \\
-	\text{thì } &\partial (af) = a\cdot \partial f
+\t\text{nếu } & a>0, \\
+\t\text{thì } &\partial (af) = a\cdot \partial f
 }
 $$
 
@@ -68,8 +68,8 @@ $$\partial(f_1 + f_2) = \partial f_1 + \partial f_2$$
 >
 $$
 \eqalign{
-	\text{nếu } & g(x)=f(Ax+b), \\
-	\text{thì } & \partial g(x) = A^T \partial f(Ax+b)
+\t\text{nếu } & g(x)=f(Ax+b), \\
+\t\text{thì } & \partial g(x) = A^T \partial f(Ax+b)
 }
 $$
 
@@ -78,8 +78,8 @@ $$
 >
 $$
 \eqalign{
-	\text{nếu } & f(x)=\max_{i=1,\dots,m} f_i(x), \\
-	\text{thì } & \partial f(x) = \text{conv}\left(\bigcup_{i:f_i(x)=f(x)} \partial f_i(x)\right)
+\t\text{nếu } & f(x)=\max_{i=1,\dots,m} f_i(x), \\
+\t\text{thì } & \partial f(x) = \text{conv}\left(\bigcup_{i:f_i(x)=f(x)} \partial f_i(x)\right)
 }
 $$
 
@@ -89,8 +89,8 @@ Nói cách khác, $$\partial f(x)$$ là bao lồi của hợp các vi phân dư�
 
 >$$
 \eqalign{
-	\text{nếu } & f(x) = \max_{s \in S} f_s(x),\\ 
-	\text{thì } & \partial f(x) \supseteq cl \left \{ \text{conv} \left(\bigcup_{s:f_s(x)=f(x)} \partial f_s(x)\right) \right\}
+\t\text{nếu } & f(x) = \max_{s \in S} f_s(x),\\ 
+\t\text{thì } & \partial f(x) \supseteq cl \left \{ \text{conv} \left(\bigcup_{s:f_s(x)=f(x)} \partial f_s(x)\right) \right\}
 }
 $$
 

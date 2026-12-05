@@ -33,7 +33,7 @@ Consider the narrow canyon $$f(x, y) = \frac{1}{2}(x^2 + 9 y^2)$$ (so $$\mu = 1$
      $$v_2 = 0.5(9, 9) + (7.2, -7.2) = (11.7,\ -2.7).$$
      Notice how the $$y$$-velocity shrank from $$-7.2$$ to $$-2.7$$ (oscillation damped!) while the $$x$$-velocity grew from $$7.2$$ to $$11.7$$ (downhill progress boosted!).
    - Update: $$(x_2, y_2) = (7.2, -0.8) - 0.2(11.7, -2.7) = (4.86,\ -0.26)$$!
-3. **Compare after just 2 steps:** Heavy Ball cut $$x$$ to $$4.86$$ (vs. $$5.76$$) AND cut $$|y|$$ to $$0.26$$ (vs. $$0.64$$)—improving *both* axes simultaneously.
+3. **Compare after just 2 steps:** Heavy Ball cut $$x$$ to $$4.86$$ (vs. $$5.76$$) AND cut $$\vert y\vert$$ to $$0.26$$ (vs. $$0.64$$)—improving *both* axes simultaneously.
 
 Gradient descent on a badly conditioned quadratic zig-zags: the step that is safe for the sharp eigenvalue is painfully small along the flat one. **Momentum** keeps a velocity that accumulates consistent gradient components and cancels oscillating ones. This lesson is the Distill-style *why*, not a second copy of the FISTA algebra in [09-05-01]({% multilang_post_url contents/chapter09/20-01-08-09_05_01_accelerated_proximal_gradient_method %}) or the in-page animation in [06-06]({% multilang_post_url contents/chapter06/21-03-20-06_06_gradent_descent_with_momentum %}). Read Goh, *[Why Momentum Really Works](https://distill.pub/2017/momentum/)* (Distill, 2017), with the quadratic valley open in another tab; the notes below are the course’s spoken version of that picture.
 

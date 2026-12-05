@@ -25,7 +25,7 @@ Test the point $$x = (0.6, 0.4)^T \in \mathbb{R}^2$$ against three fundamental c
 
 1. **Probability simplex $$\Delta_2 = \{x \in \mathbb{R}^2 : x_1 + x_2 = 1,\; x_1, x_2 \ge 0\}$$:**
    Both coordinates are nonnegative and $$0.6 + 0.4 = 1$$, so $$x \in \Delta_2$$.
-2. **Unit $$\ell_1$$ norm ball $$B_1 = \{x : |x_1| + |x_2| \le 1\}$$:**
+2. **Unit $$\ell_1$$ norm ball $$B_1 = \{x : \vert x_1\vert + \vert x_2\vert \le 1\}$$:**
    $$\|x\|_1 = |0.6| + |0.4| = 1.0 \le 1$$, so $$x$$ lies exactly on the boundary of $$B_1$$.
 3. **Unit $$\ell_2$$ Euclidean ball $$B_2 = \{x : \|x\|_2 \le 1\}$$:**
    $$\|x\|_2 = \sqrt{0.6^2 + 0.4^2} = \sqrt{0.36 + 0.16} = \sqrt{0.52} \approx 0.7211 < 1$$, so $$x$$ lies strictly in the interior of $$B_2$$ (reflecting the geometric inclusion $$B_1 \subset B_2$$).

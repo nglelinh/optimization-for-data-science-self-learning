@@ -86,7 +86,7 @@ Phương pháp Lagrangian tăng cường (augmented Lagrangian), còn gọi là 
 
 >$$
 >\begin{align}
->&\min_{x} &&f(x)+\frac{\rho}{2}||Ax-b||_{2}^{2}&\\\\
+>&\min_{x} &&f(x)+\frac{\rho}{2}||Ax-b\Vert_{2}^{2}&\\\\
 >&\text{subject to} &&Ax=b
 >\end{align}
 >$$
@@ -95,7 +95,7 @@ với $$\rho>0$$. Hàm Lagrange tăng cường của bài toán là:
 
 >$$
 >\begin{align}
->L_{\rho}(x,u)=f(x)+u^{T}(Ax-b)+\frac{\rho}{2}||Ax-b||_{2}^{2}.
+>L_{\rho}(x,u)=f(x)+u^{T}(Ax-b)+\frac{\rho}{2}\Vert Ax-b\Vert_{2}^{2}.
 >\end{align}
 >$$
 
@@ -122,7 +122,7 @@ ADMM kết hợp ưu điểm của cả phương pháp đối ngẫu lẫn phư�
 Với $$\rho>0$$, hàm Lagrangian tăng cường được định nghĩa là:
 >$$
 >\begin{align}
->&L_{\rho} (x,z,u) = f(x)+g(z)+u^{T}(Ax+Bz-c)+\frac{\rho}{2}||Ax+Bz-c||_{2}^{2}\\\\
+>&L_{\rho} (x,z,u) = f(x)+g(z)+u^{T}(Ax+Bz-c)+\frac{\rho}{2}||Ax+Bz-c\Vert_{2}^{2}\\\\
 >\end{align}
 >$$
 

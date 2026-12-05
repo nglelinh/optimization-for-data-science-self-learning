@@ -20,12 +20,12 @@ Real-world optimization problems rarely live in unconstrained $$\mathbb{R}^n$$: 
 
 ### Worked example: Projected Subgradient on a Box Constraint
 
-Minimize $$f(x_1, x_2) = |x_1 - 2| + |x_2 + 1|$$ subject to the unit box $$C = [-1, 1] \times [-1, 1]$$. Notice the unconstrained minimum $$(2, -1)$$ lies outside $$C$$, while the constrained minimum is $$x^\star = (1, -1)$$ with $$f^\star = 1$$.
+Minimize $$f(x_1, x_2) = \vert x_1 - 2\vert + \vert x_2 + 1\vert$$ subject to the unit box $$C = [-1, 1] \times [-1, 1]$$. Notice the unconstrained minimum $$(2, -1)$$ lies outside $$C$$, while the constrained minimum is $$x^\star = (1, -1)$$ with $$f^\star = 1$$.
 
-1. **Initialize at $$x^{(0)} = (0, 0) \in C$$** with step size $$t_1 = 1.5$$. Here $$f(0, 0) = |-2| + |1| = 3$$, and $$\|x^{(0)} - x^\star\|_2^2 = 1^2 + 1^2 = 2$$.
+1. **Initialize at $$x^{(0)} = (0, 0) \in C$$** with step size $$t_1 = 1.5$$. Here $$f(0, 0) = \vert-2\vert + \vert1\vert = 3$$, and $$\|x^{(0)} - x^\star\|_2^2 = 1^2 + 1^2 = 2$$.
 2. **Compute a subgradient at $$x^{(0)} = (0, 0)$$:**
-   - Since $$x_1 - 2 = -2 < 0$$, $$\partial_{x_1} |x_1 - 2| = \{-1\}$$.
-   - Since $$x_2 + 1 = 1 > 0$$, $$\partial_{x_2} |x_2 + 1| = \{+1\}$$.
+   - Since $$x_1 - 2 = -2 < 0$$, $$\partial_{x_1} \vert x_1 - 2\vert = \{-1\}$$.
+   - Since $$x_2 + 1 = 1 > 0$$, $$\partial_{x_2} \vert x_2 + 1\vert = \{+1\}$$.
    - Hence $$g^{(0)} = (-1, 1)$$.
 3. **Take the unconstrained subgradient step:**
    $$y^{(1)} = x^{(0)} - t_1 g^{(0)} = (0, 0) - 1.5(-1, 1) = (1.5, -1.5).$$

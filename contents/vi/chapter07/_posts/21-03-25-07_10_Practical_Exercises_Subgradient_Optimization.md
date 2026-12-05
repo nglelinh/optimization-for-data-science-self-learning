@@ -20,7 +20,7 @@ Bộ bài tập thực hành này giúp bạn trực tiếp chạm tay vào cả
 
 Khi giải các bài tập thực hành tính subgradient và chạy thuật toán Subgradient Method, hãy nắm chắc bốn nguyên tắc sau:
 
-- **Tính chất Lipschitz của hàm (không phải gradient!) $$|f(x) - f(y)| \le G\|x - y\|_2$$:** Điều kiện tương đương là mọi subgradient đều bị chặn chuẩn $$\|g\|_2 \le G \; \forall g \in \partial f(x)$$. (Ví dụ với $$f(x) = \|x\|_1$$ trên $$\mathbb{R}^n$$, $$\|g\|_2 \le \sqrt{n} \implies G = \sqrt{n}$$.)
+- **Tính chất Lipschitz của hàm (không phải gradient!) $$\vert f(x) - f(y)\vert \le G\|x - y\|_2$$:** Điều kiện tương đương là mọi subgradient đều bị chặn chuẩn $$\|g\|_2 \le G \; \forall g \in \partial f(x)$$. (Ví dụ với $$f(x) = \|x\|_1$$ trên $$\mathbb{R}^n$$, $$\|g\|_2 \le \sqrt{n} \implies G = \sqrt{n}$$.)
 - **Theo dõi $$f_{\text{best}}^{(k)} = \min_{i=0,\dots,k} f(x^{(i)})$$:** Vì phương pháp Subgradient **không giảm đơn điệu** ($$f(x^{(k+1)})$$ có thể lớn hơn $$f(x^{(k)})$$), ta luôn phải lưu kỷ lục tốt nhất trong suốt quá trình chạy!
 - **Lựa chọn kích thước bước $$t_k$$:**
   - **Bước cố định $$t_k = t$$:** Chỉ hội tụ vào lân cận $$f^\star + \frac{G^2 t}{2}$$.
@@ -30,7 +30,7 @@ Khi giải các bài tập thực hành tính subgradient và chạy thuật to�
 
 ### Giải thích: Chạy tay 3 bước Phương pháp Subgradient với bước Polyak và bước $$1/\sqrt{k}$$
 
-Xét hàm không trơn $$f(x) = |x - 2|$$ ($$G = 1,\; x^\star = 2,\; f^\star = 0$$), xuất phát từ $$x^{(0)} = 0$$ ($$R = 2$$):
+Xét hàm không trơn $$f(x) = \vert x - 2\vert$$ ($$G = 1,\; x^\star = 2,\; f^\star = 0$$), xuất phát từ $$x^{(0)} = 0$$ ($$R = 2$$):
 
 1. **Dùng lịch bước chuẩn $$t_k = \frac{R}{G\sqrt{k+1}} = \frac{2}{\sqrt{k+1}}$$:**
    - **Bước $$k = 0$$:** $$x^{(0)} = 0 \implies g^{(0)} = -1$$, $$t_0 = 2$$.
@@ -57,7 +57,7 @@ Các bài tập được tham khảo từ Boyd & Vandenberghe (2004) và Shor (1
 
 Tính vi phân dưới (tập các subgradient) của các hàm sau tại điểm cho trước:
 
-**a)** $$f(x) = |x|$$ tại $$x = 0$$
+**a)** $$f(x) = \vert x\vert$$ tại $$x = 0$$
 
 **b)** $$f(x) = \max\{x_1, x_2\}$$ tại $$x = (1, 1)^T$$
 
@@ -133,7 +133,7 @@ $$\partial f(1, 0) = \{(2, -1)\}$$ (chỉ gồm một phần tử vì chỉ có 
 
 ### **Bài tập 2: Phân tích hội tụ**
 
-Cho $$f(x) = |x - 2| + |x + 1|$$.
+Cho $$f(x) = \vert x - 2\vert + \vert x + 1\vert$$.
 
 **Yêu cầu:**  
 a) Tìm tập điểm cực tiểu $$x^*$$.  

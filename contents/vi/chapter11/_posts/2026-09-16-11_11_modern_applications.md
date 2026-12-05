@@ -38,7 +38,7 @@ $$\min_{w, b} \; \frac{1}{2}w^2 \quad \text{s.t.} \quad y_1(w x_1 + b) \ge 1, \q
 3. **Khôi phục siêu phẳng phân tách tối ưu:**
    - Trọng số: $$w^* = 2\alpha^* = 1$$.
    - Hệ số tự do $$b^*$$ từ điều kiện chặt $$y_2(w^* x_2 + b^*) = 1 \implies 1(1 + b^*) = 1 \implies b^* = 0$$.
-   - Giá trị gốc: $$\frac{1}{2}(w^*)^2 = 0.5 = g^*$$, với độ rộng lề cực đại $$\frac{1}{|w^*|} = 1$$! Mọi thứ khớp chặt tuyệt đối nhờ đối ngẫu mạnh!
+   - Giá trị gốc: $$\frac{1}{2}(w^*)^2 = 0.5 = g^*$$, với độ rộng lề cực đại $$\frac{1}{\vert w^*\vert} = 1$$! Mọi thứ khớp chặt tuyệt đối nhờ đối ngẫu mạnh!
 
 # Ứng dụng hiện đại của đối ngẫu Lagrange
 

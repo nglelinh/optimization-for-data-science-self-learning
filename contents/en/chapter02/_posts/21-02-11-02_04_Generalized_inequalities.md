@@ -9,7 +9,7 @@ categories:
 lang: en
 ---
 
-When buying a laptop, you want both *lower price* and *longer battery life*. Between Laptop A ($\$1000$, 12h) and Laptop B ($\$1200$, 16h), neither is strictly better in both dimensions—vector comparisons are only *partial* orders! Proper cones formalize vector inequalities $$x \preceq_K y$$ cleanly, explaining the crucial difference between a single utopian **minimum** element and the trade-off frontier of **minimal (Pareto-optimal)** elements.
+When buying a laptop, you want both *lower price* and *longer battery life*. Between Laptop A ($$\$1000$$, 12h) and Laptop B ($$\$1200$$, 16h), neither is strictly better in both dimensions—vector comparisons are only *partial* orders! Proper cones formalize vector inequalities $$x \preceq_K y$$ cleanly, explaining the crucial difference between a single utopian **minimum** element and the trade-off frontier of **minimal (Pareto-optimal)** elements.
 
 ## Key ideas: Ordering Vectors and Matrices with Cones
 

@@ -30,7 +30,7 @@ Trước khi làm bài trắc nghiệm, hãy dùng bốn quy tắc vàng sau là
 
 1. **Bài A:** $$\min_{x \in \mathbb{R}^n} \; \|Ax - b\|_\infty$$.
    - Nhìn thấy chuẩn, nhiều người vội chọn SOCP. **Cẩn thận!**
-   - Chuẩn vô cùng là $$\max_i |a_i^T x - b_i| \le t \iff -t \le a_i^T x - b_i \le t \; \forall i$$ — toàn bộ là bất đẳng thức tuyến tính!
+   - Chuẩn vô cùng là $$\max_i \vert a_i^T x - b_i\vert \le t \iff -t \le a_i^T x - b_i \le t \; \forall i$$ — toàn bộ là bất đẳng thức tuyến tính!
    - **Tầng thấp nhất đúng:** **LP**!
 2. **Bài B:** $$\min_{x \in \mathbb{R}^n} \; x_1^2 + x_2^2 \text{ s.t. } x_1 + x_2 = 1$$.
    - Hàm mục tiêu bậc hai với $$P = 2I \succ 0$$, ràng buộc tuyến tính.

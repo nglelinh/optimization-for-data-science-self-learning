@@ -20,7 +20,7 @@ Extending Nesterov's smooth acceleration to composite nonsmooth problems $$f(x) 
 
 ### Worked example: Two Steps of Accelerated Proximal Gradient on a 1D Lasso
 
-Minimize $$f(x) = \frac{1}{2}(x - 5)^2 + |x|$$ (so $$\nabla g(x) = x - 5$$, $$L = 1$$, exact optimum $$x^\star = S_1(5) = 4$$) using conservative step size $$t = 0.5$$, starting from $$x^{(0)} = x^{(-1)} = 0$$, with momentum $$\beta_k = \frac{k-1}{k+2}$$ for $$k = 1, 2$$.
+Minimize $$f(x) = \frac{1}{2}(x - 5)^2 + \vert x\vert$$ (so $$\nabla g(x) = x - 5$$, $$L = 1$$, exact optimum $$x^\star = S_1(5) = 4$$) using conservative step size $$t = 0.5$$, starting from $$x^{(0)} = x^{(-1)} = 0$$, with momentum $$\beta_k = \frac{k-1}{k+2}$$ for $$k = 1, 2$$.
 
 1. **Iteration $$k = 1$$ ($$\beta_1 = 0$$):**
    - Extrapolate: $$v^{(1)} = x^{(0)} + 0 = 0$$.

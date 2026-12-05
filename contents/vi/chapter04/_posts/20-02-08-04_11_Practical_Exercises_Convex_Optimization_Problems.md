@@ -20,14 +20,14 @@ Bộ bài tập thực hành này dẫn bạn đi qua năm kỹ năng cốt lõi
 
 Khi đối mặt với bất kỳ bài tập mô hình hóa hay chuyển đổi nào trong bộ bài này, hãy đi theo đúng khung bốn bước:
 
-- **Bước 1 — Chuẩn hóa ngôn ngữ (Standard Form Canonicalization):** Đưa mọi cực đại hóa về cực tiểu hóa ($$\max f \iff \min -f$$), chuyển mọi bất đẳng thức $$a \ge b$$ về $$b - a \le 0$$, và tách các hàm không trơn như $$|x_i|$$ hay $$\max_k (a_k^T x + b_k)$$ bằng cách thêm biến phụ (epigraph reformulation).
+- **Bước 1 — Chuẩn hóa ngôn ngữ (Standard Form Canonicalization):** Đưa mọi cực đại hóa về cực tiểu hóa ($$\max f \iff \min -f$$), chuyển mọi bất đẳng thức $$a \ge b$$ về $$b - a \le 0$$, và tách các hàm không trơn như $$\vert x_i\vert$$ hay $$\max_k (a_k^T x + b_k)$$ bằng cách thêm biến phụ (epigraph reformulation).
 - **Bước 2 — Kiểm định tính lồi & Ràng buộc tích cực:** Xác định rõ hàm nào lồi, hàm nào affine; tìm điểm cực tiểu không ràng buộc trước để biết ràng buộc nào thực sự phải kích hoạt.
 - **Bước 3 — Phân tích độ nhạy & Đối ngẫu (Sensitivity & Perturbation):** Khi vế phải ràng buộc thay đổi một lượng nhỏ $$\Delta b$$, giá trị tối ưu thay đổi xấp xỉ $$-\lambda^\star \Delta b$$ — công cụ cực mạnh để định giá tài nguyên biên.
 - **Bước 4 — Xử lý bất định & Phi lồi (Robust & Relaxation):** Với bài toán có tham số nhiễu trong tập bất định (ví dụ hình cầu $$\|u\|_2 \le \rho$$), dùng bất đẳng thức Cauchy-Schwarz để chuyển ràng buộc "với mọi $$u$$" thành dạng đóng lồi (thường là ràng buộc chuẩn $$\ell_2$$).
 
 ### Giải thích: Chuyển đổi một bài toán có trị tuyệt đối & bất định về dạng chuẩn lồi
 
-Xét bài toán: tìm $$x \in \mathbb{R}^2$$ cực tiểu hóa $$f(x) = |x_1 - 2| + 2|x_2 + 1|$$ thỏa mãn ràng buộc bền vững
+Xét bài toán: tìm $$x \in \mathbb{R}^2$$ cực tiểu hóa $$f(x) = \vert x_1 - 2\vert + 2\vert x_2 + 1\vert$$ thỏa mãn ràng buộc bền vững
 $$(a_0 + u)^T x \le 3 \quad \text{với mọi } u \in \mathbb{R}^2 \text{ thỏa } \|u\|_2 \le 0.5, \quad \text{trong đó } a_0 = (1, 1)^T.$$
 
 1. **Khử trị tuyệt đối bằng biến phụ $$t_1, t_2$$:**
@@ -785,7 +785,7 @@ While uncovered elements exist:
 
 a) **Hồi quy logistic:** $$\min_w \sum_{i=1}^n \log(1 + e^{-y_i w^T x_i}) + \lambda \lVert w \rVert_2^2$$
 
-b) **Hồi quy vectơ hỗ trợ (SVR):** $$\min_{w,b} \frac{1}{2}\lVert w \rVert_2^2 + C\sum_{i=1}^n \max(0, |y_i - w^T x_i - b| - \epsilon)$$
+b) **Hồi quy vectơ hỗ trợ (SVR):** $$\min_{w,b} \frac{1}{2}\lVert w \rVert_2^2 + C\sum_{i=1}^n \max(0, \vert y_i - w^T x_i - b\vert - \epsilon)$$
 
 c) **Hoàn thiện ma trận (Matrix completion):** $$\min_X \lVert X \rVert_* \quad \text{s.t.} \quad X_{ij} = M_{ij}, \; (i,j) \in \Omega$$
 

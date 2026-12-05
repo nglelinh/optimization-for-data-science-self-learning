@@ -142,7 +142,6 @@ Now let's derive the dual problem of quadratic programming using the dual proble
 >    \mathop{\text{minimize}}_x &\quad \frac{1}{2} x^T Q x + c^Tx \\
 >    \text{subject to} &\quad Ax = b \\
 >    &\quad x \ge 0, \\
->
 >\end{align}$$
 >
 >$$\text{where } Q \text{ is symmetric and positive semidefinite.}$$

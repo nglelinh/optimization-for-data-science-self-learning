@@ -12,7 +12,7 @@ lesson_type: optional
 
 Trong kỹ thuật hệ thống năng lượng và kinh tế học hiện đại, một trong những minh chứng rõ rệt nhất về sức mạnh thực tiễn của **điều kiện bù KKT** là hiện tượng *tách giá điện theo vùng địa lý* (Locational Marginal Pricing — LMP). Tại sao điện sản xuất ở một tỉnh gió nắng dồi dào có thể chỉ tốn 20 USD/MWh, nhưng cách đó vài trăm km tại trung tâm đô thị, giá điện bán buôn cùng thời điểm lại vọt lên 60 USD/MWh?
 
-Câu trả lời nằm gọn trong một dấu bất đẳng thức: **đường dây truyền tải nối hai vùng đã chạm trần công suất tối đa**! Khi ràng buộc công suất đường dây còn lỏng ($$|f| < F_{\max}$$), điều kiện bù KKT ép nhân tử nghẽn $$\mu^* = 0$$ và giá điện ở hai vùng bằng hệt nhau; nhưng ngay giây phút dòng điện chạm trần $$f = F_{\max}$$, nhân tử KKT $$\mu^*$$ bật dương và chênh lệch giá giữa hai vùng bằng **chính xác $$\mu^*$$**! Bài đọc tổng kết ứng dụng cuối Chương 12 này kết nối hệ điều kiện KKT với 4 lĩnh vực mũi nhọn giai đoạn 2022–2026: tầng tối ưu khả vi, SVM, giá điện LMP và học máy công bằng.
+Câu trả lời nằm gọn trong một dấu bất đẳng thức: **đường dây truyền tải nối hai vùng đã chạm trần công suất tối đa**! Khi ràng buộc công suất đường dây còn lỏng ($$\vert f\vert < F_{\max}$$), điều kiện bù KKT ép nhân tử nghẽn $$\mu^* = 0$$ và giá điện ở hai vùng bằng hệt nhau; nhưng ngay giây phút dòng điện chạm trần $$f = F_{\max}$$, nhân tử KKT $$\mu^*$$ bật dương và chênh lệch giá giữa hai vùng bằng **chính xác $$\mu^*$$**! Bài đọc tổng kết ứng dụng cuối Chương 12 này kết nối hệ điều kiện KKT với 4 lĩnh vực mũi nhọn giai đoạn 2022–2026: tầng tối ưu khả vi, SVM, giá điện LMP và học máy công bằng.
 
 ## Kiến thức cần nhớ: Bốn góc nhìn công nghiệp về điều kiện KKT
 

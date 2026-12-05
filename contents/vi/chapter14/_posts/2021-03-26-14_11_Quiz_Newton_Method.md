@@ -45,53 +45,35 @@ Trước khi làm bài tập trắc nghiệm, hãy ôn lại các khái niệm c
 ### ⚡ **Phương pháp Newton (Newton Method)**
 
 #### **Từ phương pháp bậc nhất đến bậc hai**
-- **Phương pháp bậc nhất:** Gradient descent sử dụng đạo hàm bậc nhất $$
-abla f(x)$$.
-- **Phương pháp bậc hai:** Phương pháp Newton sử dụng thêm đạo hàm bậc hai $$
-abla^2 f(x)$$ (ma trận Hessian).
-- **Ý tưởng:** Thay vì xấp xỉ ma trận Hessian bằng $$rac{1}{t}I$$, ta tính trực tiếp $$
-abla^2 f(x)$$.
+- **Phương pháp bậc nhất:** Gradient descent sử dụng đạo hàm bậc nhất $$\nabla f(x)$$.
+- **Phương pháp bậc hai:** Phương pháp Newton sử dụng thêm đạo hàm bậc hai $$\nabla^2 f(x)$$ (ma trận Hessian).
+- **Ý tưởng:** Thay vì xấp xỉ ma trận Hessian bằng $$\frac{1}{t}I$$, ta tính trực tiếp $$\nabla^2 f(x)$$.
 
 #### **Bài toán**
-$$\min_x f(x)$$ với $$f$$ lồi, khả vi hai lần và $$	ext{dom}(f) = \mathbb{R}^n$$.
+$$\min_x f(x)$$ với $$f$$ lồi, khả vi hai lần và $$\text{dom}(f) = \mathbb{R}^n$$.
 
 #### **Công thức cập nhật Newton**
-$$x^{(k)} = x^{(k-1)} - (
-abla^2 f(x^{(k-1)}))^{-1} 
-abla f(x^{(k-1)})$$
+$$x^{(k)} = x^{(k-1)} - (\nabla^2 f(x^{(k-1)}))^{-1} \nabla f(x^{(k-1)})$$
 
 **So sánh với Gradient Descent:**
-- **Gradient Descent:** $$x^{(k)} = x^{(k-1)} - t 
-abla f(x^{(k-1)})$$
-- **Newton:** $$x^{(k)} = x^{(k-1)} - (
-abla^2 f(x^{(k-1)}))^{-1} 
-abla f(x^{(k-1)})$$
+- **Gradient Descent:** $$x^{(k)} = x^{(k-1)} - t \nabla f(x^{(k-1)})$$
+- **Newton:** $$x^{(k)} = x^{(k-1)} - (\nabla^2 f(x^{(k-1)}))^{-1} \nabla f(x^{(k-1)})$$
 
 ### 🔍 **Diễn giải và tính chất**
 
 #### **Diễn giải bước Newton**
-**Hướng Newton:** $$\Delta x_{nt} = -(
-abla^2 f(x))^{-1} 
-abla f(x)$$
+**Hướng Newton:** $$\Delta x_{nt} = -(\nabla^2 f(x))^{-1} \nabla f(x)$$
 
 **Ý nghĩa hình học:**
-- Cực tiểu hóa xấp xỉ bậc hai: $$f(x) + 
-abla f(x)^T (y-x) + rac{1}{2}(y-x)^T 
-abla^2 f(x) (y-x)$$
-- Điểm cực tiểu: $$y^* = x - (
-abla^2 f(x))^{-1} 
-abla f(x)$$
+- Cực tiểu hóa xấp xỉ bậc hai: $$f(x) + \nabla f(x)^T (y-x) + \frac{1}{2}(y-x)^T \nabla^2 f(x) (y-x)$$
+- Điểm cực tiểu: $$y^* = x - (\nabla^2 f(x))^{-1} \nabla f(x)$$
 
 #### **Liên hệ với bài toán tìm nghiệm**
-Phương pháp Newton cho bài toán tối ưu tương đương với phương pháp Newton–Raphson giải phương trình $$
-abla f(x) = 0$$.
+Phương pháp Newton cho bài toán tối ưu tương đương với phương pháp Newton–Raphson giải phương trình $$\nabla f(x) = 0$$.
 
-**Newton–Raphson:** $$x^{(k)} = x^{(k-1)} - rac{g(x^{(k-1)})}{g'(x^{(k-1)})}$$
+**Newton–Raphson:** $$x^{(k)} = x^{(k-1)} - \frac{g(x^{(k-1)})}{g'(x^{(k-1)})}$$
 
-**Khi $$g(x) = 
-abla f(x)$$:** $$x^{(k)} = x^{(k-1)} - (
-abla^2 f(x^{(k-1)}))^{-1} 
-abla f(x^{(k-1)})$$
+**Khi $$g(x) = \nabla f(x)$$:** $$x^{(k)} = x^{(k-1)} - (\nabla^2 f(x^{(k-1)}))^{-1} \nabla f(x^{(k-1)})$$
 
 #### **Tính bất biến affine**
 **Tính chất:** Phương pháp Newton bất biến dưới các phép biến đổi affine khả nghịch của hệ tọa độ.
@@ -104,23 +86,16 @@ abla f(x^{(k-1)})$$
 ### 📐 **Đại lượng giảm Newton (Newton Decrement)**
 
 #### **Định nghĩa**
-$$\lambda(x) = (
-abla f(x)^T (
-abla^2 f(x))^{-1} 
-abla f(x))^{1/2}$$
+$$\lambda(x) = (\nabla f(x)^T (\nabla^2 f(x))^{-1} \nabla f(x))^{1/2}$$
 
 #### **Ý nghĩa**
-1. **Chất lượng xấp xỉ bậc hai:** $$rac{1}{2}\lambda^2(x) = f(x) - \min_y \hat{f}(y)$$, trong đó $$\hat{f}(y)$$ là xấp xỉ bậc hai của $$f$$ tại $$x$$. Đại lượng $$rac{1}{2}\lambda^2(x)$$ là ước lượng cho khoảng cách tối ưu $$f(x) - f^*$$ (dựa trên xấp xỉ bậc hai, không phải cận trên chặt trong mọi trường hợp).
-2. **Độ dài bước Newton:** $$\lambda(x) = \lVert \Delta x_{nt} 
-Vert_{
-abla^2 f(x)}$$ (theo chuẩn cảm sinh bởi ma trận Hessian).
+1. **Chất lượng xấp xỉ bậc hai:** $$\frac{1}{2}\lambda^2(x) = f(x) - \min_y \hat{f}(y)$$, trong đó $$\hat{f}(y)$$ là xấp xỉ bậc hai của $$f$$ tại $$x$$. Đại lượng $$\frac{1}{2}\lambda^2(x)$$ là ước lượng cho khoảng cách tối ưu $$f(x) - f^*$$ (dựa trên xấp xỉ bậc hai, không phải cận trên chặt trong mọi trường hợp).
+2. **Độ dài bước Newton:** $$\lambda(x) = \lVert \Delta x_{nt} \rVert_{\nabla^2 f(x)}$$ (theo chuẩn cảm sinh bởi ma trận Hessian).
 3. **Khoảng cách Mahalanobis:** Đo độ lớn bước Newton tính từ điểm hiện tại trong hệ đo xác định bởi Hessian.
 
 #### **Các biểu thức tương đương**
-- $$\lambda(x) = (\Delta x_{nt}^T 
-abla^2 f(x) \Delta x_{nt})^{1/2}$$
-- $$
-abla f(x)^T \Delta x_{nt} = -\lambda^2(x)$$
+- $$\lambda(x) = (\Delta x_{nt}^T \nabla^2 f(x) \Delta x_{nt})^{1/2}$$
+- $$\nabla f(x)^T \Delta x_{nt} = -\lambda^2(x)$$
 
 #### **Tính bất biến affine**
 Đại lượng giảm Newton cũng bất biến affine: $$\lambda_g(y) = \lambda_f(x)$$.
@@ -133,10 +108,8 @@ abla f(x)^T \Delta x_{nt} = -\lambda^2(x)$$
 
 #### **Tìm kiếm đường backtracking**
 **Thuật toán:**
-1. Tính hướng Newton: $$v = -(
-abla^2 f(x))^{-1} 
-abla f(x)$$.
-2. **Backtracking:** Với tham số $$0 < lpha \le 1/2$$, $$0 < eta < 1$$:
+1. Tính hướng Newton: $$v = -(\nabla^2 f(x))^{-1} \nabla f(x)$$.
+2. **Backtracking:** Với tham số $$0 < \alpha \le 1/2$$, $$0 < \beta < 1$$:
    ```
    t = 1
    while f(x + tv) > f(x) + α t ∇f(x)^T v:
@@ -145,59 +118,35 @@ abla f(x)$$.
 3. **Cập nhật:** $$x^+ = x + tv$$.
 
 #### **Điều kiện Armijo**
-$$f(x + tv) \le f(x) + lpha t 
-abla f(x)^T v$$
+$$f(x + tv) \le f(x) + \alpha t \nabla f(x)^T v$$
 
-với $$
-abla f(x)^T v = -\lambda^2(x) < 0$$.
+với $$\nabla f(x)^T v = -\lambda^2(x) < 0$$.
 
 ### 📊 **Phân tích hội tụ**
 
 #### **Các giả thiết**
-1. **$$
-abla f$$ liên tục Lipschitz:** $$\lVert 
-abla f(x) - 
-abla f(y) 
-Vert_2 \le L \lVert x-y 
-Vert_2$$
-2. **Tính lồi mạnh:** $$mI \preceq 
-abla^2 f(x) \preceq LI$$
-3. **$$
-abla^2 f$$ liên tục Lipschitz:** $$\lVert 
-abla^2 f(x) - 
-abla^2 f(y) 
-Vert_2 \le M \lVert x-y 
-Vert_2$$
+1. **$$\nabla f$$ liên tục Lipschitz:** $$\lVert \nabla f(x) - \nabla f(y) \rVert_2 \le L \lVert x-y \rVert_2$$
+2. **Tính lồi mạnh:** $$mI \preceq \nabla^2 f(x) \preceq LI$$
+3. **$$\nabla^2 f$$ liên tục Lipschitz:** $$\lVert \nabla^2 f(x) - \nabla^2 f(y) \rVert_2 \le M \lVert x-y \rVert_2$$
 
 #### **Hội tụ hai giai đoạn**
-**Giai đoạn I — Giai đoạn giảm chấn (Damped phase):** $$\lVert 
-abla f(x^{(k)}) 
-Vert_2 \ge \eta$$
+**Giai đoạn I — Giai đoạn giảm chấn (Damped phase):** $$\lVert \nabla f(x^{(k)}) \rVert_2 \ge \eta$$
 $$f(x^{(k+1)}) - f(x^{(k)}) \le -\gamma$$
 
-**Giai đoạn II — Giai đoạn thuần túy (Pure phase):** $$\lVert 
-abla f(x^{(k)}) 
-Vert_2 < \eta$$
-$$rac{M}{2m^2} \lVert 
-abla f(x^{(k+1)}) 
-Vert_2 \le \left(rac{M}{2m^2} \lVert 
-abla f(x^{(k)}) 
-Vert_2
-ight)^2$$
+**Giai đoạn II — Giai đoạn thuần túy (Pure phase):** $$\lVert \nabla f(x^{(k)}) \rVert_2 < \eta$$
+$$\frac{M}{2m^2} \lVert \nabla f(x^{(k+1)}) \rVert_2 \le \left(\frac{M}{2m^2} \lVert \nabla f(x^{(k)}) \rVert_2\right)^2$$
 
 #### **Tốc độ hội tụ**
 **Giai đoạn I:** Giá trị hàm giảm ít nhất một lượng cố định $$\gamma$$ ở mỗi bước:
 $$f(x^{(k)}) - f^* \le (f(x^{(0)}) - f^*) - \gamma k$$
 
 **Giai đoạn II:** Hội tụ bậc hai:
-$$f(x^{(k)}) - f^* \le rac{2m^3}{M^2}\left(rac{1}{2}
-ight)^{2^{k-k_0+1}}$$
+$$f(x^{(k)}) - f^* \le \frac{2m^3}{M^2}\left(\frac{1}{2}\right)^{2^{k-k_0+1}}$$
 
 #### **Tổng độ phức tạp vòng lặp**
-$$rac{f(x^{(0)}) - f^*}{\gamma} + \log\log\left(rac{\epsilon_0}{\epsilon}
-ight)$$
+$$\frac{f(x^{(0)}) - f^*}{\gamma} + \log\log\left(\frac{\epsilon_0}{\epsilon}\right)$$
 
-**Ước lượng thực hành:** $$rac{f(x^{(0)}) - f^*}{\gamma} + 6$$.
+**Ước lượng thực hành:** $$\frac{f(x^{(0)}) - f^*}{\gamma} + 6$$.
 
 ### 🌟 **Hàm tự hài hòa (Self-Concordant Functions)**
 
@@ -210,9 +159,7 @@ Phân tích hội tụ cổ điển có hai hạn chế:
 Hàm $$f$$ là **tự hài hòa** nếu với trường hợp một biến:
 $$|f'''(x)| \le 2(f''(x))^{3/2}$$
 
-**Trường hợp nhiều biến:** $$\lvert D^3 f(x)[h,h,h] 
-vert \le 2(h^T 
-abla^2 f(x) h)^{3/2}$$.
+**Trường hợp nhiều biến:** $$\lvert D^3 f(x)[h,h,h] \rvert \le 2(h^T \nabla^2 f(x) h)^{3/2}$$.
 
 #### **Tính chất chính**
 1. **Bất biến affine:** Tính tự hài hòa được bảo toàn qua phép biến đổi affine.
@@ -253,10 +200,8 @@ Phân tích chỉ dựa vào đại lượng giảm Newton $$\lambda(x)$$:
 ### 🛠️ **Lưu ý cài đặt**
 
 #### **Tính bước Newton**
-1. Lập ma trận Hessian $$H = 
-abla^2 f(x)$$.
-2. Giải hệ tuyến tính $$H \Delta x = -
-abla f(x)$$.
+1. Lập ma trận Hessian $$H = \nabla^2 f(x)$$.
+2. Giải hệ tuyến tính $$H \Delta x = -\nabla f(x)$$.
 3. Không tính nghịch đảo tường minh; dùng phân rã Cholesky, LU hoặc phương pháp gradient liên hợp (CG).
 
 #### **Ổn định số học**
@@ -266,11 +211,8 @@ abla f(x)$$.
 
 #### **Tiêu chí dừng**
 1. Đại lượng giảm Newton: $$\lambda^2(x)/2 < \epsilon$$.
-2. Chuẩn gradient: $$\lVert 
-abla f(x) 
-Vert_2 < \epsilon$$.
-3. Độ giảm giá trị hàm: $$\lvert f(x^{(k)}) - f(x^{(k-1)}) 
-vert < \epsilon$$.
+2. Chuẩn gradient: $$\lVert \nabla f(x) \rVert_2 < \epsilon$$.
+3. Độ giảm giá trị hàm: $$\lvert f(x^{(k)}) - f(x^{(k-1)}) \rvert < \epsilon$$.
 
 ### 🎯 **Trường hợp đặc biệt và mở rộng**
 
@@ -278,35 +220,26 @@ vert < \epsilon$$.
 **Mục tiêu:** Tránh tính và phân rã ma trận Hessian chính xác.
 
 **Công thức cập nhật BFGS:**
-$$B_{k+1} = B_k + rac{y_k y_k^T}{y_k^T s_k} - rac{B_k s_k s_k^T B_k}{s_k^T B_k s_k}$$
+$$B_{k+1} = B_k + \frac{y_k y_k^T}{y_k^T s_k} - \frac{B_k s_k s_k^T B_k}{s_k^T B_k s_k}$$
 
-với $$s_k = x_{k+1} - x_k$$ và $$y_k = 
-abla f(x_{k+1}) - 
-abla f(x_k)$$.
+với $$s_k = x_{k+1} - x_k$$ và $$y_k = \nabla f(x_{k+1}) - \nabla f(x_k)$$.
 
 **L-BFGS:** Phiên bản bộ nhớ giới hạn cho các bài toán quy mô lớn.
 
 #### **Phương pháp miền tin cậy (Trust Region)**
 Thay thế tìm kiếm đường bằng bài toán con có ràng buộc bán kính $$\Delta$$:
-$$\min_p f(x) + 
-abla f(x)^T p + rac{1}{2}p^T 
-abla^2 f(x) p \quad 	ext{với} \quad \lVert p 
-Vert \le \Delta$$
+$$\min_p f(x) + \nabla f(x)^T p + \frac{1}{2}p^T \nabla^2 f(x) p \quad \text{với} \quad \lVert p \rVert \le \Delta$$
 
 ### 💡 **Ví dụ minh họa**
 
 #### **Hồi quy logistic**
-- **Bài toán:** $$\min_eta \sum_{i=1}^n \log(1 + \exp(-y_i x_i^T eta))$$
-- **Gradient:** $$
-abla f(eta) = -\sum_{i=1}^n rac{y_i x_i}{1 + \exp(y_i x_i^T eta)}$$
-- **Hessian:** $$
-abla^2 f(eta) = \sum_{i=1}^n rac{\exp(y_i x_i^T eta)}{(1 + \exp(y_i x_i^T eta))^2} x_i x_i^T$$
-- **Bước Newton:** Giải hệ $$
-abla^2 f(eta) \Delta eta = -
-abla f(eta)$$.
+- **Bài toán:** $$\min_\beta \sum_{i=1}^n \log(1 + \exp(-y_i x_i^T \beta))$$
+- **Gradient:** $$\nabla f(\beta) = -\sum_{i=1}^n \frac{y_i x_i}{1 + \exp(y_i x_i^T \beta)}$$
+- **Hessian:** $$\nabla^2 f(\beta) = \sum_{i=1}^n \frac{\exp(y_i x_i^T \beta)}{(1 + \exp(y_i x_i^T \beta))^2} x_i x_i^T$$
+- **Bước Newton:** Giải hệ $$\nabla^2 f(\beta) \Delta \beta = -\nabla f(\beta)$$.
 
 #### **Hàm bậc hai**
-- **Bài toán:** $$f(x) = rac{1}{2}x^T Q x + b^T x + c$$ với $$Q \succ 0$$.
+- **Bài toán:** $$f(x) = \frac{1}{2}x^T Q x + b^T x + c$$ với $$Q \succ 0$$.
 - **Bước Newton:** $$\Delta x = -Q^{-1}(Qx + b) = -(x + Q^{-1}b)$$.
 - **Hội tụ trong 1 bước:** $$x^{(1)} = x^{(0)} - (x^{(0)} + Q^{-1}b) = -Q^{-1}b = x^*$$.
 
@@ -464,22 +397,13 @@ Bài tập trắc nghiệm này kiểm tra kiến thức về phương pháp New
         <div class="question" id="q1" style="display: block;">
             <h3>Câu 1: Công thức cập nhật của phương pháp Newton thuần túy (không dùng tìm kiếm đường) là:</h3>
             <div class="options">
-                <label><input type="radio" name="q1" value="a"> A) \(x^{(k+1)} = x^{(k)} - t_k 
-abla f(x^{(k)})\)</label>
-                <label><input type="radio" name="q1" value="b"> B) \(x^{(k+1)} = x^{(k)} - t_k [
-abla^2 f(x^{(k)})]^{-1} 
-abla f(x^{(k)})\)</label>
-                <label><input type="radio" name="q1" value="c"> C) \(x^{(k+1)} = x^{(k)} - [
-abla^2 f(x^{(k)})]^{-1} 
-abla f(x^{(k)})\)</label>
-                <label><input type="radio" name="q1" value="d"> D) \(x^{(k+1)} = x^{(k)} - 
-abla^2 f(x^{(k)}) 
-abla f(x^{(k)})\)</label>
+                <label><input type="radio" name="q1" value="a"> A) \(x^{(k+1)} = x^{(k)} - t_k \nabla f(x^{(k)})\)</label>
+                <label><input type="radio" name="q1" value="b"> B) \(x^{(k+1)} = x^{(k)} - t_k [\nabla^2 f(x^{(k)})]^{-1} \nabla f(x^{(k)})\)</label>
+                <label><input type="radio" name="q1" value="c"> C) \(x^{(k+1)} = x^{(k)} - [\nabla^2 f(x^{(k)})]^{-1} \nabla f(x^{(k)})\)</label>
+                <label><input type="radio" name="q1" value="d"> D) \(x^{(k+1)} = x^{(k)} - \nabla^2 f(x^{(k)}) \nabla f(x^{(k)})\)</label>
             </div>
             <div class="explanation" style="display: none;">
-                <strong>Đáp án đúng: C) $$x^{(k+1)} = x^{(k)} - [
-abla^2 f(x^{(k)})]^{-1} 
-abla f(x^{(k)})$$</strong><br>
+                <strong>Đáp án đúng: C) $$x^{(k+1)} = x^{(k)} - [\nabla^2 f(x^{(k)})]^{-1} \nabla f(x^{(k)})$$</strong><br>
                 Phương pháp Newton thuần túy dùng bước Newton đầy đủ với kích thước bước $$t = 1$$.
             </div>
         </div>
@@ -488,22 +412,13 @@ abla f(x^{(k)})$$</strong><br>
         <div class="question" id="q2" style="display: none;">
             <h3>Câu 2: Hướng Newton \(\Delta x_{nt}\) được xác định bằng cách giải hệ phương trình:</h3>
             <div class="options">
-                <label><input type="radio" name="q2" value="a"> A) \(
-abla^2 f(x) \Delta x_{nt} = 
-abla f(x)\)</label>
-                <label><input type="radio" name="q2" value="b"> B) \(
-abla^2 f(x) \Delta x_{nt} = -
-abla f(x)\)</label>
-                <label><input type="radio" name="q2" value="c"> C) \(
-abla f(x) \Delta x_{nt} = -
-abla^2 f(x)\)</label>
-                <label><input type="radio" name="q2" value="d"> D) \(\Delta x_{nt} = -
-abla f(x)\)</label>
+                <label><input type="radio" name="q2" value="a"> A) \(\nabla^2 f(x) \Delta x_{nt} = \nabla f(x)\)</label>
+                <label><input type="radio" name="q2" value="b"> B) \(\nabla^2 f(x) \Delta x_{nt} = -\nabla f(x)\)</label>
+                <label><input type="radio" name="q2" value="c"> C) \(\nabla f(x) \Delta x_{nt} = -\nabla^2 f(x)\)</label>
+                <label><input type="radio" name="q2" value="d"> D) \(\Delta x_{nt} = -\nabla f(x)\)</label>
             </div>
             <div class="explanation" style="display: none;">
-                <strong>Đáp án đúng: B) $$
-abla^2 f(x) \Delta x_{nt} = -
-abla f(x)$$</strong><br>
+                <strong>Đáp án đúng: B) $$\nabla^2 f(x) \Delta x_{nt} = -\nabla f(x)$$</strong><br>
                 Hướng Newton được tìm bằng cách giải hệ phương trình tuyến tính với ma trận Hessian và vế phải là đối của gradient.
             </div>
         </div>
@@ -534,9 +449,7 @@ abla f(x)$$</strong><br>
             </div>
             <div class="explanation" style="display: none;">
                 <strong>Đáp án đúng: C) Bậc hai (Quadratic)</strong><br>
-                Trong vùng lân cận điểm tối ưu, phương pháp Newton đạt hội tụ bậc hai: $$\lVert x^{(k+1)} - x^* 
-Vert \leq C \lVert x^{(k)} - x^* 
-Vert^2$$.
+                Trong vùng lân cận điểm tối ưu, phương pháp Newton đạt hội tụ bậc hai: $$\lVert x^{(k+1)} - x^* \rVert \leq C \lVert x^{(k)} - x^* \rVert^2$$.
             </div>
         </div>
 
@@ -544,26 +457,13 @@ Vert^2$$.
         <div class="question" id="q5" style="display: none;">
             <h3>Câu 5: Đại lượng giảm Newton (Newton decrement) \(\lambda(x)\) được định nghĩa là:</h3>
             <div class="options">
-                <label><input type="radio" name="q5" value="a"> A) \(\lambda(x) = \sqrt{
-abla f(x)^T [
-abla^2 f(x)]^{-1} 
-abla f(x)}\)</label>
-                <label><input type="radio" name="q5" value="b"> B) \(\lambda(x) = 
-abla f(x)^T [
-abla^2 f(x)]^{-1} 
-abla f(x)\)</label>
-                <label><input type="radio" name="q5" value="c"> C) $$\lambda(x) = \lVert 
-abla f(x) 
-Vert$$</label>
-                <label><input type="radio" name="q5" value="d"> D) $$\lambda(x) = \lVert 
-abla^2 f(x) 
-Vert$$</label>
+                <label><input type="radio" name="q5" value="a"> A) \(\lambda(x) = \sqrt{\nabla f(x)^T [\nabla^2 f(x)]^{-1} \nabla f(x)}\)</label>
+                <label><input type="radio" name="q5" value="b"> B) \(\lambda(x) = \nabla f(x)^T [\nabla^2 f(x)]^{-1} \nabla f(x)\)</label>
+                <label><input type="radio" name="q5" value="c"> C) $$\lambda(x) = \lVert \nabla f(x) \rVert$$</label>
+                <label><input type="radio" name="q5" value="d"> D) $$\lambda(x) = \lVert \nabla^2 f(x) \rVert$$</label>
             </div>
             <div class="explanation" style="display: none;">
-                <strong>Đáp án đúng: A) $$\lambda(x) = \sqrt{
-abla f(x)^T [
-abla^2 f(x)]^{-1} 
-abla f(x)}$$</strong><br>
+                <strong>Đáp án đúng: A) $$\lambda(x) = \sqrt{\nabla f(x)^T [\nabla^2 f(x)]^{-1} \nabla f(x)}$$</strong><br>
                 Đại lượng giảm Newton là tiêu chí dừng tự nhiên và bất biến affine cho phương pháp Newton.
             </div>
         </div>
@@ -594,8 +494,7 @@ abla f(x)}$$</strong><br>
             </div>
             <div class="explanation" style="display: none;">
                 <strong>Đáp án đúng: A) Điều kiện Armijo dọc theo hướng Newton</strong><br>
-                Tìm kiếm đường backtracking kiểm tra điều kiện giảm đủ (Armijo): $$f(x + t\Delta x_{nt}) \leq f(x) + lpha t 
-abla f(x)^T \Delta x_{nt}$$.
+                Tìm kiếm đường backtracking kiểm tra điều kiện giảm đủ (Armijo): $$f(x + t\Delta x_{nt}) \leq f(x) + \alpha t \nabla f(x)^T \Delta x_{nt}$$.
             </div>
         </div>
 
@@ -710,8 +609,7 @@ abla f(x)^T \Delta x_{nt}$$.
             <div class="options">
                 <label><input type="radio" name="q15" value="a"> A) Giới hạn độ dài bước đi trong một miền tin cậy</label>
                 <label><input type="radio" name="q15" value="b"> B) Có thể thay đổi cả hướng bước đi thay vì chỉ thu nhỏ kích thước bước</label>
-                <label><input type="radio" name="q15" value="c"> C) Chọn bước bằng cách giải bài toán con với ràng buộc $$\lVert p 
-Vert \leq \Delta$$</label>
+                <label><input type="radio" name="q15" value="c"> C) Chọn bước bằng cách giải bài toán con với ràng buộc $$\lVert p \rVert \leq \Delta$$</label>
                 <label><input type="radio" name="q15" value="d"> D) Tất cả các điểm trên</label>
             </div>
             <div class="explanation" style="display: none;">
@@ -724,15 +622,14 @@ Vert \leq \Delta$$</label>
         <div class="question" id="q16" style="display: none;">
             <h3>Câu 16: Phương pháp Newton tìm nghiệm cho phương trình một biến \(g(x) = 0\) có công thức lặp:</h3>
             <div class="options">
-                <label><input type="radio" name="q16" value="a"> A) \(x^{(k+1)} = x^{(k)} - rac{g(x^{(k)})}{g'(x^{(k)})}\)</label>
+                <label><input type="radio" name="q16" value="a"> A) \(x^{(k+1)} = x^{(k)} - \frac{g(x^{(k)})}{g'(x^{(k)})}\)</label>
                 <label><input type="radio" name="q16" value="b"> B) \(x^{(k+1)} = x^{(k)} - g(x^{(k)})\)</label>
                 <label><input type="radio" name="q16" value="c"> C) \(x^{(k+1)} = x^{(k)} - g'(x^{(k)})\)</label>
-                <label><input type="radio" name="q16" value="d"> D) \(x^{(k+1)} = x^{(k)} + rac{g(x^{(k)})}{g'(x^{(k)})}\)</label>
+                <label><input type="radio" name="q16" value="d"> D) \(x^{(k+1)} = x^{(k)} + \frac{g(x^{(k)})}{g'(x^{(k)})}\)</label>
             </div>
             <div class="explanation" style="display: none;">
-                <strong>Đáp án đúng: A) $$x^{(k+1)} = x^{(k)} - rac{g(x^{(k)})}{g'(x^{(k)})}$$</strong><br>
-                Phương pháp Newton cho tối ưu hóa chính là áp dụng công thức tìm nghiệm này cho phương trình $$
-abla f(x) = 0$$.
+                <strong>Đáp án đúng: A) $$x^{(k+1)} = x^{(k)} - \frac{g(x^{(k)})}{g'(x^{(k)})}$$</strong><br>
+                Phương pháp Newton cho tối ưu hóa chính là áp dụng công thức tìm nghiệm này cho phương trình $$\nabla f(x) = 0$$.
             </div>
         </div>
 
@@ -757,7 +654,7 @@ abla f(x) = 0$$.
             <div class="options">
                 <label><input type="radio" name="q18" value="a"> A) Yêu cầu bộ nhớ \(O(n)\) thay vì \(O(n^2)\)</label>
                 <label><input type="radio" name="q18" value="b"> B) Phù hợp với các bài toán tối ưu quy mô lớn</label>
-                <label><input type="radio" name="q18" value="c"> C) Không cần lưu trữ ma trận đầy đủ cỡ \(n 	imes n\)</label>
+                <label><input type="radio" name="q18" value="c"> C) Không cần lưu trữ ma trận đầy đủ cỡ \(n \times n\)</label>
                 <label><input type="radio" name="q18" value="d"> D) Tất cả các ưu điểm trên</label>
             </div>
             <div class="explanation" style="display: none;">
@@ -807,9 +704,7 @@ abla f(x) = 0$$.
             </div>
             <div class="explanation" style="display: none;">
                 <strong>Đáp án đúng: A) Cả gradient và ma trận Hessian</strong><br>
-                Công thức cập nhật Newton: $$x^{(k+1)} = x^{(k)} - [
-abla^2 f(x^{(k)})]^{-1} 
-abla f(x^{(k)})$$.
+                Công thức cập nhật Newton: $$x^{(k+1)} = x^{(k)} - [\nabla^2 f(x^{(k)})]^{-1} \nabla f(x^{(k)})$$.
             </div>
         </div>
 
@@ -854,8 +749,7 @@ abla f(x^{(k)})$$.
             </div>
             <div class="explanation" style="display: none;">
                 <strong>Đáp án đúng: A) Ma trận xấp xỉ nghịch đảo Hessian</strong><br>
-                BFGS cập nhật ma trận xấp xỉ $$H_k pprox [
-abla^2 f]^{-1}$$ dựa trên hiệu vị trí và hiệu gradient giữa hai bước liên tiếp.
+                BFGS cập nhật ma trận xấp xỉ $$H_k \approx [\nabla^2 f]^{-1}$$ dựa trên hiệu vị trí và hiệu gradient giữa hai bước liên tiếp.
             </div>
         </div>
 
@@ -870,9 +764,7 @@ abla^2 f]^{-1}$$ dựa trên hiệu vị trí và hiệu gradient giữa hai bư
             </div>
             <div class="explanation" style="display: none;">
                 <strong>Đáp án đúng: A) $$x_1 = 0$$</strong><br>
-                Ta có $$
-abla f(2) = 4$$ và $$
-abla^2 f(2) = 2$$, nên $$x_1 = 2 - 4/2 = 0$$.
+                Ta có $$\nabla f(2) = 4$$ và $$\nabla^2 f(2) = 2$$, nên $$x_1 = 2 - 4/2 = 0$$.
             </div>
         </div>
 

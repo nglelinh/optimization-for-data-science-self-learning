@@ -16,7 +16,7 @@ Suppose you want the absolute simplest symmetric correction to your Hessian appr
 - **Uniqueness of Rank-1 Secant Updates:** Requiring $$B^+ = B + a u u^T$$ to satisfy $$B^+ s = y$$ forces $$u$$ to be collinear with the secant residual $$y - Bs$$, uniquely determining $$B^+ = B + \frac{(y - Bs)(y - Bs)^T}{(y - Bs)^T s}$$.
 - **Self-Duality Under Sherman–Morrison:** Applying the Sherman–Morrison formula to $$B^+$$ yields the exact same rank-1 template for the inverse Hessian $$H^+ = H + \frac{(s - Hy)(s - Hy)^T}{(s - Hy)^T y}$$, just swapping $$(B, s, y) \leftrightarrow (H, y, s)$$.
 - **Exact Hessian Recovery on Quadratics:** For any $$n$$-dimensional quadratic with linearly independent steps (even without exact line searches!), SR1 recovers the *exact* Hessian $$B_n = Q$$ in at most $$n$$ steps—a stronger approximation property than BFGS.
-- **Denominator Breakdown & Safeguard:** Because $$(y - Bs)^T s$$ can vanish or change sign even when $$y^T s > 0$$, SR1 does not preserve positive definiteness and skips updates whenever $$|(y - Bs)^T s| < r \|s\| \|y - Bs\|$$ (typically $$r = 10^{-8}$$), making it a natural partner for trust-region methods rather than line search.
+- **Denominator Breakdown & Safeguard:** Because $$(y - Bs)^T s$$ can vanish or change sign even when $$y^T s > 0$$, SR1 does not preserve positive definiteness and skips updates whenever $$\vert(y - Bs)^T s\vert < r \|s\| \|y - Bs\|$$ (typically $$r = 10^{-8}$$), making it a natural partner for trust-region methods rather than line search.
 
 ### Worked example: Exact Hessian Recovery in $$n = 2$$ SR1 Steps
 
@@ -51,7 +51,7 @@ Since $$(au^Ts)$$ is a scalar, $$u$$ can also be expressed as a product of $$y-B
 
 The parameters $$\delta$$ and $$a$$ that satisfy the above equation are as follows.
 
->$$a = \text{sign} \big[ s^T (y - Bs) \big], \quad \delta = \pm | s^T(y-Bs) |^{-1/2}. \quad \text{--- (2)}$$
+>$$a = \text{sign} \big[ s^T (y - Bs) \big], \quad \delta = \pm \vert s^T(y-Bs) \vert^{-1/2}. \quad \text{--- (2)}$$
 
 ## The Only SR1 Updating Formula
 Using the information obtained from the key observation, we can derive the unique form of SR1 update ([14] section 6.2). <br/>

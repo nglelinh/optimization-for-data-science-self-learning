@@ -32,7 +32,7 @@ Xét hàm lồi bậc hai đơn giản $$f(x) = \frac{1}{2}(x - 4)^2$$ với đ�
    $$x^{(2)} = 2 - 0.5(-2) = 3, \qquad f(3) = \frac{1}{2}(-1)^2 = 0.5.$$
 3. **Bước $$k = 2$$:** $$x^{(2)} = 3 \implies f'(3) = -1$$. Cập nhật:
    $$x^{(3)} = 3 - 0.5(-1) = 3.5, \qquad f(3.5) = \frac{1}{2}(-0.5)^2 = 0.125.$$
-4. **Quy luật hiện ra:** Sau mỗi bước, khoảng cách tới nghiệm $$|x^{(k)} - 4|$$ giảm đúng một nửa ($$4 \to 2 \to 1 \to 0.5$$), còn sai số hàm mục tiêu giảm đi **4 lần** ($$8 \to 2 \to 0.5 \to 0.125$$)! Nhưng nếu ta chọn tham lam $$t = 2.5$$, thì $$x^{(1)} = 10,\; x^{(2)} = -5,\; x^{(3)} = 17.5 \to \infty$$ — phân kỳ ngay lập tức!
+4. **Quy luật hiện ra:** Sau mỗi bước, khoảng cách tới nghiệm $$\vert x^{(k)} - 4\vert$$ giảm đúng một nửa ($$4 \to 2 \to 1 \to 0.5$$), còn sai số hàm mục tiêu giảm đi **4 lần** ($$8 \to 2 \to 0.5 \to 0.125$$)! Nhưng nếu ta chọn tham lam $$t = 2.5$$, thì $$x^{(1)} = 10,\; x^{(2)} = -5,\; x^{(3)} = 17.5 \to \infty$$ — phân kỳ ngay lập tức!
 
 ---
 

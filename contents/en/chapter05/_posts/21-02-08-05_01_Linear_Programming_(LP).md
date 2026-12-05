@@ -55,7 +55,7 @@ A problem is linear when:
 
 Let's start with an intuitive example. A farmer has 100 acres of land and wants to plant corn and wheat to maximize profit:
 
-- **Corn**: $300 profit per acre, requires 2 hours of labor per acre
+- **Corn**: \\$300 profit per acre, requires 2 hours of labor per acre
 - **Wheat**: $200 profit per acre, requires 1 hour of labor per acre  
 - **Available labor**: 150 hours total
 
@@ -212,7 +212,7 @@ The diet problem is a classic application of linear programming, first studied d
 > \end{align} $$
 
 **Variables and Parameters:**
-* $$ c_j $$: Cost per unit of food item j ($/unit)
+* $$ c_j $$: Cost per unit of food item j (\\$/unit)
 * $$ d_i $$: Minimum recommended intake for nutrient i (units/day)
 * $$ D_{ij} $$: Amount of nutrient i in food item j (units of nutrient per unit of food)
 * $$ x_j $$: Amount of food item j in the diet (units/day)

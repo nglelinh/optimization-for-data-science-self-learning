@@ -58,13 +58,13 @@ Then let's reformulate this problem with Integer programming.
 >$$
 >\begin{align}
 >\min_{\beta, z} & \quad \frac{1}{2} \| y - X\beta \|^{2} \\
->\text{subject to } & \quad |\beta_{i}| \leq M_{i} \cdot z_{i} \quad i = 1, \dotsc, p \\
+>\text{subject to } & \quad \vert\beta_{i}\vert \leq M_{i} \cdot z_{i} \quad i = 1, \dotsc, p \\
 >& \quad \sum_{i = 1}^{p} z_{i} \leq k \\
 >& \quad z_{i} \in \{0, 1\} \quad i = 1, \dotsc, p \\
 >\end{align}
 >$$
 
-By introducing binary variables $$z_i$$ and making the sum of $$z_i$$ less than $$k$$, we made the above problem equivalent to the original problem. $$M_i$$ is a value that bounds $$|\beta_{i}|$$ known in advance, which can be computed from preprocessing $$X$$ and $$y$$. Now that we have defined the problem as Integer Programming, we can solve it using Integer Programming techniques.
+By introducing binary variables $$z_i$$ and making the sum of $$z_i$$ less than $$k$$, we made the above problem equivalent to the original problem. $$M_i$$ is a value that bounds $$\vert\beta_{i}\vert$$ known in advance, which can be computed from preprocessing $$X$$ and $$y$$. Now that we have defined the problem as Integer Programming, we can solve it using Integer Programming techniques.
 
 ## A clever way to get good feasible solutions
 

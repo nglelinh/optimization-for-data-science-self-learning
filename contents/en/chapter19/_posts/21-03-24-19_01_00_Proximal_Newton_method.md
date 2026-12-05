@@ -20,7 +20,7 @@ If you already know proximal gradient descent (Chapter 9), you are literally one
 
 ### Worked example: Spherical vs. Ellipsoidal Model at the Origin
 
-Consider $$g(x) = \frac{1}{2}(x_1^2 + 100 x_2^2) - 2x_1 - 200 x_2$$ and $$h(x) = |x_1| + |x_2|$$ at $$x^0 = (0, 0)^T$$. Here $$\nabla g(0) = (-2, -200)^T$$ and $$\nabla^2 g(0) = \operatorname{diag}(1, 100)$$.
+Consider $$g(x) = \frac{1}{2}(x_1^2 + 100 x_2^2) - 2x_1 - 200 x_2$$ and $$h(x) = \vert x_1\vert + \vert x_2\vert$$ at $$x^0 = (0, 0)^T$$. Here $$\nabla g(0) = (-2, -200)^T$$ and $$\nabla^2 g(0) = \operatorname{diag}(1, 100)$$.
 
 1. **Exact optimum (for reference):**
    Stationarity gives $$x_1 - 2 + \operatorname{sign}(x_1) = 0 \implies x_1^\star = 1$$ and $$100x_2 - 200 + \operatorname{sign}(x_2) = 0 \implies x_2^\star = 1.99$$.

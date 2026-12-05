@@ -23,7 +23,7 @@ Reading convergence proofs is only half of learning nonsmooth optimization; the 
 
 ### Worked example: Jensen's Inequality in Action for Polyak–Ruppert Averaging
 
-Consider minimizing $$f(x) = |x|$$ ($$x^\star = 0, f^\star = 0$$) where a noisy subgradient loop oscillates around the origin through the four iterates $$x^{(1)} = 0.8,\; x^{(2)} = -0.6,\; x^{(3)} = 0.4,\; x^{(4)} = -0.2$$.
+Consider minimizing $$f(x) = \vert x\vert$$ ($$x^\star = 0, f^\star = 0$$) where a noisy subgradient loop oscillates around the origin through the four iterates $$x^{(1)} = 0.8,\; x^{(2)} = -0.6,\; x^{(3)} = 0.4,\; x^{(4)} = -0.2$$.
 
 1. **Compute the individual objective values:**
    $$f(x^{(1)}) = 0.8, \quad f(x^{(2)}) = 0.6, \quad f(x^{(3)}) = 0.4, \quad f(x^{(4)}) = 0.2.$$

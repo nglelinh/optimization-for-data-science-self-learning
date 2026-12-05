@@ -254,11 +254,11 @@ Giảm đáng kể số bước lặp so với cả ISTA và phương pháp subg
 
 ### 💡 **Ví Dụ Minh Họa**
 
-#### **Bài toán:** $$\min_x \frac{1}{2}(x-2)^2 + |x|$$
+#### **Bài toán:** $$\min_x \frac{1}{2}(x-2)^2 + \vert x\vert$$
 
 **Phân tách:**
 - $$g(x) = \frac{1}{2}(x-2)^2$$, $$\nabla g(x) = x-2$$
-- $$h(x) = |x|$$
+- $$h(x) = \vert x\vert$$
 
 **Ánh xạ gần kề:**
 $$\text{prox}_t(x) = S_t(x) = \begin{cases}

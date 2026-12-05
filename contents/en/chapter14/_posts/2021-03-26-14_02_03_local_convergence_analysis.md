@@ -16,7 +16,7 @@ Pure Newton's method is a high-performance race car with no brakes: start close 
 - **Pillar 1 — Nonsingular Jacobian at the Root ($$F'(x^\star)$$ invertible):** Ensures the linear model around $$x^\star$$ is well-posed and gives a local contraction radius $$\delta > 0$$.
 - **Pillar 2 — Superlinear Convergence from Continuity Alone:** Using first-order Taylor expansion $$0 = F(x^\star) = F(x^k) + F'(x^k)(x^\star - x^k) + o(\|x^k - x^\star\|)$$ immediately yields $$\|x^{k+1} - x^\star\| / \|x^k - x^\star\| \to 0$$.
 - **Pillar 3 — Quadratic Convergence from Lipschitz Jacobian:** When $$\|F'(x) - F'(y)\| \le M\|x-y\|$$, the Taylor remainder shrinks to $$O(\|x^k - x^\star\|^2)$$, yielding $$\|x^{k+1} - x^\star\| \le K\|x^k - x^\star\|^2$$.
-- **Pillar 4 — Failure Modes Outside the Local Basin:** If $$x^{(0)}$$ lands where $$F'(x^{(0)}) \approx 0$$ or the curvature bends away from the root (such as $$F(x) = \arctan(x)$$ at $$|x^{(0)}| > 1.3917$$), pure Newton oscillates or diverges.
+- **Pillar 4 — Failure Modes Outside the Local Basin:** If $$x^{(0)}$$ lands where $$F'(x^{(0)}) \approx 0$$ or the curvature bends away from the root (such as $$F(x) = \arctan(x)$$ at $$\vert x^{(0)}\vert > 1.3917$$), pure Newton oscillates or diverges.
 
 ### Worked example: Contrasting Quadratic Convergence vs. Divergence on $$F(x) = \arctan(x)$$
 

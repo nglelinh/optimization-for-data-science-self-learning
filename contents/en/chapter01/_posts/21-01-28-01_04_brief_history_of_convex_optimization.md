@@ -115,7 +115,7 @@ Tối ưu hóa lồi có một lịch sử phát triển phong phú, từ nhữn
 ### 1984: Đột phá của Karmarkar
 
 **Narendra Karmarkar** tạo ra cuộc cách mạng thứ hai:
-- Thuật toán interior-point với độ phức tạp \\(O(n^{3.5}L)\\)
+- Thuật toán interior-point với độ phức tạp $$O(n^{3.5}L)$$
 - Hiệu quả thực tế cao hơn simplex cho bài toán lớn
 - Khởi đầu cho kỷ nguyên interior-point methods
 
@@ -222,8 +222,8 @@ Tối ưu hóa với uncertainty trong dữ liệu
   <p>Thử nghiệm với bài toán lập trình tuyến tính đơn giản:</p>
   
   <div class="problem-setup">
-    <p><strong>Bài toán:</strong> Maximize \\(c_1x_1 + c_2x_2\\)</p>
-    <p><strong>Subject to:</strong> \\(x_1, x_2 \geq 0\\) và các ràng buộc tuyến tính</p>
+    <p><strong>Bài toán:</strong> Maximize \(c_1x_1 + c_2x_2\)</p>
+    <p><strong>Subject to:</strong> \(x_1, x_2 \geq 0\) và các ràng buộc tuyến tính</p>
     
     <div class="controls">
       <label>c₁: <input type="range" id="c1" min="-5" max="5" value="3" step="0.1"></label>
@@ -272,7 +272,7 @@ Tối ưu hóa với uncertainty trong dữ liệu
     <div class="app-example" id="portfolio">
       <h5>📈 Portfolio Optimization</h5>
       <p><strong>Bài toán:</strong> Phân bổ vốn đầu tư để tối đa hóa lợi nhuận và giảm thiểu rủi ro</p>
-      <p><strong>Công thức:</strong> \\(\min \frac{1}{2}w^T\Sigma w - \mu^T w\\)</p>
+      <p><strong>Công thức:</strong> \(\min \frac{1}{2}w^T\Sigma w - \mu^T w\)</p>
       <p><strong>Ứng dụng:</strong> Quỹ đầu tư, ngân hàng, bảo hiểm</p>
     </div>
   </div>

@@ -24,8 +24,8 @@ Examine the standard normal density $$f(x) = \frac{1}{\sqrt{2\pi}} e^{-x^2/2}$$ 
 
 1. **Check ordinary concavity via $$f''(x)$$:**
    $$f'(x) = -x f(x), \qquad f''(x) = (x^2 - 1)f(x).$$
-   - For $$|x| < 1$$, $$f''(x) < 0$$ (concave near the peak).
-   - For $$|x| > 1$$, $$f''(x) > 0$$ (convex in the tails!).
+   - For $$\vert x\vert < 1$$, $$f''(x) < 0$$ (concave near the peak).
+   - For $$\vert x\vert > 1$$, $$f''(x) > 0$$ (convex in the tails!).
    Thus $$f(x)$$ is **neither convex nor concave** globally.
 2. **Take the logarithm and differentiate twice:**
    $$\log f(x) = -\frac{1}{2}\ln(2\pi) - \frac{1}{2}x^2 \implies (\log f(x))' = -x \implies (\log f(x))'' = -1 < 0 \text{ everywhere}.$$

@@ -41,7 +41,7 @@ Giả sử sau vài vòng lặp, ta đang ở điểm hiện tại $$\beta = (1.
    Bán kính hình cầu chứa $$\theta^\star$$ là $$r_{\text{safe}} = \frac{\sqrt{2G}}{\lambda} \approx \sqrt{0.04112} \approx 0.2028$$.
    Kiểm tra cận trên cho $$|X_2^T \theta^\star|$$:
    $$|X_2^T \theta| + \|X_2\|_2 \cdot r_{\text{safe}} \approx 0.1667 + 1 \cdot 0.2028 = 0.3695 < 1!$$
-4. **Kết luận:** Vì $$|X_2^T \theta^\star| < 1$$ được **chứng minh chặt chẽ về mặt toán học**, theo điều kiện KKT thì $$\beta_2^\star$$ **bắt buộc bằng 0**. Thuật toán loại bỏ hoàn toàn cột $$X_2$$ khỏi mọi vòng lặp còn lại mà không đánh mất dù chỉ một chữ số chính xác nào!
+4. **Kết luận:** Vì $$\vert X_2^T \theta^\star\vert < 1$$ được **chứng minh chặt chẽ về mặt toán học**, theo điều kiện KKT thì $$\beta_2^\star$$ **bắt buộc bằng 0**. Thuật toán loại bỏ hoàn toàn cột $$X_2$$ khỏi mọi vòng lặp còn lại mà không đánh mất dù chỉ một chữ số chính xác nào!
 
 Hạ theo tọa độ dọc đường chính quy hóa (pathwise coordinate descent) là lý do giúp hồi quy Lasso trở thành công cụ tiêu chuẩn trong thống kê ứng dụng thay vì chỉ dừng ở mức nghiên cứu lý thuyết. Thư viện **glmnet** của Friedman, Hastie và Tibshirani (JSS 2010) vẫn được sử dụng rộng rãi trong R, còn `lasso_path` và `enet_path` của scikit-learn triển khai cùng ý tưởng bằng Cython. Bài đọc tùy chọn này cập nhật bối cảnh giai đoạn 2023–2026: `glmnet` mở rộng cho *mọi* họ mô hình tuyến tính tổng quát (GLM), các kỹ thuật sàng lọc an toàn và tập hoạt động ở quy mô hàng triệu đặc trưng, cùng bộ giải hạ theo tọa độ đối ngẫu tiếp tục phục vụ huấn luyện SVM tuyến tính trong thực tế.
 

@@ -27,7 +27,7 @@ Bộ câu hỏi trắc nghiệm dưới đây được thiết kế như một p
 
 Hãy tự kiểm chứng 4 phép tính ngắn gọn sau trước khi bước vào bộ câu hỏi:
 
-1. **Bẫy 1 — Dưới vi phân tại điểm gãy:** Với $$f(x) = |2x - 4|$$ tại $$x = 2$$, dưới vi phân là gì?
+1. **Bẫy 1 — Dưới vi phân tại điểm gãy:** Với $$f(x) = \vert2x - 4\vert$$ tại $$x = 2$$, dưới vi phân là gì?
    Vì $$|2x - 4| = 2|x - 2|$$, nên $$\partial f(2) = 2[-1, 1] = [-2, 2]$$ (đừng quên nhân hệ số $$2$$!).
 2. **Bẫy 2 — Kiểm tra lịch bước giảm dần:** Dãy $$t_k = \frac{1}{\sqrt{k}}$$ có thỏa điều kiện hội tụ cổ điển $$\sum t_k = \infty, \sum t_k^2 < \infty$$ không?
    Kiểm tra: $$\sum \frac{1}{\sqrt{k}} = \infty$$ (thỏa), nhưng $$\sum t_k^2 = \sum \frac{1}{k} = \infty$$ (**không thỏa**! Dù vậy, nếu dùng trung bình hoặc bước trên đoạn hữu hạn $$K$$, $$t_k = c/\sqrt{k}$$ vẫn đạt cận $$O(\ln K / \sqrt{K})$$).
@@ -216,7 +216,7 @@ $$x^{(k)} = x^{(k-1)} - t_k g^{(k-1)} + \beta(x^{(k-1)} - x^{(k-2)})$$
 
 ### 🎯 **Ví Dụ Minh Họa**
 
-#### **Bài toán:** $$\min_x |x - 2| + |x + 1|$$
+#### **Bài toán:** $$\min_x \vert x - 2\vert + \vert x + 1\vert$$
 
 **Bước 1:** Tính vi phân dưới
 $$\partial f(x) = \partial |x - 2| + \partial |x + 1|$$

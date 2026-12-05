@@ -32,8 +32,8 @@ Kiểm tra nhanh 3 tập hợp sau có lồi hay không:
 2. **Tập $$B = \{x : \|x\|_2 \le 1\} \cup \{x : \|x - (3, 0)\|_2 \le 1\}$$:**
    - Là **hợp** của hai hình tròn rời nhau. Lấy $$(0, 0) \in B$$ và $$(3, 0) \in B$$, trung điểm $$(1.5, 0)$$ có khoảng cách tới cả hai tâm đều bằng $$1.5 > 1 \implies (1.5, 0) \notin B$$.
    - Kết luận: **Không lồi**.
-3. **Tập $$C = \{(x_1, x_2) : x_2 \ge |x_1|\}$$:**
-   - Đây chính là **hình nón chuẩn $$\ell_1/\ell_2$$ trong $$\mathbb{R}^2$$** (hình chữ V hướng lên trên): với mọi $$\theta_1, \theta_2 \ge 0$$ và $$(x_1, x_2), (y_1, y_2) \in C$$, ta có $$\theta_1 x_2 + \theta_2 y_2 \ge \theta_1 |x_1| + \theta_2 |y_1| \ge |\theta_1 x_1 + \theta_2 y_1|$$.
+3. **Tập $$C = \{(x_1, x_2) : x_2 \ge \vert x_1\vert\}$$:**
+   - Đây chính là **hình nón chuẩn $$\ell_1/\ell_2$$ trong $$\mathbb{R}^2$$** (hình chữ V hướng lên trên): với mọi $$\theta_1, \theta_2 \ge 0$$ và $$(x_1, x_2), (y_1, y_2) \in C$$, ta có $$\theta_1 x_2 + \theta_2 y_2 \ge \theta_1 \vert x_1\vert + \theta_2 \vert y_1\vert \ge \vert\theta_1 x_1 + \theta_2 y_1\vert$$.
    - Kết luận: **Hình nón lồi** (vừa là tập lồi vừa là hình nón).
 
 ---

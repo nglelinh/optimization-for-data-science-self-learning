@@ -26,15 +26,15 @@ Một chi tiết cực kỳ thú vị mà nhiều người đọc lướt hay b�
 
 ### Giải thích: Kiểm chứng $$0 \in \partial f(x^\star)$$ để tìm cực tiểu toàn cục của hàm bậc hai + trị tuyệt đối
 
-Xét bài toán $$f(x) = \frac{1}{2}(x - 5)^2 + 2|x - 1|$$ trên $$\mathbb{R}$$. Ta tìm điểm $$x^\star$$ thỏa $$0 \in \partial f(x^\star)$$:
+Xét bài toán $$f(x) = \frac{1}{2}(x - 5)^2 + 2\vert x - 1\vert$$ trên $$\mathbb{R}$$. Ta tìm điểm $$x^\star$$ thỏa $$0 \in \partial f(x^\star)$$:
 
-1. **Tính $$\partial f(x) = (x - 5) + 2\partial|x - 1|$$ theo 3 trường hợp:**
+1. **Tính $$\partial f(x) = (x - 5) + 2\partial\vert x - 1\vert$$ theo 3 trường hợp:**
    - Nếu $$x > 1$$: $$\partial f(x) = \{x - 5 + 2\} = \{x - 3\}$$. Cho $$0 \in \{x - 3\} \implies x^\star = 3$$ (thỏa mãn điều kiện $$3 > 1$$!).
    - Nếu $$x = 1$$: $$\partial f(1) = (1 - 5) + [-2, 2] = [-6, -2]$$. Không chứa $$0$$!
    - Nếu $$x < 1$$: $$\partial f(x) = \{x - 5 - 2\} = \{x - 7\}$$. Cho $$x - 7 = 0 \implies x = 7$$ (mâu thuẫn $$x < 1$$!).
-2. **Thử tăng hệ số phạt từ $$2$$ lên $$5$$: $$f_2(x) = \frac{1}{2}(x - 5)^2 + 5|x - 1|$$:**
+2. **Thử tăng hệ số phạt từ $$2$$ lên $$5$$: $$f_2(x) = \frac{1}{2}(x - 5)^2 + 5\vert x - 1\vert$$:**
    - Tại $$x = 1$$: $$\partial f_2(1) = (1 - 5) + [-5, 5] = [-9, +1]$$ — **CHỨA $$0$$**!
-   - Vậy ngay khi lực kéo của $$|x - 1|$$ vượt ngưỡng $$4$$, nghiệm tối ưu bị "hút dính" ngay tại điểm gãy khúc $$x^\star = 1$$!
+   - Vậy ngay khi lực kéo của $$\vert x - 1\vert$$ vượt ngưỡng $$4$$, nghiệm tối ưu bị "hút dính" ngay tại điểm gãy khúc $$x^\star = 1$$!
 
 ---
 

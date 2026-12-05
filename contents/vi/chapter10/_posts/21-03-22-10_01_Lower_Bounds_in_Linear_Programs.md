@@ -89,7 +89,6 @@ Nếu $$x,\, y$$ là một nghiệm khả thi, thì khi nhân các bất đẳng
 >&{+} &{0x \geq 0}\\\\
 >&{+} &{2y \geq 0}\\\\
 >&{=} &{x + 3y \geq 2}\\\\
->
 >& &{\text{Cận dưới}\ B = 2.}
 >\end{align}
 >$$

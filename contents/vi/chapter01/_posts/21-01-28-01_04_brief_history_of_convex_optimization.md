@@ -121,7 +121,7 @@ Tối ưu hóa lồi có quá trình phát triển lâu dài, đi từ những n
 ### 1984: Phương pháp điểm trong của Karmarkar
 
 **Narendra Karmarkar** tạo ra bước ngoặt mới:
-- Đề xuất thuật toán điểm trong có độ phức tạp thời gian đa thức \(O(n^{3.5}L)\).
+- Đề xuất thuật toán điểm trong có độ phức tạp thời gian đa thức $$O(n^{3.5}L)$$.
 - Cho hiệu năng thực tế tốt hơn thuật toán đơn hình trên nhiều bài toán quy mô lớn.
 - Mở đầu cho giai đoạn phát triển mạnh của các phương pháp điểm trong hiện đại.
 
@@ -278,7 +278,7 @@ Tối ưu hóa khi dữ liệu hoặc tham số chứa tính bất định.
     <div class="app-example" id="portfolio">
       <h5>📈 Tối ưu hóa danh mục đầu tư</h5>
       <p><strong>Bài toán:</strong> Phân bổ vốn đầu tư nhằm cực đại hóa lợi suất kỳ vọng và cực tiểu hóa rủi ro</p>
-      <p><strong>Công thức:</strong> \(\min rac{1}{2}w^T\Sigma w - \mu^T w\)</p>
+      <p><strong>Công thức:</strong> \(\min \frac{1}{2}w^T\Sigma w - \mu^T w\)</p>
       <p><strong>Ứng dụng:</strong> Quỹ đầu tư, ngân hàng, bảo hiểm</p>
     </div>
   </div>

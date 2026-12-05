@@ -24,10 +24,10 @@ Consider $$f(x) = -\log(x)$$ on $$\operatorname{dom}(f) = (0, \infty)$$.
 
 1. **Test the classical Lipschitz conditions from Section 14-05:**
    - $$f''(x) = \frac{1}{x^2}$$ and $$f'''(x) = -\frac{2}{x^3}$$.
-   - As $$x \to 0^+$$, $$f''(x) \to +\infty$$ (so no finite upper bound $$L$$ exists) and $$|f'''(x)| \to +\infty$$ (so no finite Hessian Lipschitz constant $$M$$ exists!).
+   - As $$x \to 0^+$$, $$f''(x) \to +\infty$$ (so no finite upper bound $$L$$ exists) and $$\vert f'''(x)\vert \to +\infty$$ (so no finite Hessian Lipschitz constant $$M$$ exists!).
    - As $$x \to +\infty$$, $$f''(x) \to 0$$ (so no positive strong-convexity constant $$m > 0$$ exists!).
    - Conclusion: Classical $$m, L, M$$ analysis says *nothing* about $$-\log(x)$$.
-2. **Test the self-concordance ratio $$\frac{|f'''(x)|}{2 (f''(x))^{3/2}}$$:**
+2. **Test the self-concordance ratio $$\frac{\vert f'''(x)\vert}{2 (f''(x))^{3/2}}$$:**
    $$\frac{|f'''(x)|}{2\,(f''(x))^{3/2}} = \frac{2/x^3}{2\,(1/x^2)^{3/2}} = \frac{2/x^3}{2/x^3} = 1 \quad \text{for ALL } x > 0!$$
 3. **Check affine invariance under $$g(y) = -\log(ay)$$ ($$a > 0$$):**
    - $$g''(y) = 1/y^2$$, $$g'''(y) = -2/y^3$$—the ratio is *still* identically $$1$$ for every $$a > 0$$!

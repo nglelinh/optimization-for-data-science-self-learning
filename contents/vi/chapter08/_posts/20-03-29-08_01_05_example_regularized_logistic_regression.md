@@ -17,7 +17,7 @@ Ngay tại thời điểm mô hình đạt độ thưa mong muốn (nhiều tr�
 ## Kiến thức cần nhớ: Ba trụ cột của hồi quy logistic có điều chuẩn
 
 - **Hàm mất mát log-loss và tính lồi trơn:** Với xác suất dự đoán $$p_i(\beta) = \sigma(x_i^T\beta) = \frac{1}{1 + e^{-x_i^T\beta}}$$, đạo hàm của $$-\sum (y_i x_i^T\beta - \log(1 + e^{x_i^T\beta}))$$ có dạng cực kỳ trực quan: $$\nabla \ell(\beta) = \sum_{i=1}^n (p_i(\beta) - y_i) x_i$$ — chính là tổng các vector đặc trưng có trọng số bằng sai số dự đoán!
-- **Điều chuẩn $$\ell_1$$ vs $$\ell_2$$ và hình học tạo thưa:** Số hạng $$\frac{\lambda}{2}\|\beta\|_2^2$$ trơn khắp nơi và chỉ co nhỏ trọng số về gần $$0$$; trong khi $$\lambda\|\beta\|_1$$ có góc nhọn dọc các trục tọa độ, tạo ra dưới vi phân $$\partial(\lambda|\beta_j|)\big|_0 = [-\lambda, \lambda]$$ đủ rộng để hấp thụ gradient nhỏ của hàm mất mát và giữ chặt $$\beta_j = 0$$.
+- **Điều chuẩn $$\ell_1$$ vs $$\ell_2$$ và hình học tạo thưa:** Số hạng $$\frac{\lambda}{2}\|\beta\|_2^2$$ trơn khắp nơi và chỉ co nhỏ trọng số về gần $$0$$; trong khi $$\lambda\|\beta\|_1$$ có góc nhọn dọc các trục tọa độ, tạo ra dưới vi phân $$\partial(\lambda\vert\beta_j\vert)\big\vert_0 = [-\lambda, \lambda]$$ đủ rộng để hấp thụ gradient nhỏ của hàm mất mát và giữ chặt $$\beta_j = 0$$.
 - **Quy tắc cộng dưới vi phân (Moreau–Rockafellar):** Vì cả hàm mất mát log-loss lẫn hàm phạt $$\lambda\|\beta\|_1$$ đều lồi và xác định trên toàn $$\mathbb{R}^p$$, dưới vi phân của tổng bằng tổng các dưới vi phân: $$\partial f(\beta) = \nabla \ell(\beta) + \lambda \partial \|\beta\|_1$$. Ta chỉ cần tính từng phần rồi cộng lại theo từng tọa độ.
 
 ### Giải thích: Tính tay một bước subgradient cho hồi quy logistic $$\ell_1$$

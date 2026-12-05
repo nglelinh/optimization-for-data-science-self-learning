@@ -122,4 +122,4 @@ Phép biến đổi phối cảnh bảo toàn tính lồi: nếu $$f$$ lồi th�
 * **Entropy tương đối (từ logarithm âm):** Vì $$f(x) = -\log x$$ là hàm lồi trên $$\mathbb{R}_{++}$$, nên hàm phối cảnh của nó — entropy tương đối $$g(x,t) = t\log t - t\log x$$ — là hàm lồi trên $$\mathbb{R}_{++}^2$$.
 
 * **Kết hợp với biến đổi affine:** Nếu $$f$$ lồi thì hàm $$g(x)=(c^Tx+d)f\left(\frac{Ax+b}{c^Tx+d}\right)$$ là hàm lồi trên miền:
-> $$\left\{x \left| c^Tx+d>0, \frac{Ax+b}{c^Tx+d} \in \text{dom } f\right.\right\}$$
+> $$\left\{x \left\vert c^Tx+d>0, \frac{Ax+b}{c^Tx+d} \in \text{dom } f\right.\right\}$$

@@ -15,8 +15,8 @@ When minimizing a smooth function $$g$$, gradient descent works because $$x - t\
 
 - **Pillar 1 — Partial Quadratic Majorization:** Replacing $$g(z)$$ by $$g(x) + \nabla g(x)^\top(z - x) + \frac{1}{2t}\|z - x\|_2^2$$ while keeping $$h(z)$$ exact yields the update $$x^+ = \arg\min_z \left\{\frac{1}{2t}\|z - (x - t\nabla g(x))\|_2^2 + h(z)\right\}$$.
 - **Pillar 2 — The Proximal Mapping $$\operatorname{prox}_{t h}(y)$$:** Because $$\frac{1}{2t}\|z - y\|_2^2$$ is strictly convex, $$\operatorname{prox}_{t h}(y)$$ is always well-defined and unique for any closed proper convex $$h$$. Importantly, $$\operatorname{prox}_{t h}$$ depends *only* on $$h$$, never on the data matrix inside $$g$$.
-- **Pillar 3 — Separability & Closed-Form Soft-Thresholding:** When $$h(x) = \lambda \|x\|_1 = \sum_{j=1}^p \lambda |x_j|$$, the proximal problem decouples into $$p$$ independent 1D problems whose exact solution is coordinatewise soft-thresholding $$[S_{\lambda t}(y)]_j = \operatorname{sign}(y_j)\max(|y_j| - \lambda t, 0)$$.
-- **Pillar 4 — ISTA (Iterative Shrinkage-Thresholding Algorithm):** Applying proximal gradient descent to Lasso $$g(\beta) = \frac{1}{2}\|y - X\beta\|_2^2$$, $$h(\beta) = \lambda \|\beta\|_1$$ gives $$\beta^{(k)} = S_{\lambda t}(\beta^{(k-1)} + t X^\top (y - X\beta^{(k-1)}))$$, producing exact zeros on every iteration where $$|y_j| \le \lambda t$$.
+- **Pillar 3 — Separability & Closed-Form Soft-Thresholding:** When $$h(x) = \lambda \|x\|_1 = \sum_{j=1}^p \lambda \vert x_j\vert$$, the proximal problem decouples into $$p$$ independent 1D problems whose exact solution is coordinatewise soft-thresholding $$[S_{\lambda t}(y)]_j = \operatorname{sign}(y_j)\max(\vert y_j\vert - \lambda t, 0)$$.
+- **Pillar 4 — ISTA (Iterative Shrinkage-Thresholding Algorithm):** Applying proximal gradient descent to Lasso $$g(\beta) = \frac{1}{2}\|y - X\beta\|_2^2$$, $$h(\beta) = \lambda \|\beta\|_1$$ gives $$\beta^{(k)} = S_{\lambda t}(\beta^{(k-1)} + t X^\top (y - X\beta^{(k-1)}))$$, producing exact zeros on every iteration where $$\vert y_j\vert \le \lambda t$$.
 
 ### Worked example: One Full ISTA Iteration by Hand
 
@@ -27,8 +27,8 @@ Consider a 2-variable Lasso problem $$\min_{\beta \in \mathbb{R}^2} \frac{1}{2}\
 2. **Take the gradient step on $$g$$:**
    $$u = \beta^{(0)} - t\nabla g(\beta^{(0)}) = \begin{pmatrix}1.0 \\ 1.0\end{pmatrix} - 0.5\begin{pmatrix}-2.0 \\ 1.4\end{pmatrix} = \begin{pmatrix}2.0 \\ 0.3\end{pmatrix}.$$
 3. **Apply soft-thresholding $$S_{\lambda t}(u)$$ with threshold $$\lambda t = 1.0 \cdot 0.5 = 0.5$$:**
-   - Coordinate 1: $$|2.0| > 0.5 \implies \beta_1^{(1)} = 2.0 - 0.5 = 1.5$$.
-   - Coordinate 2: $$|0.3| \le 0.5 \implies \beta_2^{(1)} = 0$$ (exact zero!).
+   - Coordinate 1: $$\vert2.0\vert > 0.5 \implies \beta_1^{(1)} = 2.0 - 0.5 = 1.5$$.
+   - Coordinate 2: $$\vert0.3\vert \le 0.5 \implies \beta_2^{(1)} = 0$$ (exact zero!).
 4. **Verify progress:** The true minimizer for $$X = I_2$$ is $$\beta^\star = S_{\lambda}(y) = (2.0, 0)^\top$$. In just one step with $$t = 0.5$$, ISTA identified the exact active support ($$\beta_2 = 0$$) and moved $$\beta_1$$ halfway from $$1.0$$ to $$2.0$$! (With $$t = 1/L = 1$$, it hits $$\beta^\star = (2.0, 0)^\top$$ in a single step.)
 
 # Proximal gradient descent
@@ -146,7 +146,7 @@ In the following figure, you can clearly see the performance difference between 
 <video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/prox-shrink_en.mp4"></video>
 </div>
 
-The prox of $$\lambda\|x\|_1$$ sends small entries to exactly zero and shrinks the others by $$\lambda$$: $$\operatorname{sign}(y)\max(|y|-\lambda,0)$$.
+The prox of $$\lambda\|x\|_1$$ sends small entries to exactly zero and shrinks the others by $$\lambda$$: $$\operatorname{sign}(y)\max(\vert y\vert-\lambda,0)$$.
 
 ### Try it yourself: ISTA on a tiny lasso
 

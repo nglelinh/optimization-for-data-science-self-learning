@@ -26,7 +26,7 @@ Giả sử ta đo được tín hiệu 3 điểm bị gai nhiễu ở giữa $$y
 
 $$\min_{x \in \mathbb{R}^3} F(x) = \frac{1}{2}\left[(x_1 - 0)^2 + (x_2 - 3)^2 + (x_3 - 0)^2\right] + 0.5\left(|x_2 - x_1| + |x_3 - x_2|\right).$$
 
-1. **Khai thác tính đối xứng:** Vì $$y_1 = y_3 = 0 < y_2 = 3$$, nghiệm tối ưu sẽ đối xứng $$x_1 = x_3 = a$$ và đỉnh giữa $$x_2 = b \ge a$$. Khi đó $$|x_2 - x_1| = |x_3 - x_2| = b - a$$, nên:
+1. **Khai thác tính đối xứng:** Vì $$y_1 = y_3 = 0 < y_2 = 3$$, nghiệm tối ưu sẽ đối xứng $$x_1 = x_3 = a$$ và đỉnh giữa $$x_2 = b \ge a$$. Khi đó $$\vert x_2 - x_1\vert = \vert x_3 - x_2\vert = b - a$$, nên:
    $$F(a, b) = a^2 + \frac{1}{2}(b - 3)^2 + 0.5 \cdot 2(b - a) = a^2 + \frac{1}{2}(b - 3)^2 + b - a.$$
 2. **Tìm điểm dừng trên miền $$b \ge a$$:**
    - $$\frac{\partial F}{\partial a} = 2a - 1 = 0 \implies a^* = 0.5$$.
