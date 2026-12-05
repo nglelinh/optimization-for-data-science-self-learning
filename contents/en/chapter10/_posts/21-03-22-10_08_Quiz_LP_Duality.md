@@ -44,7 +44,9 @@ Before starting the exercises, review the key concepts of this chapter:
 #### **Basic idea**
 LP duality arises from looking for a **lower bound** on the optimal value of the primal problem.
 
+<div class="textbook-statement" markdown="1">
 **Principle:** If the objective can be written as a **linear combination** of the constraints, we obtain a lower bound.
+</div>
 
 #### **From simple examples to the general case**
 

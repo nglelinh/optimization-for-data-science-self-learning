@@ -70,7 +70,9 @@ $$S = \{x \in D \mid g_i(x) \le 0, h_j(x) = 0\}$$
 
 ### 🔵 **Properties of the Solution Set**
 
+<div class="textbook-statement" markdown="1">
 **Property 1:** The solution set $$X_{\text{opt}}$$ of a convex problem is convex
+</div>
 
 <div class="textbook-proof" markdown="1">
 **Proof:** If $$x, y \in X_{\text{opt}}$$ and $$0 \le \theta \le 1$$:
@@ -78,7 +80,9 @@ $$S = \{x \in D \mid g_i(x) \le 0, h_j(x) = 0\}$$
 - $$f(\theta x + (1-\theta)y) \le \theta f(x) + (1-\theta)f(y) = f^*$$
 </div>
 
+<div class="textbook-statement" markdown="1">
 **Property 2:** If $$f$$ is strictly convex then the solution (if it exists) is unique
+</div>
 
 ### ✅ **Optimality Conditions**
 

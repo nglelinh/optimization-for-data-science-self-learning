@@ -78,7 +78,9 @@ $$S = \{x \in D \mid g_i(x) \le 0, h_j(x) = 0\}$$
 
 ### 🔵 **Tính Chất Tập Nghiệm**
 
+<div class="textbook-statement" markdown="1">
 **Tính chất 1:** Tập nghiệm $$X_{\text{opt}}$$ của bài toán lồi là tập lồi
+</div>
 
 <div class="textbook-proof" markdown="1">
 **Chứng minh:** Nếu $$x, y \in X_{\text{opt}}$$ và $$0 \le \theta \le 1$$:
@@ -86,7 +88,9 @@ $$S = \{x \in D \mid g_i(x) \le 0, h_j(x) = 0\}$$
 - $$f(\theta x + (1-\theta)y) \le \theta f(x) + (1-\theta)f(y) = f^*$$
 </div>
 
+<div class="textbook-statement" markdown="1">
 **Tính chất 2:** Nếu $$f$$ lồi chặt thì nghiệm (nếu tồn tại) là duy nhất
+</div>
 
 ### ✅ **Điều Kiện Tối Ưu**
 

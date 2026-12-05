@@ -92,11 +92,13 @@ We will prove both the quadratic upper bound and the equivalent characterization
 > $$(Tu - Tv, u-v) \ge 0, \quad \forall u, v \in X$$
 </div>
 
+<div class="textbook-statement" markdown="1">
 **Property 1 (Monotonicity of Gradient)**: If $$f$$ is convex and differentiable, then $$\nabla f$$ is a monotone operator:
 > $$(\nabla f(y) - \nabla f(x))^T (y-x) \ge 0, \quad \forall x, y$$
 
 **Property 2 (Lipschitz Continuity)**: $$\nabla f$$ is Lipschitz continuous with constant $$L$$:
 > $$ \| \nabla f(x) - \nabla f(y) \|_2 \le L \| x - y \|_2, \quad \forall x, y$$
+</div>
 
 ### Proof of Quadratic Upper Bound
 

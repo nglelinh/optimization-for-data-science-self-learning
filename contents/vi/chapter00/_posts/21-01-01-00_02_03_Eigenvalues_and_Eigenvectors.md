@@ -278,7 +278,9 @@ Khi nhân lặp lại ma trận này với một vector ngẫu nhiên, ta thấy
 - Độ dài vector tăng theo cấp số nhân.
 - Tốc độ tăng được chi phối bởi giá trị riêng có mô-đun lớn nhất $$\lambda_{\max}$$.
 
+<div class="textbook-statement" markdown="1">
 **Định luật đường tròn (Circular Law):** Với ma trận ngẫu nhiên lớn cỡ $$n \times n$$ có các phần tử độc lập, trung bình bằng 0, phương sai bằng 1, giá trị riêng có mô-đun lớn nhất xấp xỉ $$\sqrt{n}$$.
+</div>
 
 ### Chuẩn hóa ma trận
 

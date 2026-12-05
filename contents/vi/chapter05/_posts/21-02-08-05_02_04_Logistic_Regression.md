@@ -76,11 +76,13 @@ Nếu áp dụng hồi quy tuyến tính trực tiếp: $$\hat{y} = \mathbf{w}^T
 **Hàm Sigmoid:**
 $$\sigma(z) = \frac{1}{1 + e^{-z}}$$
 
+<div class="textbook-statement" markdown="1">
 **Tính chất quan trọng:**
 - **Miền giá trị**: $$\sigma(z) \in (0, 1)$$ $$\forall z \in \mathbb{R}$$
 - **Đơn điệu tăng**: $$\sigma'(z) > 0$$ $$\forall z$$
 - **Đối xứng**: $$\sigma(-z) = 1 - \sigma(z)$$
 - **Giới hạn**: $$\lim_{z \to -\infty} \sigma(z) = 0$$, $$\lim_{z \to +\infty} \sigma(z) = 1$$
+</div>
 
 **Đạo hàm đặc biệt:**
 $$\sigma'(z) = \sigma(z)(1 - \sigma(z))$$
@@ -93,11 +95,13 @@ $$P(y = 1 | \mathbf{x}) = \sigma(\mathbf{w}^T \mathbf{x}) = \frac{1}{1 + e^{-\ma
 
 $$P(y = 0 | \mathbf{x}) = 1 - P(y = 1 | \mathbf{x}) = \frac{e^{-\mathbf{w}^T \mathbf{x}}}{1 + e^{-\mathbf{w}^T \mathbf{x}}}$$
 
+<div class="textbook-statement" markdown="1">
 **Quy tắc quyết định:**
 $$\hat{y} = \begin{cases}
 1 & \text{nếu } P(y = 1 | \mathbf{x}) \geq 0.5 \\
 0 & \text{nếu } P(y = 1 | \mathbf{x}) < 0.5
 \end{cases}$$
+</div>
 
 ## 🧮 Hàm Mất mát Cross-Entropy
 
@@ -751,7 +755,9 @@ $$\text{Likelihood} = p_1^{y_1} \cdot (1-p_1)^{1-y_1} \times p_2^{y_2} \cdot (1-
 
 #### **Bước 3: Nguyên lý Hợp lý Cực đại (Maximum Likelihood)**
 
+<div class="textbook-statement" markdown="1">
 **Nguyên lý:** Chọn $$\mathbf{w}$$ để **tối đa hóa likelihood** = chọn $$\mathbf{w}$$ làm cho dữ liệu quan sát được có khả năng xảy ra cao nhất.
+</div>
 
 **Vấn đề thực tế:** Likelihood là tích của nhiều số nhỏ → khó tính toán và không ổn định.
 

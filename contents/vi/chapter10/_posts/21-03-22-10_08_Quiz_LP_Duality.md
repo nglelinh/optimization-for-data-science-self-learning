@@ -43,7 +43,9 @@ Trước khi làm bài tập, hãy ôn lại các khái niệm chính trong chư
 #### Ý tưởng cơ bản
 Tính đối ngẫu trong LP xuất phát từ bài toán tìm **cận dưới** cho giá trị tối ưu của bài toán gốc (primal).
 
+<div class="textbook-statement" markdown="1">
 **Nguyên lý:** Nếu biểu diễn được hàm mục tiêu dưới dạng **tổ hợp tuyến tính** (với hệ số phù hợp) của các ràng buộc, ta thu được một cận dưới cho bài toán gốc.
+</div>
 
 #### Từ ví dụ đơn giản đến tổng quát
 
@@ -115,7 +117,9 @@ x_s = 1, x_t = 0
 
 $$\text{Max Flow Value} \le \text{Dual LP} = \text{LP Relaxed Min Cut} \le \text{Min Cut Capacity}$$
 
+<div class="textbook-theorem" markdown="1">
 **Định lý luồng cực đại – lát cắt cực tiểu:** Cả ba giá trị trên đều bằng nhau.
+</div>
 
 ### Cách tiếp cận Lagrangian
 

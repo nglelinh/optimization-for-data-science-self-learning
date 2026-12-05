@@ -93,7 +93,9 @@ ightarrow \mathbb{R}$$ là hàm lồi nếu:
 **Biểu đồ trên (Epigraph):**
 $$	ext{epi } f = \{(x, t) \in \mathbb{R}^{n+1} \mid x \in 	ext{dom } f, f(x) \le t\}$$
 
+<div class="textbook-statement" markdown="1">
 **Tính chất quan trọng:** $$f$$ lồi ⟺ $$	ext{epi } f$$ là tập lồi.
+</div>
 
 ### 🏆 **Bài toán tối ưu hóa lồi**
 
@@ -105,8 +107,10 @@ Bài toán tối ưu hóa là bài toán lồi khi:
 - Các hàm ràng buộc đẳng thức $$h_j$$ là hàm affine: $$h_j(x) = a_j^T x + b_j$$.
 </div>
 
+<div class="textbook-statement" markdown="1">
 **Tính chất cốt lõi:** 
 > Mọi cực tiểu địa phương của bài toán tối ưu hóa lồi đều là cực tiểu toàn cục.
+</div>
 
 **Hàm affine:** $$f(x) = Ax + b$$ (hàm tuyến tính cộng với một hằng số).
 

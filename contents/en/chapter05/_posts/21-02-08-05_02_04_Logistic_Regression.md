@@ -749,7 +749,9 @@ $$\text{Likelihood} = p_1^{y_1} \cdot (1-p_1)^{1-y_1} \times p_2^{y_2} \cdot (1-
 
 #### **Step 3: The Maximum Likelihood Principle**
 
+<div class="textbook-statement" markdown="1">
 **Principle:** Choose $$\mathbf{w}$$ to **maximize the likelihood** = choose $$\mathbf{w}$$ so that the observed data is as likely as possible.
+</div>
 
 **A practical problem:** The likelihood is a product of many small numbers → hard to compute and numerically unstable.
 

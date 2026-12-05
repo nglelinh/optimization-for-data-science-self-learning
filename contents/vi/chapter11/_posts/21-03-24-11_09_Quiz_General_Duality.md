@@ -111,7 +111,9 @@ với $$Q^+$$ là nghịch đảo giả Moore–Penrose của $$Q$$.
 
 ### 💪 Đối ngẫu mạnh (Strong Duality)
 
+<div class="textbook-definition" markdown="1">
 **Định nghĩa:** Đối ngẫu mạnh xảy ra khi $$f^* = g^*$$ (khoảng cách đối ngẫu bằng 0).
+</div>
 
 #### Điều kiện Slater
 Nếu bài toán gốc là **lồi** và tồn tại điểm $$x$$ **khả thi chặt**:

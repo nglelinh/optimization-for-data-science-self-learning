@@ -1577,7 +1577,9 @@ $$
 \beta^\star = \sum_{i: w_i^\star > 0} w_i^\star y_i x_i = \sum_{\text{support vectors}} w_i^\star y_i x_i
 $$
 
+<div class="textbook-theorem" markdown="1">
 **Hệ quả quan trọng:** Siêu phẳng tối ưu **chỉ phụ thuộc vào các vector hỗ trợ**.
+</div>
 
 - Tất cả điểm khác ($$w_i = 0$$) có thể bỏ đi mà mô hình không thay đổi
 - Siêu phẳng được xác định hoàn toàn bởi một tập con nhỏ các điểm dữ liệu
@@ -1625,7 +1627,9 @@ $$
 
 **Quan sát then chốt:** Bài toán dual **CHỈ phụ thuộc** vào tích vô hướng $$\langle x_i, x_j \rangle$$ giữa các cặp điểm dữ liệu, KHÔNG phụ thuộc trực tiếp vào $$x_i$$ hay $$x_j$$ riêng lẻ!
 
+<div class="textbook-theorem" markdown="1">
 **Hệ quả quan trọng:** Nếu ta thay tích vô hướng $$\langle x_i, x_j \rangle$$ bằng một hàm khác $$K(x_i, x_j)$$, toàn bộ bài toán vẫn giải được, miễn là $$K$$ thỏa mãn một số điều kiện nhất định.
+</div>
 
 Đây chính là **cửa ngõ** dẫn đến kernel methods!
 
@@ -1633,11 +1637,13 @@ $$
 
 Trước khi nghĩ đến những kernel phức tạp, hãy bắt đầu với trường hợp **đơn giản nhất**: chính tích vô hướng thông thường!
 
+<div class="textbook-definition" markdown="1">
 **Định nghĩa Linear Kernel:**
 
 $$
 K_{\text{linear}}(x, z) = \langle x, z \rangle = x^T z = \sum_{j=1}^d x_j z_j
 $$
+</div>
 
 Dù đơn giản, đây là ví dụ cơ bản nhất để hình dung khái niệm hàm hạt nhân (kernel).
 
@@ -1923,9 +1929,11 @@ $$
 
 **Câu hỏi quan trọng:** Không phải hàm nào cũng có thể làm kernel! Điều kiện nào đảm bảo $$K$$ là một kernel hợp lệ?
 
+<div class="textbook-theorem" markdown="1">
 **Định lý Mercer (Mercer's Theorem):**
 
 Một hàm $$K: \mathcal{X} \times \mathcal{X} \to \mathbb{R}$$ là một kernel hợp lệ (valid kernel) nếu và chỉ nếu nó là **symmetric positive semi-definite**, tức là:
+</div>
 
 1. **Đối xứng:** $$K(x, z) = K(z, x), \quad \forall x, z$$
 
@@ -1949,6 +1957,7 @@ Một hàm $$K: \mathcal{X} \times \mathcal{X} \to \mathbb{R}$$ là một kernel
 
 ### 8.8. Xây dựng Kernel mới từ Kernel cũ
 
+<div class="textbook-statement" markdown="1">
 **Tính chất đóng (Closure properties):** Nếu $$K_1$$ và $$K_2$$ là kernel hợp lệ, thì các phép toán sau cũng cho kernel hợp lệ:
 
 1. **Tổng:** $$K(x, z) = K_1(x, z) + K_2(x, z)$$
@@ -1960,6 +1969,7 @@ Một hàm $$K: \mathcal{X} \times \mathcal{X} \to \mathbb{R}$$ là một kernel
 4. **Hàm của kernel:** $$K(x, z) = f(K_1(x, z))$$ với $$f$$ là hàm positive-preserving
 
 5. **Tensor product:** $$K(x, z) = K_1(x_1, z_1) \cdot K_2(x_2, z_2)$$ với $$x = (x_1, x_2)$$
+</div>
 
 **Ví dụ ứng dụng:**
 
@@ -2635,9 +2645,11 @@ $$
 | **RBF/Gaussian** | $$\exp(-\gamma \\|x - z\\|^2)$$ | **Default choice**, rất linh hoạt | $$\gamma$$ |
 | **Sigmoid** | $$\tanh(\alpha \langle x, z \rangle + c)$$ | Giống neural net | $$\alpha, c$$ |
 
+<div class="textbook-theorem" markdown="1">
 **Định lý Mercer - Điều kiện hợp lệ:**
 
 Kernel $$K$$ hợp lệ ⟺ Ma trận Gram $$\mathbf{K}$$ là **symmetric positive semi-definite**
+</div>
 
 - Đảm bảo: Bài toán SVM là convex, có nghiệm duy nhất
 - Tất cả kernel chuẩn đều thỏa mãn

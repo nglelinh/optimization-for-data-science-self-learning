@@ -118,6 +118,7 @@ $$\{x \mid (x-x_c)^T P^{-1} (x-x_c) \le 1\}$$ với $$P \succ 0$$ - là tập l�
 
 ### ✂️ **Siêu Phẳng Phân Tách và Hỗ Trợ**
 
+<div class="textbook-theorem" markdown="1">
 **Định lý siêu phẳng phân tách:**
 Nếu $$C$$ và $$D$$ là hai tập lồi rời nhau, tồn tại siêu phẳng $$\{x \mid a^T x = b\}$$ với $$a \neq 0$$ sao cho:
 - $$a^T x \le b$$ với mọi $$x \in C$$
@@ -126,6 +127,7 @@ Nếu $$C$$ và $$D$$ là hai tập lồi rời nhau, tồn tại siêu phẳng 
 **Định lý siêu phẳng hỗ trợ:**
 Với tập lồi $$C$$ và điểm biên $$x_0 \in \text{bd}(C)$$, tồn tại siêu phẳng hỗ trợ:
 $$\{x \mid a^T x = a^T x_0\}$$ sao cho $$a^T x \le a^T x_0$$ với mọi $$x \in C$$
+</div>
 
 ### 🔗 **Mối Quan Hệ Giữa Các Tập**
 
@@ -135,10 +137,12 @@ Tập Affine ⊂ Tập Lồi
 Hình Nón Lồi = Hình Nón ∩ Tập Lồi (nên Hình Nón Lồi ⊂ Hình Nón và Hình Nón Lồi ⊂ Tập Lồi)
 ```
 
+<div class="textbook-statement" markdown="1">
 **Ghi nhớ:**
 - **Affine:** Đường thẳng qua 2 điểm ($$\theta \in \mathbb{R}$$)
 - **Lồi:** Đoạn thẳng nối 2 điểm ($$0 \le \theta \le 1$$)  
 - **Nón:** Tia từ gốc qua điểm ($$\theta \ge 0$$)
+</div>
 
 ### 🎯 **Các Phép Toán Bảo Toàn Tính Lồi**
 

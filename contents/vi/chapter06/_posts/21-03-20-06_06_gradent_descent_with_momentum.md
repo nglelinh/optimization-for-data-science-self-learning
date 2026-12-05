@@ -68,11 +68,13 @@ Gradient descent có momentum lấy cảm hứng từ cơ học cổ điển —
 
 ### Thuật toán Momentum
 
+<div class="textbook-statement" markdown="1">
 **Quy tắc cập nhật:**
 $$ \begin{align}
 v^{(k)} &= \beta v^{(k-1)} + (1-\beta) \nabla f(x^{(k-1)}) \\
 x^{(k)} &= x^{(k-1)} - t v^{(k)}
 \end{align} $$
+</div>
 
 trong đó:
 - $$v^{(k)}$$ là vector momentum (vận tốc) tại lần lặp $$k$$.

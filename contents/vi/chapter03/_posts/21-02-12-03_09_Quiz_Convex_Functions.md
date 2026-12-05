@@ -123,10 +123,12 @@ $$g(x,t) = tf(\frac{x}{t})$$ lồi nếu $$f$$ lồi và $$t > 0$$
 $$f^*(y) = \sup_{x \in \text{dom}(f)} \{y^T x - f(x)\}$$
 </div>
 
+<div class="textbook-statement" markdown="1">
 **Tính chất quan trọng:**
 - $$f^*$$ luôn lồi (dù $$f$$ có lồi hay không)
 - Bất đẳng thức Fenchel: $$f(x) + f^*(y) \ge x^T y$$
 - Nếu $$f$$ đóng và lồi: $$f^{**} = f$$
+</div>
 
 **Các ví dụ:**
 - $$f(x) = \frac{1}{2}x^T Q x \Rightarrow f^*(y) = \frac{1}{2}y^T Q^{-1} y$$ ($$Q \succ 0$$)

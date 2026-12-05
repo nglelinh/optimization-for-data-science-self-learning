@@ -98,11 +98,13 @@ Ta sẽ chứng minh cả cận trên bậc hai lẫn đặc trưng tương đư
 > $$(Tu - Tv, u-v) \ge 0, \quad \forall u, v \in X$$
 </div>
 
+<div class="textbook-statement" markdown="1">
 **Tính chất 1 (Tính đơn điệu của gradient)**: Nếu $$f$$ lồi và khả vi thì $$\nabla f$$ là toán tử đơn điệu:
 > $$(\nabla f(y) - \nabla f(x))^T (y-x) \ge 0, \quad \forall x, y$$
 
 **Tính chất 2 (Tính liên tục Lipschitz)**: $$\nabla f$$ liên tục Lipschitz với hằng số $$L$$:
 > $$ \| \nabla f(x) - \nabla f(y) \|_2 \le L \| x - y \|_2, \quad \forall x, y$$
+</div>
 
 ### Chứng minh Cận trên Bậc hai
 

@@ -67,7 +67,9 @@ is the running example of this chapter: stationarity is $$X^\top(y-X\beta)=\lamb
 
 Tay, Narasimhan, and Hastie (2023) extended elastic-net paths in **glmnet 4.1+** to *all* GLM families and to stratified Cox models — the workhorse for polygenic scores, survival analysis, and high-dimensional clinical prediction. Bertrand, Klopfenstein, Bannier, Gidel, and Massias (2022) released **skglm**, a scikit-learn solver that uses working sets and dual-gap tests (again, subdifferential inclusions) to fit sparse GLMs with millions of features in seconds. Guha, Ndiaye, and Huo (2023) then used the Lasso homotopy — the same active-set jumps you see from $$\partial\|\cdot\|_1$$ — to compute **conformal prediction sets** for sparse GLMs without refitting at every candidate response.
 
+<div class="textbook-statement" markdown="1">
 **Takeaway.** Soft-thresholding is not a homework trick; it is the proximal map of $$\lambda\|\cdot\|_1$$ and the reason a coordinate can be certified inactive.
+</div>
 
 ## 3. Pinball loss, quantiles, and distribution-free intervals
 

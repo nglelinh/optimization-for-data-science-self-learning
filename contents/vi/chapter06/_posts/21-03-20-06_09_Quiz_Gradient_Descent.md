@@ -49,9 +49,11 @@ Trước khi làm bài tập, hãy ôn lại các khái niệm chính trong chư
 **Bài toán tối ưu:**
 $$\min_x f(x), \quad f 	ext{ khả vi và } 	ext{dom}(f) = \mathbb{R}^n$$
 
+<div class="textbook-statement" markdown="1">
 **Quy tắc cập nhật:**
 $$x^{(k)} = x^{(k-1)} - t 
 abla f(x^{(k-1)}), \quad k = 1, 2, 3, \ldots$$
+</div>
 
 **Mã giả:**
 1. **Cho điểm khởi tạo** $$x \in 	ext{dom}(f)$$
