@@ -28,3 +28,6 @@ r_pd Pdip primal-dual-ipm | r_newton Newton newton-parabola | r_bnb Bnb branch-b
 now add derivations, worked hand-computed rounds and extra contrasts (numbers checked by numpy asserts at import). Narration drafts with measured times: `vo_scripts_batch3.py`.
 | `opt_convex_vs_nonconvex.py` | `ConvexVsNonconvex` | `convex-vs-nonconvex_vi.mp4` | `01_02_convex_optimization_problem` |
 | `opt_convex_sets.py` | `ConvexSetsHulls` | `convex-sets-hulls_vi.mp4` | `02_01_03_Convex-set` |
+| `opt_0001_continuity.py` | `OptContinuity` | `opt-0001-continuity-lipschitz.mp4` | `00_01_01_Continuity_and_Uniform_Continuity` (184.6s, ambient audio) |
+| `opt_0003_gradient.py` | `OptGradient` | `opt-0003-gradient-directional.mp4` | `00_01_03_Gradient_and_Directional_Derivatives` (188.0s, ambient audio) |
+| `opt_0004_taylor.py` | `OptTaylor` | `opt-0004-taylor-newton.mp4` | `00_01_04_Taylor_Series` (185.2s, ambient audio) |

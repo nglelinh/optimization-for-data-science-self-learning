@@ -117,6 +117,14 @@ Ba lớp hàm liên tục tạo thành một thứ bậc theo mức độ chặt
    - Mọi hàm liên tục đều đều liên tục.
    - Các chiều ngược lại nhìn chung không đúng.
 
+#### Video ngắn: Liên tục, Liên tục đều & Lipschitz (3 phút 05 giây)
+
+Video trực quan hóa sự khác nhau giữa liên tục điểm, liên tục đều và liên tục Lipschitz qua thí nghiệm trượt khe $$\varepsilon$$-$$\delta$$ trên $$f(x) = x^2$$, hình nón $$1$$-Lipschitz của $$\sin(x)$$, phản ví dụ không liên tục đều $$x_n = n$$, $$y_n = n + 1/n$$, và mối liên hệ với bước học $$\eta = 1/L$$ trong Gradient Descent.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0001-continuity-lipschitz.mp4"></video>
+</div>
+
 ### Ví dụ chi tiết và so sánh
 
 **Ví dụ 1: $$f(x) = x^2$$**

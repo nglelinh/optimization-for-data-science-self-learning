@@ -140,6 +140,14 @@ Tính trực giao giữa gradient và đường mức có ý nghĩa quan trọng
 2. **Gradient chỉ theo hướng tăng nhanh nhất**: hướng làm hàm số tăng nhanh nhất phải vuông góc với hướng không làm thay đổi giá trị hàm.
 3. **Ứng dụng trong tối ưu hóa**: để tìm cực trị, ta tìm các điểm mà gradient bằng không (điểm tới hạn) hoặc — trong bài toán có ràng buộc — điểm mà gradient vuông góc với biên của tập ràng buộc.
 
+### Video ngắn: Hình học của Gradient & Đạo hàm theo hướng (3 phút 08 giây)
+
+Video mô phỏng mặt paraboloid 3D $$f(x, y) = x^2 + 2y^2$$ tại $$p = (1, 1)$$, quét vòng tròn hướng đơn vị $$360^\circ$$ để quan sát $$D_{\mathbf{u}}f = \lVert\nabla f\rVert\cos\theta$$, tính trực giao giữa gradient và đường mức, cùng quỹ đạo giảm nhanh nhất theo hướng $$-\nabla f$$.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0003-gradient-directional.mp4"></video>
+</div>
+
 ### Ứng dụng trong tối ưu hóa
 
 Hiểu rõ về gradient và đạo hàm theo hướng là cơ sở cho nhiều nội dung trong tối ưu hóa:
