@@ -196,6 +196,14 @@ với $$e^{\mathbf{D}} = \text{diag}(e^{\lambda_1}, e^{\lambda_2}, \ldots, e^{\l
 - $$\det(\mathbf{A}) = \prod_i \lambda_i$$ (tích các giá trị riêng).
 - $$\text{tr}(\mathbf{A}) = \sum_i \lambda_i$$ (tổng các giá trị riêng).
 
+### Video ngắn: Giá trị riêng, Phổ Hessian, Chỉ số κ & Đĩa Gershgorin (3 phút 06 giây)
+
+Video quét $$360^\circ$$ để khám phá hai trục riêng trực giao của $$H = \begin{pmatrix}5 & 2\\ 2 & 2\end{pmatrix}$$ ($$\lambda_1 = 6, \lambda_2 = 1$$), minh họa phân tích phổ $$H = Q\Lambda Q^T$$, so sánh trực tiếp đường chạy Gradient Descent giữa $$\kappa = 1$$ và $$\kappa = 6$$, cùng kiểm tra nhanh $$A \succ 0$$ bằng đĩa Gershgorin.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0023-eigen-conditioning.mp4"></video>
+</div>
+
 ---
 
 ## Định lý đĩa Gershgorin

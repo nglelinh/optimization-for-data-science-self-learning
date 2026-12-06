@@ -108,6 +108,14 @@ Ma trận Hessian phản ánh độ cong của hàm số và được dùng đ�
 - Phân loại các điểm tới hạn (cực tiểu, cực đại hoặc điểm yên ngựa).
 - Xây dựng các thuật toán tối ưu hóa bậc hai như phương pháp Newton.
 
+### Video ngắn: Đạo hàm riêng, Hessian & Quy tắc Dây chuyền (3 phút 03 giây)
+
+Video trực quan hóa mặt cong 3D $$f(x_1, x_2) = x_1^2 + 3x_1 x_2 + 4x_2^2$$ tại $$(1, -1)$$, ghép hai đạo hàm riêng thành vector gradient, đối chiếu mặt lồi $$H \succ 0$$ với điểm yên ngựa $$\det H < 0$$, và minh họa quy tắc dây chuyền trên bài toán tối ưu có ràng buộc $$x + y = 1$$.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0002-multivar-hessian.mp4"></video>
+</div>
+
 ---
 
 ## Quy tắc dây chuyền cho hàm đa biến

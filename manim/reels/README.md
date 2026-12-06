@@ -31,3 +31,7 @@ now add derivations, worked hand-computed rounds and extra contrasts (numbers ch
 | `opt_0001_continuity.py` | `OptContinuity` | `opt-0001-continuity-lipschitz.mp4` | `00_01_01_Continuity_and_Uniform_Continuity` (184.6s, ambient audio) |
 | `opt_0003_gradient.py` | `OptGradient` | `opt-0003-gradient-directional.mp4` | `00_01_03_Gradient_and_Directional_Derivatives` (188.0s, ambient audio) |
 | `opt_0004_taylor.py` | `OptTaylor` | `opt-0004-taylor-newton.mp4` | `00_01_04_Taylor_Series` (185.2s, ambient audio) |
+| `opt_0002_multivar.py` | `OptMultivar` | `opt-0002-multivar-hessian.mp4` | `00_01_02_Derivatives_and_Multivariable_Calculus` (183.2s, ambient audio) |
+| `opt_0021_vectors.py` | `OptVectors` | `opt-0021-vectors-norms.mp4` | `00_02_01_Vectors_and_Vector_Spaces` (181.2s, ambient audio) |
+| `opt_0022_matrices.py` | `OptMatrices` | `opt-0022-matrices-transforms.mp4` | `00_02_02_Matrices_and_Linear_Transformations` (186.3s, ambient audio) |
+| `opt_0023_eigen.py` | `OptEigen` | `opt-0023-eigen-conditioning.mp4` | `00_02_03_Eigenvalues_and_Eigenvectors` (186.1s, ambient audio) |

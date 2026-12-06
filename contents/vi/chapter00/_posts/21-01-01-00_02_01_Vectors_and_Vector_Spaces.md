@@ -141,6 +141,14 @@ Bằng giá trị tuyệt đối lớn nhất trong các thành phần của vec
 - $$\|\mathbf{x}\|_1 = \vert3\vert + \vert-4\vert + \vert1\vert = 8$$
 - $$\|\mathbf{x}\|_\infty = \max\{\vert3\vert, \vert-4\vert, \vert1\vert\} = 4$$
 
+### Video ngắn: Hình học các chuẩn ℓ₁, ℓ₂, ℓ∞ & Cauchy–Schwarz (3 phút 01 giây)
+
+Video mô phỏng 3 hình cầu đơn vị 3D (bát diện $$\ell_1$$, cầu $$\ell_2$$, lập phương $$\ell_\infty$$), so sánh trực tiếp ba chuẩn trên $$v = (3, -4)^T$$, quét góc tích vô hướng kiểm chứng Cauchy–Schwarz trên $$w = (1, 2)^T$$, và giải thích trực quan vì sao chuẩn $$\ell_1$$ (LASSO) tạo nghiệm thưa.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0021-vectors-norms.mp4"></video>
+</div>
+
 ---
 
 ## Tích vô hướng (tích chấm)

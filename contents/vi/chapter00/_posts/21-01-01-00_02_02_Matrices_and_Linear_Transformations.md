@@ -153,6 +153,14 @@ $$\mathbf{H} = \begin{pmatrix} 1 & k \\ 0 & 1 \end{pmatrix}$$
 
 Biến điểm $$(x, y)$$ thành $$(x + ky, y)$$.
 
+### Video ngắn: Ma trận biến hình không gian & Giải hệ Ax = b (3 phút 06 giây)
+
+Video trực quan hóa phép biến đổi tuyến tính $$A = \begin{pmatrix}2 & 1\\ 1 & 2\end{pmatrix}$$ kéo giãn lưới và đường tròn đơn vị thành ellipsoid với $$\det(A) = 3$$, đối chiếu ma trận suy biến $$\det(B) = 0$$ làm sụp chiều, giải $$Ax = b$$ qua tổ hợp cột, và trình diễn 4 phép biến đổi 2D cơ bản.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0022-matrices-transforms.mp4"></video>
+</div>
+
 ---
 
 ## Các loại ma trận đặc biệt
