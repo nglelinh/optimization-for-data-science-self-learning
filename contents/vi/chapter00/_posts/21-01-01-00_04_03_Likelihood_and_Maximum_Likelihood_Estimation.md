@@ -515,6 +515,12 @@ Tùy cấu trúc mô hình, bài toán này có thể thuộc các dạng:
 <strong>💡 Kết nối với tối ưu hóa lồi:</strong> Nhiều bài toán MLE — đặc biệt trong họ phân phối mũ — dẫn đến bài toán tối ưu hóa lồi. Nhờ đó, mọi cực tiểu địa phương đều là cực tiểu toàn cục và các thuật toán tối ưu hội tụ ổn định về nghiệm đúng.
 </div>
 
+### Video ngắn: Likelihood & Ước lượng hợp lý tối đa (MLE) — Từ xác suất đến tối ưu hóa (3 phút 06 giây)
+
+Đoạn mô phỏng phân biệt xác suất (xuôi) với hàm hợp lý $$L(p)$$ (ngược) trên bài toán tung đồng xu $$n = 10, k = 7$$, giải điều kiện dừng $$\ell'(p) = 0 \Rightarrow \hat{p} = 0.7$$ cùng $$\ell''(0.7) < 0$$, trực quan hóa MLE của phân phối chuẩn $$\hat{\mu} = \bar{x} = 2.10$$, và mở rộng sang MAP (điều chuẩn $$L_2$$ Ridge $$\hat{\theta}_{\text{MAP}} = 2.1/(1+\lambda)$$).
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0043-likelihood-mle.mp4"></video></div>
+
 ### Ví dụ thực tế: Hồi quy logistic
 
 Trong hồi quy logistic, xác suất của biến nhị phân $$y \in \{0, 1\}$$ được mô hình hóa theo đặc trưng $$x$$:

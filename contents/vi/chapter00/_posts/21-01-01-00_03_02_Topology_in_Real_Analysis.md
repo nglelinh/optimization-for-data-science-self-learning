@@ -321,4 +321,10 @@ Vùng khả thi $$S = \{\mathbf{w} : \mathbf{1}^T \mathbf{w} = 1, \mathbf{w} \ge
 
 Do hàm mục tiêu $$\mathbf{w}^T \mathbf{\Sigma} \mathbf{w}$$ liên tục và $$S$$ là tập compact khác rỗng, định lý giá trị cực trị đảm bảo bài toán luôn có danh mục tối ưu.
 
+### Video ngắn: Tôpô trong Giải tích thực — Tập mở, tập đóng, Compact & Weierstrass (3 phút 05 giây)
+
+Đoạn mô phỏng minh họa hình cầu mở $$B_\epsilon(x)$$, ví dụ chiếu điểm $$(3, 0)$$ lên hình tròn mở $$\|x\|_2 < 2$$ so với bao đóng $$\operatorname{cl}(S)$$, tiêu chuẩn Heine–Borel đảm bảo tồn tại nghiệm theo định lý Weierstrass, và bài toán tối ưu danh mục trên đơn hình compact $$w_1 + w_2 = 1, w \ge 0$$.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0032-real-topology.mp4"></video></div>
+
 Tôpô và giải tích thực cung cấp cơ sở chặt chẽ để chứng minh sự tồn tại nghiệm và tính hội tụ của các thuật toán tối ưu hóa, phục vụ cả phân tích lý thuyết lẫn triển khai thực tế.

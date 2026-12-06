@@ -242,4 +242,10 @@ $$S = \{x \in \mathbb{R}^n : Ax \leq b, x \geq 0\} = \bigcap_{i=1}^{m} \{x : a_i
 
 Đây là giao của các nửa không gian đóng, minh họa cách phép toán tập hợp xuất hiện tự nhiên khi xây dựng bài toán tối ưu hóa.
 
+### Video ngắn: Lý thuyết tập hợp — Miền khả thi, phép giao lồi & Epigraph (3 phút 07 giây)
+
+Đoạn mô phỏng trực quan cách dựng miền khả thi $$D = S_1 \cap S_2 \cap S_3$$ và quét đường mức $$f(x_1, x_2) = -2x_1 - 3x_2$$ đến đỉnh tối ưu $$E(0, 4)$$, so sánh giao lồi với hợp không lồi, đồng thời minh họa epigraph và tập dưới mức của hàm lồi $$f(x) = x^2$$.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0031-set-theory.mp4"></video></div>
+
 Nắm vững lý thuyết tập hợp cung cấp nền tảng chặt chẽ để phát biểu chính xác các bài toán tối ưu hóa và phân tích tính chất của chúng một cách có hệ thống.

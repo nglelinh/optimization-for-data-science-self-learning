@@ -251,6 +251,12 @@ Sử dụng phân phối xác suất để mô hình hóa tính bất định c�
     </div>
 </div>
 
+### Video ngắn: Lý thuyết xác suất cơ bản — Kolmogorov, Bayes & Log-Likelihood (3 phút 05 giây)
+
+Đoạn mô phỏng trực quan hóa ba tiên đề Kolmogorov trên đơn hình xác suất, quy tắc cộng – nhân với $$P(A) = 0.4, P(B) = 0.5$$, bài toán cảnh báo lỗi hiếm theo định lý Bayes cho $$P(D \mid +) = 19/68 \approx 27.94\%$$, và cách phép lấy $$\log$$ chuyển tích xác suất cực nhỏ thành tổng ổn định số học.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0041-probability-basics.mp4"></video></div>
+
 ### Những điểm chính
 
 1. **Nền tảng**: các tiên đề xác suất cung cấp cơ sở toán học để lập luận về tính bất định.

@@ -35,3 +35,8 @@ now add derivations, worked hand-computed rounds and extra contrasts (numbers ch
 | `opt_0021_vectors.py` | `OptVectors` | `opt-0021-vectors-norms.mp4` | `00_02_01_Vectors_and_Vector_Spaces` (181.2s, ambient audio) |
 | `opt_0022_matrices.py` | `OptMatrices` | `opt-0022-matrices-transforms.mp4` | `00_02_02_Matrices_and_Linear_Transformations` (186.3s, ambient audio) |
 | `opt_0023_eigen.py` | `OptEigen` | `opt-0023-eigen-conditioning.mp4` | `00_02_03_Eigenvalues_and_Eigenvectors` (186.1s, ambient audio) |
+| `opt_0031_sets.py` | `OptSets` | `opt-0031-set-theory.mp4` | `00_03_01_Set_Theory_Fundamentals` (187.0s, ambient audio) |
+| `opt_0032_topology.py` | `OptRealTopology` | `opt-0032-real-topology.mp4` | `00_03_02_Topology_in_Real_Analysis` (185.2s, ambient audio) |
+| `opt_0041_prob.py` | `OptProbBasics` | `opt-0041-probability-basics.mp4` | `00_04_01_Basic_Probability_Theory` (185.2s, ambient audio) |
+| `opt_0042_dists.py` | `OptProbDists` | `opt-0042-probability-distributions.mp4` | `00_04_02_Common_Probability_Distributions` (185.1s, ambient audio) |
+| `opt_0043_mle.py` | `OptMLE` | `opt-0043-likelihood-mle.mp4` | `00_04_03_Likelihood_and_Maximum_Likelihood_Estimation` (186.3s, ambient audio) |

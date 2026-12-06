@@ -372,6 +372,12 @@ Các phân phối tiên nghiệm tương ứng trực tiếp với các thành p
 #### Tối ưu hóa ngẫu nhiên
 Các phân phối xác suất được dùng để mô hình hóa nhiễu và tính bất định trong hàm mục tiêu cũng như ràng buộc.
 
+### Video ngắn: Các phân phối thông dụng — Từ mật độ xác suất đến hàm mất mát lồi (3 phút 05 giây)
+
+Đoạn mô phỏng kết nối phân phối rời rạc $$B(10, p)$$ và $$\text{Poisson}(\lambda)$$ với Cross-Entropy, đối chiếu âm log-hợp lý $$\ell_2$$ (Gauss) và $$\ell_1$$ (Laplace) trên bộ dữ liệu $$\{1, 2, 6\}$$ (trung bình $$\hat{\mu} = 3$$ so với trung vị $$\hat{\mu} = 2$$), và trực quan hóa đường đồng mức ellipsoid của phân phối chuẩn đa biến $$\mathcal{N}(\mu, \Sigma)$$.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0042-probability-distributions.mp4"></video></div>
+
 ### Những điểm quan trọng cho tối ưu hóa
 
 1. **Lựa chọn mô hình**: chọn phân phối phù hợp với bản chất dữ liệu.
