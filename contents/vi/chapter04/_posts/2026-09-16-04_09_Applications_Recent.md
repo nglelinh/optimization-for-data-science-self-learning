@@ -54,7 +54,7 @@ $$
 \min_x \tfrac12 \sum_i \bigl\| r_i(x;\theta)\bigr\|_2^2
 $$
 
-bằng các thuật toán như Gauss–Newton hoặc Levenberg–Marquardt. Pineda, Fan, Monge, Venkataraman, Sodhi, Chen, Ortiz, DeTone, Wang, Anderson, Dong, Amos và Mukadam (*Theseus: A Library for Differentiable Nonlinear Optimization*, [NeurIPS 2022](https://arxiv.org/abs/2207.09442); [facebookresearch/theseus](https://github.com/facebookresearch/theseus)) đã xây dựng thư viện PyTorch coi cả quá trình giải bài toán này như một lớp khả vi, hỗ trợ bộ giải thưa, nhóm Lie, xử lý theo lô (batch) trên GPU, đồng thời cho phép tính gradient bằng vi phân ẩn hoặc vi phân qua các bước lặp đã khai triển.
+bằng các thuật toán như Gauss–Newton hoặc Levenberg–Marquardt. Pineda, Fan, Monge, Venkataraman, Sodhi, Chen, Ortiz, DeTone, Wang, Anderson, Dong, Amos và Mukadam (*Theseus: A Library for Differentiable Nonlinear Optimization*, [NeurIPS 2022](https://arxiv.org/abs/2207.09442); facebookresearch/theseus) đã xây dựng thư viện PyTorch coi cả quá trình giải bài toán này như một lớp khả vi, hỗ trợ bộ giải thưa, nhóm Lie, xử lý theo lô (batch) trên GPU, đồng thời cho phép tính gradient bằng vi phân ẩn hoặc vi phân qua các bước lặp đã khai triển.
 
 Điểm kết nối của công trình này với Chương 04 nằm ở tư duy mô hình hóa: xuất phát từ điều kiện dừng của bài toán bình phương tối thiểu rồi lựa chọn *phép biến đổi tương đương* phù hợp — giữa vi phân ẩn và khai triển vòng lặp — tương tự tư duy biến đổi và đổi biến ở bài 04-05. Khi bài toán bên trong có tính lồi, `cvxpylayers` là lựa chọn ưu tiên; còn khi gặp bài toán bình phương tối thiểu phi tuyến có cấu trúc, `Theseus` là thư viện tham chiếu phổ biến từ năm 2022.
 
@@ -84,6 +84,6 @@ Nếu chưa viết được hệ $$F$$, ta chưa thể thực hiện vi phân �
 
 1. A. Agrawal, B. Amos, S. Barratt, S. Boyd, S. Diamond và J. Z. Kolter, “Differentiable Convex Optimization Layers,” NeurIPS 2019. [trang](https://web.stanford.edu/~boyd/papers/diff_cvxpy.html) · [cvxpylayers](https://cvxpylayers.org/)
 2. M. Blondel và cộng sự, “Efficient and Modular Implicit Differentiation,” NeurIPS 2022. [tóm tắt](https://proceedings.neurips.cc/paper_files/paper/2022/hash/228b9279ecf9bbafe582406850c57115-Abstract-Conference.html)
-3. L. Pineda và cộng sự, “Theseus: A Library for Differentiable Nonlinear Optimization,” NeurIPS 2022. [arXiv:2207.09442](https://arxiv.org/abs/2207.09442) · [mã](https://github.com/facebookresearch/theseus)
+3. L. Pineda và cộng sự, “Theseus: A Library for Differentiable Nonlinear Optimization,” NeurIPS 2022. [arXiv:2207.09442](https://arxiv.org/abs/2207.09442) · mã
 4. B. Amos, “Tutorial on Amortized Optimization,” *Found. Trends Mach. Learn.* 16:592–732, 2023. [DOI](https://doi.org/10.1561/2200000102) · [arXiv:2202.00665](https://arxiv.org/abs/2202.00665)
 5. A. N. Elmachtoub và P. Grigas, “Smart ‘Predict, then Optimize’,” *Management Science* 2022. [DOI](https://doi.org/10.1287/mnsc.2020.3922)

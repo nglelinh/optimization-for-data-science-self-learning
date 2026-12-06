@@ -52,7 +52,7 @@ Liu, Li, Hall, Liang và Ma (ICLR 2024) đề xuất **Sophia** (*Second-order C
 
 Trên các mô hình kiểu GPT có quy mô từ 125 triệu đến 1,5 tỷ tham số, Sophia đạt cùng mức perplexity trên tập kiểm định với khoảng một nửa số bước so với Adam; do chi phí mỗi bước tương đương, tổng chi phí tính toán và thời gian chạy thực tế (wall-clock time) cũng giảm khoảng một nửa. Kết quả lý thuyết (trên một mô hình lồi mạnh đơn giản hóa) cho thấy thời gian hội tụ không còn phụ thuộc mạnh vào số điều kiện khi mỗi tọa độ được chuẩn hóa theo độ cong riêng — tương ứng với trực giác bất biến affine ở [14-02-02]({% multilang_post_url contents/chapter14/2021-03-26-14_02_02_affine_invariance_of_newton_method %}) thu hẹp về nhóm phép biến đổi đường chéo.
 
-Cơ chế cắt ngưỡng theo tọa độ đóng vai trò tương tự miền tin cậy (trust region): khi ước lượng Hessian cục bộ đã cũ hoặc không xác định dương, bước Newton thuần túy có thể tăng quá mạnh; việc cắt ngưỡng khôi phục tính ổn định của bước "Newton có giảm chấn" tương tự tìm kiếm đường backtracking. Mã nguồn chính thức: [Liuhong99/Sophia](https://github.com/Liuhong99/Sophia). Ở mức độ khảo sát, trọng tâm là nắm được công thức cập nhật của Sophia và lý do vì sao ma trận Hessian *đường chéo* là dạng xấp xỉ còn phù hợp với bộ nhớ GPU khi huấn luyện mô hình hàng tỷ tham số.
+Cơ chế cắt ngưỡng theo tọa độ đóng vai trò tương tự miền tin cậy (trust region): khi ước lượng Hessian cục bộ đã cũ hoặc không xác định dương, bước Newton thuần túy có thể tăng quá mạnh; việc cắt ngưỡng khôi phục tính ổn định của bước "Newton có giảm chấn" tương tự tìm kiếm đường backtracking. Mã nguồn chính thức: Liuhong99/Sophia. Ở mức độ khảo sát, trọng tâm là nắm được công thức cập nhật của Sophia và lý do vì sao ma trận Hessian *đường chéo* là dạng xấp xỉ còn phù hợp với bộ nhớ GPU khi huấn luyện mô hình hàng tỷ tham số.
 
 ## K-FAC cho transformer, mạng tích chập và mạng đồ thị
 
@@ -84,4 +84,4 @@ Có thể tóm gọn tinh thần của tối ưu bậc hai hiện đại trong h
 - H. Liu, Z. Li, D. Hall, P. Liang, T. Ma, “Sophia: A Scalable Stochastic Second-order Optimizer for Language Model Pre-training,” ICLR 2024. [arXiv:2305.14342](https://arxiv.org/abs/2305.14342)
 - R. Eschenhagen, A. Immer, R. Turner, F. Schneider, P. Hennig, “Kronecker-Factored Approximate Curvature for Modern Neural Network Architectures,” NeurIPS 2023.
 - Z. Yao, A. Gholami, S. Shen, K. Keutzer, M. W. Mahoney, “ADAHESSIAN: An Adaptive Second Order Optimizer for Machine Learning,” AAAI 2021.
-- Ghi chú phát hành scikit-learn 1.2 và tài liệu bộ giải `newton-cholesky` (2022–); PR GLM [#24637](https://github.com/scikit-learn/scikit-learn/pull/24637).
+- Ghi chú phát hành scikit-learn 1.2 và tài liệu bộ giải `newton-cholesky` (2022–); PR GLM #24637.

@@ -48,7 +48,7 @@ $$\min \; -3x_1 - 2x_2 \quad \text{s.t.} \quad \begin{cases} x_1 + x_2 + s_1 = 4
 
 Bài toán [quy hoạch tuyến tính]({% multilang_post_url contents/chapter05/21-02-08-05_01_Linear_Programming_(LP) %}) ở tiết trước có tập khả thi là một tập đa diện. Một tính chất hình học đặc trưng của LP là: **nếu tồn tại nghiệm tối ưu hữu hạn (và tập khả thi không chứa đường thẳng), thì có ít nhất một điểm tối ưu nằm tại một đỉnh**. Thuật toán đơn hình (Simplex) di chuyển từ đỉnh này sang đỉnh kề sao cho giá trị hàm mục tiêu được cải thiện, cho đến khi không còn đỉnh lân cận nào tốt hơn.
 
-Minh họa bảng đơn hình tương tác: [demo simplex](https://github.com/nglelinh/interactive_math/blob/main/linear-programming/simplex_optimization_demo.html) trong `nglelinh/interactive_math`.
+Minh họa bảng đơn hình tương tác: demo simplex trong `nglelinh/interactive_math`.
 
 <div class="content-box insight-box">
 <strong>Ý tưởng then chốt:</strong> Trong khi các phương pháp gradient di chuyển bên trong miền khả thi, thuật toán Simplex bám dọc theo các cạnh của tập đa diện và chỉ đánh giá tại các đỉnh. Nhờ đó, dù ra đời từ thập niên 1950, Simplex vẫn được sử dụng rộng rãi để giải nhiều bài toán LP trong phối trộn, định tuyến và bài toán đối ngẫu của SVM.

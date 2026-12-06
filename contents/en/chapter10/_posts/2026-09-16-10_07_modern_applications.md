@@ -78,7 +78,7 @@ An LP dual is a **certificate**: of infeasibility (verification), of a price (ma
 
 ## Sources
 
-- Zhang, H., Wang, S., Xu, K., Li, L., Li, B., Jana, S., Hsieh, C.-J., & Kolter, J. Z. (2022). General cutting planes for bound-propagation-based neural network verification. *NeurIPS*. [arXiv:2208.05740](https://arxiv.org/abs/2208.05740). Tool: [α,β-CROWN](https://github.com/Verified-Intelligence/alpha-beta-CROWN) (VNN-COMP 2021–2025 winner).
+- Zhang, H., Wang, S., Xu, K., Li, L., Li, B., Jana, S., Hsieh, C.-J., & Kolter, J. Z. (2022). General cutting planes for bound-propagation-based neural network verification. *NeurIPS*. [arXiv:2208.05740](https://arxiv.org/abs/2208.05740). Tool: α,β-CROWN (VNN-COMP 2021–2025 winner).
 - Liang, Z., & Dvorkin, Y. (2023). Data-driven inverse optimization for marginal offer price recovery in electricity markets. *ACM e-Energy ’23*.
 - Peyré, G., & Cuturi, M. (2019). Computational optimal transport. *Foundations and Trends in Machine Learning*, 11(5–6). (standard LP/dual reference still used in 2022–2026 OT pipelines)
 - Boyd, S., & Vandenberghe, L. (2004). *Convex Optimization*, Ch. 5 (LP duality and shadow prices).

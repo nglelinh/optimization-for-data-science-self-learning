@@ -49,7 +49,7 @@ Liu, Li, Hall, Liang, and Ma (ICLR 2024) introduce **Sophia** (*Second-order Cli
 
 On GPT-style models from 125M to 1.5B parameters, Sophia matches Adam's validation perplexity in about half the steps and, because the per-step cost is comparable, in about half the compute and wall-clock time. The theory (in a simplified strongly convex setting) says the runtime need not depend on the condition number once each coordinate is scaled by its own curvature — exactly the affine-invariance intuition from [14-02-02]({% multilang_post_url contents/chapter14/2021-03-26-14_02_02_affine_invariance_of_newton_method %}), restricted to a diagonal group.
 
-The clipping parameter is the engineering counterpart of a trust region: when the local Hessian is stale or indefinite, a raw Newton step can explode; a coordinate clip restores the “damped Newton” discipline you already saw with backtracking. Official code lives at [Liuhong99/Sophia](https://github.com/Liuhong99/Sophia). Read this at survey depth: you are not expected to re-derive the Bartlett estimator, but you should be able to write the update and explain why a *diagonal* Hessian is the only object that still fits in GPU memory next to a 1B-parameter model.
+The clipping parameter is the engineering counterpart of a trust region: when the local Hessian is stale or indefinite, a raw Newton step can explode; a coordinate clip restores the “damped Newton” discipline you already saw with backtracking. Official code lives at Liuhong99/Sophia. Read this at survey depth: you are not expected to re-derive the Bartlett estimator, but you should be able to write the update and explain why a *diagonal* Hessian is the only object that still fits in GPU memory next to a 1B-parameter model.
 
 ## K-FAC for transformers, convnets, and graphs
 
@@ -81,4 +81,4 @@ A useful exam sentence: *modern second-order ML is almost never “form $$\nabla
 - H. Liu, Z. Li, D. Hall, P. Liang, T. Ma, “Sophia: A Scalable Stochastic Second-order Optimizer for Language Model Pre-training,” ICLR 2024. [arXiv:2305.14342](https://arxiv.org/abs/2305.14342)
 - R. Eschenhagen, A. Immer, R. Turner, F. Schneider, P. Hennig, “Kronecker-Factored Approximate Curvature for Modern Neural Network Architectures,” NeurIPS 2023.
 - Z. Yao, A. Gholami, S. Shen, K. Keutzer, M. W. Mahoney, “ADAHESSIAN: An Adaptive Second Order Optimizer for Machine Learning,” AAAI 2021.
-- scikit-learn 1.2 release notes and `newton-cholesky` solver documentation (2022–); GLM PR [#24637](https://github.com/scikit-learn/scikit-learn/pull/24637).
+- scikit-learn 1.2 release notes and `newton-cholesky` solver documentation (2022–); GLM PR #24637.

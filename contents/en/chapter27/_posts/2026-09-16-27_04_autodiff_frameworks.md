@@ -38,7 +38,7 @@ Paszke et al., *Automatic differentiation in PyTorch* (NIPS Autodiff workshop, 2
 
 ## 2. JAX: composable JVPs and VJPs
 
-Bradbury, Frostig, Hawkins, Johnson, Leary, Maclaurin, Necula, Paszke, VanderPlas, Wanderman-Milne, and Zhang, *JAX: composable transformations of Python+NumPy programs*, 2018–, [github.com/google/jax](https://github.com/google/jax), treat `grad`, `vmap`, `jit`, and `pmap` as *function transformations*. Forward-mode `jax.jvp` and reverse-mode `jax.vjp` / `jax.grad` are the two modes of this chapter, exposed as first-class APIs. Arrays are immutable; the program you differentiate is a pure function. That restriction is why scientific-ML groups (physics-informed nets, molecular potentials, differentiable simulators) standardized on JAX in 2022–2026: you can `vmap` a simulation and then `grad` the residual. Use JAX when you need nested JVPs/VJPs, batching, or a compiler (XLA) more than a pretrained-model zoo.
+Bradbury, Frostig, Hawkins, Johnson, Leary, Maclaurin, Necula, Paszke, VanderPlas, Wanderman-Milne, and Zhang, *JAX: composable transformations of Python+NumPy programs*, 2018–, treat `grad`, `vmap`, `jit`, and `pmap` as *function transformations*. Forward-mode `jax.jvp` and reverse-mode `jax.vjp` / `jax.grad` are the two modes of this chapter, exposed as first-class APIs. Arrays are immutable; the program you differentiate is a pure function. That restriction is why scientific-ML groups (physics-informed nets, molecular potentials, differentiable simulators) standardized on JAX in 2022–2026: you can `vmap` a simulation and then `grad` the residual. Use JAX when you need nested JVPs/VJPs, batching, or a compiler (XLA) more than a pretrained-model zoo.
 
 ## 3. Enzyme: differentiate after the compiler
 

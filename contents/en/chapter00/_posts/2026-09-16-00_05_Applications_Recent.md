@@ -44,7 +44,7 @@ $$
 \nabla_\theta x^\star = - \bigl(\nabla_x F\bigr)^{-1} \nabla_\theta F.
 $$
 
-Blondel, Berthet, Cuturi, Frostig, Hoyer, Llinares-López, Pedregosa, and Vert implement this as *automatic implicit differentiation* in JAXopt ([NeurIPS 2022](https://proceedings.neurips.cc/paper_files/paper/2022/hash/228b9279ecf9bbafe582406850c57115-Abstract-Conference.html); [github.com/google/jaxopt](https://github.com/google/jaxopt)). The user supplies $$F$$ in Python; JAX differentiates $$F$$ and solves the linear system. Hyperparameter tuning of ridge regression, meta-learning, and optimization layers all reduce to this identity. When you later meet first-order optimality in Chapter 04, reread this paragraph: the same $$\nabla f(x)=0$$ condition is what implicit differentiation linearizes.
+Blondel, Berthet, Cuturi, Frostig, Hoyer, Llinares-López, Pedregosa, and Vert implement this as *automatic implicit differentiation* in JAXopt ([NeurIPS 2022](https://proceedings.neurips.cc/paper_files/paper/2022/hash/228b9279ecf9bbafe582406850c57115-Abstract-Conference.html); ). The user supplies $$F$$ in Python; JAX differentiates $$F$$ and solves the linear system. Hyperparameter tuning of ridge regression, meta-learning, and optimization layers all reduce to this identity. When you later meet first-order optimality in Chapter 04, reread this paragraph: the same $$\nabla f(x)=0$$ condition is what implicit differentiation linearizes.
 
 ## Low-rank updates: LoRA as linear algebra
 
@@ -58,7 +58,7 @@ The number of trainable parameters drops from $$dk$$ to $$r(d+k)$$. On GPT-3-sca
 
 ## Score matching and diffusion models
 
-A generative model that samples images by gradually denoising Gaussian noise is, at heart, a probability exercise. Let $$p_t$$ be a family of smoothed densities and let $$s_\theta(x,t)$$ approximate the *score* $$\nabla_x \log p_t(x)$$. Training minimizes a weighted regression on scores; sampling integrates an ordinary differential (or stochastic differential) equation driven by $$s_\theta$$. Karras, Aittala, Aila, and Laine (*Elucidating the Design Space of Diffusion-Based Generative Models*, [NeurIPS 2022](https://proceedings.neurips.cc/paper/2022/hash/a98846e9d9cc01cfb87eb694d946ce6b-Abstract-Conference.html); [arXiv:2206.00364](https://arxiv.org/abs/2206.00364); code [NVlabs/edm](https://github.com/NVlabs/edm)) rewrite several popular diffusion recipes as one design space: preconditioning of the network, the noise schedule, and the sampler. Their class-conditional CIFAR-10 FID of $$1.79$$ with 35 network evaluations became a standard reference implementation.
+A generative model that samples images by gradually denoising Gaussian noise is, at heart, a probability exercise. Let $$p_t$$ be a family of smoothed densities and let $$s_\theta(x,t)$$ approximate the *score* $$\nabla_x \log p_t(x)$$. Training minimizes a weighted regression on scores; sampling integrates an ordinary differential (or stochastic differential) equation driven by $$s_\theta$$. Karras, Aittala, Aila, and Laine (*Elucidating the Design Space of Diffusion-Based Generative Models*, [NeurIPS 2022](https://proceedings.neurips.cc/paper/2022/hash/a98846e9d9cc01cfb87eb694d946ce6b-Abstract-Conference.html); [arXiv:2206.00364](https://arxiv.org/abs/2206.00364); code NVlabs/edm) rewrite several popular diffusion recipes as one design space: preconditioning of the network, the noise schedule, and the sampler. Their class-conditional CIFAR-10 FID of $$1.79$$ with 35 network evaluations became a standard reference implementation.
 
 What you need from Chapter 00 is modest and precise: the gradient of a log-density, the Gaussian family, and the fact that an ODE/SDE is a calculus object. You do not need the full stochastic-analysis machinery to see why “predict the noise, then take an Euler step” is a numerical method for a score field.
 
@@ -90,6 +90,6 @@ When a paper says “we differentiate through the KKT map,” “we inject a ran
 ## Sources
 
 1. M. Blondel and V. Roulet, *The Elements of Differentiable Programming*, arXiv:2403.14606, 2024 (rev. 2025). [https://arxiv.org/abs/2403.14606](https://arxiv.org/abs/2403.14606)
-2. M. Blondel et al., “Efficient and Modular Implicit Differentiation,” NeurIPS 2022. [paper](https://proceedings.neurips.cc/paper_files/paper/2022/hash/228b9279ecf9bbafe582406850c57115-Abstract-Conference.html) · [JAXopt](https://github.com/google/jaxopt)
+2. M. Blondel et al., “Efficient and Modular Implicit Differentiation,” NeurIPS 2022. [paper](https://proceedings.neurips.cc/paper_files/paper/2022/hash/228b9279ecf9bbafe582406850c57115-Abstract-Conference.html) · JAXopt
 3. E. J. Hu et al., “LoRA: Low-Rank Adaptation of Large Language Models,” ICLR 2022. [OpenReview](https://openreview.net/forum?id=nZeVKeeFYf9) · [arXiv:2106.09685](https://arxiv.org/abs/2106.09685)
 4. T. Karras, M. Aittala, T. Aila, and S. Laine, “Elucidating the Design Space of Diffusion-Based Generative Models,” NeurIPS 2022. [abstract](https://proceedings.neurips.cc/paper/2022/hash/a98846e9d9cc01cfb87eb694d946ce6b-Abstract-Conference.html) · [arXiv:2206.00364](https://arxiv.org/abs/2206.00364)

@@ -37,7 +37,7 @@ Minimize $$-3x_1 - 2x_2$$ subject to $$x_1 + x_2 + s_1 = 4$$, $$2x_1 + x_2 + s_2
 
 The [linear program]({% multilang_post_url contents/chapter05/21-02-08-05_01_Linear_Programming_(LP) %}) from the previous lesson has a polyhedral feasible set. A remarkable geometric fact makes LP special: **if a finite optimum exists, at least one optimal point is a vertex**. The simplex algorithm walks from vertex to vertex, improving the objective, until no neighboring vertex is better.
 
-Interactive tableau: [simplex demo](https://github.com/nglelinh/interactive_math/blob/main/linear-programming/simplex_optimization_demo.html) in `nglelinh/interactive_math`.
+Interactive tableau: simplex demo in `nglelinh/interactive_math`.
 
 <div class="content-box insight-box">
 <strong>Key insight:</strong> gradient methods wander through the interior. Simplex stays on the skeleton of the polyhedron and only evaluates corners. That is why a 1950s algorithm still solves many of the LPs behind blending, routing, and SVM duals.

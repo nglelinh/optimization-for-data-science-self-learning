@@ -46,7 +46,7 @@ For this chapter, keep both statements in your head. The descent lemma is not wr
 
 ## Lion: momentum with a sign
 
-Chen, Liang, Huang, Real, Wang, Pham, Dong, Luong, Hsieh, Lu, Le, and colleagues (*Symbolic Discovery of Optimization Algorithms*, [NeurIPS 2023](https://proceedings.neurips.cc/paper_files/paper/2023/hash/9a39b4925e35cf447ccba8757137d84f-Abstract-Conference.html); [arXiv:2302.06675](https://arxiv.org/abs/2302.06675); code in [google/automl/lion](https://github.com/google/automl/tree/master/lion)) searched a space of optimizer programs and found **Lion** (EvoLved Sign Momentum). The update keeps a single momentum buffer $$m$$ and steps in the *sign* of a blend of $$m$$ and the current gradient:
+Chen, Liang, Huang, Real, Wang, Pham, Dong, Luong, Hsieh, Lu, Le, and colleagues (*Symbolic Discovery of Optimization Algorithms*, [NeurIPS 2023](https://proceedings.neurips.cc/paper_files/paper/2023/hash/9a39b4925e35cf447ccba8757137d84f-Abstract-Conference.html); [arXiv:2302.06675](https://arxiv.org/abs/2302.06675); code in google/automl/lion) searched a space of optimizer programs and found **Lion** (EvoLved Sign Momentum). The update keeps a single momentum buffer $$m$$ and steps in the *sign* of a blend of $$m$$ and the current gradient:
 
 $$
 \begin{align}
@@ -62,7 +62,7 @@ Chapter 06 already introduced momentum (06-06). Lion is that idea with a coordin
 
 ## Schedule-free SGD and AdamW
 
-Classical theory often wants a decreasing step size that depends on the horizon $$T$$ (or on a budget you announce in advance). Practitioners instead pick a cosine schedule that also depends on $$T$$. Defazio, Yang, Khaled, Mishchenko, Mehta, and Cutkosky (*The Road Less Scheduled*, [NeurIPS 2024](https://proceedings.neurips.cc/paper_files/paper/2024/hash/136b9a13861308c8948cd308ccd02658-Abstract-Conference.html); [arXiv:2405.15682](https://arxiv.org/abs/2405.15682); [facebookresearch/schedule_free](https://github.com/facebookresearch/schedule_free)) interpolate an iterate-averaged sequence with a momentum-like base sequence so that *no* decreasing schedule is required. Schedule-Free AdamW was the core of their winning entry in the 2024 MLCommons AlgoPerf self-tuning track. Empirically the method tracks the Pareto frontier of “loss versus training time” that you would otherwise get by launching many cosine runs of different lengths.
+Classical theory often wants a decreasing step size that depends on the horizon $$T$$ (or on a budget you announce in advance). Practitioners instead pick a cosine schedule that also depends on $$T$$. Defazio, Yang, Khaled, Mishchenko, Mehta, and Cutkosky (*The Road Less Scheduled*, [NeurIPS 2024](https://proceedings.neurips.cc/paper_files/paper/2024/hash/136b9a13861308c8948cd308ccd02658-Abstract-Conference.html); [arXiv:2405.15682](https://arxiv.org/abs/2405.15682); facebookresearch/schedule_free) interpolate an iterate-averaged sequence with a momentum-like base sequence so that *no* decreasing schedule is required. Schedule-Free AdamW was the core of their winning entry in the 2024 MLCommons AlgoPerf self-tuning track. Empirically the method tracks the Pareto frontier of “loss versus training time” that you would otherwise get by launching many cosine runs of different lengths.
 
 The link to this chapter is Polyak–Ruppert averaging and momentum, not a new descent lemma. If you understand why averaging can replace a decaying step (the same intuition as 06-05’s noisy SGD), you can read the paper’s interpolation as a *practical* averaging scheme that finally matches tuned schedules.
 

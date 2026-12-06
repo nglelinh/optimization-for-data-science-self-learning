@@ -52,7 +52,7 @@ $$
 \min_x \tfrac12 \sum_i \bigl\| r_i(x;\theta)\bigr\|_2^2
 $$
 
-with Gauss–Newton or Levenberg–Marquardt. Pineda, Fan, Monge, Venkataraman, Sodhi, Chen, Ortiz, DeTone, Wang, Anderson, Dong, Amos, and Mukadam (*Theseus: A Library for Differentiable Nonlinear Optimization*, [NeurIPS 2022](https://arxiv.org/abs/2207.09442); [facebookresearch/theseus](https://github.com/facebookresearch/theseus)) ship a PyTorch library that treats that inner solve as a layer: sparse solvers, Lie groups, batching, GPU, and gradients by implicit differentiation or by differentiating the unrolled steps.
+with Gauss–Newton or Levenberg–Marquardt. Pineda, Fan, Monge, Venkataraman, Sodhi, Chen, Ortiz, DeTone, Wang, Anderson, Dong, Amos, and Mukadam (*Theseus: A Library for Differentiable Nonlinear Optimization*, [NeurIPS 2022](https://arxiv.org/abs/2207.09442); facebookresearch/theseus) ship a PyTorch library that treats that inner solve as a layer: sparse solvers, Lie groups, batching, GPU, and gradients by implicit differentiation or by differentiating the unrolled steps.
 
 Why it belongs in *this* chapter rather than only in a robotics elective: the authors still start from an optimality residual (a stationarity condition for the least-squares objective) and then choose a *legal rewrite* — implicit differentiation versus unrolling — exactly the “transformations and change of variables” habit of 04-05. When the inner problem *is* convex, prefer cvxpylayers; when it is a structured nonlinear LS, Theseus is the 2022 reference implementation.
 
@@ -82,6 +82,6 @@ If you cannot write $$F$$, you are not ready to differentiate through the solver
 
 1. A. Agrawal, B. Amos, S. Barratt, S. Boyd, S. Diamond, and J. Z. Kolter, “Differentiable Convex Optimization Layers,” NeurIPS 2019. [page](https://web.stanford.edu/~boyd/papers/diff_cvxpy.html) · [cvxpylayers](https://cvxpylayers.org/)
 2. M. Blondel et al., “Efficient and Modular Implicit Differentiation,” NeurIPS 2022. [abstract](https://proceedings.neurips.cc/paper_files/paper/2022/hash/228b9279ecf9bbafe582406850c57115-Abstract-Conference.html)
-3. L. Pineda et al., “Theseus: A Library for Differentiable Nonlinear Optimization,” NeurIPS 2022. [arXiv:2207.09442](https://arxiv.org/abs/2207.09442) · [code](https://github.com/facebookresearch/theseus)
+3. L. Pineda et al., “Theseus: A Library for Differentiable Nonlinear Optimization,” NeurIPS 2022. [arXiv:2207.09442](https://arxiv.org/abs/2207.09442) · code
 4. B. Amos, “Tutorial on Amortized Optimization,” *Found. Trends Mach. Learn.* 16:592–732, 2023. [DOI](https://doi.org/10.1561/2200000102) · [arXiv:2202.00665](https://arxiv.org/abs/2202.00665)
 5. A. N. Elmachtoub and P. Grigas, “Smart ‘Predict, then Optimize’,” *Management Science* 2022. [DOI](https://doi.org/10.1287/mnsc.2020.3922)

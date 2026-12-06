@@ -48,7 +48,7 @@ Paszke và cộng sự (*Automatic differentiation in PyTorch*, hội thảo Aut
 
 ## 2. JAX: phép biến đổi hàm kết hợp JVP và VJP
 
-Bradbury, Frostig, Hawkins, Johnson, Leary, Maclaurin, Necula, Paszke, VanderPlas, Wanderman-Milne và Zhang (*JAX: composable transformations of Python+NumPy programs*, 2018–, [github.com/google/jax](https://github.com/google/jax)) thiết kế `grad`, `vmap`, `jit` và `pmap` như các *phép biến đổi hàm thuần túy*. Hai chế độ `jax.jvp` (thuận) và `jax.vjp` / `jax.grad` (nghịch) được cung cấp trực tiếp ở mức API cốt lõi. Nhờ sử dụng mảng bất biến và hàm thuần, JAX trở thành lựa chọn phổ biến trong học máy khoa học giai đoạn 2022–2026 (mạng nơ-ron tích hợp vật lý, thế năng phân tử, mô phỏng khả vi): người dùng dễ dàng vector hóa một mô phỏng bằng `vmap` rồi lấy đạo hàm bằng `grad` và biên dịch qua XLA.
+Bradbury, Frostig, Hawkins, Johnson, Leary, Maclaurin, Necula, Paszke, VanderPlas, Wanderman-Milne và Zhang (*JAX: composable transformations of Python+NumPy programs*, 2018–) thiết kế `grad`, `vmap`, `jit` và `pmap` như các *phép biến đổi hàm thuần túy*. Hai chế độ `jax.jvp` (thuận) và `jax.vjp` / `jax.grad` (nghịch) được cung cấp trực tiếp ở mức API cốt lõi. Nhờ sử dụng mảng bất biến và hàm thuần, JAX trở thành lựa chọn phổ biến trong học máy khoa học giai đoạn 2022–2026 (mạng nơ-ron tích hợp vật lý, thế năng phân tử, mô phỏng khả vi): người dùng dễ dàng vector hóa một mô phỏng bằng `vmap` rồi lấy đạo hàm bằng `grad` và biên dịch qua XLA.
 
 ## 3. Enzyme: vi phân tự động ở tầng trình biên dịch
 
