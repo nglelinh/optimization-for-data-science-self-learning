@@ -33,6 +33,12 @@ Xét bài toán tối ưu giả lồi $$\min_{x \ge 0} f(x) = \frac{x^2 + 1}{x +
 4. **Thử mức $$t = 0.4$$:** $$\phi_{0.4}(x) = x^2 - 0.4x + 0.2 \le 0$$. Tính biệt thức $$\Delta = (-0.4)^2 - 4(1)(0.2) = 0.16 - 0.80 = -0.64 < 0 \implies \phi_{0.4}(x) > 0\ \forall x$$ (**vô nghiệm**!) $$\implies p^* > 0.4$$.
    Chỉ sau 3 bước kiểm tra khả thi lồi, ta đã kẹp chặt nghiệm tối ưu vào khoảng $$(0.4, 0.5]$$ (nghiệm đúng là $$p^* = 2\sqrt{5} - 4 \approx 0.4721$$ tại $$x^* = \sqrt{5} - 2 \approx 0.236$$)!
 
+
+#### Video ngắn: Các phép toán bảo toàn tính giả lồi và thuật toán chia đôi (3 phút 07 giây)
+
+Video đối chiếu phép cộng với cực đại trọng số không âm, hợp thành với hàm không giảm, biểu diễn họ hàm lồi $$\phi_t(x) = x^2 - tx + (1 - 2t) \le 0$$ và 3 bước chia đôi kẹp nghiệm tối ưu $$p^* = 2\sqrt{5} - 4$$.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0344-preserve-quasiconvexity.mp4"></video></div>
 ---
 
 Phần này trình bày các phép toán bảo toàn tính giả lồi của hàm số.

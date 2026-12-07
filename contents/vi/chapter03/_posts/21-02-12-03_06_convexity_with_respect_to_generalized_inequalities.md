@@ -33,6 +33,12 @@ $$A = \begin{pmatrix}2 & 0\\ 0 & 0\end{pmatrix}, \qquad B = \begin{pmatrix}0 & 0
    $$\frac{f(A) + f(B)}{2} - f(M) = \begin{pmatrix}2 & 0\\ 0 & 2\end{pmatrix} - \begin{pmatrix}1 & 0\\ 0 & 1\end{pmatrix} = \begin{pmatrix}1 & 0\\ 0 & 1\end{pmatrix} \succeq 0.$$
    Vậy $$f\left(\frac{A+B}{2}\right) \preceq_{\mathbb{S}_+^2} \frac{f(A)+f(B)}{2}$$! (Thậm chí chứng minh tổng quát rất đẹp: với mọi $$z \in \mathbb{R}^n$$, $$z^T X^2 z = \|Xz\|_2^2$$ là hàm lồi theo $$X$$, suy ra ngay theo đặc trưng đối ngẫu rằng $$X^2$$ là $$\mathbb{S}_+^n$$-lồi — nhưng chú ý $$X^3$$ lại *không* lồi trên ma trận!)
 
+
+#### Video ngắn: Tính lồi theo bất đẳng thức tổng quát và tính lồi ma trận $$X^2$$ (3 phút 04 giây)
+
+Video trực quan hóa thứ tự hình nón $$\preceq_K$$ trên góc phần tư $$\mathbb{R}_+^2$$, hình nón ma trận bán xác định dương $$\mathbb{S}_+^2$$, kiểm chứng bất đẳng thức Jensen cho $$f(X) = X^2$$ và đặc trưng đối ngẫu $$w^T f(x)$$.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0360-convexity-generalized-ineq.mp4"></video></div>
 ---
 
 Phần này mở rộng khái niệm tính đơn điệu và tính lồi từ các hàm giá trị thực thông thường sang các hàm giá trị vector thông qua bất đẳng thức tổng quát.

@@ -33,6 +33,13 @@ Xét hàm log-sum-exp 2 biến $$f(x_1, x_2) = \ln(e^{x_1} + e^{x_2})$$ — nề
    Với mọi $$x \in \mathbb{R}^n$$, luôn có $$\max_i x_i \le \ln\sum_{i=1}^n e^{x_i} \le \max_i x_i + \ln n$$.
    Tại $$x = (0, 2)$$ ($$n = 2,\ \ln 2 \approx 0.693$$): $$\max(0, 2) = 2 \le 2.127 \le 2 + 0.693 = 2.693$$ — log-sum-exp chính là phiên bản "mài tròn góc nhọn" lồi tuyệt đẹp của hàm $$\max$$!
 
+
+#### Video ngắn: Bảng tuần hoàn hàm lồi nguyên tử và Log-Sum-Exp (3 phút 09 giây)
+
+Video mô phỏng họ hàm lồi nguyên tử (hàm mũ, hàm lũy thừa $$x^p$$, chuẩn, hàm chỉ thị) và kiểm chứng bất đẳng thức Jensen cùng độ kẹp chặt $$\max_i x_i \le \ln(e^{x_1} + e^{x_2}) \le \max_i x_i + \ln 2$$ tại $$(0, 2), (2, 0), (1, 1)$$.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0312-convex-function-examples.mp4"></video></div>
+
 ---
 
 Phần này điểm qua các ví dụ điển hình về hàm lồi, gồm:

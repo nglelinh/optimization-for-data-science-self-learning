@@ -36,6 +36,13 @@ Xét hàm bậc hai lồi chặt $$f(x) = 2x^2$$ trên $$\mathbb{R}$$:
    - Tại $$x = 3,\ y = 4$$: $$f(3) + f^*(4) = 18 + 2 = 20 > 3 \cdot 4 = 12$$ (dấu chặt).
    - Tại $$x = 1,\ y = f'(1) = 4$$: $$f(1) + f^*(4) = 2 + 2 = 4 = 1 \cdot 4$$ (**đạt dấu bằng**!).
 
+
+#### Video ngắn: Hàm liên hợp Fenchel $$f^*(y)$$ và bất đẳng thức Fenchel–Young (3 phút 09 giây)
+
+Video mô phỏng trực quan cách tìm khoảng cách thẳng đứng cực đại giữa đường thẳng $$yx$$ và parabol $$f(x) = 2x^2$$ để tạo nên $$f^*(y) = y^2/8$$, đồng thời kiểm chứng bất đẳng thức Fenchel–Young tại $$(3, 4)$$ và điểm đạt dấu bằng $$(1, 4)$$.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0330-conjugate-function.mp4"></video></div>
+
 ---
 
 Phần này giới thiệu hàm liên hợp (còn gọi là liên hợp lồi hoặc liên hợp Fenchel) — một khái niệm cốt lõi trong giải tích lồi và lý thuyết đối ngẫu, dùng để biến đổi và phân tích các bài toán tối ưu.

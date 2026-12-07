@@ -33,6 +33,13 @@ Xét $$f(x) = \ln x$$ trên miền $$x > 0$$ với hai điểm $$x = 1$$ và $$y
    - Giá trị lớn hơn của hai đầu mút: $$\max\{f(1), f(e^2)\} = \max\{0, 2\} = 2.0$$.
    - Ta thấy $$f(z) \approx 1.434 \le 2.0 \implies$$ **thỏa mãn** Jensen biến đổi!
 
+
+#### Video ngắn: Bất đẳng thức Jensen biến đổi trên $$f(x) = \ln x$$ (3 phút 05 giây)
+
+Video đối chiếu bất đẳng thức Jensen thường (vi phạm với $$1.434 > 1.0$$) và Jensen biến đổi (thỏa mãn với $$1.434 \le \max\{0, 2\} = 2.0$$) trên $$f(x) = \ln x$$ tại $$x = 1, y = e^2$$, cùng ba dạng đơn điệu một biến và cảnh báo vùng bằng phẳng (plateau).
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0342-quasiconvex-properties.mp4"></video></div>
+
 ---
 
 Phần này trình bày các tính chất cơ bản của hàm giả lồi, bao gồm bất đẳng thức Jensen biến đổi và đặc trưng của hàm giả lồi liên tục một biến.

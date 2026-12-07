@@ -32,6 +32,13 @@ Xét hàm $$f(x) = \sqrt{\vert x\vert}$$ trên $$\mathbb{R}$$:
    - $$0.5 f(0) + 0.5 f(4) = 0.5(0) + 0.5(2) = 1$$.
    Vì $$1.414 > 1$$, đồ thị nhô lên **phía trên** dây cung (vi phạm tính lồi), nhưng vẫn chỉ có đúng một đáy duy nhất tại $$x^* = 0$$!
 
+
+#### Video ngắn: Hàm giả lồi $$f(x) = \sqrt{\lvert x \rvert}$$ và thuật toán chia đôi (3 phút 04 giây)
+
+Video mô phỏng lát cắt mức dưới $$S_\alpha = [-\alpha^2, \alpha^2]$$ luôn lồi của $$f(x) = \sqrt{\lvert x \rvert}$$ dù đồ thị nhô trên dây cung tại $$z = 2$$ ($$\sqrt{2} \approx 1.414 > 1$$), cùng thuật toán chia đôi tìm cực tiểu và phản ví dụ hai đáy $$(x^2 - 1)^2$$.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0340-quasiconvex-overview.mp4"></video></div>
+
 ---
 
 Phần này giới thiệu khái niệm hàm giả lồi (quasiconvex function), cùng các ví dụ tiêu biểu và tính chất cơ bản của chúng.

@@ -37,6 +37,12 @@ Hãy kiểm tra tính lồi của 3 hàm sau:
    - Ma trận Hessian: $$\nabla^2 h(x, y) = \frac{2}{y^3}\begin{pmatrix}y^2 & -xy\\ -xy & x^2\end{pmatrix} = \frac{2}{y^3}\begin{pmatrix}y\\ -x\end{pmatrix}\begin{pmatrix}y & -x\end{pmatrix} \succeq 0$$.
    - Kết luận: **Hàm lồi** trên toàn nửa mặt phẳng $$y > 0$$ (cũng chính là hàm phối cảnh của $$x^2$$!).
 
+
+#### Video ngắn: Ôn tập nhanh 4 chốt kiểm tra và 3 hàm bẫy Chương 03 (3 phút 02 giây)
+
+Video trực quan hóa phân cấp lồi mạnh–lồi chặt–lồi–giả lồi, quy tắc hợp thành $$h(g(x))$$, hàm liên hợp Fenchel $$f^*(y)$$ và phân loại nhanh ba hàm bẫy $$-\sqrt{x}$$, $$x_1 x_2$$ và $$x^2 / y$$.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0390-convex-functions-quiz.mp4"></video></div>
 ---
 
 Bài tập trắc nghiệm này kiểm tra hiểu biết của bạn về hàm lồi, các tính chất cơ bản, phép toán bảo toàn tính lồi và hàm liên hợp.

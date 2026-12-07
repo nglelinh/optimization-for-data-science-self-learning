@@ -35,6 +35,12 @@ Hãy kiểm tra bằng đạo hàm bậc hai của $$f$$ và $$\ln f$$ trên t�
 3. **Hàm $$h(x) = e^{x^2}$$ trên $$\mathbb{R}$$:**
    - $$\ln h(x) = x^2 \implies (\ln h)''(x) = 2 > 0 \implies$$ **log-lồi** (và tự động là hàm lồi!).
 
+
+#### Video ngắn: Hàm log-lõm, log-lồi và định lý tích phân Prékopa (3 phút 06 giây)
+
+Video mô phỏng phép biến đổi logarit trên hàm mật độ Gauss $$e^{-x^2/2}$$, phân loại ba hàm mẫu $$e^{-x^2/2}$$, $$x^2$$ và $$e^{x^2}$$, cùng tính chất bảo toàn dưới phép nhân và hàm phân phối tích lũy $$\Phi(x)$$.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0350-log-concave-convex.mp4"></video></div>
 ---
 
 Phần này giới thiệu các hàm log-lõm và log-lồi — hai lớp hàm quan trọng trong xác suất, thống kê và tối ưu hóa.

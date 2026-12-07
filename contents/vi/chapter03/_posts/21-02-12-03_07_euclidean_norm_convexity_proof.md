@@ -33,6 +33,12 @@ Xét $$f(x_1, x_2) = \sqrt{x_1^2 + x_2^2}$$ tại điểm $$x = (3, 4)^T$$ (có 
    - Hai giá trị riêng là $$\lambda_1 = 0.2 > 0$$ (theo phương tiếp tuyến vuông góc với $$x$$, nơi mặt nón cong tròn) và $$\lambda_2 = 0$$ (theo phương bán kính $$x = (3, 4)^T$$, nơi mặt nón là đường thẳng không cong!).
    Vì $$\lambda_1, \lambda_2 \ge 0$$, ta có $$\nabla^2 f(3, 4) \succeq 0$$ — khớp tuyệt đối với hình học mặt nón!
 
+
+#### Video ngắn: Ba cách chứng minh chuẩn Euclid $$\|x\|_2$$ là hàm lồi (3 phút 05 giây)
+
+Video minh họa hình nón 3D $$z = \|x\|_2$$, chứng minh trực tiếp bằng bất đẳng thức Cauchy–Schwarz, phân tích hai giá trị riêng $$\lambda_1 = 0.2, \lambda_2 = 0$$ của ma trận Hessian tại $$x = (3, 4)^T$$ và bất đẳng thức tam giác.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0370-euclidean-norm-convexity.mp4"></video></div>
 ---
 
 **Chuẩn Euclidean** (hay chuẩn $$\ell_2$$) của một vector $$x \in \mathbb{R}^n$$ được định nghĩa là:

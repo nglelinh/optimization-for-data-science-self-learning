@@ -33,6 +33,13 @@ Chương 03 sẽ dẫn bạn qua định nghĩa hàm lồi, kho ví dụ kinh đ
    - Kiểm tra tại $$y = -3$$: $$g(-3) = -27$$, trong khi tiếp tuyến cho $$T_g(-3) = 3(-3) - 2 = -11$$!
    Vì $$-27 < -11$$, đồ thị đã "đâm xuyên" xuống dưới tiếp tuyến — xác nhận ngay $$x^3$$ **không lồi** trên $$\mathbb{R}$$!
 
+
+#### Video ngắn: Chặn dưới tiếp tuyến của hàm lồi $$x^2$$ so với $$x^3$$ (3 phút 04 giây)
+
+Video mô phỏng dây cung, epigraph và tiếp tuyến trượt dọc theo $$f(x) = x^2$$ (luôn là chặn dưới toàn cục tại $$x = 1$$ với $$T(3) = 5 \le 9$$) đối chiếu với $$g(x) = x^3$$ đâm xuyên xuống dưới tiếp tuyến tại $$y = -3$$ ($$-27 < -11$$).
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0300-convex-functions-overview.mp4"></video></div>
+
 ---
 
 Chương này trình bày định nghĩa, các ví dụ tiêu biểu, các tính chất cơ bản của hàm lồi và những phép toán bảo toàn tính lồi.

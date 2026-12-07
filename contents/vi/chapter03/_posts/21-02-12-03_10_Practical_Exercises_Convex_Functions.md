@@ -41,6 +41,12 @@ Xét hàm lồi mạnh nhưng không khả vi tại $$x = 2$$: $$f(x) = \vert x 
    - Trên nhánh $$x < 2$$: $$2x - 1 = 0 \implies x^* = 0.5 < 2$$ (thỏa mãn!).
    Giá trị tối ưu toàn cục là $$f(0.5) = |0.5 - 2| + 0.5^2 = 1.5 + 0.25 = 1.75$$ (thấp hơn hẳn $$f(2) = 4$$!).
 
+
+#### Video ngắn: Dưới vi phân tại điểm gấp khúc và 5 kỹ năng thực hành Chương 03 (3 phút 04 giây)
+
+Video minh họa cánh quạt dưới vi phân $$\partial f(2) = [3, 5]$$ của hàm không trơn $$f(x) = \lvert x - 2\rvert + x^2$$, điều kiện tối ưu $$0 \in \partial f(x^*)$$ tìm nghiệm $$x^* = 0.5$$ và năm trụ cột giải bài tập Chương 03.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0395-convex-functions-exercises.mp4"></video></div>
 ---
 
 # Bài tập thực hành - Hàm lồi

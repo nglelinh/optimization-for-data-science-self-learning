@@ -34,6 +34,13 @@ Xét $$f(x) = \frac{2x + 1}{x + 1}$$ trên miền lồi $$x > -1$$:
    $$f'(x) = \frac{1}{(x + 1)^2} > 0, \qquad f''(x) = -\frac{2}{(x + 1)^3} < 0 \quad (\forall x > -1).$$
    Hàm thực chất **lõm chặt**, nhưng vì đơn điệu tăng nên vẫn là hàm **giả lồi** (thậm chí giả tuyến tính)!
 
+
+#### Video ngắn: Định nghĩa hàm giả lồi và phân thức tuyến tính $$\frac{2x+1}{x+1}$$ (3 phút 06 giây)
+
+Video mô phỏng tập mức dưới tuyến tính $$S_{1.5} = (-1, 1]$$ của hàm phân thức tuyến tính $$f(x) = \frac{2x + 1}{x + 1}$$ trên $$x > -1$$ — lõm chặt nhưng giả tuyến tính — cùng các ví dụ đơn điệu $$\ln x$$, $$\lceil x \rceil$$ và phân biệt giả lồi với giả lõm.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0341-quasiconvex-definition.mp4"></video></div>
+
 ---
 
 Một hàm $$f:\mathbb{R}^n \rightarrow \mathbb{R}$$ được gọi là giả lồi nếu miền xác định và mọi tập mức dưới $$\{x \mid f(x) \leq \alpha\}$$ của nó đều là tập lồi với mọi $$\alpha \in \mathbb{R}$$. **Hàm giả lồi là sự tổng quát hóa của hàm lồi** và xuất hiện thường xuyên trong các bài toán tối ưu.

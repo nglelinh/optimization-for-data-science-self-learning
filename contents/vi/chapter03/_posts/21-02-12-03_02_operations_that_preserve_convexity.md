@@ -37,6 +37,13 @@ $$f(x) = \max\left(2x - 1,\ x^2 - 2x + 2,\ e^{-x}\right), \qquad x \in \mathbb{R
    - $$f(2) = \max(3,\ 2,\ e^{-2} \approx 0.135) = 3$$ (nhánh 1 thắng).
    Kiểm chứng bất đẳng thức Jensen tại trung điểm $$x = 1$$ của $$0$$ và $$2$$: $$f(1) = 1 \le \frac{f(0) + f(2)}{2} = \frac{2 + 3}{2} = 2.5$$.
 
+
+#### Video ngắn: Phép toán bảo toàn tính lồi và cực đại từng điểm 3 nhánh (3 phút 02 giây)
+
+Video mô phỏng các quy tắc lắp ghép bảo toàn tính lồi (tổng trọng số dương, hợp thành affine, cực đại từng điểm, phối cảnh) và kiểm chứng đường bao trên $$f(x) = \max(2x - 1,\ x^2 - 2x + 2,\ e^{-x})$$ tại $$x = 0, 1, 2$$.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0320-operations-preserve-convexity.mp4"></video></div>
+
 ---
 
 Phần này trình bày các phép toán bảo toàn tính lồi của hàm số:

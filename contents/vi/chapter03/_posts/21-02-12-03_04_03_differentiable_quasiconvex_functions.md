@@ -34,6 +34,12 @@ Bài học này thiết lập hai tiêu chuẩn vi phân cốt lõi để nhận
    - Kiểm tra vế phải: $$g'(1)(y - x) = (-2)(-2 - 1) = (-2)(-3) = +6 > 0$$!
    Vế phải dương mâu thuẫn với điều kiện bậc nhất $$\implies g(x) = -x^2$$ **không phải** hàm giả lồi (quả thật tập mức dưới $$\{-x^2 \le -1\} = (-\infty, -1] \cup [1, \infty)$$ bị tách làm hai mảnh rời nhau!).
 
+
+#### Video ngắn: Hàm giả lồi khả vi — Điều kiện bậc nhất, điểm uốn và mặt mức 3D (3 phút 04 giây)
+
+Video minh họa hình học trực quan điều kiện bậc nhất trên $$f(x) = x^3$$, phản ví dụ $$g(x) = -x^2$$, bẫy điểm dừng $$f'(0) = 0$$ và điều kiện bậc hai trên siêu phẳng tiếp xúc mức của mặt 3D.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0343-differentiable-quasiconvex.mp4"></video></div>
 ---
 
 Phần này trình bày các điều kiện đặc trưng bậc nhất và bậc hai cho hàm giả lồi khả vi.

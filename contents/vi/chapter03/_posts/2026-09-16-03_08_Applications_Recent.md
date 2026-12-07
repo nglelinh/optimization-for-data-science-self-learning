@@ -34,6 +34,12 @@ Xét một bài toán phân loại 3 lớp với vector logit đầu ra $$z = (2
 3. **Kiểm tra độ cong (Hessian $$\nabla^2_z L = \operatorname{diag}(p) - p p^T$$):**
    Với mọi vector $$v \in \mathbb{R}^3$$, ta có $$v^T(\operatorname{diag}(p) - pp^T)v = \sum p_i v_i^2 - (\sum p_i v_i)^2 = \operatorname{Var}_{I \sim p}(v_I) \ge 0$$! Chính vì phương sai luôn không âm, ma trận Hessian luôn bán xác định dương và Cross-Entropy chắc chắn **lồi** theo $$z$$!
 
+
+#### Video ngắn: Cross-Entropy, Softmax, Neural Collapse và InfoNCE (3 phút 05 giây)
+
+Video minh họa trực quan tính lồi của Cross-Entropy theo logit $$z = (2, 1, 0)^T$$, độ cong Hessian $$\operatorname{diag}(p) - pp^T \succeq 0$$, cấu trúc hình học Simplex ETF trong Neural Collapse và hàm mất mát tương phản InfoNCE.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0380-convex-functions-applications.mp4"></video></div>
 ---
 
 Hàm lồi là dạng hàm mục tiêu có cấu trúc thuận lợi nhất trong tối ưu hóa: mọi cực tiểu địa phương đều là cực tiểu toàn cục, và chặn dưới bậc nhất $$f(y)\ge f(x)+\nabla f(x)^\top(y-x)$$ xác định một siêu phẳng hỗ trợ cho epigraph của hàm. Bài này trình bày ba ngữ cảnh trong học máy giai đoạn 2021–2025 nơi cấu trúc lồi vẫn phát huy tác dụng trực tiếp — ngay cả khi *toàn bộ* mạng nơ-ron sâu là không lồi.

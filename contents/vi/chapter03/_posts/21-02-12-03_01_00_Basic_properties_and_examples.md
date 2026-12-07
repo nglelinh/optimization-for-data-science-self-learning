@@ -33,6 +33,13 @@ Xét hàm bậc hai hai biến $$f(x_1, x_2) = x_1^2 + x_1 x_2 + x_2^2$$ trên $
    $$f(x_1, x_2) = \frac{1}{2}x_1^2 + \frac{1}{2}x_2^2 + \frac{1}{2}(x_1 + x_2)^2.$$
    Mỗi số hạng đều có dạng bình phương hàm tuyến tính (lồi), nên tổng của chúng chắc chắn lồi mà không cần tính định thức!
 
+
+#### Video ngắn: Ba cách chứng minh $$f(x_1, x_2) = x_1^2 + x_1 x_2 + x_2^2$$ lồi (3 phút 07 giây)
+
+Video minh họa trực quan ba cách kiểm chứng tính lồi của $$f(x_1, x_2) = x_1^2 + x_1 x_2 + x_2^2$$: bất đẳng thức Jensen trên bộ điểm $$(2, 0), (0, 2), (1, 1)$$, ma trận Hessian với giá trị riêng $$\lambda_1 = 3, \lambda_2 = 1$$ và phân tích tổng bình phương.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0310-basic-properties.mp4"></video></div>
+
 ---
 
 Phần này trình bày định nghĩa hàm lồi, các họ hàm lồi thường gặp và những tính chất đặc trưng cơ bản của chúng.
