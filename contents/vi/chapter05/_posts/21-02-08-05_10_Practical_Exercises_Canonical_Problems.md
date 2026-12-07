@@ -42,6 +42,12 @@ Một người cần ít nhất $$10$$ đơn vị protein và $$12$$ đơn vị 
    - Chi phí tại $$(3.6, 2.8)$$: $$2(3.6) + 3(2.8) = 7.2 + 8.4 = 15.6$$ USD (thấp hơn hẳn 24 USD và 30 USD!).
    - Hậu kiểm dinh dưỡng: Protein $$= 2(3.6) + 2.8 = 10$$ (đạt đúng ngưỡng), Vitamin $$= 3.6 + 3(2.8) = 12$$ (đạt đúng ngưỡng). Cả hai ràng buộc đều tích cực!
 
+#### Video ngắn: Thực hành 4 bài toán chuẩn: Khẩu phần, Markowitz, SOCP và Hoàn thiện Ma trận SDP (3 phút 05 giây)
+
+Minh họa lời giải hình học cho 4 bài tập thực hành Chương 05: bài toán khẩu phần LP đạt $$(3.6, 2.8)$$, danh mục Markowitz QP, hồi quy bền vững SOCP và hoàn thiện ma trận SDP.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0510-canonical-exercises.mp4"></video></div>
+
 ---
 
 # Bài Tập Thực Hành - Các Bài Toán Chuẩn

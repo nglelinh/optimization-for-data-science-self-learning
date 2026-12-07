@@ -37,6 +37,12 @@ $$\min_{x_1, x_2} \; -x_1 - x_2 \quad \text{thỏa mãn} \quad x_1 \ge 0,\quad x
    $$G = \begin{pmatrix} -1 & 0 \\ 0 & -1 \\ 0 & 0 \\ -1 & 0 \\ 0 & -1 \end{pmatrix}, \qquad h = \begin{pmatrix} 0 \\ 0 \\ 2 \\ 0 \\ 0 \end{pmatrix}, \qquad c = \begin{pmatrix} -1 \\ -1 \end{pmatrix}, \qquad K = \mathbb{R}_+^2 \times \mathcal{Q}^3.$$
 3. **Bước 3 — Kiểm chứng nghiệm:** Nghiệm tối ưu là $$x^\star = (\sqrt{2}, \sqrt{2})$$, cho $$f^\star = -2\sqrt{2} \approx -2.828$$. Khi đó $$s^\star = (\sqrt{2}, \sqrt{2}, 2, \sqrt{2}, \sqrt{2})^T$$ nằm gọn trong $$\mathbb{R}_+^2 \times \mathcal{Q}^3$$ (vì $$\sqrt{2+2} = 2$$)! Toàn bộ phần phi tuyến đã được đóng gói sạch sẽ vào hình học của nón $$K$$.
 
+#### Video ngắn: Quy hoạch Nón (CP) — Ngôn ngữ thống nhất của tối ưu lồi (3 phút 07 giây)
+
+Minh họa bức tranh thống nhất $$\text{LP} \subset \text{SOCP} \subset \text{SDP} \subset \text{CP}$$, nón mũ $$K_{\text{exp}}$$ và bài toán tích nón $$K = \mathbb{R}_+^2 \times \mathcal{Q}^3$$ đạt nghiệm $$x^\star = (\sqrt{2}, \sqrt{2})$$.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0506-conic-programming.mp4"></video></div>
+
 ---
 
 Nếu ràng buộc bất đẳng thức thông thường trong một bài toán LP tổng quát được thay bằng một **bất đẳng thức tổng quát theo nón lồi** $$K$$, ta thu được **bài toán quy hoạch nón** (Conic Programming - CP).

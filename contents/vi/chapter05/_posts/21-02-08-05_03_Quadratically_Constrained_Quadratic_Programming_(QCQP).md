@@ -41,6 +41,12 @@ $$\min_{x \in \mathbb{R}^2} \; f_0(x) = (x_1 - 3)^2 + (x_2 - 4)^2 \quad \text{th
    Tại $$x^\star = (1.2, 1.6)$$, $$\nabla f_0(x^\star) = 2(x^\star - a) = (-3.6, -4.8)$$, còn $$\nabla g_1(x^\star) = 2x^\star = (2.4, 3.2)$$.
    Ta thấy $$\nabla f_0(x^\star) + \lambda \nabla g_1(x^\star) = 0$$ với nhân tử Lagrange $$\lambda = 1.5 > 0$$! Giá trị tối ưu là $$f_0^\star = (5 - 2)^2 = 9$$.
 
+#### Video ngắn: Quy hoạch QCQP và giao của các hình Ellipsoid (3 phút 06 giây)
+
+Minh họa trực quan bài toán chiếu điểm $$a = (3, 4)$$ lên đĩa tròn $$x_1^2 + x_2^2 \le 4$$ đạt nghiệm $$x^\star = (1.2, 1.6)$$, kiểm chứng điều kiện KKT với $$\lambda = 1.5$$ và hình học giao các khối ellipsoid lồi.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0503-qcqp.mp4"></video></div>
+
 ---
 
 Nếu các ràng buộc bất đẳng thức tuyến tính trong một bài toán quy hoạch bậc hai được thay bằng các ràng buộc bậc hai lồi, ta thu được **bài toán quy hoạch bậc hai có ràng buộc bậc hai** (Quadratically Constrained Quadratic Programming - QCQP).

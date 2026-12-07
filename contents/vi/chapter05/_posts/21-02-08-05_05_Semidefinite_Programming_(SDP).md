@@ -38,6 +38,12 @@ Cho $$A(x) = \begin{pmatrix} 1 + x & 2 \\ 2 & 3 - x \end{pmatrix}$$. Tìm $$x \i
    Ta có $$(t - 2)^2 \ge 4 + (x - 1)^2 \ge 4$$. Muốn $$t$$ nhỏ nhất, chọn $$x^\star = 1$$ để triệt tiêu $$(x-1)^2$$, cho $$(t - 2)^2 = 4 \implies t^\star = 4$$ (vì cần $$t - 1 - x = t - 2 \ge 0$$).
 4. **Kiểm tra trực tiếp:** Tại $$x^\star = 1$$, $$A(1) = \begin{pmatrix} 2 & 2 \\ 2 & 2 \end{pmatrix}$$ có hai trị riêng là $$4$$ và $$0$$, vậy $$\lambda_{\max}(A(1)) = 4$$ đúng bằng $$t^\star$$!
 
+#### Video ngắn: Quy hoạch Nửa xác định (SDP) và Bất đẳng thức Ma trận Tuyến tính (3 phút 06 giây)
+
+Minh họa nón ma trận nửa xác định dương $$\mathbb{S}_+^2$$ trong không gian 3D, bài toán tối thiểu hóa trị riêng lớn nhất $$\lambda_{\max}(A(x))$$ đạt $$t^\star = 4$$ và bổ đề phần bù Schur.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0505-sdp.mp4"></video></div>
+
 ---
 
 Nếu ràng buộc bất đẳng thức tuyến tính trong một bài toán LP tổng quát được thay bằng một **bất đẳng thức ma trận tuyến tính** (Linear Matrix Inequality - LMI), ta thu được **bài toán quy hoạch nửa xác định** (hay *quy hoạch bán xác định*, Semidefinite Programming - SDP).

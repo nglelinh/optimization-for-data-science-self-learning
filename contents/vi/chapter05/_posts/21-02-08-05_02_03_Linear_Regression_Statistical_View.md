@@ -37,6 +37,12 @@ Xét mô hình 1 tham số không hệ số chặn $$y_i = \beta x_i + \epsilon_
 4. **Bước 4 — Tính phương sai ước lượng:**
    Vì $$X^T X = 1^2 + 2^2 = 5$$ và $$\sigma^2 = 4$$, ta có $$\operatorname{Var}(\hat{\beta}_{\text{MLE}}) = \frac{\sigma^2}{X^T X} = \frac{4}{5} = 0.8$$ (độ lệch chuẩn $$\approx 0.894$$). Góc nhìn thống kê cho ta không chỉ con số $$2.4$$, mà cả thước đo mức độ tin cậy của nó!
 
+#### Video ngắn: Hồi quy Tuyến tính dưới góc nhìn Thống kê và MLE (3 phút 05 giây)
+
+Minh họa trực quan mô hình nhiễu Gaussian $$\epsilon_i \sim \mathcal{N}(0, \sigma^2)$$, sự tương đương giữa Ước lượng Hợp lý Tối đa (MLE) và OLS tại $$\hat{\beta} = 2.4$$ cùng phân phối sai số chuẩn.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0523-linear-regression-stat.mp4"></video></div>
+
 ---
 
 ## Hồi Quy Tuyến Tính từ Góc Nhìn Thống Kê

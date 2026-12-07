@@ -37,6 +37,12 @@ Xét một nơ-ron ReLU duy nhất $$y = \max(0, z)$$ với đầu vào bị ch�
 3. **Bước 3 — Bỏ ràng buộc $$\operatorname{rank}(P) = 1$$:**
    Ta thu được một bài **SDP lồi hoàn toàn** chặn cực chặt mọi đầu ra có thể của nơ-ron ReLU trên miền nhiễu $$[-1, 2]$$! Đây chính là viên gạch cốt lõi của phương pháp kiểm chứng mạng nơ-ron SDP (Fazlyab et al., 2020).
 
+#### Video ngắn: Ứng dụng hiện đại: Clarabel, Danh mục Markowitz và Kiểm chứng ReLU bằng SDP (3 phút 05 giây)
+
+Minh họa bộ giải điểm trong Clarabel, đường biên hiệu quả Markowitz có chi phí giao dịch $$\ell_1$$ và nới lỏng SDP cho nơ-ron ReLU $$y = \max(0, z)$$ trên miền nhiễu $$[-1, 2]$$.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0508-canonical-applications.mp4"></video></div>
+
 ---
 
 Chương 05 phân loại các bài toán tối ưu hóa lồi theo cấu trúc hàm mục tiêu và các loại nón trong ràng buộc: LP, QP, QCQP, SOCP, SDP và quy hoạch hình học. Hệ phân loại này cũng chính là giao diện nền tảng của các ngôn ngữ mô hình hóa tối ưu hiện đại. Bài học này điểm qua ba ứng dụng thực tiễn tiêu biểu trong giai đoạn 2022–2026 — bộ giải điểm trong thế hệ mới tích hợp sẵn trong CVXPY, bài toán QP tối ưu hóa danh mục đầu tư có thể kiểm thử trên dữ liệu lịch sử, và kỹ thuật nới lỏng SDP để kiểm chứng độ bền vững của mạng nơ-ron — kèm theo nhận xét về vai trò của dạng QP chuẩn trong bài toán Lasso và khôi phục thưa.

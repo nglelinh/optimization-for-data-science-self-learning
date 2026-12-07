@@ -40,6 +40,12 @@ $$\min_{x_1, x_2} \; -3x_1 - 2x_2 \quad \text{thỏa mãn} \quad \begin{cases} x
    $$\begin{pmatrix} 1 & 1 & 1 & 0 \\ 2 & 1 & 0 & 1 \end{pmatrix} \begin{pmatrix} x_1 \\ x_2 \\ s_1 \\ s_2 \end{pmatrix} = \begin{pmatrix} 4 \\ 6 \end{pmatrix}, \qquad c = (-3, -2, 0, 0)^T.$$
    Tại nghiệm tối ưu $$x_1=2, x_2=2$$, ta có $$s_1 = 0, s_2 = 0$$ — cả hai ràng buộc đều tích cực!
 
+#### Video ngắn: Quy hoạch Tuyến tính và hình học đa diện (3 phút 04 giây)
+
+Minh họa trực quan hình học đa diện khả thi, phép trượt đường đồng mức tuyến tính qua các đỉnh đến $$x^\star = (2, 2)$$ với $$f^\star = -10$$ và cách đưa bài toán LP về dạng chuẩn.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0501-linear-programming.mp4"></video></div>
+
 ---
 
 <script src="https://d3js.org/d3.v7.min.js"></script>

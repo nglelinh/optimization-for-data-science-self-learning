@@ -43,6 +43,12 @@ $$\max_{w, h, d > 0} \; w \cdot h \cdot d \quad \text{thỏa mãn} \quad w d + 2
    Nhân cả ba: $$(whd)^2 = 4 \cdot 2 \cdot 2 = 16 \implies whd = 4$$. Suy ra $$h^\star = \frac{4}{wd} = 1$$, $$w^\star = \frac{2}{h^\star} = 2$$, $$d^\star = \frac{2}{h^\star} = 2$$.
    Kiểm tra: diện tích $$2(2) + 2(2)(1) + 2(1)(2) = 12$$, thể tích cực đại $$V^\star = 4$$!
 
+#### Video ngắn: Quy hoạch Hình học và phép biến đổi logarit (3 phút 09 giây)
+
+Minh họa trực quan bài toán thiết kế hộp chữ nhật cực đại thể tích $$V^\star = 4$$ và phép đổi biến logarit $$x_i = e^{y_i}$$ biến đa thức dương phi lồi thành bài toán lồi Log-Sum-Exp.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0522-geometric-programming.mp4"></video></div>
+
 ---
 
 Phần này giới thiệu một lớp bài toán tối ưu ban đầu trông không lồi khi nhìn vào hàm mục tiêu và các ràng buộc gốc, nhưng có thể chuyển đổi tương đương về dạng bài toán tối ưu hóa lồi nhờ phép đổi biến thích hợp.

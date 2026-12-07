@@ -39,6 +39,12 @@ Xét 2 điểm dữ liệu 1 chiều không hệ số chặn: $$(x_1, y_1) = (1,
    $$H(0) = \frac{1}{2}\big[0.25(1)^2 + 0.25(-1)^2\big] = 0.25 > 0.$$
    Vì $$\hat{p}_i(1-\hat{p}_i) > 0$$ với mọi $$w$$, ta có $$H(w) \ge 0$$ trên toàn bộ $$\mathbb{R}$$ — chứng minh trực tiếp hàm mất mát luôn lồi! Sau 1 bước Newton $$w^{(1)} = w^{(0)} - \frac{\nabla L(0)}{H(0)} = 0 - \frac{-0.5}{0.25} = 2$$, xác suất lập tức nhảy lên $$\hat{p}_1 = \sigma(2) \approx 0.881$$ và $$\hat{p}_2 = \sigma(-2) \approx 0.119$$, kéo loss giảm mạnh từ $$0.693$$ xuống $$0.127$$!
 
+#### Video ngắn: Hồi quy Logistic, Sigmoid và tính lồi Cross-Entropy (3 phút 07 giây)
+
+Minh họa trực quan hàm Sigmoid $$\sigma(z)$$, sự khác biệt giữa mất mát Cross-Entropy lồi chặt và MSE phi lồi, cùng bước cập nhật Newton–Raphson và điều chuẩn $$\ell_2$$ chống tách biệt hoàn toàn.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0524-logistic-regression.mp4"></video></div>
+
 ---
 
 # Hồi quy Logistic (Logistic Regression)

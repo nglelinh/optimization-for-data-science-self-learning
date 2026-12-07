@@ -37,6 +37,12 @@ Xét ràng buộc bậc hai 1 biến $$x^2 \le t$$ với $$t \ge 0$$. Làm sao v
      Vế trái $$= \sqrt{6^2 + 3^2} = \sqrt{45} \approx 6.708 > 5$$. Vi phạm đúng như bài toán gốc!
 4. **Ý nghĩa:** Nhờ đúng một dòng hằng đẳng thức này, mọi bài toán QP và QCQP đều được "dịch" tự động sang SOCP để đưa vào các bộ giải nón hiện đại như ECOS, Clarabel hay MOSEK.
 
+#### Video ngắn: Quy hoạch Nón Bậc hai (SOCP) và tối ưu bền vững (3 phút 03 giây)
+
+Minh họa trực quan nón bậc hai 3D $$\sqrt{x_1^2 + x_2^2} \le t$$, phép biến đổi đại số $$x^2 \le t$$ sang chuẩn $$\ell_2$$ và bài toán LP bền vững với miền bất định ellipsoid.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0504-socp.mp4"></video></div>
+
 ---
 
 Nếu các ràng buộc bất đẳng thức tuyến tính trong một bài toán LP tổng quát được thay bằng các ràng buộc nón bậc hai (tức là các bất đẳng thức dạng chuẩn $$\ell_2$$ của hàm affine không vượt quá một hàm affine), ta thu được **bài toán quy hoạch nón bậc hai** (Second-Order Cone Programming - SOCP).

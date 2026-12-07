@@ -37,6 +37,12 @@ $$\min_{x_1, x_2} \; \frac{1}{2} x^T Q x - \mu^T x = x_1^2 + 2x_2^2 - x_1 - 2x_2
 4. **Bước 4 — So sánh với nghiệm LP (nếu bỏ số hạng bậc hai rủi ro):**
    Nếu giải LP $$\min (-x_1 - 2x_2)$$, ta sẽ đặt toàn bộ vốn vào tài sản 2: $$(0, 1)$$. Nhờ số hạng bậc hai rủi ro trong QP, nghiệm tối ưu tự động **đa dạng hóa** về $$(0.5, 0.5)$$ (nằm giữa đoạn thẳng khả thi, không nằm ở hai đỉnh!) với giá trị tối ưu $$f^\star = 3(0.25) - 3(0.5) = -0.75$$.
 
+#### Video ngắn: Quy hoạch Bậc hai và danh mục đầu tư Markowitz (3 phút 05 giây)
+
+Minh họa trực quan các đường đồng mức ellipsoid của hàm bậc hai lồi $$Q \succ 0$$, sự khác biệt giữa nghiệm đỉnh LP và nghiệm đa dạng hóa $$x^\star = (0.5, 0.5)$$ trên đoạn thẳng $$x_1 + x_2 = 1$$.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0502-quadratic-programming.mp4"></video></div>
+
 ---
 
 Một **bài toán quy hoạch bậc hai** (Quadratic Programming - QP) là bài toán tối ưu hóa lồi trong đó hàm mục tiêu là hàm bậc hai lồi và tất cả các ràng buộc đều là hàm affine. Dạng tổng quát của bài toán quy hoạch bậc hai được phát biểu như sau:

@@ -32,6 +32,12 @@ Xét biến quyết định $$x = (x_1, x_2) \in \mathbb{R}^2$$ với ngân sác
 3. **Tầng SOCP / QCQP:** Thêm ràng buộc năng lượng tròn $$\sqrt{x_1^2 + x_2^2} \le 2$$ (tương đương $$x_1^2 + x_2^2 \le 4$$) với mục tiêu tuyến tính $$\min (-2x_1 - 3x_2)$$. Theo Cauchy-Schwarz, $$-2x_1 - 3x_2 \ge -\sqrt{2^2 + 3^2}\sqrt{x_1^2 + x_2^2} = -2\sqrt{13} \approx -7.211$$, đạt tại $$x^\star = \frac{2}{\sqrt{13}}(2, 3) \approx (1.109, 1.664)$$ (thỏa $$x_1 + x_2 \approx 2.773 \le 4$$).
 4. **Bài học rút ra:** Chỉ cần nhìn bậc của hàm mục tiêu và loại nón của ràng buộc, bạn biết ngay tầng nhỏ nhất cần gọi bộ giải!
 
+#### Video ngắn: Hệ phân cấp các bài toán tối ưu chuẩn (3 phút 07 giây)
+
+Minh họa trực quan hệ phân cấp lồng nhau $$\text{LP} \subset \text{QP} \subset \text{QCQP} \subset \text{SOCP}$$ và sự dịch chuyển nghiệm tối ưu trên bài toán ngân sách $$x_1 + x_2 \le 4$$ khi thay đổi hàm mục tiêu và nón ràng buộc.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0500-canonical-problems.mp4"></video></div>
+
 ---
 
 # Các Bài Toán Chuẩn

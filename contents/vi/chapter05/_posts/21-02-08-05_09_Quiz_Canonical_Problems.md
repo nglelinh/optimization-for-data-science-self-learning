@@ -39,6 +39,12 @@ Trước khi làm bài trắc nghiệm, hãy dùng bốn quy tắc vàng sau là
    - Hàm mục tiêu tuyến tính, nhưng ràng buộc có hình tròn $$x_1^2 + x_2^2 \le 1$$ (tương đương $$\|x\|_2 \le 1$$).
    - **Tầng thấp nhất đúng:** **QCQP** (hoặc **SOCP** — không thể đưa về LP hay QP vì tập khả thi cong tròn!).
 
+#### Video ngắn: Chẩn đoán nhanh tầng bài toán chuẩn: LP, QP, QCQP, SOCP, SDP (3 phút 04 giây)
+
+Minh họa trực quan 3 bài toán "đánh lừa thị giác": chuẩn $$\ell_\infty$$ quy về LP nhờ biến đổi epigraph, mục tiêu bậc hai ràng buộc tuyến tính là QP, và miền khả thi đĩa tròn là QCQP/SOCP.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0509-canonical-quiz.mp4"></video></div>
+
 ---
 
 Bài tập trắc nghiệm này kiểm tra hiểu biết của bạn về các bài toán tối ưu kinh điển, bao gồm quy hoạch tuyến tính, quy hoạch bậc hai, bình phương tối thiểu và hồi quy tuyến tính.

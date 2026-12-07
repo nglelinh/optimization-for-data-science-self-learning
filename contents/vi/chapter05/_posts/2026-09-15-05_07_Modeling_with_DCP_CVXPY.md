@@ -42,6 +42,12 @@ Giả sử bạn muốn cực tiểu hóa hàm $$f(x) = \sqrt{x^2 + 4}$$ trên $
    - Hàm ngoài `norm2` là **lồi**.
    - Theo quy tắc DCP, *lồi(affine)* luôn **lồi**! CVXPY lập tức chấp nhận và biên dịch thành đúng 1 ràng buộc SOCP, trả về nghiệm $$x^\star = 0,\; f^\star = 2$$.
 
+#### Video ngắn: Quy hoạch Lồi có Kỷ luật (DCP) và chuẩn hóa tự động CVXPY (3 phút 00 giây)
+
+Minh họa cây cú pháp DCP bắt lỗi biểu thức $$\sqrt{x^2 + 4}$$ viết ngây thơ, cách sửa chuẩn bằng `norm2([x, 2])` và quy trình biên dịch tự động sang Lasso QP và SVM biên cứng.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0507-dcp-cvxpy.mp4"></video></div>
+
 ---
 
 Quy hoạch lồi có kỷ luật (Disciplined Convex Programming - DCP) là quy tắc mô hình hóa nền tảng của [CVXPY](https://www.cvxpy.org/): người dùng lắp ghép các hàm nguyên tử (atoms) đã được thư viện xác định trước tính lồi hoặc lõm theo các quy tắc *bảo toàn tính lồi*. Khi bộ chuẩn hóa/chuyển đổi (canonicalizer) chấp nhận mô hình, bài toán sẽ được tự động đưa về một bài toán quy hoạch nón chuẩn (đúng theo hệ phân loại của chương này) và chuyển cho các bộ giải số như OSQP, SCS, Clarabel hoặc ECOS.
