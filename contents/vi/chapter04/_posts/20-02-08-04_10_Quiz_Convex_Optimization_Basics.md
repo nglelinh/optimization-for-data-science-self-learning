@@ -37,6 +37,12 @@ Trước khi bắt đầu làm bài, hãy rà soát bốn bẫy tư duy kinh đi
    Vì mọi $$y \in C$$ đều thỏa $$y_1 + y_2 \ge 1$$, ta có $$(y_1 + y_2) - 1 \ge 0$$ luôn đúng!
 4. **Kết luận chắc chắn:** Dù $$\nabla f(0.5, 0.5) = (1,1)^T \neq 0$$, điểm $$(0.5, 0.5)$$ vẫn là **nghiệm tối ưu toàn cục** (với $$f^\star = 0.25 + 0.5 = 0.75$$). Nhờ kiểm tra đại số 3 bước này, bạn không bao giờ bị đánh lừa bởi trực giác cảm tính.
 
+#### Video ngắn: Bốn Cạm Bẫy Chương 04 — Phản xạ 30 giây kiểm tra mệnh đề lồi (3 phút 05 giây)
+
+Video tổng hợp bốn cạm bẫy trắc nghiệm kinh điển của Chương 04: kiểm chứng điều kiện bậc nhất trên biên $$\nabla f(x^\star)^T(y - x^\star) \ge 0$$ tại $$x^\star = (0.5, 0.5)$$, phân biệt đẳng thức affine với phi affine, cấu trúc tập nghiệm lồi và hình học 3D của $$f(x) = x_1^2 + x_2$$.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0410-convex-opt-quiz.mp4"></video></div>
+
 ---
 
 Bài tập trắc nghiệm này kiểm tra hiểu biết của bạn về các khái niệm cơ bản trong tối ưu hóa lồi, bao gồm thuật ngữ, điều kiện tối ưu và các kỹ thuật biến đổi.

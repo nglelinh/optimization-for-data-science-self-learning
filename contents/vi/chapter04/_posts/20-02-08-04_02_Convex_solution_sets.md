@@ -36,6 +36,13 @@ Xét hai bài toán trên cùng tập khả thi hình vuông $$\mathcal{F} = \{(
 2. Thử tính giá trị trên đoạn thẳng $$x_1 + x_2 = 2$$: tại $$(2, 0)$$ và $$(0, 2)$$, $$f_B = 0 + 0.1(4 + 0) = 0.4$$. Nhưng tại trung điểm $$(1, 1)$$, $$f_B(1, 1) = 0 + 0.1(1 + 1) = 0.2 < 0.4$$!
 3. Vì $$f_B$$ lồi chặt, nghiệm tối ưu toàn cục là duy nhất (thực tế nằm tại $$x_1 = x_2 = \frac{1}{1.1} \approx 0.9091$$ nếu tính đạo hàm dọc đường $$x_1 = x_2$$, nhưng trên vùng $$x_1 + x_2 < 2$$ ta có $$f_B(t,t) = (2-2t) + 0.2t^2$$ giảm cho tới $$t=1$$ vì đạo hàm $$-2 + 0.4t < 0$$ với $$t \le 1$$, nên nghiệm duy nhất đúng là $$(1, 1)$$ với $$f_B^\star = 0.2$$!).
 
+
+#### Video ngắn: Tập nghiệm lồi và tính duy nhất của nghiệm (3 phút 06 giây)
+
+So sánh trực quan bài toán lồi không ngặt $$\min \lvert x \rvert$$ với tập nghiệm là đoạn lồi $$X_{\mathrm{opt}}$$ và bài toán lồi ngặt có nghiệm duy nhất, kèm minh họa bất đẳng thức Jensen trên tập nghiệm.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0402-convex-solution-sets.mp4"></video></div>
+
 ---
 
 Phần này trình bày các tính chất cơ bản của tập nghiệm trong một bài toán tối ưu hóa lồi. <br>

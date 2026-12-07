@@ -37,6 +37,12 @@ $$\max_{x_1, x_2 \ge 0} \; 3x_1 + 5x_2 \quad \text{thỏa mãn} \quad \begin{cas
    - $$s_3^\star = 18 - 3(2) - 2(6) = 0$$ (dùng hết thời gian máy — ràng buộc **tích cực**).
 3. **Bước 3 — Kiểm chứng phản ví dụ phi tuyến:** Nếu ta có ràng buộc lồi $$x^2 \le 4$$ và đổi thành $$x^2 + s = 4, s \ge 0$$, lấy hai điểm thỏa mãn là $$P_1 = (2, 0)$$ và $$P_2 = (-2, 0)$$. Trung điểm $$M = (0, 0)$$ lại cho $$0^2 + 0 = 0 \neq 4$$! Do đó, chỉ nên dùng biến phụ thành đẳng thức đối với ràng buộc **tuyến tính/affine**.
 
+#### Video ngắn: Biến phụ (Slack Variables) — Khoảng dư tài nguyên & Bẫy phi tuyến (3 phút 05 giây)
+
+Video trực quan hóa khoảng dư $$s_1, s_2, s_3$$ theo thời gian thực trên đa giác khả thi xưởng mộc, đường đồng mức $$3x_1 + 5x_2$$ chạm đỉnh tối ưu $$x^\star = (2, 6)$$, phản ví dụ phi lồi $$x^2 + s = 4$$ và mặt phẳng affine 3D $$3x_1 + 2x_2 + s_3 = 18$$.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0407-slack-variables.mp4"></video></div>
+
 ---
 
 # Biến phụ trong Tối ưu hóa Lồi

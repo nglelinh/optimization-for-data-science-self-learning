@@ -36,6 +36,13 @@ $$\min \; f(x_1, x_2) = (x_1 - 3)^2 + (x_2 - 2)^2 \quad \text{thỏa mãn} \quad
    $$\nabla f(x^\star)^T (y - x^\star) = -2(y_1 - 2) - 2(y_2 - 1) = -2(y_1 + y_2 - 3) \ge 0.$$
    Điều kiện đủ được thỏa mãn tuyệt đối: $$(2,1)$$ là nghiệm tối ưu toàn cục duy nhất!
 
+
+#### Video ngắn: Cơ bản về tối ưu hóa lồi (3 phút 07 giây)
+
+Minh họa trực quan 3 thành phần của bài toán tối ưu lồi, tập khả thi tạo bởi giao các miền lồi, đường đồng mức của $$f(x_1, x_2) = (x_1 - 2)^2 + (x_2 - 2)^2$$ và lý do mọi cực tiểu địa phương đều là cực tiểu toàn cục tại $$x^* = (1/2, 1/2)$$.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0400-convex-opt-basics.mp4"></video></div>
+
 ---
 
 ## Cơ bản về Tối ưu hóa Lồi

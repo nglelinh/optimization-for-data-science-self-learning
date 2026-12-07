@@ -88,3 +88,14 @@ now add derivations, worked hand-computed rounds and extra contrasts (numbers ch
 | `opt_0380_apps.py` | `OptCh03Apps` | `opt-0380-convex-functions-applications.mp4` | `03_08_Applications_Recent` (184.9s, ambient audio) |
 | `opt_0390_quiz.py` | `OptCh03Quiz` | `opt-0390-convex-functions-quiz.mp4` | `03_09_Quiz_Convex_Functions` (181.8s, ambient audio) |
 | `opt_0395_exercises.py` | `OptCh03Exercises` | `opt-0395-convex-functions-exercises.mp4` | `03_10_Practical_Exercises_Convex_Functions` (184.1s, ambient audio) |
+| `opt_0400_basics_overview.py` | `OptCh04Overview` | `opt-0400-convex-opt-basics.mp4` | `04_00_Convex_optimization_basics` (187.3s, ambient audio) |
+| `opt_0401_terminology.py` | `OptTerminology` | `opt-0401-basic-terminology.mp4` | `04_01_Basic_terminology` (186.2s, ambient audio) |
+| `opt_0402_solution_sets.py` | `OptSolutionSets` | `opt-0402-convex-solution-sets.mp4` | `04_02_Convex_solution_sets` (185.8s, ambient audio) |
+| `opt_0404_partial_opt.py` | `OptPartialOpt` | `opt-0404-partial-optimization.mp4` | `04_04_Partial_optimization` (185.8s, ambient audio) |
+| `opt_0405_transformations.py` | `OptTransformations` | `opt-0405-transformations-change-vars.mp4` | `04_05_Transformations_and_change_of_variables` (184.0s, ambient audio) |
+| `opt_0406_elim_eq.py` | `OptElimEquality` | `opt-0406-eliminating-equality.mp4` | `04_06_Eliminating_equality_constraints` (185.4s, ambient audio) |
+| `opt_0407_slack_vars.py` | `OptSlackVars` | `opt-0407-slack-variables.mp4` | `04_07_Slack_variables` (185.0s, ambient audio) |
+| `opt_0408_relaxation.py` | `OptRelaxation` | `opt-0408-relaxation.mp4` | `04_08_Relaxation` (186.1s, ambient audio) |
+| `opt_0409_apps.py` | `OptCh04Apps` | `opt-0409-convex-opt-applications.mp4` | `04_09_Applications_Recent` (184.0s, ambient audio) |
+| `opt_0410_quiz.py` | `OptCh04Quiz` | `opt-0410-convex-opt-quiz.mp4` | `04_10_Quiz_Convex_Optimization_Basics` (184.7s, ambient audio) |
+| `opt_0411_exercises.py` | `OptCh04Exercises` | `opt-0411-convex-opt-exercises.mp4` | `04_11_Practical_Exercises_Convex_Optimization_Problems` (184.5s, ambient audio) |

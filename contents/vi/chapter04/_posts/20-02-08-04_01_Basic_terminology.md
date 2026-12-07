@@ -36,6 +36,13 @@ $$\min_{x_1, x_2} \; f(x_1, x_2) = -\log(x_1) + x_2^2 \quad \text{thỏa mãn} \
    - $$g_2(2, 0) = -0 = 0 \implies$$ **ràng buộc tích cực**.
 5. **Kiểm tra nghiệm $$\epsilon$$-cận tối ưu:** Xét điểm khả thi $$\tilde{x} = (1.9, 0.1)$$. Ta có $$f(\tilde{x}) = -\log(1.9) + 0.01 \approx -0.6419 + 0.01 = -0.6319$$. Độ lệch so với $$f^\star$$ là $$-0.6319 - (-0.6931) = 0.0612$$. Vậy $$\tilde{x}$$ là điểm $$0.1$$-cận tối ưu (vì $$0.0612 \le 0.1$$) nhưng không phải $$0.05$$-cận tối ưu.
 
+
+#### Video ngắn: Thuật ngữ cơ bản trong tối ưu hóa lồi (3 phút 06 giây)
+
+Giải phẫu trực quan hàm mục tiêu, bất đẳng thức ràng buộc, ràng buộc đẳng thức tuyến tính, tập khả thi $$C$$, giá trị tối ưu $$f^*$$ và phân biệt điểm khả thi, điểm tối ưu hay bài toán vô nghiệm.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0401-basic-terminology.mp4"></video></div>
+
 ---
 
 ## Cơ bản về Tối ưu hóa Lồi

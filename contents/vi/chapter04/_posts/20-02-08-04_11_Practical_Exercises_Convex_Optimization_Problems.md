@@ -42,6 +42,12 @@ $$(a_0 + u)^T x \le 3 \quad \text{với mọi } u \in \mathbb{R}^2 \text{ thỏa
    $$\min_{x, t} \; t_1 + 2t_2 \quad \text{s.t.} \quad \begin{cases} x_1 - t_1 - 2 \le 0,\; -x_1 - t_1 + 2 \le 0 \\ x_2 - t_2 + 1 \le 0,\; -x_2 - t_2 - 1 \le 0 \\ x_1 + x_2 + 0.5\sqrt{x_1^2 + x_2^2} - 3 \le 0 \end{cases}$$
    Mọi hàm đều lồi rõ ràng (thực chất là một bài toán SOCP)! Thử điểm $$x = (2, -1)$$: $$x_1 + x_2 + 0.5\sqrt{4+1} = 1 + 0.5\sqrt{5} \approx 2.118 \le 3$$, nên $$x^\star = (2, -1)$$ khả thi và đạt ngay $$f^\star = 0$$!
 
+#### Video ngắn: Chuẩn Hóa & Tối Ưu Bền Vững — Epigraph, Cauchy-Schwarz & Nón SOCP (3 phút 04 giây)
+
+Video trình diễn quy trình chuẩn hóa bài toán mẫu $$\min \lvert x_1 - 2 \rvert + 2\lvert x_2 + 1 \rvert$$ qua biến phụ epigraph, khử nhiễu $$\|u\|_2 \le 0.5$$ thành ràng buộc SOCP $$x_1 + x_2 + 0.5\|x\|_2 \le 3$$, kết nối độ nhạy $$-\lambda^\star$$ với biên Pareto Markowitz và hình học 3D nón bậc hai.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0411-convex-opt-exercises.mp4"></video></div>
+
 ---
 
 # Bài Tập Thực Hành - Bài Toán Tối Ưu Hóa Lồi

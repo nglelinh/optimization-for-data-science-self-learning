@@ -41,6 +41,13 @@ $$\min_{x \in \mathbb{R}^3} \; f(x) = x_1^2 + 2x_2^2 + x_3^2 \quad \text{thỏa 
    $$x^\star = F(0.7) + x_0 = (1.7,\; 0.6,\; 0.7)^T, \qquad f^\star = 10(0.49) - 14(0.7) + 9 = 4.1.$$
    Cả hai ràng buộc đẳng thức đều thỏa mãn chính xác ($$1.7+0.6+0.7=3$$, $$1.7-0.7=1$$) mà không cần dùng đến nhân tử Lagrange!
 
+
+#### Video ngắn: Khử ràng buộc đẳng thức bằng tham số hóa không gian hạch (3 phút 05 giây)
+
+Trực quan hóa tham số hóa $$x = M y + x_0$$ biến hệ ràng buộc đẳng thức $$Ax = b$$ trong không gian 3 chiều thành bài toán không ràng buộc 1 biến $$y$$ theo phương của không gian hạch $$\mathrm{null}(A)$$.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0406-eliminating-equality.mp4"></video></div>
+
 ---
 
 Phần này trình bày kỹ thuật loại bỏ các ràng buộc đẳng thức tuyến tính trong bài toán tối ưu hóa lồi nhằm đơn giản hóa tập khả thi hoặc cấu trúc bài toán.

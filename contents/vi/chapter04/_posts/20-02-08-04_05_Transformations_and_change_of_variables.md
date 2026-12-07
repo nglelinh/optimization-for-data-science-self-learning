@@ -40,6 +40,13 @@ $$\min_{x_1, x_2 > 0} \; f(x_1, x_2) = \frac{1}{x_1 x_2} \quad \text{thỏa mãn
    Suy ra $$y_1^\star = \log 2$$, $$y_2^\star = 0$$.
 5. **Khôi phục nghiệm gốc:** $$x_1^\star = e^{\log 2} = 2$$, $$x_2^\star = e^0 = 1$$. Kiểm tra ràng buộc gốc: $$2 + 2(1) = 4 \le 4$$, giá trị tối ưu gốc là $$f^\star = \frac{1}{2 \cdot 1} = 0.5$$.
 
+
+#### Video ngắn: Biến đổi hàm mục tiêu và phép đổi biến logarit (3 phút 04 giây)
+
+Minh họa biến đổi đơn điệu tăng $$h(f(x))$$ bảo toàn nghiệm tối ưu và phép đổi biến logarit $$y_i = \ln x_i$$ giúp biến đổi bài toán quy hoạch hình học phi lồi thành bài toán tối ưu lồi.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0405-transformations-change-vars.mp4"></video></div>
+
 ---
 
 Phần này trình bày các kỹ thuật biến đổi hàm và đổi biến trong tối ưu hóa, giúp đơn giản hóa hoặc viết lại bài toán về dạng tương đương thuận lợi hơn.

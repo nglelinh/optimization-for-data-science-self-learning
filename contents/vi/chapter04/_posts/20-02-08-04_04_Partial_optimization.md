@@ -38,6 +38,13 @@ $$\min_{w, \xi} \; \frac{1}{2} w^2 + 2\xi \quad \text{thỏa mãn} \quad \xi \ge
    - Nếu $$w < 0.5$$: $$g(w) = \frac{1}{2}w^2 + 2 - 4w$$. Đạo hàm $$g'(w) = w - 4 < 0$$ với mọi $$w < 0.5$$, nên hàm giảm nghiêm ngặt đến sát $$w = 0.5$$.
 4. **Kết luận & Kiểm tra ngược:** Nghiệm tối ưu là $$w^\star = 0.5$$, kéo theo $$\xi^\star = \max(0, 1 - 2(0.5)) = 0$$, và giá trị tối ưu $$g^\star = 0.125$$. Phép tối ưu từng phần đã thu gọn bài toán 2 biến có 2 ràng buộc bất đẳng thức về đúng một hàm 1 biến lồi!
 
+
+#### Video ngắn: Tối ưu hóa từng phần và hàm mất mát hinge của SVM (3 phút 06 giây)
+
+Biểu diễn phép chiếu tối ưu theo biến phụ $$y$$ để tạo hàm rút gọn lồi $$g(x) = \inf_y f(x, y)$$ và chuyển hóa biến bù $$\xi_i$$ của bài toán SVM sang dạng hàm mất mát hinge không ràng buộc.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0404-partial-optimization.mp4"></video></div>
+
 ---
 
 [Nhắc lại:]({% multilang_post_url contents/chapter03/21-02-12-03_02_operations_that_preserve_convexity %})

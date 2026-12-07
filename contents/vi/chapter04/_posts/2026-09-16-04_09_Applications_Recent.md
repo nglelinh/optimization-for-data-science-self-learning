@@ -36,6 +36,12 @@ Ta muốn tính đạo hàm $$\frac{dx^\star}{d\theta}$$ để lan truyền ngư
    - Thay đổi nhẹ $$\theta$$ quanh $$1.8$$ không làm dịch chuyển $$x^\star$$, nên $$\frac{dx^\star}{d\theta} = 0$$.
 3. **Nhận xét thú vị:** Hàm nghiệm $$x^\star(\theta) = \operatorname{clip}(\theta, 0, 1)$$ hóa ra chính là hàm kích hoạt bị chặn (giống ReLU cắt trên)! Với các bài toán QP/SOCP nhiều biến hơn trong `cvxpylayers`, cơ chế hoàn toàn tương tự: vi phân hệ KKT tại $$x^\star(\theta)$$ trả về chính xác ma trận Jacobian $$\frac{\partial x^\star}{\partial \theta}$$ chỉ bằng một phép giải hệ tuyến tính duy nhất.
 
+#### Video ngắn: Ứng Dụng Hiện Đại Chương 04 — Vi phân ẩn qua Lớp Tối Ưu Lồi (3 phút 04 giây)
+
+Video mô phỏng trực tiếp hàm nghiệm chiếu $$x^\star(\theta) = \operatorname{clip}(\theta, 0, 1)$$ với đạo hàm $$dx^\star/d\theta \in \{0, 1\}$$, so sánh hệ KKT vi phân ẩn (`cvxpylayers`, `JAXopt`) với dự đoán-ra-quyết định `SPO+` và hình học 3D của mặt nghiệm tối ưu.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0409-convex-opt-applications.mp4"></video></div>
+
 ---
 
 Chương 04 xây dựng nền tảng cho bài toán tối ưu hóa lồi: biến quyết định, hàm mục tiêu, ràng buộc, điều kiện tối ưu và các phép biến đổi hợp lệ (tối ưu hóa từng phần, đổi biến, loại bỏ ràng buộc đẳng thức, biến phụ và nới lỏng). Trong những năm gần đây, chính cấu trúc này được tích hợp trực tiếp như một *lớp* (layer) trong mạng nơ-ron và làm cơ sở thiết kế *hàm mất mát* cho các mô hình dự đoán phục vụ bài toán ra quyết định. Bài học này điểm qua ba hướng phát triển tiêu biểu giai đoạn 2019–2023 dựa trực tiếp trên điều kiện tối ưu dạng “$$0\in\partial f(x^\star)+N_{\mathcal{C}}(x^\star)$$”.
