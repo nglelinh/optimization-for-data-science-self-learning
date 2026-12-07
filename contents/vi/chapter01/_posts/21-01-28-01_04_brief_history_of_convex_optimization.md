@@ -36,6 +36,13 @@ $$\min_{x} x \quad \text{với điều kiện} \quad x \ge 0 \quad (\text{nghi�
    - $$t = 1000 \implies x^*(1000) = 0.001$$ (sai số $$0.001$$).
    Ở mọi bước, sai số đối ngẫu luôn được kiểm soát chính xác bằng $$\frac{1}{t}$$ — chính cấu trúc rào chắn tự điều hòa (self-concordant) này đã giúp Nesterov và Nemirovski chứng minh tốc độ hội tụ đa thức tổng quát!
 
+
+#### Video ngắn: Một Thế kỷ Tối ưu hóa Lồi & Đường trung tâm Điểm trong (3 phút 06 giây)
+
+Đi qua ba làn sóng lịch sử từ Minkowski đến AI, đối chiếu đường đi dọc biên của Simplex (1947) với đường xuyên lòng của Điểm trong (1984), và quan sát nghiệm rào chắn logarit $$x^*(t) = 1/t \to 0^+$$ khi tăng $$t$$ từ $$1$$ lên $$1000$$.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0104-convex-history.mp4"></video></div>
+
 ---
 
 # Lịch sử phát triển của tối ưu hóa lồi

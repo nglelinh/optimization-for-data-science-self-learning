@@ -37,6 +37,10 @@ $$\min_{x_1, x_2} f(x_1, x_2) = \frac{1}{2}(x_1^2 + 4x_2^2) - 2x_1 - 8x_2 \quad 
    Miền ràng buộc là tam giác đóng và bị chặn (compact) có các đỉnh $$(0,0), (4,0), (0,4)$$. Kiểm tra $$x^* = (2, 2)^T$$: $$2 \ge 0,\ 2 \ge 0$$ và $$2 + 2 = 4 \le 4$$ — điểm $$x^*$$ nằm ngay trên **biên** khả thi!
 4. **Kết luận:** Vì điểm cực tiểu toàn cục không ràng buộc đã nằm trong miền khả thi, nó lập tức là nghiệm tối ưu của bài toán có ràng buộc với giá trị $$f(2, 2) = \frac{1}{2}(4 + 16) - 4 - 16 = -10$$.
 
+Video dưới đây tổng hợp toàn bộ 4 trụ cột Chương 00 qua bài toán chẩn đoán $$f(x_1, x_2) = \frac{1}{2}(x_1^2 + 4x_2^2) - 2x_1 - 8x_2$$ trên tam giác compact $$x_1 + x_2 \le 4$$ và điểm nhanh 4 bẫy kinh điển trước khi làm trắc nghiệm.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0060-chapter00-synthesis.mp4"></video></div>
+
 ---
 
 Bài tập trắc nghiệm này giúp bạn kiểm tra mức độ nắm vững các khái niệm nền tảng về giải tích, đại số tuyến tính, tập hợp và xác suất phục vụ cho tối ưu hóa.

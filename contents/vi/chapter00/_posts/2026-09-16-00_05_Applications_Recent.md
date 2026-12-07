@@ -35,6 +35,10 @@ Hãy kiểm chứng bằng hai phép tính tay gọn gàng:
      $$1024 \times 8 + 8 \times 1024 = 16{,}384 \text{ tham số},$$
      tức chỉ bằng $$\frac{16{,}384}{1{,}048{,}576} = \frac{1}{64} \approx 1.56\%$$ — tiết kiệm tới **$$98.44\%$$** số biến tối ưu!
 
+Video dưới đây minh họa trực quan lượt truyền xuôi–ngược của vi phân tự động (Autodiff), cơ chế phân rã hạng thấp LoRA $$\Delta W = BA$$ tiết kiệm $$98.44\%$$ tham số và trường vector score $$\nabla_x \log p_t(x)$$ trong mô hình khuếch tán.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0050-foundations-applications.mp4"></video></div>
+
 ---
 
 Giải tích, đại số tuyến tính và xác suất trong chương này không chỉ là phần “khởi động” rồi bỏ qua; đó là ngôn ngữ làm việc trực tiếp của các mô hình bạn sẽ huấn luyện ngay từ những tuần đầu tiên. Bài đọc này kết nối các công cụ đó với bốn hướng phát triển giai đoạn 2022–2025 mà sinh viên khoa học dữ liệu thường gặp trong bài báo khoa học, thư viện mã nguồn và thực tập. Phần lý thuyết ở các bài trước không thay đổi; mục tiêu ở đây là chỉ ra *vị trí* của gradient, phân tích hạng thấp và hàm score trong các hệ thống thực tế.

@@ -37,6 +37,10 @@ Hãy quan sát cả bốn trụ cột phối hợp từng bước:
 3. **Hình học và hướng giảm tại biên:** Trên toàn đoạn $$[4, 6]$$, ta có $$f'(x) = 2(x-3) \ge 2 > 0$$, nghĩa là hàm luôn tăng khi đi sang phải. Do đó điểm thấp nhất bắt buộc rơi vào biên trái $$x^* = 4$$, cho giá trị tối ưu $$f(4) = (4 - 3)^2 + 2 = 3$$.
 4. **Bài học cốt lõi:** Đặt đạo hàm bằng $$0$$ chỉ đúng khi nghiệm nằm trong phần trong (interior) của miền khả thi; khi có ràng buộc, nghiệm tối ưu rất thường nằm ngay trên **biên**, nơi hướng giảm $$-f'(x^*)$$ bị chặn bởi tường ràng buộc.
 
+Video dưới đây trực quan hóa lộ trình bốn trụ cột Chương 00 và mô phỏng cách bài toán $$\min_{x \in [4,6]} (x-3)^2 + 2$$ đạt cực tiểu tại biên $$x^* = 4$$.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0000-chapter00-roadmap.mp4"></video></div>
+
 ---
 
 Tối ưu hóa giữ vai trò trung tâm trong khoa học dữ liệu. Dù bạn đang huấn luyện mạng nơ-ron, cực tiểu hóa sai số trong các mô hình hồi quy hay phân bổ tài nguyên trong hệ thống gợi ý, về bản chất bạn đều đang giải bài toán tìm nghiệm "tốt nhất" trong một tập hợp lớn các phương án khả dĩ. Để giải quyết hiệu quả các bài toán này, bạn cần nắm vững ngôn ngữ toán học nền tảng. Trong chương này, chúng ta sẽ ôn lại những kiến thức cốt lõi từ đại số tuyến tính, lý thuyết tập hợp, giải tích và xác suất, giúp bạn sẵn sàng làm việc với gradient, ma trận, ràng buộc và tính bất định trong các bài toán tối ưu hóa.

@@ -36,6 +36,13 @@ $$\min_{x \in \mathbb{R}^3} F(x) = \frac{1}{2}\left[(x_1 - 0)^2 + (x_2 - 3)^2 + 
    $$F(0.5, 2, 0.5) = 0.25 + 0.5(1)^2 + (2 - 0.5) = 2.25.$$
    Nếu tăng $$\lambda$$ lên $$1$$, nghiệm ép phẳng hẳn về $$x^* = (1, 1, 1)^T$$ — đó chính là cơ chế "làm phẳng từng mảnh" nổi tiếng của TV denoising!
 
+
+#### Video ngắn: Ba tầng Năng lực, Khử nhiễu 1D TV & Cuộc đua Thuật toán (3 phút 06 giây)
+
+Theo dõi tín hiệu nhiễu $$y = (0, 3, 0)^T$$ biến đổi mượt theo $$\lambda$$ về $$x^* = (0.5, 2, 0.5)^T$$ rồi phẳng hẳn $$(1, 1, 1)^T$$, cùng cuộc đua tốc độ giữa Specialized ADMM (20 vòng lặp), Proximal Gradient (1.000) và Coordinate Descent (10.000).
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0103-goals-topics.mp4"></video></div>
+
 ---
 
 ## Mục tiêu

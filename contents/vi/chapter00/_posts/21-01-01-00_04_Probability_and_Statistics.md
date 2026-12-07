@@ -39,6 +39,10 @@ Giả sử bạn thu thập $$4$$ phép đo nhiệt độ có một giá trị n
    - Tại $$\theta = 6$$: $$L_1(6) = \frac{1}{4}(4 + 2 + 1 + 3) = 2.5 > 2$$.
    Mọi điểm **trung vị** $$\theta_1^* \in [4, 5]$$ đều đạt cực tiểu $$2$$, và dù điểm ngoại lai $$9$$ tăng lên $$900$$, tập nghiệm tối ưu $$[4, 5]$$ vẫn hoàn toàn bất biến!
 
+Video dưới đây so sánh trực quan cách hàm mất mát $$\ell_2$$ kéo nghiệm về trung bình cộng còn $$\ell_1$$ giữ vững trung vị trước điểm ngoại lai, cùng cầu nối MLE/MAP và bất đẳng thức Jensen.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0040-prob-stats-overview.mp4"></video></div>
+
 ---
 
 ## Xác suất và thống kê cho tối ưu hóa lồi

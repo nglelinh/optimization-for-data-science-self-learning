@@ -38,6 +38,13 @@ Một xưởng cần sản xuất ít nhất $$5$$ tấn hỗn hợp từ hai ng
    Vì hệ số chi phí đều dương, tăng $$x_1$$ hoặc $$x_2$$ chỉ làm chi phí tăng thêm.
 4. **Kết luận:** Nghiệm tối ưu duy nhất là $$x^* = (1, 4)^T$$ với giá trị tối ưu $$p^* = 11$$ triệu đồng; tại $$x^*$$, hai ràng buộc $$g_1(x^*) = 0$$ và $$g_2(x^*) = 0$$ là **ràng buộc chặt** (active), còn $$g_3(x^*) = 2 - 4 = -2 < 0$$ là ràng buộc lỏng.
 
+
+#### Video ngắn: Giải phẫu Bài toán Tối ưu hóa & Ví dụ Phân bổ Chi phí (3 phút 06 giây)
+
+Quét đường mức chi phí $$3x_1 + 2x_2$$ để tìm nghiệm tối ưu $$x^* = (1, 4)^T$$ ($$p^* = 11$$), minh họa ràng buộc ngầm $$x > 0$$ của $$\min \log(x)$$ và phân biệt bốn kịch bản nghiệm tối ưu.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0101-optimization-problems.mp4"></video></div>
+
 ---
 
 Bài toán tối ưu hóa là bài toán tìm nghiệm tốt nhất (nghiệm tối ưu) — hoặc một nghiệm đủ gần tối ưu — trong tập hợp các phương án khả dĩ.

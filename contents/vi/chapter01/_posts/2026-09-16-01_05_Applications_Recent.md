@@ -34,6 +34,13 @@ Giả sử bạn có ngân sách cố định $$C = 6 \times 10^{18}$$ FLOPs:
    $$D^* = 20 N^* \approx 4.47 \times 10^9 \text{ (4.47 tỷ token)}.$$
 4. **Kiểm tra ngược ràng buộc:** $$6 N^* D^* = 6 \times (2.236 \times 10^8) \times (4.472 \times 10^9) \approx 6.00 \times 10^{18}$$ FLOPs. Nếu bạn phạm sai lầm xây mô hình lớn gấp 4 lần ($$900$$ triệu tham số) nhưng chỉ huấn luyện trên $$1.1$$ tỷ token (cùng ngân sách $$C$$), mô hình sẽ rơi vào vùng *thiếu dữ liệu* và có hàm mất mát kém tối ưu hơn rõ rệt!
 
+
+#### Video ngắn: Tối ưu hóa trong AI 2022–2026: Chinchilla, SPO+ & Công bằng (3 phút 06 giây)
+
+Trực quan hóa luật mở rộng Chinchilla trên mặt phẳng $$(\log N, \log D)$$ với ngân sách $$C = 6 \times 10^{18}$$ FLOPs ($$N^* \approx 224$$M, $$D^* \approx 4.47$$B), cơ chế tránh nhảy sai đỉnh của hàm thay thế lồi SPO+, và biên Pareto công bằng theo ngưỡng $$\epsilon$$.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0105-applications-recent.mp4"></video></div>
+
 ---
 
 Chương 01 định nghĩa bài toán tối ưu hóa là “chọn $$x\in\mathcal{C}$$ để làm $$f(x)$$ nhỏ nhất”. Cấu trúc này hiện là nền tảng của khoa học dữ liệu trong công nghiệp: huấn luyện mô hình dự đoán (thường qua cực tiểu hóa rủi ro thực nghiệm), sau đó đưa dự đoán vào một bài toán ra quyết định *ở bước tiếp theo*, đôi khi kèm theo ràng buộc công bằng hoặc giới hạn vận hành. Bài đọc này xem xét ba bối cảnh cụ thể giai đoạn 2022–2026. Các định nghĩa ở 01-01 và 01-02 giữ nguyên; ta chỉ cập nhật những *ví dụ* điển hình mà người làm khoa học dữ liệu cần nắm được.

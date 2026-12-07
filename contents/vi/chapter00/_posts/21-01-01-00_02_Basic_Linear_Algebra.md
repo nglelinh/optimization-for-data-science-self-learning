@@ -32,6 +32,10 @@ Giả sử ta muốn tìm số thực $$x \in \mathbb{R}$$ khớp tốt nhất h
    $$r = b - Ax^* = \begin{pmatrix}2\\ 5\end{pmatrix} - \begin{pmatrix}2.4\\ 4.8\end{pmatrix} = \begin{pmatrix}-0.4\\ 0.2\end{pmatrix}.$$
    Tính tích vô hướng với cột của $$A$$: $$A^T r = 1(-0.4) + 2(0.2) = 0$$! Phần dư $$r$$ vuông góc tuyệt đối với không gian cột của $$A$$, chứng tỏ $$Ax^*$$ chính là hình chiếu gần $$b$$ nhất với sai số bình phương nhỏ nhất $$\|r\|_2^2 = (-0.4)^2 + 0.2^2 = 0.2$$.
 
+Video dưới đây trực quan hóa hình cầu chuẩn $$\ell_p$$, phép chiếu trực giao bình phương tối thiểu $$A^T r = 0$$ và ảnh hưởng của chỉ số điều kiện $$\kappa = \lambda_{\max}/\lambda_{\min}$$ lên tốc độ hội tụ Gradient Descent.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0020-linalg-overview.mp4"></video></div>
+
 ---
 
 Trong hầu hết các thuật toán tối ưu hóa, mỗi bước lặp đều thao tác trên vector, mỗi ràng buộc tuyến tính là một tích ma trận–vector, và độ cong cục bộ được mô tả qua các giá trị riêng của ma trận Hessian hoặc ma trận Gram. Trang này giới thiệu tổng quan cho ba bài đại số tuyến tính tiếp theo.

@@ -36,6 +36,13 @@ So sánh hai hàm số một biến trên $$\mathbb{R}$$:
      - Tại $$x = 2$$: $$f_2''(2) = 6 > 0$$ (cực tiểu toàn cục), $$f_2(2) = 4 - \frac{8}{3} - 4 = -\frac{8}{3} \approx -2.667$$.
    Nếu thuật toán bắt đầu ở $$x_0 = -2$$, nó sẽ rơi vào thung lũng nông $$x = -1$$ ($$-0.417$$) và mắc kẹt vĩnh viễn, bỏ lỡ thung lũng sâu hơn gấp 6 lần ở $$x = 2$$ ($$-2.667$$)!
 
+
+#### Video ngắn: Ranh giới Lồi & Không lồi, ERM và Bản đồ Tối ưu hóa (3 phút 06 giây)
+
+Mô phỏng trực quan hai quả bóng hạ dốc trên hàm lồi $$f_1(x) = (x - 2)^2$$ và bẫy cực tiểu địa phương của hàm không lồi $$f_2(x) = \frac{1}{4}x^4 - \frac{1}{3}x^3 - x^2$$, cùng khuôn mẫu ERM và bản đồ phân cấp $$\text{LS} \subset \text{LP} \subset \text{QP} \subset \text{SOCP} \subset \text{SDP}$$.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0100-intro-optimization.mp4"></video></div>
+
 ---
 
 Chương này mở đầu khóa học bằng ba câu hỏi cốt lõi: một bài toán tối ưu hóa *là gì*, vì sao các bài toán **lồi** cho phép ta đảm bảo chất lượng nghiệm, và phần còn lại của khóa học trang bị những gì cho sinh viên khoa học dữ liệu.

@@ -37,6 +37,13 @@ $$\min_{x, y > 0} \frac{1}{xy} \quad \text{với điều kiện} \quad x + 2y \l
    $$4 \ge x + 2y \ge 2\sqrt{2xy} \implies 2\sqrt{2xy} \le 4 \implies 2xy \le 4 \implies xy \le 2 \implies \frac{1}{xy} \ge \frac{1}{2}.$$
 4. **Điểm đạt dấu bằng:** Xảy ra khi $$x = 2y$$ và $$x + 2y = 4 \implies x^* = 2,\ y^* = 1$$ (tương ứng $$u^* = \ln 2,\ v^* = 0$$), cho giá trị tối ưu $$p^* = \frac{1}{2} = 0.5$$.
 
+
+#### Video ngắn: Chuyển dạng GP, Huber LS, Markowitz QP & Đối ngẫu LP (3 phút 06 giây)
+
+Quan sát phép đổi biến $$u = \ln x, v = \ln y$$ biến bài toán GP $$\min \frac{1}{xy}$$ thành bài toán lồi chuẩn, so sánh hồi quy Huber bền vững với OLS trước điểm ngoại lai, đường biên hiệu quả Markowitz và đối ngẫu mạnh $$d^* = p^*$$.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0107-practical-exercises.mp4"></video></div>
+
 ---
 
 # Bài tập thực hành - Giới thiệu tối ưu hóa

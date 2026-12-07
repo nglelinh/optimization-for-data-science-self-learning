@@ -33,6 +33,10 @@ So sánh hai bài toán tối ưu cực kỳ đơn giản trên trục số th�
    - Theo định lý Weierstrass, cực tiểu toàn cục chắc chắn tồn tại và đạt tại đúng điểm biên $$x^* = 0$$ với $$\min f = 0$$.
 3. **Thông điệp thực hành:** Đó là lý do trong dạng chuẩn của bài toán tối ưu hóa, ta luôn viết ràng buộc bất đẳng thức lỏng $$g_i(x) \le 0$$ (tạo tập đóng) thay vì bất đẳng thức chặt $$g_i(x) < 0$$ (tạo tập mở dễ mất nghiệm).
 
+Video dưới đây minh họa trực quan sự khác biệt giữa $$\inf$$ và $$\min$$ trên miền mở $$(0, 1]$$ so với miền compact $$[0, 1]$$, định lý Weierstrass và hình học biểu đồ trên $$\operatorname{epi} f$$.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0030-real-analysis-overview.mp4"></video></div>
+
 ---
 
 Tối ưu hóa lồi là giải tích trên *tập hợp*: miền khả thi, biểu đồ trên (epigraph) và nón nhân tử đối ngẫu. Trước khi Chương 02 định nghĩa tập lồi, ta cần nắm vững ngôn ngữ về tập mở, tập đóng, phần trong và dãy hội tụ.

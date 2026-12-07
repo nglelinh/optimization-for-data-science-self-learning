@@ -40,3 +40,17 @@ now add derivations, worked hand-computed rounds and extra contrasts (numbers ch
 | `opt_0041_prob.py` | `OptProbBasics` | `opt-0041-probability-basics.mp4` | `00_04_01_Basic_Probability_Theory` (185.2s, ambient audio) |
 | `opt_0042_dists.py` | `OptProbDists` | `opt-0042-probability-distributions.mp4` | `00_04_02_Common_Probability_Distributions` (185.1s, ambient audio) |
 | `opt_0043_mle.py` | `OptMLE` | `opt-0043-likelihood-mle.mp4` | `00_04_03_Likelihood_and_Maximum_Likelihood_Estimation` (186.3s, ambient audio) |
+| `opt_0000_intro.py` | `OptCh00Intro` | `opt-0000-chapter00-roadmap.mp4` | `00_Introduction` (183.4s, ambient audio) |
+| `opt_0010_calc_overview.py` | `OptCalcOverview` | `opt-0010-calculus-overview.mp4` | `00_01_Calculus` (182.9s, ambient audio) |
+| `opt_0020_linalg_overview.py` | `OptLinalgOverview` | `opt-0020-linalg-overview.mp4` | `00_02_Basic_Linear_Algebra` (185.7s, ambient audio) |
+| `opt_0030_analysis_overview.py` | `OptAnalysisOverview` | `opt-0030-real-analysis-overview.mp4` | `00_03_Real_Analysis_and_Set_Theory` (184.4s, ambient audio) |
+| `opt_0040_prob_overview.py` | `OptProbOverview` | `opt-0040-prob-stats-overview.mp4` | `00_04_Probability_and_Statistics` (188.1s, ambient audio) |
+| `opt_0050_apps.py` | `OptCh00Apps` | `opt-0050-foundations-applications.mp4` | `00_05_Applications_Recent` (188.2s, ambient audio) |
+| `opt_0060_quiz_review.py` | `OptCh00QuizReview` | `opt-0060-chapter00-synthesis.mp4` | `00_06_Quiz_Basic_Concepts` (186.0s, ambient audio) |
+| `opt_0100_intro.py` | `OptCh01Intro` | `opt-0100-intro-optimization.mp4` | `01_00_Introduction` (186.2s, ambient audio) |
+| `opt_0101_problems.py` | `OptCh01Problems` | `opt-0101-optimization-problems.mp4` | `01_01_optimization_problems` (186.0s, ambient audio) |
+| `opt_0103_goals.py` | `OptCh01Goals` | `opt-0103-goals-topics.mp4` | `01_03_goals_and_topics` (186.0s, ambient audio) |
+| `opt_0104_history.py` | `OptCh01History` | `opt-0104-convex-history.mp4` | `01_04_brief_history_of_convex_optimization` (186.0s, ambient audio) |
+| `opt_0105_apps.py` | `OptCh01Apps` | `opt-0105-applications-recent.mp4` | `01_05_Applications_Recent` (186.1s, ambient audio) |
+| `opt_0106_quiz.py` | `OptCh01Quiz` | `opt-0106-quiz-review.mp4` | `01_06_Quiz_Optimization_Problems` (186.1s, ambient audio) |
+| `opt_0107_exercises.py` | `OptCh01Exercises` | `opt-0107-practical-exercises.mp4` | `01_07_Practical_Exercises_Introduction` (186.0s, ambient audio) |
