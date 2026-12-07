@@ -38,6 +38,14 @@ Hãy rà soát nhanh bốn phân biệt cốt lõi trước khi trả lời các
    $$1 - mt = 1 - 2(0.05) = 1 - 0.1 = 0.9.$$
 3. **Bước 3 — Đọc kết quả chính xác:** Sai số sau bước mới bằng tối đa $$90\%$$ sai số cũ — tức là **giảm ít nhất $$10\%$$** sau mỗi vòng lặp! (Mẹo nhanh: với $$t = 1/L$$, tỷ lệ giảm mỗi bước luôn là $$1/\kappa = m/L$$!)
 
+### Ôn tập Trắc nghiệm Chương 06: 4 Điểm Dễ Nhầm (video)
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0690-gd-quiz.mp4"></video>
+</div>
+
+Video tổng hợp nhanh 4 điểm dễ nhầm nhất khi làm trắc nghiệm Chương 06: ngưỡng bước $$1/L$$ so với $$2/L$$, hệ số co hội tụ tuyến tính $$1 - mt$$, trực giao trong tìm kiếm đường chính xác và phương sai nhiễu trong SGD.
+
 ---
 
 ## 📚 Ôn tập Lý thuyết

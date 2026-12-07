@@ -35,6 +35,13 @@ Xét hàm $$f(x) = \frac{1}{2} x^2$$ tại $$x_0 = 4$$, nơi $$f(4) = 8$$ và $$
    Giải $$\min_{s > 0} \frac{1}{2}(4 - 4s)^2$$ cho đạo hàm $$-4(4 - 4s) = 0 \implies s^\star = 1 \implies x_1 = 0$$.
    Nhận xét: Backtracking tự động "cứu" thuật toán khỏi bước phân kỳ $$t_0 = 2$$ chỉ sau 1 lần co bước mà không hề cần biết trước $$L = 1$$!
 
+
+#### Video ngắn: Ba chiến lược chọn kích thước bước trong Gradient Descent (3 phút 05 giây)
+
+So sánh trực tiếp bước cố định $$t = 0.25$$, tìm kiếm đường lùi Armijo (Backtracking) tự động co bước từ $$t_0 = 2$$ về $$t = 1$$, và tìm kiếm đường chính xác trên $$f(x) = \frac{1}{2}x^2$$.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0620-choose-step-sizes.mp4"></video></div>
+
 ---
 
 Khi thực hiện gradient descent, **kích thước bước** quyết định mức độ cập nhật của biến $$x$$ ở mỗi lần lặp, qua đó ảnh hưởng trực tiếp đến tốc độ và khả năng hội tụ về nghiệm tối ưu. Mục này giới thiệu ba phương pháp chính để lựa chọn kích thước bước:

@@ -57,6 +57,14 @@ window.MathJax = {
 
 Bài viết này hệ thống hóa các khái niệm cốt lõi từ chương 00 đến chương 06, trình bày theo trình tự từ nền tảng toán học đến các bài toán và thuật toán tối ưu hóa thực tế.
 
+### Tổng kết Xuyên suốt Chương 00–06 qua Bài toán Ridge (video)
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0695-review-ch00-06.mp4"></video>
+</div>
+
+Video kết nối toàn bộ hành trình từ Chương 00 đến Chương 06 thông qua một bài toán duy nhất $$f(x) = x_1^2 + \frac{5}{2}x_2^2 - 4x_1 - 5x_2$$: từ giải tích, tập lồi, hàm lồi mạnh $$m=2, L=5$$ đến quỹ đạo hội tụ Gradient Descent.
+
 ---
 
 ## 🏗️ **PHẦN I: NỀN TẢNG TOÁN HỌC (Chương 00)**

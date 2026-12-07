@@ -34,6 +34,13 @@ Xét hàm lồi bậc hai đơn giản $$f(x) = \frac{1}{2}(x - 4)^2$$ với đ�
    $$x^{(3)} = 3 - 0.5(-1) = 3.5, \qquad f(3.5) = \frac{1}{2}(-0.5)^2 = 0.125.$$
 4. **Quy luật hiện ra:** Sau mỗi bước, khoảng cách tới nghiệm $$\vert x^{(k)} - 4\vert$$ giảm đúng một nửa ($$4 \to 2 \to 1 \to 0.5$$), còn sai số hàm mục tiêu giảm đi **4 lần** ($$8 \to 2 \to 0.5 \to 0.125$$)! Nhưng nếu ta chọn tham lam $$t = 2.5$$, thì $$x^{(1)} = 10,\; x^{(2)} = -5,\; x^{(3)} = 17.5 \to \infty$$ — phân kỳ ngay lập tức!
 
+
+#### Video ngắn: Toàn cảnh Chương 06 & Nhịp hội tụ Gradient Descent (3 phút 05 giây)
+
+Minh họa trực quan quy tắc bước nhảy $$x^{(k+1)} = x^{(k)} - t\nabla f(x^{(k)})$$, bốn trụ cột của Chương 06 và so sánh giữa bước hội tụ $$t = 0.5$$ với bước phân kỳ $$t = 2.5$$ trên hàm $$f(x) = \frac{1}{2}(x-4)^2$$.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0600-gradient-descent-overview.mp4"></video></div>
+
 ---
 
 Trong chương này, chúng ta sẽ tìm hiểu **Gradient Descent** (thuật toán hạ gradient), một trong những phương pháp cơ bản và quan trọng nhất trong tối ưu hóa.

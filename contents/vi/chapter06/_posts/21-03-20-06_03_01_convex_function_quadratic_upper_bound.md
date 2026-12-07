@@ -42,6 +42,13 @@ Xét hàm mất mát logistic $$f(x) = \log(1 + e^x)$$ trên $$\mathbb{R}$$ (tư
      $$f(0) + f'(0)(2 - 0) + \frac{0.25}{2}(2 - 0)^2 = 1.6931 + 0.5 = 2.1931.$$
 3. **Bước 3 — Kiểm tra kẹp 2 phía:** $$1.6931 \le 2.1269 \le 2.1931$$ — cực kỳ chặt! Và bước cố định an toàn bảo đảm hội tụ là $$t = 1/L = 4$$!
 
+
+#### Video ngắn: Cận trên bậc hai và tính $$L$$-trơn của hàm lồi (3 phút 00 giây)
+
+Minh họa đồ thị hàm mất mát logistic $$f(x) = \log(1 + e^x)$$ bị kẹp chặt giữa cận dưới tuyến tính và parabol cận trên bậc hai với $$L = 0.25$$, cùng bổ đề giảm bảo đảm mức hạ hàm số.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0631-quadratic-upper-bound.mp4"></video></div>
+
 ---
 
 ## Giới thiệu

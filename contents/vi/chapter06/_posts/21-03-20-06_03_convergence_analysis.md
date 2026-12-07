@@ -36,6 +36,13 @@ Giả sử bài toán có hằng số trơn $$L = 10$$, khoảng cách ban đầ
    - Muốn $$\epsilon = 10^{-6}$$: $$k \approx 10 \ln(5\,000\,000) \approx 154$$ vòng lặp!
    **Kết luận sâu sắc:** Tính lồi mạnh (chẳng hạn nhờ cộng thêm điều chuẩn Ridge $$\frac{\lambda}{2}\|x\|_2^2$$) biến bài toán tốn 5 triệu vòng lặp thành bài toán giải xong trong 154 bước!
 
+
+#### Video ngắn: Phân tích hội tụ — Từ $$O(1/k)$$ đến $$O(c^k)$$ (3 phút 04 giây)
+
+Đối chiếu trực quan tốc độ dưới tuyến tính $$O(1/\epsilon)$$ (tốn hàng triệu bước cho $$\epsilon = 10^{-6}$$) với tốc độ tuyến tính $$O(\log(1/\epsilon))$$ nhờ tính lồi mạnh (chỉ 154 bước) và ngưỡng giới hạn Nesterov.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0630-convergence-analysis.mp4"></video></div>
+
 ---
 
 Trong phần này, chúng ta sẽ phân tích tốc độ hội tụ của thuật toán Gradient Descent. Cụ thể, ta sẽ xem xét các cận sai số trong trường hợp dùng kích thước bước cố định, trường hợp dùng tìm kiếm đường lùi (backtracking line search), và trường hợp hàm mục tiêu thỏa mãn điều kiện lồi mạnh.

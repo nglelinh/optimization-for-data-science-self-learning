@@ -38,6 +38,13 @@ Giả sử một bài toán hồi quy có hằng số trơn thật (nhưng ta kh
      $$f(x^{(100)}) - f^\star \le \frac{2^2}{2(0.025)(100)} = \frac{4}{5} = 0.8.$$
 3. **Kết luận:** Không cần biết trước $$L = 20$$, Backtracking chỉ trả tối đa hệ số $$2\times$$ trong trường hợp xấu nhất — một mức giá quá hời cho sự an toàn và khả năng tự thích ứng!
 
+
+#### Video ngắn: Chứng minh hội tụ $$O(1/k)$$ cho Backtracking Line Search (3 phút 02 giây)
+
+Giải thích cận dưới $$t_{\min} = \min(1, \beta/L) = 0.025$$ khi $$L = 20$$, chứng minh Backtracking giữ nguyên tốc độ $$O(1/k)$$ mà không cần biết trước $$L$$ và tăng tốc vượt trội ở vùng phẳng.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0633-backtracking-convergence.mp4"></video></div>
+
 ---
 
 Giả sử $$f$$ lồi, khả vi với $$dom(f) = \mathbb{R}^n$$ và $$\nabla f$$ liên tục Lipschitz với hằng số $$L > 0$$:

@@ -41,6 +41,13 @@ Xét $$f(x) = \frac{1}{2} x^2$$ ($$L = 1,\; x^\star = 0,\; f^\star = 0$$), bư�
    - Cận cuối cùng tại $$k = 3$$: $$f(x^{(3)}) - f^\star = 0.03125 \le \frac{4}{2(0.5)(3)} = 1.3333$$.
    **Nhận xét:** Cận $$O(1/k)$$ là cận *trường hợp xấu nhất* cho mọi hàm lồi $$L$$-trơn; vì $$f(x) = \frac{1}{2}x^2$$ còn lồi mạnh nên thực tế nó hội tụ nhanh hơn cận $$O(1/k)$$ rất nhiều!
 
+
+#### Video ngắn: Ba mắt xích chứng minh tốc độ hội tụ $$O(1/k)$$ (3 phút 01 giây)
+
+Theo dõi từng bước kỹ thuật hàm thế năng Lyapunov, phép biến đổi hoàn thành bình phương và tổng lồng nhau (telescoping sum) qua kiểm chứng số trên $$f(x) = \frac{1}{2}x^2$$.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0632-convergence-proof.mp4"></video></div>
+
 ---
 
 Giả sử $$f$$ lồi, khả vi với $$dom(f) = \mathbb{R}^n$$ và $$\nabla f$$ liên tục Lipschitz với hằng số $$L > 0$$:

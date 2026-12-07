@@ -34,6 +34,14 @@ $$u = (0.01,\; -10.0)^T, \qquad \text{với tốc độ học } \eta = 0.1.$$
    $$\operatorname{sign}(u) = \begin{pmatrix} +1 \\ -1 \end{pmatrix} \implies \Delta x_{\text{Lion}} = -0.1 \begin{pmatrix} +1 \\ -1 \end{pmatrix} = \begin{pmatrix} -0.1 \\ +0.1 \end{pmatrix}.$$
    Cả hai tọa độ đều bước đi đều đặn đúng biên độ $$\eta = 0.1$$ bất kể gradient lớn hay nhỏ! (Vì bước luôn có độ lớn cố định $$\eta$$, Lion thường dùng $$\eta$$ nhỏ hơn AdamW khoảng 3–10 lần và kết hợp weight decay lớn hơn để giữ ổn định!)
 
+### Mép ổn định, Lion và Học sâu Hiện đại (video)
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0680-gd-applications.mp4"></video>
+</div>
+
+Video minh họa ba bước tiến hậu-cổ-điển: hiện tượng mép ổn định (Edge of Stability) khi $$\lambda_{\max}$$ tiến tới $$2/t$$, cơ chế momentum theo dấu của thuật toán Lion, và phương pháp trung bình Schedule-Free không cần biết trước tổng số bước $$T$$.
+
 ---
 
 Chương 06 trình bày nền tảng cổ điển của gradient descent gồm tính liên tục Lipschitz của gradient, các quy tắc chọn kích thước bước và tốc độ hội tụ nhanh hơn dưới giả thiết lồi mạnh. Khung lý thuyết đó vẫn là điểm khởi đầu đúng đắn, nhưng chưa phản ánh đầy đủ thực tế huấn luyện mạng nơ-ron sâu giai đoạn 2022–2026. Bài đọc này bổ sung ba phát triển thực nghiệm và thuật toán tiêu biểu: chế độ mép ổn định (edge of stability) của gradient descent toàn tập (full-batch GD), phương pháp momentum theo dấu tìm được qua tìm kiếm chương trình (**Lion**), và phương pháp trung bình không lịch bước (schedule-free averaging) không cần biết trước tổng số bước $$T$$. Các thuật toán thích ứng như AdamW được trình bày ở [Chương 26]({{ site.baseurl }}/contents/vi/chapter26/) và chỉ được nhắc tới ở đây khi đóng vai trò mốc so sánh trong các bài báo.

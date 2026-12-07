@@ -41,6 +41,13 @@ Ta có $$f(x) = \frac{1}{2}(2x_1^2 + 6x_2^2)$$, Hessian $$H = \operatorname{diag
    - $$f(x^{(1)}) = 4 + 0 = 4$$.
    - Kiểm tra bất đẳng thức lý thuyết: $$f(x^{(1)}) = 4 \le \frac{2}{3} \cdot 12 = 8$$ — hoàn toàn đúng! Chỉ cần $$k = \left\lceil \frac{\ln(12 / 10^{-6})}{\ln(3/2)} \right\rceil = 41$$ bước là chắc chắn đạt sai số $$10^{-6}$$!
 
+
+#### Video ngắn: Hội tụ tuyến tính $$O(c^k)$$ dưới giả thiết lồi mạnh (3 phút 02 giây)
+
+Kết hợp cận dưới bậc hai, bất đẳng thức Polyak–Łojasiewicz và ví dụ Ridge 2D ($$m = 2, L = 6, \kappa = 3$$) cho thấy sai số co theo cấp số nhân với $$c = 2/3$$, chạm $$\epsilon = 10^{-6}$$ chỉ sau 41 bước.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0634-strong-convexity-conv.mp4"></video></div>
+
 ---
 
 Một hàm $$f$$ khả vi được gọi là lồi mạnh với hằng số $$m > 0$$ nếu thỏa mãn điều kiện sau:

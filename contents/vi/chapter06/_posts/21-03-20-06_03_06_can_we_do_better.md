@@ -33,6 +33,14 @@ Ba trụ cột sau tóm tắt bước ngoặt lịch sử trong lý thuyết đ�
    - Tăng tốc Nesterov phụ thuộc $$\sqrt{\kappa} = 100$$: hệ số co $$1 - 1/100 = 0.99$$ — **giảm số vòng lặp đúng 100 lần**!
 3. **Bí quyết đằng sau tốc độ đó:** Thay vì chỉ đi từ $$x^{(k)}$$, Nesterov tạo điểm "nhìn trước" $$y^{(k)} = x^{(k)} + \beta_k (x^{(k)} - x^{(k-1)})$$ rồi mới tính gradient tại $$y^{(k)}$$ — trực giác của phương pháp **Momentum** mà ta sẽ khám phá ngay ở các bài sau!
 
+### Cận dưới Nesterov và Tăng tốc từ $$O(1/k)$$ lên $$O(1/k^2)$$ (video)
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0636-can-we-do-better.mp4"></video>
+</div>
+
+Video trực quan hóa không gian sinh của các phương pháp bậc nhất, định lý cận dưới Nesterov $$\Omega(1/k^2)$$, và bước nhảy nhìn trước giúp giảm tốc độ hội tụ từ $$\kappa$$ xuống $$\sqrt{\kappa}$$ trên bài toán $$\epsilon = 10^{-4}$$, $$\kappa = 10\,000$$.
+
 ---
 
 Gradient descent đạt tốc độ hội tụ $$O(1/k)$$ (tương ứng cần $$O(1/\epsilon)$$ vòng lặp để đạt sai số $$\epsilon$$) đối với các hàm lồi, khả vi và có gradient liên tục Lipschitz. Câu hỏi đặt ra là liệu có phương pháp bậc nhất nào đạt tốc độ hội tụ nhanh hơn gradient descent hay không.

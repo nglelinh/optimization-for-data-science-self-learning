@@ -39,6 +39,14 @@ Xét bài toán cực tiểu hóa 1 biến với dữ liệu chuẩn hóa $$y = 
    - Ridge vẫn cho $$w_{\text{Ridge}}^\star = \frac{0.7}{2} = 0.35 \neq 0$$.
    - Lasso ép **chính xác về $$w_{\text{Lasso}}^\star = 0$$** (ngưỡng mềm: $$\operatorname{sign}(y)\max(\vert y\vert - \lambda, 0) = 0$$)! Đó là lý do Lasso tự động loại bỏ đặc trưng nhiễu!
 
+### Hình học Điều chuẩn Ridge, Lasso và Các Hàm Mất mát (video)
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0670-regularization-losses.mp4"></video>
+</div>
+
+Video so sánh trực quan hình học nghiệm của OLS, Ridge (điều chuẩn $$L_2$$ thu nhỏ tỷ lệ và cải thiện chỉ số điều kiện $$\kappa$$) và Lasso (điều chuẩn $$L_1$$ với góc nhọn hình thoi tạo nghiệm thưa), cùng các hàm mất mát L2, L1 và Huber.
+
 ---
 
 <script src="../../../public/js/script.js"></script>

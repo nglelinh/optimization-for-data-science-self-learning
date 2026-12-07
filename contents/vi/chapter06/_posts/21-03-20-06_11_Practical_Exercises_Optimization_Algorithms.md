@@ -47,6 +47,14 @@ Giả sử bạn chạy bài tập so sánh GD và Momentum trên bài toán b�
 
 Các bài tập dưới đây được tham khảo từ Boyd & Vandenberghe (2004) và Nocedal & Wright (2006).
 
+### Thực hành Thuật toán Tối ưu: GD, Heavy Ball, LASSO & Hạ Tọa độ (video)
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0699-gd-exercises.mp4"></video>
+</div>
+
+Video minh họa trực quan các bài tập thực hành Chương 06: quỹ đạo zig-zag của GD chuẩn, triệt tiêu dao động bằng Heavy Ball, đọc độ dốc hội tụ trên đồ thị `semilogy`, toán tử ngưỡng mềm LASSO và hạ tọa độ luân phiên theo trục.
+
 ---
 
 ## 📝 **Phần I: Gradient Descent**

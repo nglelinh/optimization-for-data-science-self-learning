@@ -101,6 +101,14 @@ Tuy nhiên, do cấu trúc phân nhánh của từng cây rất đa dạng và s
 
 **Gradient boosting** chính là kỹ thuật giải bài toán $$\min_{u} f(u)$$ này bằng thuật toán gradient descent trong không gian hàm.
 
+### Gradient Boosting: Hạ Gradient trong Không gian Hàm (video)
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0640-gradient-boosting.mp4"></video>
+</div>
+
+Video mô phỏng từng bước giải Gradient Boosting trên 3 điểm dữ liệu $$(1,10), (2,12), (3,20)$$ với tốc độ học $$\eta = 0.5$$: khởi tạo từ trung bình, tính phần dư giả $$r^{(k)}$$, khớp cây mới và cộng dồn để giảm mất mát qua từng vòng.
+
 ## Thuật toán
 
 Thuật toán **Gradient boosting** thực hiện hạ gradient theo từng bước để tìm dự đoán tối ưu $$u^*$$ cho $$\min_u L(y, u)$$:

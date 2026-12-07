@@ -38,6 +38,14 @@ Cho ma trận dữ liệu 2 mẫu, 2 đặc trưng $$X = \begin{pmatrix} 2 & 0 \
    $$f(\beta^{(k)}) - f^\star \le \frac{1}{2 m_{\text{new}}} \|\nabla f(\beta^{(k)})\|_2^2 \le \frac{1}{2(1.0)} (0.02)^2 = 0.0002.$$
    Dù không hề biết $$f^\star$$ bằng bao nhiêu, chỉ cần nhìn norm gradient xuống dưới $$0.02$$ là ta có **chứng chỉ toán học** rằng mình đang cách đáy toàn cục không quá $$0.0002$$!
 
+### Điều kiện Lipschitz, Lồi mạnh và Tiêu chí Dừng (video)
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0635-conditions-practicalities.mp4"></video>
+</div>
+
+Video minh họa trực quan hằng số Lipschitz $$L$$, độ cong cực tiểu $$m$$, chỉ số điều kiện $$\kappa = L/m$$ trên ví dụ $$X = \operatorname{diag}(2, 0.5)$$, tác động của tiền điều kiện hóa và bất đẳng thức PL giúp chứng nhận sai số dừng qua $$\lVert \nabla f \rVert_2$$.
+
 ---
 
 ## Điều kiện Liên tục Lipschitz & Tính Lồi mạnh

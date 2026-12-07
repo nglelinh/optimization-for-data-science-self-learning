@@ -38,6 +38,13 @@ Mô hình xấp xỉ bậc hai của GD là $$q_t(y) = 2 + 4(y - 1) + \frac{1}{2
    - $$q_{0.6}(y)$$ tụt xuống *dưới* hàm thật, đánh lừa thuật toán nhảy quá đà: $$x^+ = 1 - 4(0.6) = -1.4$$.
    - Giá trị hàm thật tăng vọt: $$f(-1.4) = 2(1.96) = 3.92 > 2$$ — **phân kỳ**!
 
+
+#### Video ngắn: Xấp xỉ Hessian đẳng hướng và ý nghĩa của $$1/t$$ (3 phút 04 giây)
+
+Trực quan hóa mô hình parabol $$q_t(y)$$ với độ cong giả định $$1/t$$, so sánh ba chế độ $$t = 0.25$$ (khớp chính xác), $$t = 0.1$$ (an toàn chậm) và $$t = 0.6$$ (phân kỳ) trên $$f(y) = 2y^2$$.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0615-hessian-approximation.mp4"></video></div>
+
 ---
 
 <script type="text/x-mathjax-config">

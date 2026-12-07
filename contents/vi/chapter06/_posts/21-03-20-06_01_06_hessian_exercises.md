@@ -42,6 +42,13 @@ Xét hàm bậc hai $$f(x_1, x_2) = \frac{1}{2}(x_1^2 + 9x_2^2)$$ với $$Q = \o
    - Trục $$x_2$$: $$1 - \frac{1}{9}(9) = 0$$.
    Chỉ cần đúng **1 bước duy nhất** thay vì $$\approx 31$$ bước (để $$0.8^k < 10^{-3}$$) để chạm nghiệm $$x^\star = (0, 0)$$! Đó là sức mạnh thực sự của việc ước lượng đúng độ cong!
 
+
+#### Video ngắn: Chỉ số điều kiện $$\kappa$$ và bước tối ưu trên thung lũng elip (3 phút 03 giây)
+
+Minh họa quỹ đạo zíc-zắc khi $$\kappa = L/m = 9$$ trên $$f(x_1, x_2) = \frac{1}{2}(x_1^2 + 9x_2^2)$$, bước tối ưu $$t^\star = \frac{2}{L+m} = 0.2$$ và sức mạnh hội tụ trong 1 bước của tiền điều kiện hóa đường chéo.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0616-hessian-exercises.mp4"></video></div>
+
 ---
 
 <script type="text/x-mathjax-config">
