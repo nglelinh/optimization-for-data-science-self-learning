@@ -40,7 +40,7 @@ Hãy kiểm tra tính lồi của ba bài toán trên $$\mathbb{R}^2$$:
 
 #### Video ngắn: 3 Chốt Kiểm tra Tính Lồi, Bẫy A–B–C & Giải nhanh Trắc nghiệm (3 phút 06 giây)
 
-Ôn nhanh ba chốt kiểm tra tính lồi, chứng kiến phản ví dụ trung điểm $$(0, 0) \notin C$$ phá vỡ tính lồi của $$x_1^2 + x_2^2 \ge 1$$, kiểm chứng biểu đồ trên $$\text{epi}(|x|)$$ và giải hình học câu 24–25 ($$x^* = (0.5, 0.5)$$).
+Ôn nhanh ba chốt kiểm tra tính lồi, chứng kiến phản ví dụ trung điểm $$(0, 0) \notin C$$ phá vỡ tính lồi của $$x_1^2 + x_2^2 \ge 1$$, kiểm chứng biểu đồ trên $$\text{epi}(\lvert x\rvert)$$ và giải hình học câu 24–25 ($$x^* = (0.5, 0.5)$$).
 
 <div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0106-quiz-review.mp4"></video></div>
 
