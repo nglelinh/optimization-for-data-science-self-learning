@@ -1,6 +1,6 @@
 # Config for the Cloudflare Pages build (site served from the domain root, with Mezon login).
 # Build:  bundle exec jekyll build --config _config.yml,_config.cloudflare.yml
-url: "https://optimization-for-data-science-iuh-2025.pages.dev"
+url: "https://optimization-for-data-science-self-learning.pages.dev"
 baseurl: ""
 imgurl: /img
 

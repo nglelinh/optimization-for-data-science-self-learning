@@ -1,6 +1,6 @@
 # Login with Mezon on Cloudflare Pages
 
-This course site is hosted on Cloudflare Pages (project `optimization-for-data-science-iuh-2025`, <https://optimization-for-data-science-iuh-2025.pages.dev/>) with
+This course site is hosted on Cloudflare Pages (project `optimization-for-data-science-self-learning`, <https://optimization-for-data-science-self-learning.pages.dev/>) with
 "Login with Mezon" (Pages Functions only under `/auth/*`) and a client-side page gate. GitHub Pages is no longer used.
 Old GitHub Pages URLs are sent to the same page here by static rules in `_redirects`.
 Mezon guide: <https://mezon.ai/docs/developer/oauth2/authorization-code-flow/>
@@ -10,16 +10,16 @@ Mezon guide: <https://mezon.ai/docs/developer/oauth2/authorization-code-flow/>
 
 - Every push to `main` runs `.github/workflows/cloudflare-pages.yml`: Jekyll build with
   `_config.yml,_config.cloudflare.yml`, a check that no private/student folder (e.g. `2026/`) is in `_site`,
-  the login unit tests, then `wrangler pages deploy _site --project-name=optimization-for-data-science-iuh-2025 --branch=main`.
+  the login unit tests, then `wrangler pages deploy _site --project-name=optimization-for-data-science-self-learning --branch=main`.
 - Repo secrets: `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` (Cloudflare API token with "Cloudflare Pages: Edit").
   Without the token the workflow builds and checks but does not deploy.
 - Manual deploy (from a clean checkout, never from a folder holding untracked student files):
-  `bundle exec jekyll build --config _config.yml,_config.cloudflare.yml && npx wrangler pages deploy _site --project-name optimization-for-data-science-iuh-2025 --branch main`
+  `bundle exec jekyll build --config _config.yml,_config.cloudflare.yml && npx wrangler pages deploy _site --project-name optimization-for-data-science-self-learning --branch main`
   Run it from the repo root so `functions/` is uploaded with the site.
 - Pages secrets (set once, value via stdin): `MEZON_CLIENT_ID`, `MEZON_CLIENT_SECRET`, `SESSION_SECRET`
-  (`npx wrangler pages secret put <NAME> --project-name optimization-for-data-science-iuh-2025`). Never commit them; `.dev.vars` is git-ignored.
+  (`npx wrangler pages secret put <NAME> --project-name optimization-for-data-science-self-learning`). Never commit them; `.dev.vars` is git-ignored.
 - Mezon developer portal (<https://mezon.ai/developers/applications>, OAuth2 tab): the redirect
-  `https://optimization-for-data-science-iuh-2025.pages.dev/auth/callback` must be registered and the `openid` scope enabled.
+  `https://optimization-for-data-science-self-learning.pages.dev/auth/callback` must be registered and the `openid` scope enabled.
 
 ## Files
 

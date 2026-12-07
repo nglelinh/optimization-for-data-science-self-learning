@@ -6,7 +6,7 @@ The **canonical course site is this GitHub repository**:
 
 [https://github.com/nglelinh/optimization-for-data-science-self-learning](https://github.com/nglelinh/optimization-for-data-science-self-learning)
 
-Published notes: [https://nglelinh.github.io/optimization-for-data-science-self-learning/](https://nglelinh.github.io/optimization-for-data-science-self-learning/)
+Published notes: [https://optimization-for-data-science-self-learning.pages.dev/](https://optimization-for-data-science-self-learning.pages.dev/)
 
 Lessons live in `contents/en/chapterXX/` and `contents/vi/chapterXX/`. Do not treat an upstream COFA clone, a nested `convex-optimization-for-all.github.io/` tree, or a local Mac folder as the source of truth.
 

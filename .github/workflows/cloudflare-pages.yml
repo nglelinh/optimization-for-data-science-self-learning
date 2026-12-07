@@ -1,7 +1,7 @@
 name: Deploy to Cloudflare Pages
 
 # Builds the site (both configs) and deploys it plus functions/ (Mezon login) to the
-# Cloudflare Pages project "optimization-for-data-science-iuh-2025" as production. Needs repo secrets
+# Cloudflare Pages project "optimization-for-data-science-self-learning" as production. Needs repo secrets
 # CLOUDFLARE_API_TOKEN (Cloudflare Pages: Edit) and CLOUDFLARE_ACCOUNT_ID.
 
 on:
@@ -63,7 +63,7 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           wranglerVersion: '4.171.0'
-          command: pages deploy _site --project-name=optimization-for-data-science-iuh-2025 --branch=main --commit-hash=${{ github.sha }}
+          command: pages deploy _site --project-name=optimization-for-data-science-self-learning --branch=main --commit-hash=${{ github.sha }}
 
       - name: Deploy skipped
         if: env.HAS_CF_TOKEN != 'true'
