@@ -3,7 +3,6 @@ layout: post
 title: 29-01 Data-parallel SGD
 chapter: '29'
 order: 2
-owner: Nguyen Le Linh
 categories:
 - chapter29
 lang: en

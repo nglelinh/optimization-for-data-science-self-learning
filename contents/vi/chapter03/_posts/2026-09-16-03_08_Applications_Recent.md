@@ -3,7 +3,6 @@ layout: post
 title: 03-08 Ứng dụng và phát triển gần đây
 chapter: '03'
 order: 16
-owner: Nguyen Le Linh
 categories:
 - chapter03
 lang: vi

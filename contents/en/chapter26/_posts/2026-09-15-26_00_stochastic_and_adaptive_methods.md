@@ -3,7 +3,6 @@ layout: post
 title: 26 Stochastic and adaptive methods for ML
 chapter: '26'
 order: 1
-owner: Nguyen Le Linh
 categories:
 - chapter26
 lang: en

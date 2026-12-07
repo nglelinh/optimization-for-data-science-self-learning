@@ -3,7 +3,6 @@ layout: post
 title: 23-05 Modern applications of coordinate descent
 chapter: '23'
 order: 6
-owner: Nguyen Le Linh
 categories:
 - chapter23
 lang: en

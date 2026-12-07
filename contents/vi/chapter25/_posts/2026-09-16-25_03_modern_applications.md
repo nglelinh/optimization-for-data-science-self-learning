@@ -3,7 +3,6 @@ layout: post
 title: 25-03 Ứng dụng hiện đại của MIP trong khoa học dữ liệu
 chapter: '25'
 order: 10
-owner: Nguyen Le Linh
 categories:
 - chapter25
 lang: vi

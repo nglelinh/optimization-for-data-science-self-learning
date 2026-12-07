@@ -3,7 +3,6 @@ layout: post
 title: 19-08 Ứng dụng hiện đại của phương pháp proximal Newton (2022–2026)
 chapter: '19'
 order: 12
-owner: Nguyen Le Linh
 categories:
 - chapter19
 lang: vi

@@ -3,7 +3,6 @@ layout: post
 title: 08-09 Modern applications of the subgradient method
 chapter: '08'
 order: 17
-owner: Nguyen Le Linh
 categories:
 - chapter08
 lang: en

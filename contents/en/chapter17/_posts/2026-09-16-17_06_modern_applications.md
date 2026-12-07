@@ -3,7 +3,6 @@ layout: post
 title: 17-06 Modern applications of primal-dual interior-point methods (2022–2026)
 chapter: '17'
 order: 10
-owner: Nguyen Le Linh
 categories:
 - chapter17
 lang: en

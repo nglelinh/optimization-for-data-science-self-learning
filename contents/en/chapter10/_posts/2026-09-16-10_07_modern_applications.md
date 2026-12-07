@@ -3,7 +3,6 @@ layout: post
 title: 10-07 Modern applications of LP duality
 chapter: '10'
 order: 8
-owner: Nguyen Le Linh
 categories:
 - chapter10
 lang: en

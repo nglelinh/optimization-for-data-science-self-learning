@@ -3,7 +3,6 @@ layout: post
 title: 20-06 Modern applications of dual methods (2022–2026)
 chapter: '20'
 order: 14
-owner: Nguyen Le Linh
 categories:
 - chapter20
 lang: en

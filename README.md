@@ -103,7 +103,7 @@ The **canonical course site is this GitHub repository**. A Mac folder named `Lin
 
 Theme: [Lanyon](https://github.com/poole/lanyon) by [Mark Otto](https://github.com/mdo).
 
-Original COFA authors and reviewers are listed in [AUTHORS.md](AUTHORS.md). Course adaptation and the 2026 modern track: Nguyen Le Linh (`nglelinh`).
+Original COFA authors and reviewers are listed in [AUTHORS.md](AUTHORS.md).
 
 <!-- ALL-CONTRIBUTORS-LIST:START - Do not remove or modify this section -->
 <!-- prettier-ignore-start -->

@@ -3,7 +3,6 @@ layout: post
 title: 22-05 Modern applications of Frank–Wolfe
 chapter: '22'
 order: 6
-owner: Nguyen Le Linh
 categories:
 - chapter22
 lang: en

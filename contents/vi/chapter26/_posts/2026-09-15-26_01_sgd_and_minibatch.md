@@ -3,7 +3,6 @@ layout: post
 title: 26-01 SGD và minibatch
 chapter: '26'
 order: 2
-owner: Nguyen Le Linh
 categories:
 - chapter26
 lang: vi

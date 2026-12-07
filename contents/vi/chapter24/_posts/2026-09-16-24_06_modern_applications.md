@@ -3,7 +3,6 @@ layout: post
 title: 24-06 Ứng dụng hiện đại của mô hình nguyên hỗn hợp
 chapter: '24'
 order: 7
-owner: Nguyen Le Linh
 categories:
 - chapter24
 lang: vi

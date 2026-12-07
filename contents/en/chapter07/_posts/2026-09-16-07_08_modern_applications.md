@@ -3,7 +3,6 @@ layout: post
 title: 07-08 Modern applications of the subgradient
 chapter: '07'
 order: 12
-owner: Nguyen Le Linh
 categories:
 - chapter07
 lang: en

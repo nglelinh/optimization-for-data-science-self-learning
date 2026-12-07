@@ -258,7 +258,6 @@ Template này dựa trên dự án "Convex Optimization for All" và sử dụng
 
 - **Original Project**: [Convex Optimization for All](https://convex-optimization-for-all.github.io/)
 - **Theme**: [Lanyon](https://github.com/poole/lanyon) by Mark Otto
-- **Adapted by**: Nguyen Le Linh
 
 ## 📞 Hỗ trợ
 

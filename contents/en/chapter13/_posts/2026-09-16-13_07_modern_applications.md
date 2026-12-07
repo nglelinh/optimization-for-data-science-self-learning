@@ -3,7 +3,6 @@ layout: post
 title: 13-07 Modern uses of conjugates, dual norms, and dual cones
 chapter: '13'
 order: 11
-owner: Nguyen Le Linh
 categories:
 - chapter13
 lang: en

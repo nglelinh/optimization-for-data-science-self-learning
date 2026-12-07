@@ -3,7 +3,6 @@ layout: post
 title: 26-06 Bộ tối ưu thích nghi hiện đại (seminar)
 chapter: '26'
 order: 7
-owner: Nguyen Le Linh
 categories:
 - chapter26
 lang: vi

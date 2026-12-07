@@ -3,7 +3,6 @@ layout: post
 title: 26-05 Giảm phương sai — SVRG và SAGA
 chapter: '26'
 order: 6
-owner: Nguyen Le Linh
 categories:
 - chapter26
 lang: vi

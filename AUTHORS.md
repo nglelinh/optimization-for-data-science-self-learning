@@ -1,11 +1,5 @@
 ## Authors and Contributors
 
-### Course Instructor
-**Nguyen Le Linh**<br>
-Instructor for Optimization for Data Science course, responsible for adapting and modifying the original materials to fit the course curriculum. Focus on adding practical examples and exercises suitable for Vietnamese Data Science students.
-
----
-
 ### Original Authors - "Convex Optimization for All" Project https://github.com/convex-optimization-for-all/convex-optimization-for-all.github.io
 
 **Jinwoo Park** (www.jwpark.co.kr@gmail.com)<br>

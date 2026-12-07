@@ -3,7 +3,6 @@ layout: post
 title: 28-03 Overparameterization
 chapter: '28'
 order: 4
-owner: Nguyen Le Linh
 categories:
 - chapter28
 lang: en

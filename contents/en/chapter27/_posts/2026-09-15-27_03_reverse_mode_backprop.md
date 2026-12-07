@@ -3,7 +3,6 @@ layout: post
 title: 27-03 Reverse mode and backpropagation
 chapter: '27'
 order: 4
-owner: Nguyen Le Linh
 categories:
 - chapter27
 lang: en

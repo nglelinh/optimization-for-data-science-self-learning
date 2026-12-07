@@ -3,7 +3,6 @@ layout: post
 title: 19-08 Modern applications of proximal Newton methods (2022–2026)
 chapter: '19'
 order: 12
-owner: Nguyen Le Linh
 categories:
 - chapter19
 lang: en

@@ -3,7 +3,6 @@ layout: post
 title: 28-04 Modern landscape case studies
 chapter: '28'
 order: 5
-owner: Nguyen Le Linh
 categories:
 - chapter28
 lang: en

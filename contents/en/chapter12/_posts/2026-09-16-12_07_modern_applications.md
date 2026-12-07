@@ -3,7 +3,6 @@ layout: post
 title: 12-07 Modern applications of the KKT conditions
 chapter: '12'
 order: 8
-owner: Nguyen Le Linh
 categories:
 - chapter12
 lang: en

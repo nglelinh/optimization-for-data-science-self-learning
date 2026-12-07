@@ -3,7 +3,6 @@ layout: post
 title: 28-02 Escaping saddles and landscape geometry
 chapter: '28'
 order: 3
-owner: Nguyen Le Linh
 categories:
 - chapter28
 lang: en

@@ -3,7 +3,6 @@ layout: post
 title: 26-05 Variance reduction — SVRG and SAGA
 chapter: '26'
 order: 6
-owner: Nguyen Le Linh
 categories:
 - chapter26
 lang: en

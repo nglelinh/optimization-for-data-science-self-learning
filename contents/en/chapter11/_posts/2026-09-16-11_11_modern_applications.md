@@ -3,7 +3,6 @@ layout: post
 title: 11-11 Modern applications of Lagrangian duality
 chapter: '11'
 order: 12
-owner: Nguyen Le Linh
 categories:
 - chapter11
 lang: en

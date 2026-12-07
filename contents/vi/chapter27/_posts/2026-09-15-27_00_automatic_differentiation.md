@@ -3,7 +3,6 @@ layout: post
 title: 27 Vi phân tự động
 chapter: '27'
 order: 1
-owner: Nguyen Le Linh
 categories:
 - chapter27
 lang: vi

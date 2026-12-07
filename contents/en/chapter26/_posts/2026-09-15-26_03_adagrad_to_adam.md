@@ -3,7 +3,6 @@ layout: post
 title: 26-03 AdaGrad, RMSProp intuition, and Adam
 chapter: '26'
 order: 4
-owner: Nguyen Le Linh
 categories:
 - chapter26
 lang: en

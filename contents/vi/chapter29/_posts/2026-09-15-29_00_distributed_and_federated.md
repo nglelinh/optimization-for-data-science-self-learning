@@ -3,7 +3,6 @@ layout: post
 title: 29 Tối ưu phân tán và liên federated
 chapter: '29'
 order: 1
-owner: Nguyen Le Linh
 categories:
 - chapter29
 lang: vi

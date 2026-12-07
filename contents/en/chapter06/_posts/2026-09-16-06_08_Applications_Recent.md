@@ -3,7 +3,6 @@ layout: post
 title: 06-08 Applications and recent developments
 chapter: '06'
 order: 20
-owner: Nguyen Le Linh
 categories:
 - chapter06
 lang: en

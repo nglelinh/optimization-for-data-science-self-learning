@@ -3,7 +3,6 @@ layout: post
 title: 29-04 Modern federated applications
 chapter: '29'
 order: 5
-owner: Nguyen Le Linh
 categories:
 - chapter29
 lang: en

@@ -3,7 +3,6 @@ layout: post
 title: 07-11 Ứng dụng hiện đại của subgradient
 chapter: '07'
 order: 15
-owner: Nguyen Le Linh
 categories:
 - chapter07
 lang: vi

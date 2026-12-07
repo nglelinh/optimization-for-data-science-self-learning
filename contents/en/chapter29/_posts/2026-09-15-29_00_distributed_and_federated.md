@@ -3,7 +3,6 @@ layout: post
 title: 29 Distributed and federated optimization
 chapter: '29'
 order: 1
-owner: Nguyen Le Linh
 categories:
 - chapter29
 lang: en

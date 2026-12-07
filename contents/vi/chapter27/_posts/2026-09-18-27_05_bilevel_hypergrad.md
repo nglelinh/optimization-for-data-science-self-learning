@@ -3,7 +3,6 @@ layout: post
 title: 27-05 Tối ưu hai mức và siêu gradient
 chapter: '27'
 order: 6
-owner: Nguyen Le Linh
 categories:
 - chapter27
 lang: vi

@@ -3,7 +3,6 @@ layout: post
 title: 21-07 Modern applications of ADMM
 chapter: '21'
 order: 8
-owner: Nguyen Le Linh
 categories:
 - chapter21
 lang: en

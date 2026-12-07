@@ -3,7 +3,6 @@ layout: post
 title: 28-01 Critical points and saddles
 chapter: '28'
 order: 2
-owner: Nguyen Le Linh
 categories:
 - chapter28
 lang: en

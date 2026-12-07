@@ -3,7 +3,6 @@ layout: post
 title: 26-02 Momentum và tăng tốc Nesterov
 chapter: '26'
 order: 3
-owner: Nguyen Le Linh
 categories:
 - chapter26
 lang: vi

@@ -3,7 +3,6 @@ layout: post
 title: 28-02 Thoát yên ngựa và hình học phong cảnh
 chapter: '28'
 order: 3
-owner: Nguyen Le Linh
 categories:
 - chapter28
 lang: vi

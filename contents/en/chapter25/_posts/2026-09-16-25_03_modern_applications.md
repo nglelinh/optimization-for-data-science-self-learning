@@ -3,7 +3,6 @@ layout: post
 title: 25-03 Modern applications of MIP in data science
 chapter: '25'
 order: 10
-owner: Nguyen Le Linh
 categories:
 - chapter25
 lang: en

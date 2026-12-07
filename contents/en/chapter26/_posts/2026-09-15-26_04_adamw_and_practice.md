@@ -3,7 +3,6 @@ layout: post
 title: 26-04 AdamW and training practice
 chapter: '26'
 order: 5
-owner: Nguyen Le Linh
 categories:
 - chapter26
 lang: en

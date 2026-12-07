@@ -3,7 +3,6 @@ layout: post
 title: 23-05 Ứng dụng hiện đại của hạ theo tọa độ
 chapter: '23'
 order: 6
-owner: Nguyen Le Linh
 categories:
 - chapter23
 lang: vi

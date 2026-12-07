@@ -3,7 +3,6 @@ layout: post
 title: 27-04 Autodiff frameworks and scientific ML
 chapter: '27'
 order: 5
-owner: Nguyen Le Linh
 categories:
 - chapter27
 lang: en

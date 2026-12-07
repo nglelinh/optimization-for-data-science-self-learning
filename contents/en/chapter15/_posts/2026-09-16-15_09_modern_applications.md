@@ -3,7 +3,6 @@ layout: post
 title: 15-09 Modern applications of the barrier method (2022–2026)
 chapter: '15'
 order: 15
-owner: Nguyen Le Linh
 categories:
 - chapter15
 lang: en

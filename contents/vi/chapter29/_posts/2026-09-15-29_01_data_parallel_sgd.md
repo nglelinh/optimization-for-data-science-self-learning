@@ -3,7 +3,6 @@ layout: post
 title: 29-01 SGD song song dữ liệu
 chapter: '29'
 order: 2
-owner: Nguyen Le Linh
 categories:
 - chapter29
 lang: vi

@@ -3,7 +3,6 @@ layout: post
 title: 27-01 Computational graphs
 chapter: '27'
 order: 2
-owner: Nguyen Le Linh
 categories:
 - chapter27
 lang: en

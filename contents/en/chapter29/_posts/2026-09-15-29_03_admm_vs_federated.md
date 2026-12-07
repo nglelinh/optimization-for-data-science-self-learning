@@ -3,7 +3,6 @@ layout: post
 title: 29-03 ADMM versus data-parallel and FedAvg
 chapter: '29'
 order: 4
-owner: Nguyen Le Linh
 categories:
 - chapter29
 lang: en

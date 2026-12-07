@@ -3,7 +3,6 @@ layout: post
 title: 08-12 Ứng dụng hiện đại của phương pháp subgradient
 chapter: '08'
 order: 20
-owner: Nguyen Le Linh
 categories:
 - chapter08
 lang: vi

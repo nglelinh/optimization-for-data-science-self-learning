@@ -3,7 +3,6 @@ layout: post
 title: 26 Phương pháp ngẫu nhiên và thích nghi cho học máy
 chapter: '26'
 order: 1
-owner: Nguyen Le Linh
 categories:
 - chapter26
 lang: vi

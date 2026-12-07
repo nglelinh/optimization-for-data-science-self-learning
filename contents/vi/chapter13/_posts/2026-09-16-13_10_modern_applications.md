@@ -3,7 +3,6 @@ layout: post
 title: 13-10 Cách dùng hiện đại của liên hợp, chuẩn đối ngẫu và nón đối ngẫu
 chapter: '13'
 order: 14
-owner: Nguyen Le Linh
 categories:
 - chapter13
 lang: vi

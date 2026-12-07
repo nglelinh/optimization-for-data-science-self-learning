@@ -3,7 +3,6 @@ layout: post
 title: 28 Nonconvex landscapes for deep learning
 chapter: '28'
 order: 1
-owner: Nguyen Le Linh
 categories:
 - chapter28
 lang: en

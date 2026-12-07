@@ -3,7 +3,6 @@ layout: post
 title: 27-04 Khung vi phân tự động và ML khoa học
 chapter: '27'
 order: 5
-owner: Nguyen Le Linh
 categories:
 - chapter27
 lang: vi

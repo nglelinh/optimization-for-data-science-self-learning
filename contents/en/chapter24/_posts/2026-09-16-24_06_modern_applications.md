@@ -3,7 +3,6 @@ layout: post
 title: 24-06 Modern applications of mixed-integer models
 chapter: '24'
 order: 7
-owner: Nguyen Le Linh
 categories:
 - chapter24
 lang: en

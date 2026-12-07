@@ -3,7 +3,6 @@ layout: post
 title: 28 Phong cảnh không lồi cho học sâu
 chapter: '28'
 order: 1
-owner: Nguyen Le Linh
 categories:
 - chapter28
 lang: vi
