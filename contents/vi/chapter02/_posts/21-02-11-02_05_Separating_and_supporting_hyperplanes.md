@@ -36,6 +36,13 @@ $$C = \{x : \|x\|_2 \le 1\} \quad (\text{tâm } (0,0)), \qquad D = \{x : \|x - (
 3. **Dựng siêu phẳng hỗ trợ của $$C$$ tại điểm biên $$c^* = (1, 0)$$:**
    Lấy cùng pháp tuyến $$a = (1, 0)^T$$ đi qua $$c^*$$: siêu phẳng $$x_1 = 1$$ thỏa $$x_1 \le 1 = a^T c^*$$ với mọi $$x \in C$$.
 
+
+#### Video ngắn: Siêu phẳng phân tách, siêu phẳng hỗ trợ và lề cực đại SVM (3 phút 02 giây)
+
+Video dựng trực tiếp siêu phẳng phân tách chặt cho hai hình tròn rời nhau, siêu phẳng hỗ trợ tiếp tuyến tại điểm biên $$x_0 \in \partial C$$ và minh họa vai trò của phân tách lề cực đại trong bài toán SVM.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0250-separating-supporting-hyperplanes.mp4"></video></div>
+
 ---
 
 Phần này giới thiệu hai định lý cơ bản đặc trưng cho tập lồi: **định lý siêu phẳng phân tách** và **định lý siêu phẳng hỗ trợ**.

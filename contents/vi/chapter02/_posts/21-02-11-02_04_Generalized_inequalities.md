@@ -33,6 +33,13 @@ $$A = \begin{pmatrix}3 & 1\\ 1 & 2\end{pmatrix}, \qquad B = \begin{pmatrix}2 & 0
    Giá trị riêng là $$\lambda_1 = +1 > 0$$ và $$\lambda_2 = -1 < 0$$. Do có cả trị riêng dương và âm, $$C - B \notin \mathbb{S}_+^2$$ và $$B - C \notin \mathbb{S}_+^2$$.
 3. **Kết luận:** $$B$$ và $$C$$ **không so sánh được** theo thứ tự Loewner — minh họa trực quan cho tính chất thứ tự bộ phận của bất đẳng thức tổng quát!
 
+
+#### Video ngắn: Bất đẳng thức tổng quát, thứ tự Loewner và phần tử tối tiểu vs. cực tiểu (3 phút 03 giây)
+
+Video trực quan hóa hình nón thích hợp $$K$$, phép dịch chuyển nón để so sánh $$x \preceq_K y$$, so sánh ma trận theo thứ tự Loewner trên $$\mathbb{S}_+^2$$ và sự khác biệt giữa phần tử tối tiểu (minimum) với phần tử cực tiểu (minimal).
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0240-generalized-inequalities.mp4"></video></div>
+
 ---
 
 Trên trục số thực một chiều $$\mathbb{R}$$, với hai số bất kỳ như 1 và 2, ta luôn so sánh được 2 lớn hơn 1. Tuy nhiên, trong không gian thực $$n$$ chiều $$\mathbb{R}^n$$, việc so sánh hai điểm $$x_1$$ và $$x_2$$ không còn hiển nhiên như vậy.

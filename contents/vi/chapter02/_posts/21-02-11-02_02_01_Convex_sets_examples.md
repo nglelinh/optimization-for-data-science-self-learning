@@ -33,6 +33,12 @@ Xét ellipsoid trong $$\mathbb{R}^2$$ có tâm $$x_c = (1, 0)^T$$ và ma trận 
    - Điểm $$p = (3, 1)^T$$: $$\frac{(3 - 1)^2}{9} + \frac{1^2}{4} = \frac{4}{9} + \frac{1}{4} = \frac{25}{36} \approx 0.694 < 1 \implies$$ nằm **chặt bên trong** $$\mathcal{E}$$.
    - Điểm $$q = (4, 1)^T$$: $$\frac{(4 - 1)^2}{9} + \frac{1^2}{4} = 1 + 0.25 = 1.25 > 1 \implies$$ nằm **ngoài** $$\mathcal{E}$$.
 
+#### Video ngắn: Ellipsoid, Hình cầu chuẩn $$\ell_1/\ell_2/\ell_\infty$$, Đa diện và Đơn hình (3 phút 05 giây)
+
+Video đọc trực tiếp bán trục $$a_1 = 3,\ a_2 = 2$$ và kiểm tra điểm $$x = (2, 1)^T$$ với Ellipsoid $$P = \operatorname{diag}(9, 4)$$, biến dạng hình cầu chuẩn theo $$p$$ và dựng đa diện cùng đơn hình xác suất.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0221-convex-sets-examples.mp4"></video></div>
+
 ---
 
 Tập lồi xuất hiện dưới nhiều dạng khác nhau, từ các tập đơn giản như điểm và đường thẳng cho đến siêu phẳng, nửa không gian, hình cầu, ellipsoid, đa diện và hình nón.

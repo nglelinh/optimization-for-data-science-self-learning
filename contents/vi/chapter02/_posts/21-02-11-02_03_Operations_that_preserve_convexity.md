@@ -41,6 +41,13 @@ Xét hàm phối cảnh $$P(z, t) = \frac{z}{t}$$ (với $$z \in \mathbb{R},\ t 
    $$\mu = \frac{\theta t_1}{\theta t_1 + (1-\theta)t_2} = \frac{0.5 \cdot 1}{0.5 \cdot 1 + 0.5 \cdot 3} = \frac{0.5}{2} = \frac{1}{4} \in [0, 1].$$
    Thay vào: $$\mu P(u_1) + (1-\mu) P(u_2) = \frac{1}{4}(2) + \frac{3}{4}(4) = 0.5 + 3 = 3.5 = P(u_{\text{mid}})$$! Ảnh của cả đoạn thẳng $$[u_1, u_2]$$ vẫn là đúng đoạn thẳng $$[2, 4]$$, chỉ bị kéo giãn dọc theo trục $$t$$!
 
+
+#### Video ngắn: Bốn phép toán bảo toàn tính lồi — Giao, Affine, Phối cảnh và Tuyến tính phân thức (3 phút 04 giây)
+
+Video minh họa trực quan phép giao nửa không gian tạo đa diện lồi, biến đổi affine bảo toàn đoạn nối, hàm phối cảnh biến trung điểm thành tổ hợp lồi có trọng số mới và đường đồng mức của hàm tuyến tính phân thức.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0230-preserve-convexity.mp4"></video></div>
+
 ---
 
 Phần này trình bày các phép toán bảo toàn tính lồi của tập hợp. Những phép toán này giúp ta kiểm tra tính lồi của một tập phức tạp hoặc xây dựng tập lồi mới từ các tập cơ bản như siêu phẳng, nửa không gian và hình cầu chuẩn.

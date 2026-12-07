@@ -33,6 +33,12 @@ $$A = \begin{pmatrix}4 & 2\\ 2 & 1\end{pmatrix}, \qquad B = \begin{pmatrix}1 & 0
    - Phương trình đặc trưng: $$\lambda^2 - 10\lambda + 21 = (\lambda - 7)(\lambda - 3) = 0 \implies \lambda_1 = 7,\ \lambda_2 = 3 > 0$$.
    Tổng của hai ma trận thuộc $$\mathbb{S}_+^2$$ vẫn thuộc chặt bên trong $$\mathbb{S}_+^2$$ — minh họa trực tiếp tính chất hình nón lồi!
 
+#### Video ngắn: Hình nón chuẩn, Hình nón pháp tuyến và Hình nón PSD $$\mathbb{S}_+^2$$ (3 phút 06 giây)
+
+Video trực quan hóa hình nón bậc hai 3D, hình nón pháp tuyến tại biên đa diện, và kiểm chứng tính đóng của hình nón nửa xác định dương $$\mathbb{S}_+^2$$ với $$A + B$$ có định thức $$13 > 0$$.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0222-convex-cone-examples.mp4"></video></div>
+
 ---
 
 Các ví dụ tiêu biểu về hình nón lồi gồm hình nón chuẩn, hình nón pháp tuyến và hình nón nửa xác định dương.

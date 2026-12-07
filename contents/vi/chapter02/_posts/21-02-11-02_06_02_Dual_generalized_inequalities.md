@@ -33,6 +33,13 @@ $$p_1 = (1, 4), \qquad p_2 = (2, 2), \qquad p_3 = (4, 1), \qquad p_4 = (3, 3).$$
    $$\lambda^T p_1 = 13,\quad \lambda^T p_2 = 8,\quad \lambda^T p_3 = 7,\quad \lambda^T p_4 = 12 \implies \text{nhận } p_3 = (4, 1).$$
 4. **Số phận của $$p_4 = (3, 3)$$:** Vì $$p_2 = (2, 2) \prec p_4 = (3, 3)$$, với *mọi* $$\lambda_1, \lambda_2 > 0$$ ta luôn có $$\lambda^T p_2 = 2\lambda_1 + 2\lambda_2 < 3\lambda_1 + 3\lambda_2 = \lambda^T p_4$$. Điểm $$p_4$$ bị thống trị nên không bao giờ nằm trên biên Pareto $$\{p_1, p_2, p_3\}$$!
 
+
+#### Video ngắn: Vô hướng hóa (Scalarization) qua hình nón đối ngẫu và biên Pareto (3 phút 06 giây)
+
+Video quét vector trọng số $$\lambda \succ_{K^*} 0$$ để tìm các điểm tối ưu Pareto từ 4 phương án trong bài học, phân biệt phần tử tối tiểu với cực tiểu qua siêu phẳng hỗ trợ và giải thích vì sao tập không lồi có thể bỏ sót điểm Pareto.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0262-dual-generalized-inequalities.mp4"></video></div>
+
 ---
 
 Khi một hình nón thích hợp $$K$$ sinh ra bất đẳng thức tổng quát $$\preceq_K$$, hình nón đối ngẫu $$K^*$$ của nó cũng là một hình nón thích hợp, và do đó cũng xác định một bất đẳng thức tổng quát tương ứng.

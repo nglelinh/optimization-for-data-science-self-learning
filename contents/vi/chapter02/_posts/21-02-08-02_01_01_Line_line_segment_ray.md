@@ -33,6 +33,12 @@ Cho $$x_1 = (1, 2)^T$$ và $$x_2 = (5, 4)^T$$. Biểu diễn tham số là $$x(\
    $$x(2) = (1, 2) + 2(4, 2) = (9, 6).$$
    Nhờ cách viết này, ta dễ dàng kiểm tra một thuật toán tìm kiếm đường thẳng $$x^{(k+1)} = x^{(k)} + t d$$ đang đi dọc theo một tia hợp lệ.
 
+#### Video ngắn: Đường thẳng, Đoạn thẳng và Tia qua tham số $$\theta$$ (3 phút 05 giây)
+
+Video trực quan hóa quỹ đạo $$y(\theta) = (1 - \theta)x_1 + \theta x_2$$ giữa $$x_1 = (1, 2)$$ và $$x_2 = (5, 4)$$ khi $$\theta$$ quét qua các mốc $$\theta = -0.5,\ 0,\ 0.25,\ 0.5,\ 1,\ 1.5$$ để phân biệt đường thẳng, đoạn thẳng và tia.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0211-line-segment-ray.mp4"></video></div>
+
 ---
 
 Để định nghĩa tập affine, tập lồi và hình nón, trước hết ta xét ba đối tượng hình học cơ bản: đường thẳng, đoạn thẳng và tia.

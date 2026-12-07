@@ -35,6 +35,12 @@ Xét hai điểm $$x_1 = (1, 0)^T$$ và $$x_2 = (0, 2)^T$$ trong $$\mathbb{R}^2$
    $$z_{\text{cone}} = 2(1, 0) + 1(0, 2) = (2, 2).$$
    Điểm này không còn nằm trên đường thẳng $$2x_1 + x_2 = 2$$ (vì $$2(2)+2 = 6 \ne 2$$), mà nằm sâu trong góc phần tư thứ nhất $$\mathbb{R}_+^2$$.
 
+#### Video ngắn: Từ Tập Affine đến Tập Lồi và Hình Nón Lồi (3 phút 06 giây)
+
+Video mô phỏng trực tiếp hai công tắc ràng buộc hệ số $$\sum \theta_i = 1$$ và $$\theta_i \ge 0$$ trên hai điểm $$x_1 = (1, 0),\ x_2 = (0, 2)$$ để sinh đường thẳng affine, đoạn thẳng lồi và hình nón lồi.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0210-affine-and-convex.mp4"></video></div>
+
 ---
 
 Phần này giới thiệu các khái niệm và định nghĩa cơ bản xoay quanh tập lồi. Chúng ta sẽ lần lượt xét ba loại tập hợp: cơ bản nhất là tập affine, sau đó bằng cách đặt thêm điều kiện lên tập affine, ta định nghĩa tập lồi và hình nón.

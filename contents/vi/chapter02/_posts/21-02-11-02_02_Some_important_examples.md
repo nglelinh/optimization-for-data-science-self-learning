@@ -34,6 +34,12 @@ Hãy kiểm tra xem điểm $$x = (0.5, 0.5)^T \in \mathbb{R}^2$$ nằm trong, t
    $$2(0.5) + 0.5 = 1.5 > 1 \implies$$ nằm **ngoài** $$H^-$$!
    Cùng một tọa độ, nhưng đổi hình dạng ràng buộc là thay đổi hoàn toàn trạng thái khả thi và trạng thái ràng buộc chặt.
 
+#### Video ngắn: Bốn họ tập lồi kinh điển qua phép thử $$x = (0.5, 0.5)^T$$ (3 phút 12 giây)
+
+Video đặt cùng điểm thử $$x = (0.5, 0.5)^T$$ vào bốn miền khả thi chủ lực — hình cầu chuẩn $$\ell_2$$, hình cầu chuẩn $$\ell_1$$, đơn hình xác suất $$\Delta_2$$ và góc phần tư dương $$\mathbb{R}_+^2$$ — cùng phép giao tạo đa diện.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0220-important-examples.mp4"></video></div>
+
 ---
 
 Phần này liệt kê các ví dụ quan trọng thường gặp về tập lồi:

@@ -36,6 +36,13 @@ Kiểm tra nhanh 3 tập hợp sau có lồi hay không:
    - Đây chính là **hình nón chuẩn $$\ell_1/\ell_2$$ trong $$\mathbb{R}^2$$** (hình chữ V hướng lên trên): với mọi $$\theta_1, \theta_2 \ge 0$$ và $$(x_1, x_2), (y_1, y_2) \in C$$, ta có $$\theta_1 x_2 + \theta_2 y_2 \ge \theta_1 \vert x_1\vert + \theta_2 \vert y_1\vert \ge \vert\theta_1 x_1 + \theta_2 y_1\vert$$.
    - Kết luận: **Hình nón lồi** (vừa là tập lồi vừa là hình nón).
 
+
+#### Video ngắn: Ba trục phân biệt cốt lõi và các bẫy trắc nghiệm thường gặp của Chương 02 (3 phút 04 giây)
+
+Video ôn tập nhanh 3 trục kiến thức trọng tâm trước khi làm 25 câu trắc nghiệm: điều kiện trọng số $$\theta$$ của tập affine–lồi–nón, chẩn đoán nhanh 3 tập trong $$\mathbb{R}^2$$, bẫy hình cầu $$p$$-chuẩn khi $$p < 1$$ và phân biệt siêu phẳng phân tách với hỗ trợ.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0280-convex-sets-quiz.mp4"></video></div>
+
 ---
 
 Bài tập trắc nghiệm này kiểm tra hiểu biết của bạn về tập affine, tập lồi và các ví dụ quan trọng trong hình học lồi.

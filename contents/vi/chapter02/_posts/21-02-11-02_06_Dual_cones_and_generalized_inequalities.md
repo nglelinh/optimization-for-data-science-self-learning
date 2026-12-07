@@ -29,6 +29,13 @@ $$x \in K \iff \lambda^T x \ge 0 \quad \text{với mọi } \lambda \in K^*.$$
    $$\lambda^T x = 0(2) + 1(-1) = -1 < 0.$$
    Nhân chứng $$\lambda = (0, 1)^T$$ lập tức bác bỏ $$x \in K$$ — đây chính là cơ chế hình học đằng sau "chứng chỉ vô nghiệm" (certificate of infeasibility) trong các bộ giải tối ưu!
 
+
+#### Video ngắn: Ba vai trò cốt lõi của Hình nón đối ngẫu và nhân chứng đối ngẫu (3 phút 02 giây)
+
+Video trình bày định nghĩa hình học góc không tù $$y^T x \ge 0$$ của hình nón đối ngẫu $$K^*$$, cách dùng nhân chứng đối ngẫu để kiểm chứng $$x \succeq_K 0$$, quy luật đối lập nhọn–tù và cầu nối sang tối ưu hóa đa mục tiêu.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0260-dual-cones-overview.mp4"></video></div>
+
 ---
 
 Phần này giới thiệu khái niệm hình nón đối ngẫu gắn với mỗi hình nón và bất đẳng thức tổng quát đối ngẫu tương ứng. Nhờ bất đẳng thức tổng quát đối ngẫu, ta có thể chuyển việc so sánh theo thứ tự hình nón về so sánh các tích vô hướng, giúp việc phân tích trở nên thuận tiện hơn nhiều.

@@ -40,6 +40,13 @@ $$K = \{\theta_1 (1, 0)^T + \theta_2 (1, 2)^T : \theta_1, \theta_2 \ge 0\}.$$
    - $$w_2^T v_2 = 2(1) + (-1)(2) = 0$$ (vuông góc!) và $$w_2^T v_1 = 2 > 0$$.
    Kết luận: $$K^* = \operatorname{cone}\{(0, 1)^T,\ (2, -1)^T\}$$ — đúng với trực giác $$K$$ góc nhọn (khoảng $$63.4^\circ$$) thì $$K^*$$ mở rộng thành góc tù ($$180^\circ - 63.4^\circ = 116.6^\circ$$)!
 
+
+#### Video ngắn: Bốn kỹ năng thực hành hình học lồi — Nón đối ngẫu, Siêu phẳng tách, Carathéodory và Phép chiếu (3 phút 04 giây)
+
+Video hướng dẫn trực quan 4 dạng bài tập thực hành tiêu biểu của Chương 02: tính tay nón đối ngẫu đa diện $$K = \operatorname{cone}\{(1,0), (1,2)\}$$, dựng siêu phẳng tách đơn hình và điểm $$(2,2)$$, bao lồi cung parabol kết hợp định lý Carathéodory, và phép chiếu Euclidean lên cầu $$\ell_2$$ và hộp $$\ell_\infty$$.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0290-convex-sets-exercises.mp4"></video></div>
+
 ---
 
 # Bài tập thực hành - Tập lồi

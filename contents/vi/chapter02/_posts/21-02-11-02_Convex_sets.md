@@ -31,6 +31,12 @@ So sánh hai miền trong $$\mathbb{R}^2$$: hình vuông đơn vị $$C = [0, 1]
      $$z = \frac{1}{2}(0.5, 1.8) + \frac{1}{2}(1.8, 0.5) = (1.15,\ 1.15).$$
    - Vì cả hai tọa độ đều lớn hơn $$1$$, điểm $$z = (1.15, 1.15)$$ rơi vào góc khuyết $$(1, 2]^2$$ nên $$z \notin S$$! Chỉ cần một đoạn thẳng cắt ra ngoài, $$S$$ lập tức **không lồi**.
 
+#### Video ngắn: Tổng quan Tập Lồi — Trắc nghiệm dây cung & bốn nhánh Chương 02 (3 phút 04 giây)
+
+Video minh họa phép thử đoạn thẳng phân biệt đĩa tròn lồi, hình vành khuyên và hình chữ U không lồi trên mặt phẳng $$\mathbb{R}^2$$, trực quan hóa bao lồi và giới thiệu bốn nhánh hình học của Chương 02.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0200-convex-sets-overview.mp4"></video></div>
+
 ---
 
 Trong chương này, chúng ta sẽ tìm hiểu khái niệm tập lồi — nền tảng của tối ưu hóa lồi.

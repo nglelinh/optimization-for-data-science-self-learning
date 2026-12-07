@@ -34,6 +34,13 @@ Cho vector logit đầu ra của 3 lớp $$z = (2, 1, 0)^T$$. Ánh xạ Softmax 
    $$p(0.5) \approx (0.867,\ 0.117,\ 0.016) \in \Delta_3.$$
 3. **Trực giác hình học trên đơn hình $$\Delta_3$$:** Khi $$\tau \to 0^+$$, điểm $$p(\tau)$$ tiến sát về **đỉnh cực biên** $$(1, 0, 0)$$ (lựa chọn tham lam argmax); ngược lại khi $$\tau \to \infty$$, $$p(\tau)$$ kéo về đúng **trọng tâm** $$(1/3, 1/3, 1/3)$$ của đơn hình!
 
+
+#### Video ngắn: Ba miền lồi trong AI hiện đại — Đơn hình Softmax, Quả cầu Wasserstein và Polytope công bằng (3 phút 04 giây)
+
+Video mô phỏng trực quan cách tham số nhiệt độ $$\tau$$ điều khiển phân phối Softmax trên đơn hình xác suất $$\Delta_2$$, tập bất định Wasserstein trong tối ưu hóa vững và polytope ràng buộc công bằng trong phân bổ tài nguyên.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0270-convex-sets-applications.mp4"></video></div>
+
 ---
 
 Tập lồi là miền khả thi mà mọi tổ hợp trung bình có trọng số không âm của các điểm trong đó vẫn nằm lại bên trong miền. Tính chất hình học này giải thích vì sao nhiều tập ràng buộc trong học máy hiện đại có dạng đơn hình, hình cầu hoặc phổ diện (spectrahedron). Bài này điểm qua ba họ tập lồi xuất hiện thường xuyên trong các công trình và thư viện giai đoạn 2022–2025, mỗi họ gắn trực tiếp với một định nghĩa đã học: đơn hình xác suất, quả cầu Wasserstein trong không gian phân phối, và đa diện xác định bởi các bất đẳng thức công bằng hoặc ngân sách.
