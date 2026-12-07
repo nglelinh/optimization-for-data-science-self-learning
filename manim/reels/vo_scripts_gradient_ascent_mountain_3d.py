@@ -1,0 +1,52 @@
+"""Lời dẫn tiếng Việt cho reel gradient_ascent_mountain_3d.py (bài 11_02, video gradient-ascent-mountain-3d.mp4, 3 phút 20 giây).
+
+Bản phát hành đầu là video không tiếng. File này để thu âm và ghép lời sau (Gemini TTS hoặc ElevenLabs),
+không dùng khi dựng video. Mốc giây khớp với ranh giới các đoạn trong scene (dòng "BEAT <tên> <giây>" khi render
+và danh sách CAPS trong script). Mỗi đoạn nên đọc xong trước mốc của đoạn sau.
+"""
+
+# (start_sec, scene_key, narration)
+BEATS = [
+    (0.6, "hook",
+     "Đây là một ngọn núi. Mỗi điểm x, y trên mặt đất có một độ cao h của x, y."),
+    (7.0, "hook_question",
+     "Bạn đứng ở chấm vàng này. Hỏi: đi hướng nào thì lên cao nhanh nhất?"),
+    (14.0, "contours",
+     "Trước hết, cắt ngang ngọn núi ở một độ cao. Vết cắt là một đường mức: mọi điểm trên đó cao bằng nhau."),
+    (24.0, "contours_spacing",
+     "Cắt ở nhiều độ cao, mỗi lần cách nhau không phẩy hai lăm, ta được cả họ đường mức."),
+    (32.0, "contours_density",
+     "Chỗ nào các đường mức sát nhau là sườn dốc. Chỗ nào thưa là sườn thoải."),
+    (40.0, "sweep",
+     "Giờ đo độ dốc. Chọn một hướng, đi một đơn vị theo phương ngang, xem độ cao tăng thêm bao nhiêu. Đó là đạo hàm theo hướng."),
+    (52.0, "sweep_turn",
+     "Xoay mũi tên một vòng quanh chấm vàng. Hướng này đi xuống, âm không phẩy ba tám. Hướng này đi ngang, bằng không. Hướng này đi lên, cộng không phẩy ba hai."),
+    (64.0, "sweep_max",
+     "Dọc theo đường mức thì độ dốc bằng không. Và có đúng một hướng dốc nhất: mũi tên vàng, cộng không phẩy năm."),
+    (74.0, "perp",
+     "Mũi tên vàng đó chính là gradient của h. Nhìn kỹ: nó vuông góc với đường mức đi qua điểm đứng."),
+    (84.0, "perp_cos",
+     "Lệch khỏi gradient một góc an-pha thì độ dốc chỉ còn độ dài gradient nhân cos an-pha. Lệch chín mươi độ là đi ngang."),
+    (92.0, "field",
+     "Vẽ gradient ở nhiều điểm: mũi tên nào cũng cắt vuông góc đường mức, và dài hơn ở chỗ đường mức sát nhau."),
+    (100.0, "climb",
+     "Giờ leo núi. Đi một bước nhỏ theo mũi tên vàng."),
+    (112.0, "climb_remeasure",
+     "Tới điểm mới thì đo lại. Gradient đổi hướng và đổi độ dài, nên đường leo uốn theo sườn núi."),
+    (124.0, "climb_slow",
+     "Giữa sườn, độ dài gradient lớn, độ cao tăng nhanh. Gần đỉnh, gradient ngắn dần, độ cao tăng chậm lại."),
+    (134.0, "summit",
+     "Tới đỉnh, gradient co về không. Không còn hướng nào đi lên nữa. Độ cao lớn nhất là hai phẩy chín sáu."),
+    (146.0, "trap_local",
+     "Nhưng thả từ chỗ khác thì sao? Chấm tím leo lên đỉnh thấp rồi dừng, vì ở đó gradient cũng bằng không. Đây là cực đại địa phương."),
+    (158.0, "trap_saddle",
+     "Giữa hai đỉnh có một điểm yên ngựa. Gradient bằng không, nhưng đi theo hai hướng thì lên, hai hướng kia thì xuống."),
+    (168.0, "trap_two_paths",
+     "Hai điểm xuất phát sát nhau, ở hai bên điểm yên ngựa, lại leo lên hai đỉnh khác nhau. Gradient chỉ nhìn thấy độ dốc ngay dưới chân."),
+    (176.0, "descent_flip",
+     "Giờ lật ngược ngọn núi: f bằng trừ h, núi thành thung lũng. Muốn xuống đáy thì đi ngược gradient."),
+    (184.0, "descent_rule",
+     "Mỗi bước: x mới bằng x trừ eta nhân gradient của f. Eta là độ dài bước. Thả ba viên bi với ba giá trị eta."),
+    (194.0, "descent_compare",
+     "Eta nhỏ thì bò rất chậm. Eta vừa thì tới đáy sau vài bước. Eta lớn thì nhảy qua nhảy lại, không chịu dừng. Máy học huấn luyện mô hình đúng theo cách này."),
+]

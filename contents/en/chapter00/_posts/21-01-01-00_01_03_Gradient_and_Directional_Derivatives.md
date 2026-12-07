@@ -138,6 +138,19 @@ This orthogonality property is fundamental because:
 
 3. **Optimization insight**: To find extrema, we look for points where the gradient is zero (critical points) or where the gradient is perpendicular to the constraint boundary.
 
+### Short videos: climbing along the gradient, in 2D and 3D
+
+These two videos come from the Calculus course. The first uses a contour map: rotate the direction $$\mathbf{u}$$ to see $$D_{\mathbf{u}}f = \nabla f \cdot \mathbf{u}$$, see that the gradient is perpendicular to level curves, then run gradient descent with a few step sizes (3 min 3 s). The second builds a 3D mountain: climb step by step along the gradient to the summit, meet the traps of a local maximum and a saddle point, then flip the mountain into a valley to compare small, good and large steps (3 min 20 s). Both videos are silent, with on-screen labels in Vietnamese.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/gradient-steepest-ascent.mp4"></video>
+</div>
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/gradient-ascent-mountain-3d.mp4"></video>
+</div>
+
+
 ### Applications in Optimization
 
 Understanding gradients and directional derivatives is crucial for:

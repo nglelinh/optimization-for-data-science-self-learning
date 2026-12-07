@@ -409,6 +409,19 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 
+### Video ngắn: Từ leo dốc đến gradient descent
+
+Đi ngược gradient chính là gradient descent. Hai video sau cho thấy vì sao: gradient chỉ hướng dốc nhất, còn độ dài bước (trong bài này ký hiệu là $$t$$, trong video là $$\eta$$) quyết định đường đi êm, zíc zắc hay văng ra ngoài. Video 3D còn cho thấy thuật toán có thể dừng ở một cực trị địa phương hoặc điểm yên ngựa, chứ không chắc tới được cực trị toàn cục. Cả hai video chưa có lời.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/gradient-steepest-ascent.mp4"></video>
+</div>
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/gradient-ascent-mountain-3d.mp4"></video>
+</div>
+
+
 ## Phương pháp Gradient Descent cho Hàm Nhiều Biến
 
 Gradient descent bắt đầu từ một điểm khởi tạo $$x^{(0)} \in \mathbb{R}^n$$ và cập nhật lặp cho đến khi tiêu chuẩn dừng được thỏa mãn:

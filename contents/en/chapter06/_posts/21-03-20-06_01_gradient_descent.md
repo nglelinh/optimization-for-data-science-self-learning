@@ -415,6 +415,19 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 
 
+### Short videos: from hill climbing to gradient descent
+
+Moving against the gradient is exactly gradient descent. These two videos show why: the gradient points in the steepest direction, and the step size (written $$t$$ in this lesson, $$\eta$$ in the videos) decides whether the path is smooth, zigzags, or flies off. The 3D video also shows that the method can stop at a local extremum or a saddle point instead of the global one. Both videos are silent, with on-screen labels in Vietnamese.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/gradient-steepest-ascent.mp4"></video>
+</div>
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/gradient-ascent-mountain-3d.mp4"></video>
+</div>
+
+
 ## Gradient Descent Method for Multivariables function
 
 Gradient descent starts from an initial point $$x^{(0)} \in \mathbb{R}^n$$ and iteratively updates as follows until a stopping criterion is met:

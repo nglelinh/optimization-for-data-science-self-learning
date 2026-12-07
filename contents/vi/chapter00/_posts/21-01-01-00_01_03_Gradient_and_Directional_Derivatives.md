@@ -148,6 +148,19 @@ Video mô phỏng mặt paraboloid 3D $$f(x, y) = x^2 + 2y^2$$ tại $$p = (1, 1
 <video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-0003-gradient-directional.mp4"></video>
 </div>
 
+### Video ngắn: Leo dốc theo gradient, bản 2D và bản 3D
+
+Hai video dưới đây lấy từ khóa Giải tích. Video đầu dùng bản đồ đường mức: xoay hướng $$\mathbf{u}$$ để thấy $$D_{\mathbf{u}}f = \nabla f \cdot \mathbf{u}$$, gradient vuông góc đường mức, rồi chạy gradient descent với vài độ dài bước khác nhau (3 phút 3 giây). Video sau dựng một ngọn núi 3D: leo từng bước theo gradient tới đỉnh, gặp bẫy cực đại địa phương và điểm yên ngựa, rồi lật núi thành thung lũng để so sánh bước nhỏ, vừa và lớn (3 phút 20 giây). Cả hai video chưa có lời.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/gradient-steepest-ascent.mp4"></video>
+</div>
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/gradient-ascent-mountain-3d.mp4"></video>
+</div>
+
+
 ### Ứng dụng trong tối ưu hóa
 
 Hiểu rõ về gradient và đạo hàm theo hướng là cơ sở cho nhiều nội dung trong tối ưu hóa:
