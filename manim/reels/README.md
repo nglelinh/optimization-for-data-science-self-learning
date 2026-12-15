@@ -131,3 +131,4 @@ now add derivations, worked hand-computed rounds and extra contrasts (numbers ch
 | `opt_0690_quiz.py` | `OptCh06Quiz` | `opt-0690-gd-quiz.mp4` | `06_09_Quiz_Gradient_Descent` (184.1s, ambient audio) |
 | `opt_0695_review_ch00_06.py` | `OptReviewCh0006` | `opt-0695-review-ch00-06.mp4` | `06_10_Comprehensive_Review_Ch00-06` (181.9s, ambient audio) |
 | `opt_0699_exercises.py` | `OptCh06Exercises` | `opt-0699-gd-exercises.mp4` | `06_11_Practical_Exercises_Optimization_Algorithms` (184.1s, ambient audio) |
+| `opt_2806_asot.py` | `ASOTDeepReel` | `opt-2806-asot-optimal-transport.mp4` | `28_06_asot_optimal_transport` (240.6s, Vietnamese Algenib VO) |
