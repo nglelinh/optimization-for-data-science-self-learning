@@ -23,3 +23,4 @@ Vol. 7. pp. 1456–1490.
 14. Nocedal, J. (2006). *Numerical Optimization 2nd ed*. Springer.
 15. Wikipedia. [Frank–Wolfe algorithm](https://en.wikipedia.org/wiki/Frank%E2%80%93Wolfe_algorithm).
 16. Wikipedia. [Coordinate descent](https://en.wikipedia.org/wiki/Coordinate_descent).
+17. Vershynin, R. (2026). *[High-Dimensional Probability: An Introduction with Applications in Data Science](https://www.math.uci.edu/~rvershyn/papers/HDP-book/HDP-book.html)* (2nd ed.). Cambridge University Press ([Free online PDF](https://www.math.uci.edu/~rvershyn/papers/HDP-book/HDP-2.pdf)).

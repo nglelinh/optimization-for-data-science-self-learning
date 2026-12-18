@@ -5,7 +5,7 @@ chapter: home
 order: 2
 ---
 
-# Tổng quan 30 chương (370 bài giảng song ngữ Việt – Anh)
+# Tổng quan 31 chương (373 bài giảng song ngữ Việt – Anh)
 
 Toàn bộ chương trình được chia thành năm giai đoạn gắn kết, đi từ nền tảng giải tích lồi đến các thuật toán quy mô lớn và tối ưu phi lồi cho học sâu. Bấm vào tiêu đề từng chương để xem danh sách bài giảng chi tiết và video đi kèm.
 
@@ -57,12 +57,13 @@ Toàn bộ chương trình được chia thành năm giai đoạn gắn kết, �
 
 ---
 
-## Giai đoạn V · Modern Track 2026: Tối ưu hóa cho Học sâu (Chương 26–29)
+## Giai đoạn V · Modern Track 2026: Tối ưu hóa cho Học sâu & Chiều cao (Chương 26–30)
 
 - **[Chương 26: Phương pháp Ngẫu nhiên và Thích nghi cho Học máy]({{ site.baseurl }}/contents/vi/chapter26/)** (7 bài) — SGD, minibatch, Momentum, AdaGrad, RMSProp, Adam/AdamW và lịch điều chỉnh tốc độ học.
 - **[Chương 27: Vi phân Tự động (Automatic Differentiation)]({{ site.baseurl }}/contents/vi/chapter27/)** (6 bài) — Đồ thị tính toán, chế độ xuôi (JVP) và chế độ ngược (VJP / Backpropagation), độ phức tạp bộ nhớ và checkpointing.
 - **[Chương 28: Phong cảnh Không lồi cho Học sâu]({{ site.baseurl }}/contents/vi/chapter28/)** (6 bài) — Phân loại điểm dừng, điểm yên ngựa ngặt, cơ chế nhiễu thoát yên ngựa, quá tham số hóa và độ phẳng cực tiểu.
 - **[Chương 29: Tối ưu Phân tán và Học Liên kết (Federated)]({{ site.baseurl }}/contents/vi/chapter29/)** (5 bài) — Song song dữ liệu, đồng bộ/bất đồng bộ gradient, nén truyền thông và thuật toán FedAvg trên dữ liệu không đồng nhất.
+- **[Chương 30: Xác suất chiều cao cho Tối ưu hóa]({{ site.baseurl }}/contents/vi/chapter30/)** (3 bài) — Bất đẳng thức tập trung (Hoeffding, Bernstein), bổ đề Johnson–Lindenstrauss, Matrix Bernstein, ước lượng hiệp phương sai, Hanson–Wright, độ phức tạp Rademacher và khôi phục thưa Lasso (theo R. Vershynin, 2026).
 
 ---
 
