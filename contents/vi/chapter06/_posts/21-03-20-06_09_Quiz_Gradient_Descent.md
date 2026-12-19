@@ -119,7 +119,7 @@ $$f(x^{(k)}) - f^* \le \left(1 - \frac{m}{L}\right)^k \left(f(x^{(0)}) - f^*\rig
 **Tốc độ hội tụ:** $$O(\rho^k)$$ với $$\rho < 1$$ — hội tụ tuyến tính (linear).
 
 #### **Chỉ số điều kiện**
-$$\kappa = \frac{L}{m}$$ — tỉ số giữa hằng số Lipschitz và hằng số lồi mạnh:
+$$\kappa = \frac{L}{m}$$ — tỷ số giữa hằng số Lipschitz và hằng số lồi mạnh:
 - $$\kappa$$ nhỏ: hội tụ nhanh.
 - $$\kappa$$ lớn: hội tụ chậm (bài toán điều kiện xấu).
 

@@ -30,7 +30,7 @@ Hãy cảm nhận hai ưu điểm của Quasi-Newton bằng hai phép tính nh�
    - **L-BFGS (với $$m = 10$$ cặp lịch sử):** Chỉ tốn $$O(mn) \approx 10^5$$ phép tính và dưới $$2\text{ MB}$$ RAM.
 2. **Trực giác 1 chiều trên hàm $$f(x) = \frac{1}{4}x^4 - x$$** (nghiệm tối ưu $$x^\star = 1$$, gradient $$f'(x) = x^3 - 1$$):
    - Khởi tạo tại $$x_0 = 2$$ ($$f'(2) = 7$$) và bước tới $$x_1 = 1.5$$ ($$f'(1.5) = 2.375$$).
-   - Không cần tính đạo hàm bậc hai $$f''(x) = 3x^2$$, ta đo độ cong trung bình qua tỉ số cát tuyến:
+   - Không cần tính đạo hàm bậc hai $$f''(x) = 3x^2$$, ta đo độ cong trung bình qua tỷ số cát tuyến:
      $$B_1 = \frac{f'(1.5) - f'(2)}{1.5 - 2} = \frac{2.375 - 7}{-0.5} = 9.25.$$
    - Bước Quasi-Newton tiếp theo là $$x_2 = x_1 - \frac{f'(x_1)}{B_1} = 1.5 - \frac{2.375}{9.25} \approx 1.2432$$ — tiến rất nhanh về $$x^\star = 1$$ mà chưa hề đụng tới đạo hàm bậc hai!
 

@@ -17,7 +17,7 @@ Năm 1951, Herbert Robbins và Sutton Monro xuất bản một bài báo thống
 
 Để hiểu đúng cả định lý hội tụ lẫn cách chỉnh `batch_size` và `lr` khi huấn luyện mô hình, hãy nắm ba trụ cột sau:
 
-- **Tính không chệch và Sàn phương sai (Unbiasedness & Variance Floor):** Với bước học cố định $$\eta$$, SGD hội tụ nhanh về một quả cầu bán kính tỉ lệ với $$\eta \sigma^2 / B$$ quanh nghiệm $$w^\star$$ rồi dừng lại ở "sàn nhiễu" đó. Muốn sai số tiến hẳn về $$0$$, ta buộc phải giảm dần $$\eta_k$$ theo điều kiện Robbins–Monro ($$\sum \eta_k = \infty,\; \sum \eta_k^2 < \infty$$).
+- **Tính không chệch và Sàn phương sai (Unbiasedness & Variance Floor):** Với bước học cố định $$\eta$$, SGD hội tụ nhanh về một quả cầu bán kính tỷ lệ với $$\eta \sigma^2 / B$$ quanh nghiệm $$w^\star$$ rồi dừng lại ở "sàn nhiễu" đó. Muốn sai số tiến hẳn về $$0$$, ta buộc phải giảm dần $$\eta_k$$ theo điều kiện Robbins–Monro ($$\sum \eta_k = \infty,\; \sum \eta_k^2 < \infty$$).
 - **Quy luật mở rộng tuyến tính theo kích thước lô (Batch Size Scaling):** Khi tăng kích thước lô lên $$B$$ lần (trong vùng nhiễu chiếm ưu thế), phương sai giảm $$B$$ lần, cho phép tăng tốc độ học lên tương ứng mà vẫn giữ ổn định động lực học — nhưng chỉ hiệu quả tới ngưỡng *kích thước lô tới hạn (critical batch size)*.
 - **Xáo trộn không hoàn lại vs. Lấy mẫu i.i.d.:** Lấy mẫu không hoàn lại trong mỗi epoch tạo ra **tương quan âm** giữa các gradient liên tiếp trong cùng một epoch (nếu đầu epoch bốc phải mẫu lệch dương, cuối epoch chắc chắn sẽ bốc mẫu lệch âm để bù lại), giúp triệt tiêu sai số tích lũy nhanh hơn lấy mẫu i.i.d.
 
@@ -51,7 +51,7 @@ $$
 w_{k+1} = w_k - \eta_k \nabla f_{I_k}(w_k).
 $$
 
-Nếu $$I_k$$ được chọn đều và độc lập với $$w_k$$, ước lượng gradient là **không chệch**: $$\mathbb{E}[\nabla f_{I_k}(w_k)\mid w_k]=\nabla F(w_k)$$. Một **minibatch** kích thước $$B$$ lấy trung bình trên $$B$$ mẫu như vậy. Khi các mẫu độc lập, phương sai của ước lượng giảm theo tỉ lệ $$1/B$$, trong khi thời gian tính mỗi bước tăng gần tuyến tính theo $$B$$ cho tới khi tận dụng hết năng lực song song của GPU. Đây là sự đánh đổi cơ bản khi chọn kích thước lô.
+Nếu $$I_k$$ được chọn đều và độc lập với $$w_k$$, ước lượng gradient là **không chệch**: $$\mathbb{E}[\nabla f_{I_k}(w_k)\mid w_k]=\nabla F(w_k)$$. Một **minibatch** kích thước $$B$$ lấy trung bình trên $$B$$ mẫu như vậy. Khi các mẫu độc lập, phương sai của ước lượng giảm theo tỷ lệ $$1/B$$, trong khi thời gian tính mỗi bước tăng gần tuyến tính theo $$B$$ cho tới khi tận dụng hết năng lực song song của GPU. Đây là sự đánh đổi cơ bản khi chọn kích thước lô.
 
 ## Các tốc độ hội tụ cần nắm
 

@@ -92,4 +92,4 @@ Thực hiện kiểm tra tương tự cho gradient descent, ta thu được:
 >\end{align}
 >$$
 
-Với gradient descent, do ma trận Hessian được xấp xỉ bởi $$\frac{1}{t}I$$, hướng cập nhật bị thay đổi khi áp dụng phép biến đổi affine lên hệ tọa độ (trừ trường hợp đặc biệt $$AA^T$$ tỉ lệ với ma trận đơn vị).
+Với gradient descent, do ma trận Hessian được xấp xỉ bởi $$\frac{1}{t}I$$, hướng cập nhật bị thay đổi khi áp dụng phép biến đổi affine lên hệ tọa độ (trừ trường hợp đặc biệt $$AA^T$$ tỷ lệ với ma trận đơn vị).

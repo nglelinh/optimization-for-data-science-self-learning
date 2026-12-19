@@ -709,7 +709,7 @@ d) **Bài toán cái túi (Knapsack):** lược đồ xấp xỉ thời gian đa
 **Yêu cầu:**
 1. Xây dựng dạng nới lỏng.
 2. Thiết kế lược đồ làm tròn (rounding).
-3. Phân tích tỉ số xấp xỉ.
+3. Phân tích tỷ số xấp xỉ.
 4. Nêu các đảm bảo hiệu năng.
 
 <details>
@@ -731,7 +731,7 @@ $$\text{s.t.} \quad X_{ii} = 1, \quad X \succeq 0$$
 3. Chọn siêu phẳng ngẫu nhiên: $$r \sim \mathcal{N}(0, I)$$.
 4. Làm tròn: $$x_i = \text{sign}(r^T v_i)$$.
 
-**Tỉ số xấp xỉ:** $$\alpha_{GW} = \min_{0 \leq \theta \leq \pi} \frac{2}{\pi} \cdot \frac{\theta}{1 - \cos \theta} \approx 0.878$$.
+**Tỷ số xấp xỉ:** $$\alpha_{GW} = \min_{0 \leq \theta \leq \pi} \frac{2}{\pi} \cdot \frac{\theta}{1 - \cos \theta} \approx 0.878$$.
 
 **Bước 2: Bài toán định vị cơ sở (Facility location)**
 
@@ -747,7 +747,7 @@ $$\text{s.t.} \quad \sum_{i \in F} x_{ij} = 1, \quad x_{ij} \leq y_i, \quad x_{i
 
 **Phân tích:** Làm tròn ngẫu nhiên theo cụm (Chudak–Shmoys) cho chi phí kỳ vọng $$\leq (1 + 2/e) \times$$ giá trị tối ưu LP $$\approx 1.736 \times$$ LP.
 
-**Các đảm bảo tốt hơn:** Thuật toán tham lam khớp đối ngẫu của Jain–Mahdian–Saberi đạt tỉ số $$1.61$$; tỉ số tốt nhất từng biết là khoảng $$1.488$$ (Li, 2011).
+**Các đảm bảo tốt hơn:** Thuật toán tham lam khớp đối ngẫu của Jain–Mahdian–Saberi đạt tỷ số $$1.61$$; tỷ số tốt nhất từng biết là khoảng $$1.488$$ (Li, 2011).
 
 **Bước 3: Thuật toán tham lam cho phủ tập hợp (Set cover)**
 
@@ -760,7 +760,7 @@ While uncovered elements exist:
     Add S to solution
 ```
 
-**Phân tích:** Đạt tỉ số xấp xỉ $$H_n$$ với $$H_n = \sum_{i=1}^n \frac{1}{i} \approx \ln n$$.
+**Phân tích:** Đạt tỷ số xấp xỉ $$H_n$$ với $$H_n = \sum_{i=1}^n \frac{1}{i} \approx \ln n$$.
 
 **Kỹ thuật phân tích dựa trên LP:**
 - Phương pháp khớp đối ngẫu (dual fitting).

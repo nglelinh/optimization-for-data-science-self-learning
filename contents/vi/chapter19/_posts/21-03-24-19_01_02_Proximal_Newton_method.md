@@ -9,7 +9,7 @@ categories:
 lang: vi
 ---
 
-Ở bài 19-01-01, ta thấy proximal gradient descent chỉ đơn giản là cực tiểu hóa xấp xỉ bậc hai đẳng hướng của $$g$$ cộng với $$h$$. Bây giờ hãy thực hiện một cú nâng cấp trực diện: giữ nguyên hoàn toàn triết lý đó, nhưng thay ma trận đơn vị tỉ lệ $$\frac{1}{t}I$$ bằng **ma trận Hessian thực** $$H^{(k-1)} = \nabla^2 g(x^{(k-1)})$$! Kết quả là **phương pháp Newton proximal**: một thuật toán từng xuất hiện sớm trong thống kê dưới tên gọi *local score*, nay trở thành trụ cột của tối ưu hóa tổng hợp bậc hai.
+Ở bài 19-01-01, ta thấy proximal gradient descent chỉ đơn giản là cực tiểu hóa xấp xỉ bậc hai đẳng hướng của $$g$$ cộng với $$h$$. Bây giờ hãy thực hiện một cú nâng cấp trực diện: giữ nguyên hoàn toàn triết lý đó, nhưng thay ma trận đơn vị tỷ lệ $$\frac{1}{t}I$$ bằng **ma trận Hessian thực** $$H^{(k-1)} = \nabla^2 g(x^{(k-1)})$$! Kết quả là **phương pháp Newton proximal**: một thuật toán từng xuất hiện sớm trong thống kê dưới tên gọi *local score*, nay trở thành trụ cột của tối ưu hóa tổng hợp bậc hai.
 
 ## Kiến thức cần nhớ: Bốn mảnh ghép cấu thành thuật toán Newton proximal
 

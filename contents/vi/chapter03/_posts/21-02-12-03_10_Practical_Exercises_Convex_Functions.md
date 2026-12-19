@@ -416,7 +416,7 @@ c) Nêu các phép toán bảo toàn tính giả lồi
 <details>
 <summary><strong>💡 Lời giải chi tiết</strong></summary>
 
-**Bước 1: Hàm tỉ số $$f(x) = \frac{x_1}{x_2}$$**
+**Bước 1: Hàm tỷ số $$f(x) = \frac{x_1}{x_2}$$**
 
 **Tập mức dưới:** $$S_\alpha = \{x : x_1 \leq \alpha x_2,\; x_2 > 0\} = \{x : x_1 - \alpha x_2 \leq 0,\; x_2 > 0\}$$.
 

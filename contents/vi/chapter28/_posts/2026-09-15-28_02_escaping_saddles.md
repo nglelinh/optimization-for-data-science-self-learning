@@ -19,7 +19,7 @@ Bài học này nối kết động lực học tối ưu với khả năng tổ
 
 - **Khuếch đại theo hàm mũ dọc hướng độ cong âm:** Gần điểm yên ngựa có trị riêng âm $$-\gamma < 0$$, mỗi bước GD nhân thành phần lệch dọc hướng thoát với hệ số $$(1 + \eta\gamma) > 1$$. Chỉ cần nhiễu SGD tạo ra một thành phần lệch ban đầu cỡ $$\delta > 0$$, nó sẽ nở lớn theo hàm mũ $$(1 + \eta\gamma)^k \delta$$ và bắn vọt ra khỏi yên ngựa sau chỉ $$O(\log(1/\delta))$$ bước!
 - **Chi phí và Quy mô của các cơ chế thoát yên ngựa:** SGD thoát yên ngựa tự nhiên nhờ phương sai minibatch; Perturbed GD thêm nhiễu chủ động khi $$\|\nabla F\|$$ nhỏ để có bảo đảm lý thuyết; còn các phương pháp khai thác độ cong âm (Hessian–vector product) tìm thẳng hướng thoát nhưng tốn kém hơn trong thực tế mạng lớn.
-- **Cực tiểu phẳng vs. Cực tiểu sắc (Flat vs. Sharp Minima):** Khi phân phối tập test hơi dịch chuyển so với tập train (tương đương bề mặt hàm mất mát dịch ngang một đoạn $$\delta$$), mức tăng sai số tỉ lệ thuận với trị riêng lớn nhất của Hessian $$\frac{1}{2}\lambda_{\max} \delta^2$$. Do đó, các đáy phẳng ($$\lambda_{\max}$$ nhỏ, mục tiêu của SAM và SGD lô nhỏ) có sức chống chịu phân phối lệch vượt trội.
+- **Cực tiểu phẳng vs. Cực tiểu sắc (Flat vs. Sharp Minima):** Khi phân phối tập test hơi dịch chuyển so với tập train (tương đương bề mặt hàm mất mát dịch ngang một đoạn $$\delta$$), mức tăng sai số tỷ lệ thuận với trị riêng lớn nhất của Hessian $$\frac{1}{2}\lambda_{\max} \delta^2$$. Do đó, các đáy phẳng ($$\lambda_{\max}$$ nhỏ, mục tiêu của SAM và SGD lô nhỏ) có sức chống chịu phân phối lệch vượt trội.
 
 ### Giải thích: Tính tay tốc độ thoát yên ngựa và độ nhạy của đáy sắc vs. đáy phẳng
 

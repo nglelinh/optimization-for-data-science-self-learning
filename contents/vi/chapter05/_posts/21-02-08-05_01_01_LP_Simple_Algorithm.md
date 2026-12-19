@@ -20,7 +20,7 @@ Bí quyết nằm ở đâu? Thay vì thử mù quáng mọi đỉnh, Simplex h�
 
 - **Nghiệm cơ sở khả thi (Basic Feasible Solution - BFS):** Với hệ $$Ax = b$$ ($$m$$ phương trình, $$n$$ biến, $$m < n$$), mỗi đỉnh của đa diện tương ứng với việc chọn $$m$$ biến **cơ sở** $$x_B$$ (tương ứng ma trận con khả nghịch $$B$$) và đặt $$n - m$$ biến **phi cơ sở** $$x_N = 0$$, sao cho $$x_B = B^{-1} b \ge 0$$.
 - **Chi phí rút gọn (Reduced Cost):** Khi tăng một biến phi cơ sở $$x_j$$ từ $$0$$ lên $$\theta > 0$$, tốc độ thay đổi ròng của hàm mục tiêu là $$\bar{c}_j = c_j - c_B^T B^{-1} A_j$$. Nếu mọi $$\bar{c}_j \ge 0$$, không hướng nào cải thiện được nữa — ta dừng và kết luận tối ưu!
-- **Phép xoay trục & Quy tắc tỉ số nhỏ nhất (Pivot & Minimum Ratio Test):** Khi chọn biến vào $$x_j$$ có $$\bar{c}_j < 0$$, ta tăng $$x_j$$ tối đa đến mức nào để các biến cơ sở $$x_B = B^{-1}b - \theta (B^{-1}A_j)$$ không bị âm? Đúng bằng $$\theta^\star = \min_{i : d_i > 0} \frac{(B^{-1}b)_i}{d_i}$$ với $$d = B^{-1}A_j$$. Biến cơ sở chạm $$0$$ đầu tiên sẽ rời cơ sở!
+- **Phép xoay trục & Quy tắc tỷ số nhỏ nhất (Pivot & Minimum Ratio Test):** Khi chọn biến vào $$x_j$$ có $$\bar{c}_j < 0$$, ta tăng $$x_j$$ tối đa đến mức nào để các biến cơ sở $$x_B = B^{-1}b - \theta (B^{-1}A_j)$$ không bị âm? Đúng bằng $$\theta^\star = \min_{i : d_i > 0} \frac{(B^{-1}b)_i}{d_i}$$ với $$d = B^{-1}A_j$$. Biến cơ sở chạm $$0$$ đầu tiên sẽ rời cơ sở!
 - **Độ phức tạp thực tế vs. Trường hợp xấu nhất:** Dù về lý thuyết Klee–Minty chứng minh Simplex có thể tốn số bước hàm mũ trong trường hợp bệnh lý, trong thực tế Simplex chạy gần như tuyến tính $$O(m)$$ bước xoay và vẫn là bộ giải chuẩn cho các bài LP lớn cần khởi động ấm (warm-start).
 
 ### Giải thích: Chạy tay trọn vẹn 2 bước xoay Simplex trên một bài LP
@@ -32,14 +32,14 @@ $$\min \; -3x_1 - 2x_2 \quad \text{s.t.} \quad \begin{cases} x_1 + x_2 + s_1 = 4
    - Chi phí rút gọn: $$\bar{c}_{x_1} = -3 < 0$$, $$\bar{c}_{x_2} = -2 < 0$$. Chọn biến vào là $$x_1$$ (âm nhất).
 2. **Bước xoay 1 (đưa $$x_1$$ vào cơ sở):**
    Giữ $$x_2 = 0$$, ta có $$s_1 = 4 - x_1 \ge 0 \implies x_1 \le 4$$ và $$s_2 = 6 - 2x_1 \ge 0 \implies x_1 \le 3$$.
-   Tỉ số nhỏ nhất là $$\min(4/1,\; 6/2) = 3$$, nên $$s_2$$ rời cơ sở!
+   Tỷ số nhỏ nhất là $$\min(4/1,\; 6/2) = 3$$, nên $$s_2$$ rời cơ sở!
    Từ phương trình 2: $$x_1 = 3 - 0.5x_2 - 0.5s_2$$. Thế vào phương trình 1 và hàm mục tiêu:
    $$s_1 = 1 - 0.5x_2 + 0.5s_2, \qquad f = -9 - 0.5x_2 + 1.5s_2.$$
    Đỉnh hiện tại: $$(x_1, x_2, s_1, s_2) = (3, 0, 1, 0)$$, $$f = -9$$.
 3. **Bước xoay 2 (đưa $$x_2$$ vào cơ sở):**
    Nhìn vào $$f = -9 - 0.5x_2 + 1.5s_2$$: chi phí rút gọn $$\bar{c}_{x_2} = -0.5 < 0$$, nên chọn $$x_2$$ vào cơ sở!
    Giữ $$s_2 = 0$$: $$s_1 = 1 - 0.5x_2 \ge 0 \implies x_2 \le 2$$; $$x_1 = 3 - 0.5x_2 \ge 0 \implies x_2 \le 6$$.
-   Tỉ số nhỏ nhất là $$2$$, nên $$s_1$$ rời cơ sở! Từ $$s_1 = 1 - 0.5x_2 + 0.5s_2 \implies x_2 = 2 - 2s_1 + s_2$$.
+   Tỷ số nhỏ nhất là $$2$$, nên $$s_1$$ rời cơ sở! Từ $$s_1 = 1 - 0.5x_2 + 0.5s_2 \implies x_2 = 2 - 2s_1 + s_2$$.
    Thế vào $$x_1$$ và $$f$$:
    $$x_1 = 2 + s_1 - s_2, \qquad f = -10 + s_1 + s_2.$$
 4. **Kiểm tra điều kiện dừng:** Mọi chi phí rút gọn của biến phi cơ sở ($$+1$$ cho $$s_1$$, $$+1$$ cho $$s_2$$) đều $$\ge 0$$! Dừng ngay: nghiệm tối ưu là $$x_1^\star = 2, x_2^\star = 2$$ và $$f^\star = -10$$.
@@ -93,7 +93,7 @@ $$
 Vectơ $$\bar{c}_N$$ chứa các **chi phí rút gọn** (reduced costs). Do $$x_N \succeq 0$$:
 
 - Nếu $$\bar{c}_N \succeq 0$$, mọi cách tăng biến ngoài cơ sở đều không thể làm giảm hàm mục tiêu — nghiệm khả thi cơ sở hiện tại là **tối ưu**.
-- Nếu tồn tại $$\bar{c}_j < 0$$, ta có thể tăng biến ngoài cơ sở tương ứng (biến **vào** cơ sở) cho đến khi một biến cơ sở giảm về 0 (biến **ra** khỏi cơ sở). Quy tắc kiểm định tỉ số (ratio test) chọn biến ra sao cho điều kiện $$x_B \succeq 0$$ vẫn được duy trì.
+- Nếu tồn tại $$\bar{c}_j < 0$$, ta có thể tăng biến ngoài cơ sở tương ứng (biến **vào** cơ sở) cho đến khi một biến cơ sở giảm về 0 (biến **ra** khỏi cơ sở). Quy tắc kiểm định tỷ số (ratio test) chọn biến ra sao cho điều kiện $$x_B \succeq 0$$ vẫn được duy trì.
 
 Mỗi phép thay đổi cơ sở như vậy gọi là một bước **xoay** (pivot). Sau hữu hạn bước (khi áp dụng quy tắc chống lặp vòng, chẳng hạn quy tắc Bland), thuật toán Simplex hoặc dừng tại nghiệm tối ưu, hoặc phát hiện tia không bị chặn ($$Ax = 0$$, $$x \succeq 0$$, $$c^\top x < 0$$).
 
@@ -125,12 +125,12 @@ Các đỉnh của đa giác khả thi là $$(0,0)$$, $$(3,0)$$, $$(2,2)$$ và $
 <video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/simplex-pivots_vi.mp4"></video>
 </div>
 
-Đi theo các đỉnh của bài LP trong bài: chọn biến vào, kiểm tra tỉ số, xoay bảng, đọc nghiệm đối ngẫu, và một bài không bị chặn.
+Đi theo các đỉnh của bài LP trong bài: chọn biến vào, kiểm tra tỷ số, xoay bảng, đọc nghiệm đối ngẫu, và một bài không bị chặn.
 
 ## Bài tập
 
 1. Chuyển hệ ràng buộc $$x_1 - x_2 \le 3$$, $$x_1 \ge 0$$, $$x_2$$ tự do về dạng chuẩn.
 2. Xuất phát từ $$(0,0)$$ trong ví dụ trên, xác định biến vào đầu tiên nếu luôn chọn biến có chi phí rút gọn âm nhất.
-3. Xây dựng một bài toán LP hai chiều khả thi nhưng không bị chặn và giải thích vì sao phép kiểm định tỉ số không tìm được biến ra.
+3. Xây dựng một bài toán LP hai chiều khả thi nhưng không bị chặn và giải thích vì sao phép kiểm định tỷ số không tìm được biến ra.
 
 Đọc thêm: Boyd & Vandenberghe, Phụ lục B; Nocedal & Wright, Chương 13; tài liệu bài toán chuẩn của CMU được liên kết tại [README]({{ site.baseurl }}/).

@@ -142,14 +142,14 @@ Cận sai số tổng quát hóa giảm theo $$O(BR / \sqrt{N})$$ và **không h
 
 ### Bậc 1: Tính toán cơ bản
 
-1. Với $$d = 5000$$, $$s = 15$$, hãy tính giá trị $$s \ln(2d/s)$$ và so sánh tỉ lệ với số chiều đầy đủ $$d$$.
+1. Với $$d = 5000$$, $$s = 15$$, hãy tính giá trị $$s \ln(2d/s)$$ và so sánh tỷ lệ với số chiều đầy đủ $$d$$.
 
 <details markdown="1">
 <summary>Đáp án</summary>
 
 $$s \ln\left(\frac{2d}{s}\right) = 15 \ln\left(\frac{10000}{15}\right) = 15 \ln(666{,}67) \approx 15 \cdot 6{,}502 \approx 97{,}5.$$
 
-Tỉ lệ $$\dfrac{s \ln(2d/s)}{d} \approx \dfrac{97{,}5}{5000} \approx 0{,}0195$$ (chưa đến $$2\%$$ số chiều gốc).
+Tỷ lệ $$\dfrac{s \ln(2d/s)}{d} \approx \dfrac{97{,}5}{5000} \approx 0{,}0195$$ (chưa đến $$2\%$$ số chiều gốc).
 
 </details>
 

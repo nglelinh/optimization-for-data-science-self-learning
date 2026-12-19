@@ -1,6 +1,6 @@
 ---
 layout: post
-title: 06-05 Stochastic gradient descent
+title: 06-05 Gradient descent ngẫu nhiên (SGD)
 chapter: '06'
 order: 17
 owner: Kyeongmin Woo

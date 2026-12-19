@@ -22,7 +22,7 @@ Nếu Chương 20 giống như việc tháo lắp để hiểu nguyên lý độ
 
 ### Giải thích: Bí quyết "phân tích Cholesky một lần" giúp ADMM giải Lasso cực nhanh
 
-Xét bài toán Lasso $$\min_\beta \frac{1}{2}\|y - X\beta\|_2^2 + \lambda\|\beta\|_1$$ với $$X \in \mathbb{R}^{n \times p}$$. Nếu tách biến $$\beta = \alpha$$ và chạy ADMM dạng có tỉ lệ với tham số $$\rho > 0$$:
+Xét bài toán Lasso $$\min_\beta \frac{1}{2}\|y - X\beta\|_2^2 + \lambda\|\beta\|_1$$ với $$X \in \mathbb{R}^{n \times p}$$. Nếu tách biến $$\beta = \alpha$$ và chạy ADMM dạng có tỷ lệ với tham số $$\rho > 0$$:
 
 1. **Bước cập nhật $$\beta^{(k)}$$ (hệ tuyến tính đối xứng xác định dương):**
    $$\beta^{(k)} = (X^T X + \rho I)^{-1}\left(X^T y + \rho(\alpha^{(k-1)} - w^{(k-1)})\right).$$

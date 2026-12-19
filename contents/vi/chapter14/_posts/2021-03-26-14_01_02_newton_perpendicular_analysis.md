@@ -207,7 +207,7 @@ $$\mathbf{d}_{Newton} = -[\nabla^2 f(\mathbf{x})]^{-1} \nabla f(\mathbf{x})$$
 </div>
 
 ### Khi nào hướng Newton vuông góc với đường đồng mức?
-Khi ma trận Hessian tỉ lệ với ma trận đơn vị ($$\nabla^2 f = cI$$ với hằng số $$c > 0$$), bước Newton trùng hướng với gradient descent (với kích thước bước $$1/c$$) và vuông góc với đường đồng mức. Tổng quát hơn, bước Newton chỉ vuông góc với đường đồng mức tại các điểm mà $$\nabla f$$ là một vector riêng của Hessian (chẳng hạn dọc theo các trục tọa độ khi Hessian là ma trận đường chéo).
+Khi ma trận Hessian tỷ lệ với ma trận đơn vị ($$\nabla^2 f = cI$$ với hằng số $$c > 0$$), bước Newton trùng hướng với gradient descent (với kích thước bước $$1/c$$) và vuông góc với đường đồng mức. Tổng quát hơn, bước Newton chỉ vuông góc với đường đồng mức tại các điểm mà $$\nabla f$$ là một vector riêng của Hessian (chẳng hạn dọc theo các trục tọa độ khi Hessian là ma trận đường chéo).
 
 ## 3. Minh họa tương tác
 

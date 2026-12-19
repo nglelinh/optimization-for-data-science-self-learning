@@ -51,4 +51,4 @@ Khi nào phương pháp Newton proximal là lựa chọn phù hợp?
 
 Dù có dạng công thức tương đồng, hai phương pháp vận hành rất khác nhau về đánh đổi chi phí.
 
-Vì vậy, phương pháp Newton proximal đặc biệt đáng dùng khi ta có một bộ giải bên trong đủ nhanh cho bài toán prox có tỉ lệ (dạng toàn phương $$+\ h$$), nhờ đó tận dụng ưu thế chỉ cần rất ít vòng lặp ngoài. Khi $$h$$ là hàm tách biến (separable), bộ giải bên trong phổ biến nhất là phương pháp hạ theo tọa độ (coordinate descent).
+Vì vậy, phương pháp Newton proximal đặc biệt đáng dùng khi ta có một bộ giải bên trong đủ nhanh cho bài toán prox có tỷ lệ (dạng toàn phương $$+\ h$$), nhờ đó tận dụng ưu thế chỉ cần rất ít vòng lặp ngoài. Khi $$h$$ là hàm tách biến (separable), bộ giải bên trong phổ biến nhất là phương pháp hạ theo tọa độ (coordinate descent).

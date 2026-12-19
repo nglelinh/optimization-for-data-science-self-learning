@@ -70,7 +70,7 @@ w_{k+1} &= w_k - \eta v_{k+1},
 \end{align}
 $$
 
-với hệ số $$\beta\in[0,1)$$. Cài đặt `SGD(momentum=…)` của PyTorch thuộc họ này (quy ước nhân thêm $$(1-\beta)$$ ở mục 06-06 chỉ khác ở hệ số tỉ lệ của trung bình trượt mũ). Khai triển truy hồi cho:
+với hệ số $$\beta\in[0,1)$$. Cài đặt `SGD(momentum=…)` của PyTorch thuộc họ này (quy ước nhân thêm $$(1-\beta)$$ ở mục 06-06 chỉ khác ở hệ số tỷ lệ của trung bình trượt mũ). Khai triển truy hồi cho:
 
 $$
 v_{k+1}=\sum_{j=0}^{k}\beta^{k-j}\nabla F(w_j),

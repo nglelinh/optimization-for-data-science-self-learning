@@ -448,7 +448,7 @@ Bài tập trắc nghiệm này kiểm tra hiểu biết của bạn về phươ
             </div>
             <div class="explanation" style="display: none;">
                 <strong>Đáp án đúng: B) Hội tụ đến một lân cận của giá trị tối ưu</strong><br>
-                Với step size cố định, thuật toán không hội tụ chính xác: $$\lim_{k\to\infty} f(x_{best}^{(k)}) \leq f^* + \frac{G^2 t}{2}$$, tức là chỉ đến gần giá trị tối ưu trong một lân cận tỉ lệ với $$t$$.
+                Với step size cố định, thuật toán không hội tụ chính xác: $$\lim_{k\to\infty} f(x_{best}^{(k)}) \leq f^* + \frac{G^2 t}{2}$$, tức là chỉ đến gần giá trị tối ưu trong một lân cận tỷ lệ với $$t$$.
             </div>
         </div>
 

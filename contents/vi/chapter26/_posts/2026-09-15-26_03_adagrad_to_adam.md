@@ -46,7 +46,7 @@ $$
 
 trong đó $$g_k=\nabla f_{I_k}(w_k)$$, còn $$\odot$$ và $$\oslash$$ lần lượt là phép nhân và phép chia theo từng phần tử. Vì tổng $$G_k$$ chỉ tăng mà không quên quá khứ, tốc độ học hiệu dụng **giảm đơn điệu** về 0. Điều này rất phù hợp với các bài toán lồi có đặc trưng thưa, nhưng lại gây đình trệ khi huấn luyện mạng nơ-ron sâu qua nhiều vòng lặp.
 
-**RMSProp** (Hinton, bài giảng trực tuyến) khắc phục nhược điểm trên bằng cách thay tổng tích lũy bằng trung bình trượt mũ (EMA): $$v_{k+1}=\gamma v_k + (1-\gamma)\,g_k\odot g_k$$, cho phép hệ số tỉ lệ thích nghi linh hoạt theo độ lớn gradient gần đây.
+**RMSProp** (Hinton, bài giảng trực tuyến) khắc phục nhược điểm trên bằng cách thay tổng tích lũy bằng trung bình trượt mũ (EMA): $$v_{k+1}=\gamma v_k + (1-\gamma)\,g_k\odot g_k$$, cho phép hệ số tỷ lệ thích nghi linh hoạt theo độ lớn gradient gần đây.
 
 **Adam** (Kingma & Ba, 2015) kết hợp trung bình trượt mũ của mô-men bậc hai (như RMSProp) với trung bình trượt mũ của mô-men bậc nhất (như momentum), đồng thời bổ sung hệ số hiệu chỉnh chệch vì cả hai đại lượng đều khởi tạo từ $$0$$:
 

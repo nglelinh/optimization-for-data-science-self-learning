@@ -1,6 +1,6 @@
 ---
 layout: post
-title: 21-06 Faster convergence with subprogram parametrization - example of the 2d
+title: 21-06 Hội tụ nhanh hơn nhờ tham số hóa bài toán con - ví dụ 2D Fused Lasso
   fused lasso problem
 chapter: '21'
 order: 7

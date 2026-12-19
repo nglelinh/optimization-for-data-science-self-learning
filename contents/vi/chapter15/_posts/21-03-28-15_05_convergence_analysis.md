@@ -4,7 +4,7 @@ title: '15-05 Phân tích hội tụ'
 chapter: "15"
 order: 11
 categories:
-- chapter16
+- chapter15
 owner: "Minjoo Lee"
 lang: vi
 ---

@@ -15,7 +15,7 @@ Trong cơn sốt học sâu hiện đại, nhiều người tưởng rằng Adam
 
 Để liên kết lý thuyết Chương 18 với các công trình hàng đầu tại ICML/NeurIPS gần đây, hãy chú ý ba cầu nối then chốt:
 
-- **Số điều kiện phổ của PINN và bài toán ngược (Inverse Problems):** Khác với phân loại ảnh thông thường, hàm mất mát của mạng nơ-ron vật lý chứa đạo hàm bậc hai (toán tử Laplace, Navier–Stokes), khiến tỉ số trị riêng lớn nhất trên nhỏ nhất $$\kappa = \lambda_{\max}/\lambda_{\min}$$ dễ dàng vượt $$10^4\text{–}10^6$$. Bộ tối ưu bậc nhất bị kẹt sớm, còn L-BFGS nén phổ độ cong và hạ sai số xuống thêm 2–4 bậc độ lớn.
+- **Số điều kiện phổ của PINN và bài toán ngược (Inverse Problems):** Khác với phân loại ảnh thông thường, hàm mất mát của mạng nơ-ron vật lý chứa đạo hàm bậc hai (toán tử Laplace, Navier–Stokes), khiến tỷ số trị riêng lớn nhất trên nhỏ nhất $$\kappa = \lambda_{\max}/\lambda_{\min}$$ dễ dàng vượt $$10^4\text{–}10^6$$. Bộ tối ưu bậc nhất bị kẹt sớm, còn L-BFGS nén phổ độ cong và hạ sai số xuống thêm 2–4 bậc độ lớn.
 - **Chiến lược lai hai giai đoạn (Adam → L-BFGS):** L-BFGS đòi hỏi đánh giá gradient toàn lô (full-batch) chính xác và dễ mắc kẹt ở vùng yên ngựa không lồi nếu khởi tạo ngẫu nhiên. Chạy Adam trước để đi vào thung lũng lồi cục bộ rồi chuyển sang L-BFGS tận dụng trọn vẹn ưu thế của cả hai thế giới.
 - **Tiền điều kiện cấu trúc Kronecker (K-FAC, Shampoo, SOAP):** Thay vì xấp xỉ Hessian của toàn bộ mạng bằng một ma trận khổng lồ, các thuật toán này xấp xỉ độ cong cho từng ma trận trọng số $$W \in \mathbb{R}^{d_1 \times d_2}$$ dưới dạng tích Kronecker $$L \otimes R$$, giữ chi phí bộ nhớ cỡ $$O(d_1^2 + d_2^2)$$ nhưng nắm bắt được tương quan chéo giữa các tham số.
 

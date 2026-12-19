@@ -3,7 +3,7 @@ layout: post
 title: 15-08 Formal barrier method
 chapter: "15"
 categories:
-- chapter16
+- chapter15
 order: 14
 owner: "Minjoo Lee"
 lang: en

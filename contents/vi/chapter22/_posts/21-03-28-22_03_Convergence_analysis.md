@@ -18,7 +18,7 @@ Vì thuật toán bất biến dưới phép biến đổi affine, công cụ đ
 Trước khi theo dõi từng dòng biến đổi quy nạp trong bài, hãy nắm chắc ba khái niệm làm xương sống cho chứng minh:
 
 - **Độ phân kỳ Bregman và Hằng số độ cong $$M$$:** Đại lượng $$D_f(y, x) = f(y) - f(x) - \nabla f(x)^T(y - x)$$ đo khoảng cách từ hàm $$f$$ tới mặt phẳng tiếp tuyến của nó tại $$x$$. Hằng số $$M$$ chuẩn hóa đại lượng này theo $$\gamma^2/2$$ trên mọi đoạn thẳng nằm trong $$C$$, nên nó vừa đo "độ cong" của $$f$$, vừa đo "đường kính" của tập $$C$$ — và hoàn toàn không phụ thuộc vào việc ta chọn chuẩn nào.
-- **Bất đẳng thức giảm theo khoảng cách đối ngẫu:** Ở mỗi bước, mức giảm hàm mục tiêu được điều khiển bởi hai lực đối lập: lực kéo xuống $$-\gamma_k g(x^{(k-1)})$$ tỉ lệ thuận với khoảng cách đối ngẫu, và sai số độ cong $$+\frac{\gamma_k^2}{2} M$$. Khi $$\gamma_k$$ nhỏ dần theo quy luật $$2/(k+1)$$, số hạng bậc nhất luôn thắng thế số hạng bậc hai.
+- **Bất đẳng thức giảm theo khoảng cách đối ngẫu:** Ở mỗi bước, mức giảm hàm mục tiêu được điều khiển bởi hai lực đối lập: lực kéo xuống $$-\gamma_k g(x^{(k-1)})$$ tỷ lệ thuận với khoảng cách đối ngẫu, và sai số độ cong $$+\frac{\gamma_k^2}{2} M$$. Khi $$\gamma_k$$ nhỏ dần theo quy luật $$2/(k+1)$$, số hạng bậc nhất luôn thắng thế số hạng bậc hai.
 - **Tính bất biến affine (Affine Invariance) và Độ bền với LMO xấp xỉ:** Không chỉ bất biến khi đổi hệ tọa độ (điểm yếu của Projected Gradient Descent khi bài toán bị kéo lệch điều kiện), khung phân tích bằng $$M$$ còn cho phép LMO giải *gần đúng* với sai số $$\delta$$ mà vẫn giữ nguyên bậc hội tụ $$O(1/k)$$.
 
 ### Giải thích: Tính tay hằng số độ cong $$M$$ và kiểm chứng bất đẳng thức cơ bản

@@ -32,7 +32,7 @@ Nghiệm tối ưu là $$x^\star = (1, 1)$$, $$u^\star = (0, 0)$$, $$v^\star = -
    - Lệch ràng buộc đẳng thức: $$r_{\text{prim}} = x_1 + x_2 - 2 = 2 + 1 - 2 = +1$$.
    - Lệch điều kiện dừng (đối ngẫu): $$r_{\text{dual}} = \nabla f(x) - u + v\mathbf{1} = \begin{bmatrix} 2 - 0.5 - 1 \\ 1 - 0.5 - 1 \end{bmatrix} = \begin{bmatrix} 0.5 \\ -0.5 \end{bmatrix}$$.
    - Lệch bù chặt bị nhiễu: $$r_{\text{cent}} = \begin{bmatrix} -u_1 x_1 + \tau \\ -u_2 x_2 + \tau \end{bmatrix} = \begin{bmatrix} -1 + 0.1 \\ -0.5 + 0.1 \end{bmatrix} = \begin{bmatrix} -0.9 \\ -0.4 \end{bmatrix}$$.
-2. **Tác dụng của bước Newton gốc–đối ngẫu:** Hệ tuyến tính Newton buộc $$\Delta x_1 + \Delta x_2 = -r_{\text{prim}} = -1$$. Do đó, ngay khi cập nhật với độ dài bước $$\theta \in (0, 1]$$, sai số ràng buộc đẳng thức mới giảm chính xác theo tỉ lệ $$(1 - \theta) r_{\text{prim}}$$. Nếu lấy $$\theta = 1$$, điểm lặp trở nên khả thi đẳng thức **ngay lập tức chỉ sau 1 bước** mà không cần bước Pha I (Phase I) riêng biệt!
+2. **Tác dụng của bước Newton gốc–đối ngẫu:** Hệ tuyến tính Newton buộc $$\Delta x_1 + \Delta x_2 = -r_{\text{prim}} = -1$$. Do đó, ngay khi cập nhật với độ dài bước $$\theta \in (0, 1]$$, sai số ràng buộc đẳng thức mới giảm chính xác theo tỷ lệ $$(1 - \theta) r_{\text{prim}}$$. Nếu lấy $$\theta = 1$$, điểm lặp trở nên khả thi đẳng thức **ngay lập tức chỉ sau 1 bước** mà không cần bước Pha I (Phase I) riêng biệt!
 
 ---
 

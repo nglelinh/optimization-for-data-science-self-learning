@@ -15,7 +15,7 @@ Có hướng Newton rồi, nhưng nếu cứ nhắm mắt bước trọn độ d
 
 Để tự lập trình được một bộ giải gốc–đối ngẫu chạy ổn định từ đầu đến cuối, cần hiểu rõ vai trò của từng bánh răng sau:
 
-- **Tỉ lệ định tâm $$\sigma \in (0, 1)$$ và tham số mục tiêu $$\tau = \sigma \eta / m$$:** Nếu $$\sigma$$ quá gần $$0$$ (đi thẳng vào biên), bước Newton dễ bị cụt vì đụng rào $$u > 0$$ hoặc $$h(x) < 0$$. Nếu $$\sigma$$ quá gần $$1$$, thuật toán chỉ lo định tâm mà giảm $$\eta$$ rất chậm. Chọn $$\sigma \approx 0.1$$ (tương ứng $$\mu = 10$$) là điểm cân bằng kinh điển.
+- **Tỷ lệ định tâm $$\sigma \in (0, 1)$$ và tham số mục tiêu $$\tau = \sigma \eta / m$$:** Nếu $$\sigma$$ quá gần $$0$$ (đi thẳng vào biên), bước Newton dễ bị cụt vì đụng rào $$u > 0$$ hoặc $$h(x) < 0$$. Nếu $$\sigma$$ quá gần $$1$$, thuật toán chỉ lo định tâm mà giảm $$\eta$$ rất chậm. Chọn $$\sigma \approx 0.1$$ (tương ứng $$\mu = 10$$) là điểm cân bằng kinh điển.
 - **Quy tắc "phần trăm tới biên" (Fraction-to-the-Boundary Rule):** Trước khi tìm kiếm theo đường lui, ta tính bước lớn nhất $$\theta_{\max}$$ sao cho $$u + \theta \Delta u > 0$$ (thường nhân hệ số an toàn $$0.99$$) để chặn ngay nguy cơ vi phạm $$u > 0$$ mà không cần thử sai.
 - **Tìm kiếm theo đường lui bảo toàn tính điểm trong:** Giảm dần $$\theta \leftarrow \beta \theta$$ cho đến khi mọi bất đẳng thức gốc đều chặt $$h_i(x + \theta\Delta x) < 0$$, rồi tiếp tục giảm cho đến khi chuẩn vector phần dư tổng giảm đủ: $$\|r_\tau(w + \theta\Delta w)\|_2 \le (1 - \alpha\theta)\|r_\tau(w)\|_2$$.
 - **Tiêu chuẩn dừng kép (Feasibility + Optimality):** Thuật toán chỉ dừng khi sai số khả thi gốc–đối ngẫu nhỏ hơn $$\epsilon_{\text{feas}}$$ VÀ khoảng cách đối ngẫu thay thế $$\eta = -h(x)^T u \le \epsilon$$.

@@ -81,7 +81,7 @@ $$\Gamma(x) = \int_0^\infty u^{x-1}e^{-u} du$$ là hàm log-lồi với $$x \geq
 ### Định thức
 $$\det X$$ là hàm log-lõm trên $$\mathbb{S}^n_{++}$$.
 
-### Tỉ số giữa định thức và vết
+### Tỷ số giữa định thức và vết
 $$\det X / \text{tr} X$$ là hàm log-lõm trên $$\mathbb{S}^n_{++}$$.
 
 <br>

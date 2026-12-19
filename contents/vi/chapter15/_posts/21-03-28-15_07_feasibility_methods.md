@@ -4,7 +4,7 @@ title: '15-07 Các phương pháp tìm điểm khả thi'
 chapter: "15"
 order: 13
 categories:
-- chapter16
+- chapter15
 owner: "Minjoo Lee"
 lang: vi
 ---

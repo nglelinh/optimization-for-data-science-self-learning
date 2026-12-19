@@ -17,7 +17,7 @@ Phần 19-01 dẫn dắt người học qua ba bước nâng cấp liên tiếp 
 
 - **Ôn tập Proximal Gradient (19-01-01):** Nhận diện bài toán tổng hợp $$f = g + h$$ dưới góc nhìn cực tiểu hóa mô hình bậc hai đẳng hướng $$\hat{g}_t(y) + h(y)$$.
 - **Thay độ cong vô hướng bằng Hessian thực (19-01-02):** Đổi $$\frac{1}{t}I$$ thành $$H = \nabla^2 g(x)$$ để định nghĩa hướng Newton proximal $$v^{(k)}$$ thông qua một bài toán con lồi bậc hai có điều chuẩn.
-- **Chuẩn hóa bằng ánh xạ proximal có tỉ lệ (19-01-03):** Đóng gói toàn bộ phép cập nhật vào toán tử $$\operatorname{prox}_H(x - H^{-1}\nabla g(x))$$ và kiểm chứng hai tính chất nền tảng: tính duy nhất của nghiệm và tính không giãn trong chuẩn $$H$$.
+- **Chuẩn hóa bằng ánh xạ proximal có tỷ lệ (19-01-03):** Đóng gói toàn bộ phép cập nhật vào toán tử $$\operatorname{prox}_H(x - H^{-1}\nabla g(x))$$ và kiểm chứng hai tính chất nền tảng: tính duy nhất của nghiệm và tính không giãn trong chuẩn $$H$$.
 
 ### Giải thích: Hình tròn vs. Elip trong bài toán con 2 chiều
 
@@ -35,7 +35,7 @@ Xét hàm tổng hợp 2 chiều $$g(x_1, x_2) = \frac{1}{2}(x_1^2 + 10x_2^2) - 
 
 Trong phần này, chúng ta ôn lại **phương pháp hạ gradient lân cận (proximal gradient descent)** và xem **phương pháp Newton proximal** được mở rộng tự nhiên từ đó như thế nào.
 
-Chúng ta cũng tìm hiểu định nghĩa của **phương pháp Newton proximal** và **ánh xạ proximal có tỉ lệ (scaled proximal map)** — toán tử kế thừa những tính chất quan trọng như tính duy nhất và tính không giãn (non-expansiveness) của ánh xạ proximal thông thường.
+Chúng ta cũng tìm hiểu định nghĩa của **phương pháp Newton proximal** và **ánh xạ proximal có tỷ lệ (scaled proximal map)** — toán tử kế thừa những tính chất quan trọng như tính duy nhất và tính không giãn (non-expansiveness) của ánh xạ proximal thông thường.
 
 ### Newton gần kề so với gradient gần kề (video)
 

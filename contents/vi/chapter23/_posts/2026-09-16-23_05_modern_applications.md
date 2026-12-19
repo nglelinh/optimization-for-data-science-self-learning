@@ -62,7 +62,7 @@ Bertrand, Klopfenstein, Blondel, Vaiter, Gramfort và Massias, *Beyond L1: Faste
 
 ## 4. Hạ theo tọa độ đối ngẫu cho SVM tuyến tính
 
-Hsieh, Chang, Lin, Keerthi và Sundararajan (ICML 2008) đề xuất huấn luyện SVM tuyến tính bằng hạ theo tọa độ đối ngẫu; **LIBLINEAR** đến nay vẫn là bộ giải cốt lõi đằng sau `sklearn.svm.LinearSVC` và nhiều hệ thống phân loại văn bản trong công nghiệp. Mỗi bước cập nhật tọa độ đối ngẫu chỉ là cực tiểu hóa một hàm bậc hai một chiều có chặn biên. Sự phổ biến của các mô hình transformer không làm phương pháp này lỗi thời: các mô hình cơ sở logistic/SVM trên đặc trưng túi từ, mô hình dự đoán tỉ lệ nhấp (CTR) và GLM trên dữ liệu bảng nhiều chiều vẫn là thế mạnh của coordinate descent. Nói ngắn gọn, hãy dùng AdamW (Chương 26) cho mạng sâu và dùng `glmnet` / LIBLINEAR / `skglm` cho các mô hình *tuyến tính tổng quát có tính thưa*.
+Hsieh, Chang, Lin, Keerthi và Sundararajan (ICML 2008) đề xuất huấn luyện SVM tuyến tính bằng hạ theo tọa độ đối ngẫu; **LIBLINEAR** đến nay vẫn là bộ giải cốt lõi đằng sau `sklearn.svm.LinearSVC` và nhiều hệ thống phân loại văn bản trong công nghiệp. Mỗi bước cập nhật tọa độ đối ngẫu chỉ là cực tiểu hóa một hàm bậc hai một chiều có chặn biên. Sự phổ biến của các mô hình transformer không làm phương pháp này lỗi thời: các mô hình cơ sở logistic/SVM trên đặc trưng túi từ, mô hình dự đoán tỷ lệ nhấp (CTR) và GLM trên dữ liệu bảng nhiều chiều vẫn là thế mạnh của coordinate descent. Nói ngắn gọn, hãy dùng AdamW (Chương 26) cho mạng sâu và dùng `glmnet` / LIBLINEAR / `skglm` cho các mô hình *tuyến tính tổng quát có tính thưa*.
 
 ```python
 # Pathwise CD gói gọn trong một lời gọi thư viện — nền tảng là thuật toán Chương 23

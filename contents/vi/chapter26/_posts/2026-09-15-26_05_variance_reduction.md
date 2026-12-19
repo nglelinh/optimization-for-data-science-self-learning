@@ -61,7 +61,7 @@ $$
 \mathbb{E}\bigl[\|g_k-\nabla F(w_k)\|_2^2\mid w_k\bigr]
 $$
 
-không nhất thiết tiến về 0 khi $$w_k\to w^\star$$. Ngay tại điểm tối ưu toàn cục $$w^\star$$, từng gradient thành phần $$\nabla f_i(w^\star)$$ vẫn có thể khác 0 và chỉ có *trung bình* của chúng bằng 0 (ví dụ trong hồi quy tuyến tính có nhiễu quan sát). Vì sàn nhiễu khác 0, SGD với bước hằng chỉ dao động trong một hình cầu bán kính tỉ lệ với $$\eta\sigma$$ quanh $$w^\star$$, còn muốn hội tụ chính xác phải giảm tốc độ học nên tốc độ dừng ở $$O(1/\sqrt{T})$$ (hoặc $$O(1/T)$$ khi lồi mạnh).
+không nhất thiết tiến về 0 khi $$w_k\to w^\star$$. Ngay tại điểm tối ưu toàn cục $$w^\star$$, từng gradient thành phần $$\nabla f_i(w^\star)$$ vẫn có thể khác 0 và chỉ có *trung bình* của chúng bằng 0 (ví dụ trong hồi quy tuyến tính có nhiễu quan sát). Vì sàn nhiễu khác 0, SGD với bước hằng chỉ dao động trong một hình cầu bán kính tỷ lệ với $$\eta\sigma$$ quanh $$w^\star$$, còn muốn hội tụ chính xác phải giảm tốc độ học nên tốc độ dừng ở $$O(1/\sqrt{T})$$ (hoặc $$O(1/T)$$ khi lồi mạnh).
 
 Gradient descent toàn lô đạt hội tụ tuyến tính dưới tính lồi mạnh (Chương 06), nhưng mỗi bước tốn $$n$$ lượt tính gradient. Giảm phương sai hướng tới mục tiêu đạt tốc độ hội tụ tuyến tính với chi phí phân bổ chỉ cỡ một vài gradient mỗi bước.
 

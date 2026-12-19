@@ -19,7 +19,7 @@ redirect_from:
 Trước khi bắt tay làm bài trắc nghiệm, hãy kiểm tra nhanh bốn điểm dễ nhầm lẫn nhất của phương pháp điểm trong gốc–đối ngẫu:
 
 - **Khả thi gốc–đối ngẫu vs. Điểm trong chặt:** Điểm lặp của PD-IPM luôn phải giữ $$h(x) < 0$$ và $$u > 0$$ (nằm chặt trong miền bất đẳng thức), nhưng **không** bắt buộc phải thỏa mãn $$Ax = b$$ hay $$\nabla f(x) + \nabla h(x)u + A^T v = 0$$ trong quá trình chạy.
-- **Tham số $$\tau$$ (hay $$1/t$$) và tỉ lệ $$\sigma$$ (hay $$1/\mu$$):** Khi $$\tau$$ càng nhỏ, điểm đường trung tâm càng sát nghiệm tối ưu, nhưng bước Newton dễ đụng biên hơn. Tỉ lệ $$\sigma = \frac{1}{\mu} \in (0, 1)$$ quyết định tốc độ thu hẹp $$\tau$$ sau mỗi bước.
+- **Tham số $$\tau$$ (hay $$1/t$$) và tỷ lệ $$\sigma$$ (hay $$1/\mu$$):** Khi $$\tau$$ càng nhỏ, điểm đường trung tâm càng sát nghiệm tối ưu, nhưng bước Newton dễ đụng biên hơn. Tỷ lệ $$\sigma = \frac{1}{\mu} \in (0, 1)$$ quyết định tốc độ thu hẹp $$\tau$$ sau mỗi bước.
 - **Khoảng cách đối ngẫu thay thế $$\eta = -h(x)^T u$$:** Chỉ bằng khoảng cách đối ngẫu thực $$f(x) - g(u, v)$$ khi điểm lặp đồng thời khả thi gốc và đối ngẫu; nếu $$r_{\text{prim}} \ne 0$$ hoặc $$r_{\text{dual}} \ne 0$$, $$\eta$$ chỉ là đại lượng thay thế để dẫn đường.
 - **Trường hợp đặc biệt LP và SDP:** Trên LP, hệ KKT rút gọn thành hệ phương trình chuẩn $$AD^2A^T\Delta y = \text{rhs}$$ với $$D^2 = XS^{-1}$$; trên SDP, tích ma trận $$XS$$ không tự động đối xứng nên cần bước đối xứng hóa hướng Newton.
 

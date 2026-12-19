@@ -3,7 +3,7 @@ layout: post
 title: '15-08 Phương pháp chắn chính thức'
 chapter: "15"
 categories:
-- chapter16
+- chapter15
 order: 14
 owner: "Minjoo Lee"
 lang: vi

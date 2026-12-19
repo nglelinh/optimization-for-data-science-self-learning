@@ -50,7 +50,7 @@ Lúc này, suy giảm trọng số (weight decay) tác động trực tiếp nh�
 
 * **Lịch tốc độ học (learning rate schedule):** Khởi động tăng dần (warmup) rồi giảm theo hàm cosine hoặc tuyến tính chính là cách chọn dãy bước $$\eta_k$$ biến thiên. Lý thuyết SGD lồi đã chỉ ra nhu cầu giảm dần tốc độ học; học sâu mở rộng thêm giai đoạn warmup để ổn định giai đoạn đầu khi ước lượng mô-men còn nhiễu.
 * **Cắt ngưỡng gradient (gradient clipping):** Thay $$g$$ bằng $$g\cdot \min(1, \tau/\|g\|)$$ đóng vai trò như một vùng tin cậy đơn giản giới hạn độ dài bước ngẫu nhiên, đặc biệt quan trọng khi huấn luyện mạng hồi quy (RNN) và transformer.
-* **Quan hệ giữa kích thước lô và tốc độ học $$\eta$$:** Quy tắc tỉ lệ tuyến tính (Goyal và cộng sự) coi minibatch lớn hơn là ước lượng ít nhiễu hơn nên có thể tăng $$\eta$$ tương ứng cho tới một ngưỡng bão hòa.
+* **Quan hệ giữa kích thước lô và tốc độ học $$\eta$$:** Quy tắc tỷ lệ tuyến tính (Goyal và cộng sự) coi minibatch lớn hơn là ước lượng ít nhiễu hơn nên có thể tăng $$\eta$$ tương ứng cho tới một ngưỡng bão hòa.
 * **Phân biệt rõ cơ chế weight decay:** Khi báo cáo tham số “weight decay $$\lambda$$” trong thực nghiệm, cần nêu rõ đó là dạng tách rời (kiểu AdamW) hay cộng vào hàm mất mát (chính quy hóa $$\ell_2$$).
 
 Tài liệu đọc thêm (không thuộc phần lõi): SAM (Foret và cộng sự, ICLR 2021) hướng đến các cực tiểu *phẳng* thông qua bài toán cực đại hóa cục bộ; còn Muon và Sophia là các bộ tối ưu mới đáng chú ý giai đoạn 2023–2025. Bài seminar tùy chọn [26-06]({% multilang_post_url contents/chapter26/2026-09-16-26_06_modern_optimizers %}) tóm tắt công thức cập nhật của từng phương pháp (không lặp lại phần phân tích Sophia theo góc nhìn Newton ở mục 14-10); nội dung này không kiểm tra trong học kỳ.

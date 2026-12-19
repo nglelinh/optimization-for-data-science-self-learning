@@ -12,7 +12,7 @@ redirect_from:
   - /contents/vi/chapter19/19_08_Practical_Exercises_Proximal_Newton_Methods/
 ---
 
-Lý thuyết về ánh xạ proximal có tỉ lệ, backtracking tổng hợp và Projected Newton chỉ thực sự "ngấm" khi bạn tự tay thiết lập bài toán con bậc hai, tính ngưỡng mềm có trọng số Hessian và trực tiếp kiểm chứng xem Proximal Newton rút ngắn bao nhiêu vòng lặp so với ISTA/FISTA. Bộ bài tập thực hành dưới đây giúp bạn rèn luyện trọn vẹn kỹ năng từ giải tay 1 chiều đến phân tích tốc độ hội tụ trên bài toán thực.
+Lý thuyết về ánh xạ proximal có tỷ lệ, backtracking tổng hợp và Projected Newton chỉ thực sự "ngấm" khi bạn tự tay thiết lập bài toán con bậc hai, tính ngưỡng mềm có trọng số Hessian và trực tiếp kiểm chứng xem Proximal Newton rút ngắn bao nhiêu vòng lặp so với ISTA/FISTA. Bộ bài tập thực hành dưới đây giúp bạn rèn luyện trọn vẹn kỹ năng từ giải tay 1 chiều đến phân tích tốc độ hội tụ trên bài toán thực.
 
 ## Kiến thức cần nhớ: Bốn kỹ năng trọng tâm cần vận dụng trong bài tập Chương 19
 
@@ -29,7 +29,7 @@ Xét bài toán $$f(x) = \underbrace{\frac{1}{4}x^4}_{g(x)} + \underbrace{\vert 
 
 1. **Tính đạo hàm bậc nhất và bậc hai của $$g$$ tại $$x^{(0)} = 1$$:**
    $$g'(1) = 1^3 = 1, \qquad H^{(0)} = g''(1) = 3(1)^2 = 3.$$
-2. **Đưa về dạng ánh xạ proximal có tỉ lệ:**
+2. **Đưa về dạng ánh xạ proximal có tỷ lệ:**
    $$x^{(1)} = \operatorname{prox}_{H^{(0)}}\!\left(x^{(0)} - (H^{(0)})^{-1} g'(x^{(0)})\right) = \operatorname{prox}_{3}\!\left(1 - \frac{1}{3}\right) = S_{1/3}\!\left(\frac{2}{3}\right).$$
 3. **Tính kết quả ngưỡng mềm:**
    $$x^{(1)} = \frac{2}{3} - \frac{1}{3} = \frac{1}{3} \approx 0.3333.$$

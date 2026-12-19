@@ -21,7 +21,7 @@ Trước khi giải từng bài tập tính tay và viết mã bên dưới, hã
 - **Kiểm tra dấu điều kiện độ cong trước mọi phép cập nhật:** Luôn tính $$y_k^T s_k$$ đầu tiên. Nếu $$y_k^T s_k \le 0$$, cập nhật BFGS/DFP không còn đảm bảo tính xác định dương và bạn cần kiểm tra lại hướng bước đi hoặc điều kiện Wolfe.
 - **Kiểm chứng phương trình secant ngay sau khi tính $$B_{k+1}$$ hoặc $$H_{k+1}$$:** Phép nhân $$B_{k+1} s_k$$ **bắt buộc** phải ra đúng $$y_k$$ (và $$H_{k+1} y_k = s_k$$). Nếu lệch dù chỉ ở một phần tử, chắc chắn đã có lỗi dấu hoặc lỗi hệ số $$\rho = 1/(y_k^T s_k)$$.
 - **Kiểm tra tính đối xứng và trị riêng dương:** Với ma trận $$2 \times 2$$ dạng $$\begin{bmatrix} a & b \\ b & c \end{bmatrix}$$, kiểm tra nhanh $$a > 0$$ và $$ac - b^2 > 0$$ là đủ khẳng định ma trận xác định dương.
-- **Đối chiếu L-BFGS với BFGS đầy đủ:** Khi lập trình L-BFGS, đặt lịch sử $$m$$ lớn hơn số vòng lặp chạy thử (và dùng cùng khởi tạo $$H_0 = I$$, tắt tỉ lệ động $$\gamma_k$$) thì hướng bước đi của L-BFGS phải trùng khớp tuyệt đối với BFGS đầy đủ tới sai số máy $$10^{-14}$$.
+- **Đối chiếu L-BFGS với BFGS đầy đủ:** Khi lập trình L-BFGS, đặt lịch sử $$m$$ lớn hơn số vòng lặp chạy thử (và dùng cùng khởi tạo $$H_0 = I$$, tắt tỷ lệ động $$\gamma_k$$) thì hướng bước đi của L-BFGS phải trùng khớp tuyệt đối với BFGS đầy đủ tới sai số máy $$10^{-14}$$.
 
 ### Giải thích: Thử kiểm tra nhanh tính tương thích giữa $$B_1$$ và $$H_1$$ trên một ví dụ nhỏ
 
@@ -205,7 +205,7 @@ c) So sánh số vòng lặp ước lượng giữa GD, BFGS và Newton.
 
 Hội tụ **bậc hai** ($$p = 2$$), với hằng số $$C \approx \frac{1}{2} \|\nabla^2 f(x^*)^{-1}\| \|\nabla^3 f(x^*)\|$$.
 
-Số vòng lặp cần thiết trong vùng hội tụ cục bộ tỉ lệ với $$\log\log(1/\epsilon)$$.
+Số vòng lặp cần thiết trong vùng hội tụ cục bộ tỷ lệ với $$\log\log(1/\epsilon)$$.
 
 ---
 

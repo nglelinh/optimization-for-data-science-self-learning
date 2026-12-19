@@ -1,6 +1,6 @@
 ---
 layout: post
-title: 21-01 Last time - Dual method, Augmented Lagrangian method, ADMM, ADMM in scaled
+title: 21-01 Ôn lại - Phương pháp đối ngẫu, Lagrange tăng cường và ADMM dạng chuẩn hóa
   form
 chapter: '21'
 order: 2
@@ -150,7 +150,7 @@ Tốc độ hội tụ trong trường hợp tổng quát vẫn là chủ đề 
 
 ## ADMM dạng chuẩn hóa (scaled form)
 
-ADMM có thể viết gọn hơn dưới dạng chuẩn hóa bằng cách đặt biến đối ngẫu có tỉ lệ $$w=u/\rho$$. Khi đó, các bước cập nhật trở thành:
+ADMM có thể viết gọn hơn dưới dạng chuẩn hóa bằng cách đặt biến đối ngẫu có tỷ lệ $$w=u/\rho$$. Khi đó, các bước cập nhật trở thành:
 >$$
 >\begin{align}
 &x^{(k)} = \underset{x}{\operatorname{argmin}} f(x) + \frac{\rho}{2} ||Ax + Bz^{(k-1)} - c + w^{(k-1)} ||_2^2 \\\\

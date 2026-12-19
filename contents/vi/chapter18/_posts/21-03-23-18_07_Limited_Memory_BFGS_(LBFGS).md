@@ -16,7 +16,7 @@ Khi số biến $$n$$ vượt ngưỡng vài chục nghìn hay vài triệu (nh�
 Để hiểu rõ cách L-BFGS giữ lại gần như trọn vẹn sức mạnh của BFGS với bộ nhớ tí hon, hãy nắm vững bốn ý tưởng sau:
 
 - **Quên có chọn lọc (Sliding Window of Curvature Pairs):** Chỉ giữ lại $$m$$ cặp $$(s_i, y_i)$$ gần nhất và loại bỏ các cặp cũ. Điều này không chỉ giảm bộ nhớ từ $$O(n^2)$$ xuống $$O(mn)$$ mà còn giúp loại bỏ thông tin độ cong đã lỗi thời ở xa điểm lặp hiện tại.
-- **Khởi tạo tỉ lệ động $$H_k^0 = \gamma_k I$$:** Ở mỗi vòng lặp, thay vì bắt đầu từ ma trận đơn vị $$I$$, L-BFGS chọn hệ số tỉ lệ $$\gamma_k = \frac{s_{k-1}^T y_{k-1}}{y_{k-1}^T y_{k-1}}$$ phản ánh quy mô độ cong cục bộ gần nhất, giúp bước đơn vị $$t = 1$$ được chấp nhận gần như ngay lập tức.
+- **Khởi tạo tỷ lệ động $$H_k^0 = \gamma_k I$$:** Ở mỗi vòng lặp, thay vì bắt đầu từ ma trận đơn vị $$I$$, L-BFGS chọn hệ số tỷ lệ $$\gamma_k = \frac{s_{k-1}^T y_{k-1}}{y_{k-1}^T y_{k-1}}$$ phản ánh quy mô độ cong cục bộ gần nhất, giúp bước đơn vị $$t = 1$$ được chấp nhận gần như ngay lập tức.
 - **Thuật toán đệ quy hai vòng lặp (Two-Loop Recursion):** Khai triển đệ quy công thức BFGS hai bên $$H^+ = V^T H V + \rho s s^T$$ cho phép tính trực tiếp vector $$r = H_k q$$ qua một vòng lặp đi lùi (từ mới nhất về cũ nhất) và một vòng lặp đi tới (từ cũ nhất lên mới nhất), chỉ dùng tích vô hướng và cộng vector!
 - **Hội tụ tuyến tính mạnh (Strong Linear Convergence):** Dù không đạt hội tụ siêu tuyến tính như BFGS đầy đủ (vì bộ nhớ hữu hạn $$m$$ không tích lũy đủ toàn bộ phổ độ cong khi $$n \gg m$$), L-BFGS vẫn hội tụ nhanh vượt trội so với hạ gradient và là thuật toán bậc nhất–giả bậc hai tin cậy bậc nhất cho tối ưu quy mô lớn.
 
@@ -27,9 +27,9 @@ Giả sử ta chỉ lưu $$m = 1$$ cặp lịch sử $$s_0 = (1, 0)^T, y_0 = (2,
 1. **Vòng lặp 1 (đi lùi — cập nhật $$q$$):**
    - Tính $$\alpha_0 = \rho_0 (s_0^T q) = 0.5 \times [(1)(4) + (0)(2)] = 2.0$$.
    - Cập nhật $$q \leftarrow q - \alpha_0 y_0 = \begin{bmatrix} 4 \\ 2 \end{bmatrix} - 2.0\begin{bmatrix} 2 \\ 1 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \end{bmatrix}$$.
-2. **Bước tỉ lệ khởi tạo $$r = H_1^0 q = \gamma_1 q$$:**
-   - Hệ số tỉ lệ $$\gamma_1 = \frac{s_0^T y_0}{y_0^T y_0} = \frac{2}{2^2 + 1^2} = 0.4$$.
-   - Nhân tỉ lệ: $$r = 0.4 \times (0, 0)^T = (0, 0)^T$$.
+2. **Bước tỷ lệ khởi tạo $$r = H_1^0 q = \gamma_1 q$$:**
+   - Hệ số tỷ lệ $$\gamma_1 = \frac{s_0^T y_0}{y_0^T y_0} = \frac{2}{2^2 + 1^2} = 0.4$$.
+   - Nhân tỷ lệ: $$r = 0.4 \times (0, 0)^T = (0, 0)^T$$.
 3. **Vòng lặp 2 (đi tới — khôi phục $$r$$):**
    - Tính $$\beta_0 = \rho_0 (y_0^T r) = 0.5 \times 0 = 0$$.
    - Cập nhật $$r \leftarrow r + (\alpha_0 - \beta_0) s_0 = \begin{bmatrix} 0 \\ 0 \end{bmatrix} + (2.0 - 0)\begin{bmatrix} 1 \\ 0 \end{bmatrix} = \begin{bmatrix} 2 \\ 0 \end{bmatrix}$$.
