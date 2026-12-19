@@ -235,7 +235,7 @@ Trước khi đi vào chi tiết, hãy nắm vững ba khái niệm nền tảng
 
 ### Video ngắn: Hình học SVM & vector hỗ trợ theo điều kiện KKT (13 giây)
 
-Tìm siêu phẳng có lề cực đại 2/||w|| và làm nổi bật các vector hỗ trợ hoạt động (αᵢ > 0) nhờ điều kiện bù yếu KKT.
+Tìm siêu phẳng có lề cực đại $$2/\lVert w\rVert$$ và làm nổi bật các vector hỗ trợ hoạt động (αᵢ > 0) nhờ điều kiện bù yếu KKT.
 
 <div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-1204-svm-kkt-margin.mp4"></video></div>
 
