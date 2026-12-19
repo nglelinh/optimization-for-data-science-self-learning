@@ -18,7 +18,7 @@ Nhìn vào bài toán tổng hợp $$f(x) = g(x) + h(x)$$, nhiều người từ
 - **Lồi mạnh và trơn của $$g$$ ($$mI \preceq \nabla^2 g(x) \preceq LI$$):** Đảm bảo Hessian $$H_k$$ luôn khả nghịch và có số điều kiện bị chặn bởi $$L/m$$, đồng thời nghiệm tối ưu $$x^\star$$ là duy nhất.
 - **Hessian liên tục Lipschitz ($$\|\nabla^2 g(x) - \nabla^2 g(y)\|_2 \le M\|x - y\|_2$$):** Khống chế sai số của mô hình bậc hai cục bộ ở bậc $$O(\|x - x^\star\|^2)$$, là nguồn gốc trực tiếp tạo ra số mũ bình phương trong hội tụ bậc hai.
 - **Tính điểm bất động và không giãn của $$\operatorname{prox}_H$$:** Nghiệm tối ưu $$x^\star$$ chính là điểm bất động $$x^\star = \operatorname{prox}_H(x^\star - H^{-1}\nabla g(x^\star))$$. Kết hợp với tính không giãn theo chuẩn $$H$$ giúp đánh giá trực tiếp $$\|x^+ - x^\star\|_H$$ theo sai số bậc hai của gradient!
-- **Trường hợp giải gần đúng bài toán con (Inexact Proximal Newton):** Trong thực tế không ai giải bài toán con chính xác tuyệt đối. Miễn là sai số bài toán con giảm nhanh tỉ lệ với $$\|v^{(k)}\|$$ (tiêu chuẩn cưỡng bức Eisenstat–Walker), thuật toán vẫn giữ được hội tụ siêu tuyến tính hoặc bậc hai!
+- **Trường hợp giải gần đúng bài toán con (Inexact Proximal Newton):** Trong thực tế không ai giải bài toán con chính xác tuyệt đối. Miễn là sai số bài toán con giảm nhanh tỷ lệ với $$\|v^{(k)}\|$$ (tiêu chuẩn cưỡng bức Eisenstat–Walker), thuật toán vẫn giữ được hội tụ siêu tuyến tính hoặc bậc hai!
 
 ### Giải thích: Theo dõi con số hội tụ bậc hai qua công thức $$\|x^{(k+1)} - x^\star\| \le \frac{M}{2m}\|x^{(k)} - x^\star\|^2$$
 
@@ -31,7 +31,7 @@ Hãy theo dõi sai số $$e_k$$ bắt đầu từ lúc thuật toán vừa bư�
 3. **Vòng lặp 3:** $$e_3 \le 1 \cdot (10^{-4})^2 = 10^{-8}$$ (8 chữ số chính xác).
 4. **Vòng lặp 4:** $$e_4 \le 1 \cdot (10^{-8})^2 = 10^{-16}$$ — **chạm giới hạn độ chính xác dấu phẩy động 64-bit (machine epsilon) chỉ sau 4 vòng lặp!**
 
-So sánh với Proximal Gradient trên cùng bài toán (giả sử $$L = 10$$, tỉ lệ co $$1 - m/L = 0.9$$): muốn giảm sai số từ $$0.1$$ xuống $$10^{-16}$$, PGD cần tới $$\frac{\ln(10^{15})}{\ln(1/0.9)} \approx \mathbf{328}$$ vòng lặp! Đó chính là sức mạnh của tốc độ $$O(\log\log(1/\epsilon))$$.
+So sánh với Proximal Gradient trên cùng bài toán (giả sử $$L = 10$$, tỷ lệ co $$1 - m/L = 0.9$$): muốn giảm sai số từ $$0.1$$ xuống $$10^{-16}$$, PGD cần tới $$\frac{\ln(10^{15})}{\ln(1/0.9)} \approx \mathbf{328}$$ vòng lặp! Đó chính là sức mạnh của tốc độ $$O(\log\log(1/\epsilon))$$.
 
 ---
 
@@ -55,7 +55,7 @@ Các giả thiết trên kéo theo $$f$$ lồi mạnh (nên có nghiệm tối �
 \parallel x^{(k)} - x^{\star} \parallel_2 \le \frac{M}{2m} \parallel x^{(k-1)} - x^{\star} \parallel_2^2
 \end{align}
 
-Sau một số hữu hạn bước $$k \ge k_0$$, để đạt $$f(x^{(k)}) - f^{\star} \le \epsilon$$ chỉ cần $$O(\log \log (1/\epsilon))$$ vòng lặp ngoài (lưu ý mỗi vòng lặp đòi hỏi đánh giá một ánh xạ prox có tỉ lệ).
+Sau một số hữu hạn bước $$k \ge k_0$$, để đạt $$f(x^{(k)}) - f^{\star} \le \epsilon$$ chỉ cần $$O(\log \log (1/\epsilon))$$ vòng lặp ngoài (lưu ý mỗi vòng lặp đòi hỏi đánh giá một ánh xạ prox có tỷ lệ).
 
 ## Phác thảo chứng minh
 Để chứng minh **hội tụ toàn cục**, ta chỉ ra rằng ở mọi vòng lặp, điều kiện dừng của backtracking line search luôn được thỏa mãn khi độ dài bước $$t$$ thỏa mãn:

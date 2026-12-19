@@ -19,7 +19,7 @@ Chương 26 đánh dấu bước ngoặt từ tối ưu cổ điển sang **tố
 
 Toàn bộ Chương 26 được xây dựng trên bốn trụ cột kỹ thuật bổ trợ cho nhau:
 
-- **Ước lượng ngẫu nhiên và Đánh đổi Phương sai – Tốc độ (SGD & Minibatch):** Thay tổng $$n$$ thành phần bằng trung bình trên $$B$$ mẫu ngẫu nhiên giữ nguyên tính không chệch ($$\mathbb{E}[g_k] = \nabla F(w_k)$$) nhưng tạo ra sàn nhiễu tỉ lệ với $$\sigma^2 / B$$, dẫn tới tốc độ $$O(1/\sqrt{T})$$ thay vì $$O(1/T)$$.
+- **Ước lượng ngẫu nhiên và Đánh đổi Phương sai – Tốc độ (SGD & Minibatch):** Thay tổng $$n$$ thành phần bằng trung bình trên $$B$$ mẫu ngẫu nhiên giữ nguyên tính không chệch ($$\mathbb{E}[g_k] = \nabla F(w_k)$$) nhưng tạo ra sàn nhiễu tỷ lệ với $$\sigma^2 / B$$, dẫn tới tốc độ $$O(1/\sqrt{T})$$ thay vì $$O(1/T)$$.
 - **Lọc nhiễu và Tăng tốc bằng Quán tính (Momentum & Nesterov):** Tích lũy trung bình trượt của các gradient quá khứ vừa giúp triệt tiêu dao động zíc-zắc trên hẻm hẹp (số điều kiện $$\kappa$$ lớn), vừa tăng cường tốc độ dọc theo đáy thung lũng.
 - **Tiền điều kiện đường chéo thích nghi (AdaGrad → RMSProp → Adam → AdamW):** Tự động gán một tốc độ học riêng cho từng tham số dựa trên lịch sử bình phương gradient, và đặc biệt tách rời suy giảm trọng số (weight decay) khỏi phép chia thích nghi trong AdamW.
 - **Biến kiểm soát giảm phương sai (SVRG & SAGA):** Khi bài toán có dạng tổng hữu hạn lồi mạnh, ta tận dụng một "mốc" gradient cũ để triệt tiêu phương sai khi tiến gần nghiệm, khôi phục hội tụ tuyến tính với chi phí mỗi bước chỉ bằng SGD!

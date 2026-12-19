@@ -18,7 +18,7 @@ Sự khác biệt quyết định thành bại lại nằm ở tầng *giao th�
 Để hiểu cả tính tương đương toán học lẫn nút thắt hạ tầng của huấn luyện đa GPU, hãy nắm ba trụ cột sau:
 
 - **Tương đương toán học với Minibatch lớn $$PB$$:** Nhờ tính tuyến tính của đạo hàm và phép lấy trung bình, $$\frac{1}{P}\sum_{p=1}^P \left(\frac{1}{B}\sum_{i \in \mathcal{B}_{k,p}} \nabla f_i(w_k)\right) = \frac{1}{PB}\sum_{i \in \mathcal{B}_k} \nabla f_i(w_k)$$. Tuy nhiên, tăng $$P$$ làm tăng kích thước lô tổng $$PB$$, nên ta phải điều chỉnh tốc độ học (linear scaling rule + warmup) và lưu ý giới hạn kích thước lô tới hạn.
-- **Parameter Server vs. Ring All-Reduce:** Trong Parameter Server, máy chủ trung tâm chịu tải truyền thông tỉ lệ thuận với $$P$$ (điểm nghẽn cổ chai). Trong Ring All-Reduce (pha *reduce-scatter* + pha *all-gather*), mỗi GPU chỉ gửi và nhận tổng cộng $$2\frac{P-1}{P}M < 2M$$ byte — **độc lập với $$P$$**!
+- **Parameter Server vs. Ring All-Reduce:** Trong Parameter Server, máy chủ trung tâm chịu tải truyền thông tỷ lệ thuận với $$P$$ (điểm nghẽn cổ chai). Trong Ring All-Reduce (pha *reduce-scatter* + pha *all-gather*), mỗi GPU chỉ gửi và nhận tổng cộng $$2\frac{P-1}{P}M < 2M$$ byte — **độc lập với $$P$$**!
 - **Đồng bộ (Synchronous) vs. Bất đồng bộ (Asynchronous / Hogwild!):** Đồng bộ đảm bảo gradient luôn tươi mới tại đúng $$w_k$$ nhưng bị chậm theo nút chạy chậm nhất (*straggler*). Bất đồng bộ loại bỏ thời gian chờ nhưng tạo ra **gradient trễ (stale gradients)** tính tại phiên bản trọng số cũ $$w_{k-\tau}$$, gây khó khăn cho hội tụ ở mô hình lớn.
 
 ### Giải thích: Kiểm chứng tính tương đương toán học và so sánh băng thông Ring All-Reduce

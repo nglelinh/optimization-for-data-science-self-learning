@@ -95,8 +95,8 @@ Với mọi $$\alpha \ge 0$$, tập mức dưới thỏa mãn:
 Hàm tuyến tính-phân thức sau đây vừa giả lồi vừa giả lõm, tức là hàm giả tuyến tính:
 >$$f(x) = \frac{a^Tx+b}{c^Tx+d}$$ với $$\text{dom}f =\{x \mid c^Tx + d > 0\}$$
 
-### Hàm tỉ số khoảng cách
-Với hai điểm cố định $$a, b \in \mathbb{R}^n$$, xét hàm tỉ số giữa khoảng cách Euclidean từ $$x$$ đến $$a$$ và từ $$x$$ đến $$b$$:
+### Hàm tỷ số khoảng cách
+Với hai điểm cố định $$a, b \in \mathbb{R}^n$$, xét hàm tỷ số giữa khoảng cách Euclidean từ $$x$$ đến $$a$$ và từ $$x$$ đến $$b$$:
 
 > $$f(x) = \frac{\|x - a\|_2}{\|x - b\|_2}$$
 

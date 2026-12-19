@@ -1,6 +1,6 @@
 ---
 layout: post
-title: '19-02 Backtracking line search'
+title: 19-02 Tìm kiếm đường lùi (Backtracking Line Search)
 chapter: '19'
 order: 6
 owner: Hooncheol Shin
@@ -16,7 +16,7 @@ Cũng giống như phương pháp Newton cổ điển có thể "nhảy vọt" r
 Để hiểu vì sao điều kiện dừng backtracking trong bài vừa luôn kết thúc sau hữu hạn bước, vừa tự động nhận $$t = 1$$ khi gần nghiệm, hãy chú ý ba điểm:
 
 - **Đạo hàm có hướng của hàm tổng hợp $$f = g + h$$:** Với mọi $$t \in (0, 1]$$, nhờ tính lồi của $$h$$, ta luôn có $$h(x + tv) - h(x) \le t(h(x + v) - h(x))$$. Do đó, đại lượng $$\Delta(x, v) = \nabla g(x)^T v + h(x + v) - h(x) \le -v^T H v < 0$$ đóng vai trò tốc độ giảm kỳ vọng theo hướng $$v$$.
-- **Điều kiện giảm đủ Armijo tổng hợp:** Yêu cầu $$f(x + tv) \le f(x) + \alpha t \nabla g(x)^T v + \alpha(h(x + tv) - h(x))$$ (với $$0 < \alpha \le 1/2$$) đảm bảo mức giảm thực tế đạt ít nhất một tỉ lệ $$\alpha$$ của mức giảm mô hình bậc nhất–tổng hợp.
+- **Điều kiện giảm đủ Armijo tổng hợp:** Yêu cầu $$f(x + tv) \le f(x) + \alpha t \nabla g(x)^T v + \alpha(h(x + tv) - h(x))$$ (với $$0 < \alpha \le 1/2$$) đảm bảo mức giảm thực tế đạt ít nhất một tỷ lệ $$\alpha$$ của mức giảm mô hình bậc nhất–tổng hợp.
 - **Chuyển pha tự động sang bước đơn vị $$t = 1$$:** Khi $$x$$ tiến đủ gần $$x^\star$$ và $$\alpha < 1/2$$, khai triển Taylor bậc hai cho thấy điều kiện Armijo **luôn được thỏa mãn ngay tại $$t = 1$$**. Nhờ vậy, backtracking không bao giờ cản trở tốc độ hội tụ bậc hai cục bộ của Newton proximal!
 
 ### Giải thích: Chạy tay backtracking line search trên hàm mũ có phạt $$\ell_1$$
@@ -50,7 +50,7 @@ Tương tự phương pháp Newton cổ điển, **phương pháp Newton proxima
 Về mặt trực giác, ta tìm độ dài bước $$t$$ sao cho mức giảm thực tế của $$f = g + h$$ dọc theo hướng $$v$$ đạt ít nhất tỷ lệ $$\alpha$$ so với mức giảm dự báo cục bộ. Do phần $$h$$ không khả vi, sự thay đổi của nó được đánh giá trực tiếp qua hiệu $$h(x + tv) - h(x)$$ thay vì đạo hàm.
 
 ## Hiệu quả tính toán
-Có nhiều biến thể của backtracking line search; cách trình bày ở trên có một ưu điểm tính toán rất đáng chú ý: toán tử prox chỉ cần tính **một lần duy nhất** để xác định hướng $$v$$ trước khi vào vòng lặp giảm $$t$$. Trái lại, trong proximal gradient descent tiêu chuẩn, toán tử prox thường phải được tính lại ở mỗi lần thử độ dài bước bên trong vòng lặp. Nhờ đó, lược đồ này đặc biệt hiệu quả khi việc đánh giá toán tử prox có tỉ lệ tốn kém.
+Có nhiều biến thể của backtracking line search; cách trình bày ở trên có một ưu điểm tính toán rất đáng chú ý: toán tử prox chỉ cần tính **một lần duy nhất** để xác định hướng $$v$$ trước khi vào vòng lặp giảm $$t$$. Trái lại, trong proximal gradient descent tiêu chuẩn, toán tử prox thường phải được tính lại ở mỗi lần thử độ dài bước bên trong vòng lặp. Nhờ đó, lược đồ này đặc biệt hiệu quả khi việc đánh giá toán tử prox có tỷ lệ tốn kém.
 
 ### [Tham khảo] Backtracking line search cho các phương pháp khác
 * Gradient descent: [06-02-02 Backtracking line search]({% multilang_post_url contents/chapter06/21-03-20-06_02_02_backtracking_line_search %})

@@ -320,7 +320,7 @@ Xét bài toán LP ở dạng chuẩn:
 - Biến này xác định cạnh (hướng) di chuyển tiếp theo.
 
 **Bước 4: Chọn biến ra khỏi cơ sở**
-- Áp dụng phép kiểm định tỉ số nhỏ nhất (minimum ratio test) để duy trì tính khả thi ($$x \succeq 0$$).
+- Áp dụng phép kiểm định tỷ số nhỏ nhất (minimum ratio test) để duy trì tính khả thi ($$x \succeq 0$$).
 - Phép kiểm định này xác định độ dài bước di chuyển tới đỉnh kề.
 
 **Bước 5: Phép xoay (Pivot)**

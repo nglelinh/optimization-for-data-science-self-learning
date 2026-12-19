@@ -1,6 +1,6 @@
 ---
 layout: post
-title: 06-03-03 Convergence analysis for backtracking
+title: 06-03-03 Phân tích hội tụ cho tìm kiếm đường lùi (Backtracking)
 chapter: '06'
 order: 12
 owner: Kyeongmin Woo

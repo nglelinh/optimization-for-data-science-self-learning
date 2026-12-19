@@ -9,13 +9,13 @@ categories:
 lang: vi
 ---
 
-Tìm một điểm chung nằm trong giao của hai tập lồi $$C \cap D$$ là bài toán kinh điển xuất hiện khắp nơi — từ khôi phục tín hiệu bị cắt xén đến kiểm tra tính khả thi của hệ bất đẳng thức. Cách cổ điển của von Neumann (1933) là **chiếu luân phiên (alternating projection)**: chiếu lên $$C$$, rồi chiếu lên $$D$$, cứ lặp đi lặp lại. Nhưng khi hai tập cắt nhau ở góc nhọn, chiếu luân phiên bị zíc-zắc hàng trăm bước mới tới giao điểm! Bằng cách viết bài toán dưới dạng $$\min I_C(x) + I_D(z) \text{ s.t. } x = z$$ và chạy ADMM dạng có tỉ lệ, ta thu được thuật toán chiếu có "bộ nhớ" $$w$$ — thực chất tương đương với **phương pháp Douglas–Rachford** nổi tiếng, hội tụ nhanh hơn hẳn!
+Tìm một điểm chung nằm trong giao của hai tập lồi $$C \cap D$$ là bài toán kinh điển xuất hiện khắp nơi — từ khôi phục tín hiệu bị cắt xén đến kiểm tra tính khả thi của hệ bất đẳng thức. Cách cổ điển của von Neumann (1933) là **chiếu luân phiên (alternating projection)**: chiếu lên $$C$$, rồi chiếu lên $$D$$, cứ lặp đi lặp lại. Nhưng khi hai tập cắt nhau ở góc nhọn, chiếu luân phiên bị zíc-zắc hàng trăm bước mới tới giao điểm! Bằng cách viết bài toán dưới dạng $$\min I_C(x) + I_D(z) \text{ s.t. } x = z$$ và chạy ADMM dạng có tỷ lệ, ta thu được thuật toán chiếu có "bộ nhớ" $$w$$ — thực chất tương đương với **phương pháp Douglas–Rachford** nổi tiếng, hội tụ nhanh hơn hẳn!
 
 ## Kiến thức cần nhớ: Ba ý tưởng tạo nên sức mạnh của ADMM chiếu luân phiên
 
 Để hiểu rõ vì sao chỉ thêm một vector $$w^{(k)}$$ nhỏ bé lại biến phép chiếu luân phiên cổ điển trở nên vượt trội, hãy xem ba điểm sau:
 
-- **Hàm chỉ thị $$I_C(x)$$ và toán tử chiếu Euclid $$P_C$$:** Áp dụng ADMM dạng có tỉ lệ cho $$f = I_C, g = I_D$$ với $$x = z$$ biến bước $$\arg\min_x I_C(x) + \frac{\rho}{2}\|x - v\|_2^2$$ thành đúng phép chiếu Euclid $$P_C(v)$$. Đáng chú ý là tham số $$\rho$$ **tự triệt tiêu hoàn toàn** khỏi thuật toán!
+- **Hàm chỉ thị $$I_C(x)$$ và toán tử chiếu Euclid $$P_C$$:** Áp dụng ADMM dạng có tỷ lệ cho $$f = I_C, g = I_D$$ với $$x = z$$ biến bước $$\arg\min_x I_C(x) + \frac{\rho}{2}\|x - v\|_2^2$$ thành đúng phép chiếu Euclid $$P_C(v)$$. Đáng chú ý là tham số $$\rho$$ **tự triệt tiêu hoàn toàn** khỏi thuật toán!
 - **Cơ chế "nhắm vượt đích" nhờ biến đối ngẫu $$w$$:** Thay vì chiếu trực tiếp $$z^{(k-1)}$$ lên $$C$$ như von Neumann, ADMM chiếu điểm đã được dịch chuyển $$z^{(k-1)} - w^{(k-1)}$$ lên $$C$$, rồi chiếu $$x^{(k)} + w^{(k-1)}$$ lên $$D$$. Sự dịch chuyển này tự động bẻ góc quỹ đạo zíc-zắc hướng thẳng vào giao điểm $$C \cap D$$!
 - **Mở rộng tự nhiên sang giao của $$m$$ tập lồi:** Nếu cần tìm điểm chung của $$m$$ tập lồi $$C_1, \dots, C_m$$, ta chỉ cần áp dụng ADMM đồng thuận (Chương 21) để chiếu song song lên cả $$m$$ tập rồi lấy trung bình cộng!
 
@@ -31,7 +31,7 @@ Giao điểm duy nhất là $$C \cap D = \{(2, 0)\}$$. Cùng xuất phát từ $
    - Vòng 1: $$x^{(1)} = P_C(0, 2) = (0, 0)$$; $$z^{(1)} = P_D(0, 0) = (1, 1)$$.
    - Vòng 2: $$x^{(2)} = P_C(1, 1) = (1, 0)$$; $$z^{(2)} = P_D(1, 0) = (1.5, 0.5)$$.
    (Mỗi vòng khoảng cách tới $$(2, 0)$$ chỉ giảm đúng một nửa — cần vô hạn bước mới chạm $$(2, 0)$$!)
-2. **ADMM chiếu luân phiên (dạng có tỉ lệ):**
+2. **ADMM chiếu luân phiên (dạng có tỷ lệ):**
    - **Vòng 1:**
      - $$x^{(1)} = P_C(z^{(0)} - w^{(0)}) = P_C(0, 2) = (0, 0)$$.
      - $$z^{(1)} = P_D(x^{(1)} + w^{(0)}) = P_D(0, 0) = (1, 1)$$.
@@ -60,7 +60,7 @@ trong đó $$I_C(x)$$ và $$I_D(x)$$ lần lượt là hàm chỉ thị của ha
 
 ## Thuật toán ADMM cho bài toán chiếu luân phiên
 
-Mỗi vòng lặp ADMM (ở dạng có tỉ lệ) gồm hai phép chiếu liên tiếp và một bước cập nhật biến đối ngẫu:
+Mỗi vòng lặp ADMM (ở dạng có tỷ lệ) gồm hai phép chiếu liên tiếp và một bước cập nhật biến đối ngẫu:
 > $$
 > \begin{alignat}{1}
 > x^{(k)} & = P_C \left( z^{(k-1)} - w^{(k-1)} \right) \\

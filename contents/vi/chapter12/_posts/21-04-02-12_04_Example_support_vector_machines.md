@@ -102,7 +102,7 @@ Trước khi đi vào chi tiết, hãy nắm vững ba khái niệm nền tảng
 
 - **Lề (Margin)**: Khoảng cách giữa hai siêu phẳng biên đi qua các điểm gần nhất của mỗi lớp; sau khi chuẩn hóa, độ rộng toàn phần của lề là $$\frac{2}{\|\beta\|}$$ (khoảng cách từ siêu phẳng phân cách đến mỗi biên là $$\frac{1}{\|\beta\|}$$).
 
-- **Mục tiêu tối ưu**: Cực đại hóa lề $$\Leftrightarrow$$ cực tiểu hóa $$\|\beta\|$$, vì độ rộng lề tỉ lệ nghịch với chuẩn $$\|\beta\|$$.
+- **Mục tiêu tối ưu**: Cực đại hóa lề $$\Leftrightarrow$$ cực tiểu hóa $$\|\beta\|$$, vì độ rộng lề tỷ lệ nghịch với chuẩn $$\|\beta\|$$.
 
 ### 1.3. Minh họa trực quan: Khoảng cách và phân loại
 

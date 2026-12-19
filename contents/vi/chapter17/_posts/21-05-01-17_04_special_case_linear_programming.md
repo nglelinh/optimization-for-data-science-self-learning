@@ -17,8 +17,8 @@ Bốn ý tưởng cốt lõi dưới đây cho thấy vì sao giải LP bằng P
 
 - **Đối ngẫu LP dạng chuẩn và biến bù $$s$$:** Viết bài toán gốc $$\min c^T x \text{ s.t. } Ax = b, x \ge 0$$ song song với bài toán đối ngẫu $$\max b^T y \text{ s.t. } A^T y + s = c, s \ge 0$$ giúp điều kiện bù chặt có dạng cực kỳ đối xứng $$x_i s_i = 0$$ (và đường trung tâm là $$XS\mathbf{1} = \tau\mathbf{1}$$).
 - **Hệ tuyến tính KKT của LP:** Vì không có số hạng bậc hai từ $$f$$ hay $$h$$, ma trận Jacobi của hệ LP chỉ gồm $$A, A^T, X = \operatorname{diag}(x), S = \operatorname{diag}(s)$$.
-- **Khử khối về hệ phương trình chuẩn:** Khử $$\Delta s$$ rồi khử $$\Delta x$$ bằng ma trận tỉ lệ đường chéo $$D^2 = X S^{-1} = \operatorname{diag}(x_i/s_i)$$, ta chỉ cần giải duy nhất một hệ tuyến tính đối xứng xác định dương $$(A D^2 A^T)\Delta y = \text{rhs}$$ bằng phân tích Cholesky thưa!
-- **Khác biệt bản chất với phương pháp chắn trên LP:** Khi so sánh hai bước Newton trên cùng một điểm đường trung tâm, bước của phương pháp chắn chỉ cân nhắc đường đi của biến gốc $$x$$, trong khi bước gốc–đối ngẫu tự động cân bằng cả $$x$$ và $$s$$ thông qua tỉ số $$x_i/s_i$$.
+- **Khử khối về hệ phương trình chuẩn:** Khử $$\Delta s$$ rồi khử $$\Delta x$$ bằng ma trận tỷ lệ đường chéo $$D^2 = X S^{-1} = \operatorname{diag}(x_i/s_i)$$, ta chỉ cần giải duy nhất một hệ tuyến tính đối xứng xác định dương $$(A D^2 A^T)\Delta y = \text{rhs}$$ bằng phân tích Cholesky thưa!
+- **Khác biệt bản chất với phương pháp chắn trên LP:** Khi so sánh hai bước Newton trên cùng một điểm đường trung tâm, bước của phương pháp chắn chỉ cân nhắc đường đi của biến gốc $$x$$, trong khi bước gốc–đối ngẫu tự động cân bằng cả $$x$$ và $$s$$ thông qua tỷ số $$x_i/s_i$$.
 
 ### Giải thích: Giải tay một bước PD-IPM cho LP bằng hệ phương trình chuẩn $$AD^2A^T$$
 
@@ -30,7 +30,7 @@ $$\min_{x_1, x_2} \; 2x_1 + 3x_2 \qquad \text{với điều kiện} \qquad x_1 +
 
 1. **Tính phần dư trung tâm:**
    $$r_c = XS\mathbf{1} - \tau\mathbf{1} = \begin{bmatrix} (0.5)(2) - 0.25 \\ (0.5)(3) - 0.25 \end{bmatrix} = \begin{bmatrix} 0.75 \\ 1.25 \end{bmatrix}.$$
-2. **Lập ma trận tỉ lệ đường chéo $$D^2 = X S^{-1}$$:**
+2. **Lập ma trận tỷ lệ đường chéo $$D^2 = X S^{-1}$$:**
    $$D^2 = \operatorname{diag}\!\left(\frac{0.5}{2}, \; \frac{0.5}{3}\right) = \operatorname{diag}\!\left(\frac{1}{4}, \; \frac{1}{6}\right).$$
 3. **Giải hệ phương trình chuẩn $$1 \times 1$$ tìm $$\Delta y$$:**
    - Vế trái: $$A D^2 A^T = [1, 1] \begin{bmatrix} 1/4 & 0 \\ 0 & 1/6 \end{bmatrix} \begin{bmatrix} 1 \\ 1 \end{bmatrix} = \frac{1}{4} + \frac{1}{6} = \frac{5}{12}$$.

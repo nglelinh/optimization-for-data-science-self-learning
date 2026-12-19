@@ -18,7 +18,7 @@ Bài học này giúp bạn không chỉ nhớ công thức các phân phối r�
 
 - **Phân phối rời rạc (Bernoulli, Nhị thức, Poisson, Categorical):** Mô hình hóa dữ liệu đếm và phân loại nhãn. Âm log-hợp lý của Bernoulli/Categorical chính là hàm mất mát **Binary/Multi-class Cross-Entropy** — một hàm lồi đẹp theo tham số tuyến tính.
 - **Phân phối liên tục một biến (Đều, Mũ, Chuẩn Gauss, Laplace):** Phân phối Gauss có đuôi giảm theo $$e^{-x^2}$$ (tạo phạt bình phương nhạy với ngoại lai), còn Laplace có đuôi giảm theo $$e^{-\vert x\vert}$$ (tạo phạt $$\ell_1$$ bền vững và khuyến khích độ thưa).
-- **Phân phối chuẩn đa biến ($$\mathcal{N}(\mu, \Sigma)$$):** Mở rộng Gauss lên $$\mathbb{R}^n$$ với mật độ tỉ lệ với $$\exp\left(-\frac{1}{2}(x-\mu)^T \Sigma^{-1}(x-\mu)\right)$$. Đường đồng mức của mật độ chính là các **ellipsoid** — đối tượng lồi quen thuộc của Chương 02.
+- **Phân phối chuẩn đa biến ($$\mathcal{N}(\mu, \Sigma)$$):** Mở rộng Gauss lên $$\mathbb{R}^n$$ với mật độ tỷ lệ với $$\exp\left(-\frac{1}{2}(x-\mu)^T \Sigma^{-1}(x-\mu)\right)$$. Đường đồng mức của mật độ chính là các **ellipsoid** — đối tượng lồi quen thuộc của Chương 02.
 - **Tính log-lõm (Log-concavity):** Hầu hết các phân phối kinh điển (Gauss, Mũ, Laplace, Gamma với $$\alpha \ge 1$$) đều có log-mật độ là hàm lõm, nhờ đó bài toán ước lượng tham số tự động trở thành **bài toán tối ưu hóa lồi**!
 
 ### Giải thích: So sánh âm log-hợp lý Gauss và Laplace trên cùng bộ dữ liệu

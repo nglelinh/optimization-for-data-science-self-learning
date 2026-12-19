@@ -4,7 +4,7 @@ title: '15 Phương pháp chắn (Barrier Method)'
 chapter: "15"
 order: 1
 categories:
-- chapter16
+- chapter15
 owner: "Minjoo Lee"
 lang: vi
 ---

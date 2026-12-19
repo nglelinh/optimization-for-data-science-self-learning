@@ -1,6 +1,6 @@
 ---
 layout: post
-title: 06-06 Gradient descent with momentum
+title: 06-06 Gradient descent có động lượng (Momentum)
 chapter: '06'
 order: 18
 owner: Kyeongmin Woo
@@ -84,7 +84,7 @@ trong đó:
 
 ### Dạng công thức tương đương (không nhân hệ số $$1-\beta$$)
 
-Một số cài đặt sử dụng dạng tương đương sau (khác ở hệ số tỉ lệ tốc độ học):
+Một số cài đặt sử dụng dạng tương đương sau (khác ở hệ số tỷ lệ tốc độ học):
 $$ \begin{align}
 v^{(k)} &= \beta v^{(k-1)} + \nabla f(x^{(k-1)}) \\
 x^{(k)} &= x^{(k-1)} - t v^{(k)}

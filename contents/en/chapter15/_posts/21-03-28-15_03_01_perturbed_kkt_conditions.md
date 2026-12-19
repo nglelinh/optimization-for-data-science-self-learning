@@ -4,7 +4,7 @@ title: 15-03-01 Perturbed KKT conditions
 chapter: "15"
 order: 8
 categories:
-- chapter16
+- chapter15
 lang: en
 ---
 

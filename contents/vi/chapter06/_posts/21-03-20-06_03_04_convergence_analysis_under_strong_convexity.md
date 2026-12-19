@@ -1,6 +1,6 @@
 ---
 layout: post
-title: 06-03-04 Convergence analysis under strong convexity
+title: 06-03-04 Phân tích hội tụ dưới tính lồi mạnh
 chapter: '06'
 order: 13
 owner: Kyeongmin Woo
@@ -138,6 +138,6 @@ Trên đồ thị bán logarit, tốc độ hội tụ $$O(c^k)$$ có dạng m�
 </p>
 </figure>
 
-Ở đây, hằng số $$c = 1 - \frac{m}{L}$$ phụ thuộc trực tiếp vào chỉ số điều kiện $$L/m$$ (tỉ số giữa giá trị riêng lớn nhất và nhỏ nhất của Hessian). Chỉ số điều kiện càng lớn thì $$c$$ càng gần 1 và tốc độ hội tụ càng chậm.
+Ở đây, hằng số $$c = 1 - \frac{m}{L}$$ phụ thuộc trực tiếp vào chỉ số điều kiện $$L/m$$ (tỷ số giữa giá trị riêng lớn nhất và nhỏ nhất của Hessian). Chỉ số điều kiện càng lớn thì $$c$$ càng gần 1 và tốc độ hội tụ càng chậm.
 
 Cấu trúc đại số của chứng minh này — kết hợp bổ đề giảm (descent lemma) với một cận dưới liên hệ $$\|\nabla f\|^2$$ và độ chênh lệch giá trị hàm — vẫn giữ nguyên hiệu lực khi giả thiết lồi mạnh được nới lỏng thành bất đẳng thức Polyak–Łojasiewicz. Nội dung mở rộng tùy chọn về tốc độ hội tụ hiện đại này, cùng ví dụ bài toán bình phương tối thiểu quá tham số (nơi nghiệm cực tiểu không duy nhất), được trình bày tại [28-05 Điều kiện PL và câu chuyện tốc độ hiện đại]({% multilang_post_url contents/chapter28/2026-09-18-28_05_pl_condition %}).

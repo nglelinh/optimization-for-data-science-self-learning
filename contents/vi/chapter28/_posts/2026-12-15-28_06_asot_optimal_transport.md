@@ -115,7 +115,7 @@ $$
 Sử dụng khoảng cách Bregman sinh bởi entropy âm (tức phân kỳ KL), mỗi vòng lặp Projected Mirror Descent với kích thước bước $$\tau > 0$$ gồm hai thao tác:
 
 1. **Cập nhật gương (Mirror step):** $$\widetilde{\mathbf{T}}^{(t)} = \mathbf{T}^{(t)} \odot \exp\!\left(-\tau \nabla \mathcal{E}(\mathbf{T}^{(t)})\right)$$.
-2. **Chiếu KL (Unbalanced Sinkhorn-like scaling):** Chiếu $$\widetilde{\mathbf{T}}^{(t)}$$ lên bài toán con lồi chặt với ràng buộc hàng $$\mathbf{T}\mathbf{1}_K = \mathbf{p}$$ và phạt cột $$\lambda\,\mathrm{KL}(\mathbf{T}^\top \mathbf{1}_N \,\|\, \mathbf{q})$$ thông qua vài bước nhân tỉ lệ hàng–cột lặp.
+2. **Chiếu KL (Unbalanced Sinkhorn-like scaling):** Chiếu $$\widetilde{\mathbf{T}}^{(t)}$$ lên bài toán con lồi chặt với ràng buộc hàng $$\mathbf{T}\mathbf{1}_K = \mathbf{p}$$ và phạt cột $$\lambda\,\mathrm{KL}(\mathbf{T}^\top \mathbf{1}_N \,\|\, \mathbf{q})$$ thông qua vài bước nhân tỷ lệ hàng–cột lặp.
 
 Mọi phép toán đều là nhân ma trận và phép toán theo phần tử (element-wise), nên chạy song song hoàn toàn trên GPU với chi phí mỗi vòng lặp $$\mathcal{O}(N^2 K + N K^2)$$ (và còn giảm xuống tuyến tính theo $$N$$ vì $$\mathbf{C}^v$$ là ma trận dải băng với bề rộng $$2Nr$$).
 </div>

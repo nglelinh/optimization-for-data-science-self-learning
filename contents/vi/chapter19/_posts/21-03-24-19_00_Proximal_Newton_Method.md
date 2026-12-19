@@ -16,7 +16,7 @@ Trong học máy hiện đại, hiếm khi nào hàm mục tiêu hoàn toàn tr�
 Trước khi đi sâu vào các bài học của chương này, hãy xem bốn mảng kiến thức kết nối với nhau ra sao:
 
 - **Tối ưu hóa hàm tổng hợp (Composite Optimization):** Tách hàm mục tiêu $$f(x) = g(x) + h(x)$$ thành phần trơn $$g$$ (khả vi hai lần) và phần không trơn $$h$$ (lồi, có cấu trúc đặc biệt như $$\lambda\|x\|_1$$ hay hàm chỉ thị $$I_C(x)$$).
-- **Ánh xạ proximal có tỉ lệ (Scaled Proximal Map):** Tổng quát hóa khoảng cách Euclid $$\frac{1}{2t}\|z - x\|_2^2$$ thành chuẩn cảm sinh bởi ma trận Hessian $$\frac{1}{2}\|z - x\|_H^2$$, giúp bước đi uốn lượn đúng theo hình dạng elip độ cong cục bộ của $$g$$.
+- **Ánh xạ proximal có tỷ lệ (Scaled Proximal Map):** Tổng quát hóa khoảng cách Euclid $$\frac{1}{2t}\|z - x\|_2^2$$ thành chuẩn cảm sinh bởi ma trận Hessian $$\frac{1}{2}\|z - x\|_H^2$$, giúp bước đi uốn lượn đúng theo hình dạng elip độ cong cục bộ của $$g$$.
 - **Thuật toán hai tầng (Outer Newton + Inner Solver):** Khác với proximal gradient vốn có công thức đóng, bài toán con bậc hai có phạt $$h$$ thường không có nghiệm đóng và phải giải bằng một bộ giải bên trong cực nhanh (như hạ tọa độ trong `glmnet` và `QUIC`).
 - **Biến thể Quasi-Newton và Newton chiếu:** Khi Hessian quá đắt, ta thay bằng xấp xỉ BFGS hoặc xấp xỉ theo khối (Proximal Quasi-Newton); khi $$h = I_C$$ là hàm chỉ thị ràng buộc, ta cần cẩn trọng để có phiên bản **Projected Newton** thực sự giảm hàm mục tiêu.
 

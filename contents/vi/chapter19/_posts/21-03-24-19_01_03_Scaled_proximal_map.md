@@ -1,6 +1,6 @@
 ---
 layout: post
-title: '19-01-03 Ánh xạ proximal có tỉ lệ (Scaled proximal map)'
+title: '19-01-03 Ánh xạ proximal có tỷ lệ (Scaled proximal map)'
 chapter: '19'
 order: 5
 owner: Hooncheol Shin
@@ -9,9 +9,9 @@ categories:
 lang: vi
 ---
 
-Một trong những nét thanh lịch nhất của giải tích lồi là khi ta đổi góc nhìn bằng đúng ký hiệu, cả một thuật toán phức tạp đột nhiên trở nên gọn gàng như một dòng thơ. Bằng cách định nghĩa **ánh xạ proximal có tỉ lệ** $$\operatorname{prox}_H(x) = \arg\min_z \frac{1}{2}\|x - z\|_H^2 + h(z)$$, toàn bộ bước cập nhật của phương pháp Newton proximal được viết lại thành đúng một dòng y hệt proximal gradient descent — chỉ thay $$t$$ bằng $$H^{-1}$$! Hơn thế nữa, ánh xạ mới này bảo toàn trọn vẹn các tính chất của toán tử prox chuẩn trong không gian trang bị tích vô hướng $$\langle u, v \rangle_H = u^T H v$$.
+Một trong những nét thanh lịch nhất của giải tích lồi là khi ta đổi góc nhìn bằng đúng ký hiệu, cả một thuật toán phức tạp đột nhiên trở nên gọn gàng như một dòng thơ. Bằng cách định nghĩa **ánh xạ proximal có tỷ lệ** $$\operatorname{prox}_H(x) = \arg\min_z \frac{1}{2}\|x - z\|_H^2 + h(z)$$, toàn bộ bước cập nhật của phương pháp Newton proximal được viết lại thành đúng một dòng y hệt proximal gradient descent — chỉ thay $$t$$ bằng $$H^{-1}$$! Hơn thế nữa, ánh xạ mới này bảo toàn trọn vẹn các tính chất của toán tử prox chuẩn trong không gian trang bị tích vô hướng $$\langle u, v \rangle_H = u^T H v$$.
 
-## Kiến thức cần nhớ: Ba trụ cột hình học của ánh xạ proximal có tỉ lệ
+## Kiến thức cần nhớ: Ba trụ cột hình học của ánh xạ proximal có tỷ lệ
 
 Để hiểu sâu chứng minh tính duy nhất và tính không giãn (non-expansiveness) trong bài, hãy nắm chắc ba khái niệm sau:
 
@@ -37,10 +37,10 @@ Xét $$h(z) = \|z\|_1 = \vert z_1\vert + \vert z_2\vert$$ và ma trận độ co
 
 ---
 
-**Phương pháp Newton proximal** có thể được viết lại dưới dạng hoàn toàn tương đồng với **proximal gradient descent** nhờ khái niệm ánh xạ proximal có tỉ lệ.
+**Phương pháp Newton proximal** có thể được viết lại dưới dạng hoàn toàn tương đồng với **proximal gradient descent** nhờ khái niệm ánh xạ proximal có tỷ lệ.
 
-## Ánh xạ proximal có tỉ lệ
-Với ma trận xác định dương $$H \succ 0$$, **ánh xạ proximal có tỉ lệ (scaled proximal map)** ứng với hàm $$h$$ được định nghĩa là:
+## Ánh xạ proximal có tỷ lệ
+Với ma trận xác định dương $$H \succ 0$$, **ánh xạ proximal có tỷ lệ (scaled proximal map)** ứng với hàm $$h$$ được định nghĩa là:
 
 > \begin{align}
 \text{prox}_{H}(x) = \underset{z}{\text{argmin}} \ \frac{1}{2} \parallel x - z \parallel_H^2 + h(z)
@@ -48,7 +48,7 @@ Với ma trận xác định dương $$H \succ 0$$, **ánh xạ proximal có t�
 
 trong đó $$\parallel x \parallel_H^2 = x^THx$$ là bình phương chuẩn cảm sinh bởi $$H$$. Khi $$H = \frac{1}{t} I$$, biểu thức này quay về **ánh xạ proximal thông thường**.
 
-Nhìn chung, **ánh xạ proximal có tỉ lệ** giữ nguyên các tính chất tốt của toán tử prox chuẩn:
+Nhìn chung, **ánh xạ proximal có tỷ lệ** giữ nguyên các tính chất tốt của toán tử prox chuẩn:
 
 * **Tính duy nhất:** Nghiệm cực tiểu là duy nhất vì $$H \succ 0$$ làm bài toán con lồi chặt.
 * **Tính không giãn (non-expansiveness):** Ánh xạ không làm tăng khoảng cách theo chuẩn $$H$$ (tổng quát hóa trực tiếp tính không giãn của phép chiếu lên tập lồi).
@@ -64,7 +64,7 @@ Với hai điểm $$x, y$$ và toán tử chiếu Euclid $$P_C$$ lên tập lồ
 </figure>
 
 ## Biểu diễn cập nhật Newton proximal
-Sử dụng **ánh xạ proximal có tỉ lệ**, bài toán con của phương pháp Newton proximal có thể viết gọn lại như sau:
+Sử dụng **ánh xạ proximal có tỷ lệ**, bài toán con của phương pháp Newton proximal có thể viết gọn lại như sau:
 
 > $$
 > \begin{align}
@@ -82,7 +82,7 @@ Do đó, phép cập nhật Newton proximal tương đương với:
 > \end{align}
 > $$
 
-Về mặt trực giác, thuật toán thực hiện một bước Newton trên phần trơn $$g$$, áp dụng toán tử proximal có tỉ lệ theo ma trận $$H^{(k-1)}$$, rồi di chuyển theo hướng thu được.
+Về mặt trực giác, thuật toán thực hiện một bước Newton trên phần trơn $$g$$, áp dụng toán tử proximal có tỷ lệ theo ma trận $$H^{(k-1)}$$, rồi di chuyển theo hướng thu được.
 
 Từ công thức trên có thể rút ra ba nhận xét quan trọng:
 

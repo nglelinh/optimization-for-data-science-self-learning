@@ -81,7 +81,7 @@ Trong thí nghiệm thứ hai, ma trận đặc trưng $$X$$ thưa nên thời g
 </figure>
 
 ## Tính toán tử prox không chính xác
-Trong phương pháp Newton proximal, toán tử prox có tỉ lệ nhìn chung không có nghiệm dạng đóng nên phải giải gần đúng bằng thuật toán lặp bên trong. Tuy vậy, ta vẫn muốn giữ được tốc độ hội tụ nhanh mà không lãng phí công tính toán ở các vòng ngoài đầu tiên.
+Trong phương pháp Newton proximal, toán tử prox có tỷ lệ nhìn chung không có nghiệm dạng đóng nên phải giải gần đúng bằng thuật toán lặp bên trong. Tuy vậy, ta vẫn muốn giữ được tốc độ hội tụ nhanh mà không lãng phí công tính toán ở các vòng ngoài đầu tiên.
 
 Lee, Sun và Saunders (2014) đề xuất các quy tắc dừng cho bộ giải bên trong nhằm vẫn bảo đảm hội tụ toàn cục và tốc độ hội tụ siêu tuyến tính (hoặc bậc hai) cục bộ.
 
