@@ -33,6 +33,13 @@ Xét bài toán $$\min_{x \in \mathbb{R}} \frac{1}{2}(x - 2)^2$$ với ràng bu�
      Kiểm tra tích bù yếu nhiễu: $$-u^*(100) h(x^*(100)) = 1.0099 \times 0.0099 \approx 0.0100 = \frac{1}{100}$$.
    Cả cặp $$(x^*(t), u^*(t))$$ cùng trượt mượt mà trên đường hypebol tới đúng nghiệm KKT $$(1, 1)$$!
 
+
+### Video ngắn: Đường hypebol KKT nhiễu ép sát góc vuông L (14 giây)
+
+Tăng tham số chắn t từ 0.8 đến 100 để xem đường hypebol −u·h(x) = 1/t ép sát hai trục và trượt nghiệm về (0, 1).
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-1503-perturbed-kkt-hyperbola.mp4"></video></div>
+
 ---
 
 So sánh điều kiện KKT của bài toán chắn và bài toán ban đầu cho thấy mối liên hệ chặt chẽ giữa hai bài toán.
