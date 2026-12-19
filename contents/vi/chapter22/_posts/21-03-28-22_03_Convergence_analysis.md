@@ -42,6 +42,9 @@ Hãy kiểm chứng trực tiếp từng đại lượng trong định lý hội
    - Vế phải bất đẳng thức cơ bản: $$0.5 - \frac{2}{3}(2) + \frac{(2/3)^2}{2}(4) = 0.5 - \frac{4}{3} + \frac{8}{9} = \frac{1}{18} = f(x^{(2)})$$.
    - Cận lý thuyết từ định lý: $$f(x^{(2)}) - f^\star = \frac{1}{18} \le \frac{2M}{2 + 2} = \frac{8}{4} = 2$$ — hoàn toàn nhất quán!
 
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{ site.baseurl }/public/videos/reels/opt-2203-frank-wolfe-gap.mp4"></video></div>
+
 ## Phân tích hội tụ
 
 Để phân tích tốc độ hội tụ của thuật toán Frank-Wolfe, trước hết ta định nghĩa hằng số độ cong (curvature constant) của hàm $$f$$ trên tập $$C$$ [Jaggi (2011)]:

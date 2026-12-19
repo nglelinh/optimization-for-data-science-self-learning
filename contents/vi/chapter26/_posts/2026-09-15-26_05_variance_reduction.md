@@ -46,6 +46,9 @@ Giới hạn $$O(1/\sqrt{T})$$ của SGD trên bài toán tổng hữu hạn l�
 
 Bạn có thể xem lại [26-01]({% multilang_post_url contents/chapter26/2026-09-15-26_01_sgd_and_minibatch %}), phần so sánh toàn lô và ngẫu nhiên ở [08-02-04]({% multilang_post_url contents/chapter08/20-03-29-08_02_04_batch_vs_stochastic_methods %}) và mô phỏng [stochastic_gradient_demo.html](https://nglelinh.github.io/interactive_math/optimization/stochastic_gradient_demo.html) để quan sát quỹ đạo SGD vẫn dao động xung quanh đáy sau khi đã tiến vào vùng lân cận nghiệm: phần dao động dư này chính là vấn đề mà giảm phương sai giải quyết.
 
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{ site.baseurl }/public/videos/reels/opt-2605-svrg-variance-reduction.mp4"></video></div>
+
 ## Bài toán tổng hữu hạn và giới hạn của SGD
 
 Hàm rủi ro thực nghiệm là trung bình trên $$n$$ hàm thành phần:

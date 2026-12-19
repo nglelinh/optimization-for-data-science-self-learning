@@ -41,6 +41,9 @@ Trong không gian $$\mathbb{R}^d$$ với $$d$$ lớn, xác suất hành xử r�
 - **Thể tích và hình cầu chiều cao:** Một vector Gaussian chuẩn $$g \sim \mathcal{N}(0, I_d)$$ hầu như **không** nằm gần gốc tọa độ $$0$$; thay vào đó, chuẩn $$\lVert g \rVert_2$$ tập trung cực chặt quanh một lớp vỏ mỏng gần bán kính $$\sqrt{d}$$ với độ dày $$O(1)$$.
 - **Sức mạnh của xấp xỉ ngẫu nhiên:** Nếu ta chấp nhận sai số $$\varepsilon$$ thay vì biểu diễn chính xác, định lý Maurey (ứng dụng trực tiếp cho Frank–Wolfe) cho phép xấp xỉ điểm trong bao lồi chỉ bằng $$k = O(1/\varepsilon^2)$$ đỉnh — **hoàn toàn độc lập với $$d$$**. Tương tự, bổ đề Johnson–Lindenstrauss cho phép chiếu $$n$$ điểm từ $$\mathbb{R}^d$$ xuống $$\mathbb{R}^m$$ với $$m = O(\varepsilon^{-2} \ln n)$$ mà vẫn bảo toàn gần đúng mọi khoảng cách cặp.
 
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{ site.baseurl }/public/videos/reels/opt-3001-high-dim-concentration.mp4"></video></div>
+
 ## 3. Định nghĩa và Kết quả chính
 
 <div class="textbook-theorem" markdown="1">
