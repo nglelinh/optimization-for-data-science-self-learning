@@ -78,6 +78,9 @@ $$
 
 Nhờ hệ điều kiện tối ưu này, ta có thể kiểm tra riêng từng thành phần của $$\beta$$ xem đã tối ưu hay chưa, từ đó chỉ tập trung cập nhật những tọa độ chưa thỏa điều kiện. Ngoài ra, coordinate descent trên Lasso hội tụ rất nhanh khi $$\lambda$$ lớn (vì nghiệm rất thưa); tận dụng tính chất này bằng cách giảm dần $$\lambda$$ và dùng nghiệm trước làm điểm khởi tạo (warm start) giúp tăng tốc đáng kể.
 
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{ site.baseurl }/public/videos/reels/opt-2304-pathwise-lasso-cd.mp4"></video></div>
+
 ## Thuật toán
 
 ### Vòng ngoài (chiến lược pathwise):
