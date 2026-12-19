@@ -65,10 +65,10 @@ $$p^* = \inf_{x \in \mathcal{D}} f_0(x) \;\ge\; \sup_{\lambda \succeq 0,\,\nu} g
 - **Vận chuyển tối ưu (*Optimal Transport*):** Bài toán di chuyển khối lượng phân phối xác suất với chi phí nhỏ nhất của Monge–Kantorovich chính là một bài toán quy hoạch tuyến tính vô hạn chiều, nơi đối ngẫu Kantorovich khai sinh ra khoảng cách hình học Wasserstein trong AI sinh dữ liệu.
 
 ### Liên thông trực tiếp trong hệ sinh thái khóa học
-- **[Đại số tuyến tính](https://nglelinh.github.io/linear-algebra-self-learning/) & [Giải tích 1 và 2](https://nglelinh.github.io/calculus-self-learning/):** Hai nền tảng trực tiếp cung cấp phép chiếu trực giao, SVD, ma trận đối xứng xác định dương, xấp xỉ Taylor bậc hai và điều kiện nhân tử Lagrange.
-- **[Toán rời rạc cho Khoa học Máy tính](https://nglelinh.github.io/discrete-mathematics-self-learning/):** Kết nối chặt chẽ tại Chương 10 (quy hoạch tuyến tính cho bài toán luồng mạng/ghép cặp đồ thị) và Chương 24–25 (quy hoạch số nguyên hỗn hợp MIP cho tối ưu tổ hợp).
-- **[Xác suất & Thống kê](https://nglelinh.github.io/probability-and-statistics-self-learning/) & [Thống kê Bayes](https://nglelinh.github.io/bayesian-statistics-self-learning/):** Ước lượng hợp lý cực đại (MLE), hồi quy phạt LASSO/Ridge, ước lượng hậu nghiệm cực đại (MAP) và suy luận biến phân đều là các bài toán tối ưu hóa trực tiếp từ khóa học này.
-- **[Hình học vi phân](https://nglelinh.github.io/differential-geometry-self-learning/) & [Học sâu](https://nglelinh.github.io/deep-learning-self-learning/):** Mở rộng tối ưu trên không gian phẳng $$\mathbb{R}^n$$ sang tối ưu trắc địa trên đa tạp Riemann (nhóm quay $$SO(n)$$, đa tạp Stiefel) và huấn luyện các kiến trúc Transformer hiện đại.
+- **[Đại số tuyến tính](https://linear-algebra-self-learning.pages.dev/) & [Giải tích 1 và 2](https://calculus-self-learning.pages.dev/):** Hai nền tảng trực tiếp cung cấp phép chiếu trực giao, SVD, ma trận đối xứng xác định dương, xấp xỉ Taylor bậc hai và điều kiện nhân tử Lagrange.
+- **[Toán rời rạc cho Khoa học Máy tính](https://discrete-mathematics-for-computer-science-iuh.pages.dev/):** Kết nối chặt chẽ tại Chương 10 (quy hoạch tuyến tính cho bài toán luồng mạng/ghép cặp đồ thị) và Chương 24–25 (quy hoạch số nguyên hỗn hợp MIP cho tối ưu tổ hợp).
+- **[Xác suất & Thống kê](https://probability-and-statistics-self-learning.pages.dev/) & [Thống kê Bayes](https://bayesian-statistics-self-learning.pages.dev/):** Ước lượng hợp lý cực đại (MLE), hồi quy phạt LASSO/Ridge, ước lượng hậu nghiệm cực đại (MAP) và suy luận biến phân đều là các bài toán tối ưu hóa trực tiếp từ khóa học này.
+- **[Hình học vi phân](https://differential-geometry-self-learning.pages.dev/) & [Học sâu](https://deep-learning-self-learning.pages.dev/):** Mở rộng tối ưu trên không gian phẳng $$\mathbb{R}^n$$ sang tối ưu trắc địa trên đa tạp Riemann (nhóm quay $$SO(n)$$, đa tạp Stiefel) và huấn luyện các kiến trúc Transformer hiện đại.
 
 ---
 

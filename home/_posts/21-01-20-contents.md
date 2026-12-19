@@ -5,7 +5,7 @@ chapter: home
 order: 2
 ---
 
-# Tổng quan 31 chương (373 bài giảng song ngữ Việt – Anh)
+## Tổng quan 31 chương (373 bài giảng song ngữ Việt – Anh)
 
 Toàn bộ chương trình được chia thành năm giai đoạn gắn kết, đi từ nền tảng giải tích lồi đến các thuật toán quy mô lớn và tối ưu phi lồi cho học sâu. Bấm vào tiêu đề từng chương để xem danh sách bài giảng chi tiết và video đi kèm.
 
