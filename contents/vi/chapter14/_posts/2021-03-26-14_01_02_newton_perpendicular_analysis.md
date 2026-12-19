@@ -35,6 +35,13 @@ Xét hàm elip $$f(x_1, x_2) = \frac{1}{2}x_1^2 + 4x_2^2$$ tại điểm $$x = (
    - Tích vô hướng với tiếp tuyến $$t = (8, -2)^T$$: $$d_{\text{nt}}^T t = -16 + 2 = -14 \ne 0$$.
    Hướng Newton lệch gần $$50^\circ$$ khỏi phương vuông góc đường đồng mức — và chính góc "bẻ lái" đó đưa nó đi thẳng một mạch tới nghiệm tối ưu!
 
+
+### Video ngắn: Newton có đi vuông góc đường đồng mức? (13 giây)
+
+So sánh quỹ đạo zigzag vuông góc của GD với bước Newton đi thẳng về tâm khi biến dạng hệ tọa độ từ elip sang tròn.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-1401-newton-affine-contours.mp4"></video></div>
+
 ---
 
 <script type="text/x-mathjax-config">

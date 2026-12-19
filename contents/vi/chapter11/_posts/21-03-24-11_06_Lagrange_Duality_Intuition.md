@@ -41,6 +41,13 @@ Xét bài toán $$\min_x f(x) = \frac{1}{2}x^2$$ với ràng buộc $$Ax \le b$$
 
 # Trực Quan về Lagrange Duality
 
+
+### Video ngắn: Siêu phẳng đỡ & trực quan đối ngẫu Lagrange (18 giây)
+
+Quét nhân tử λ để quan sát siêu phẳng đỡ tập epigraph G = {(h(x), f(x))} đẩy cận dưới g(λ) chạm sát p*.
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{{ site.baseurl }}/public/videos/reels/opt-1106-lagrange-duality-geo.mp4"></video></div>
+
 ## 🔍 Bài toán tối ưu tổng quát
 
 Giả sử chúng ta cần giải bài toán tối ưu:
