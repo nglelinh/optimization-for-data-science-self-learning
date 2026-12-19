@@ -36,6 +36,9 @@ Xét hàm bậc hai lồi chặt 2 biến $$f(x_1, x_2) = x_1^2 + 3x_2^2$$, có 
 
 ---
 
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{ site.baseurl }/public/videos/reels/opt-1801-secant-curvature.mp4"></video></div>
+
 # Phương trình Secant
 
 Như đã trình bày ở phần trước, $$B$$ là ma trận xấp xỉ Hessian $$\nabla^2 f(x)$$. Để $$B$$ mang các tính chất tương tự Hessian thực, nó cần thỏa mãn một điều kiện gọi là **phương trình secant (secant equation)**.

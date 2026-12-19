@@ -49,6 +49,9 @@ Hãy tính chính xác một bước Newton từ điểm hiện tại $$(x, u) =
 
 **Phương pháp điểm trong gốc-đối ngẫu (Primal-dual interior-point method)** tìm nghiệm tối ưu bằng cách bám theo đường trung tâm tương tự phương pháp chắn. Để làm điều này, thuật toán biểu diễn các điều kiện KKT bị nhiễu (perturbed KKT conditions) dưới dạng hàm phần dư và tìm nghiệm làm triệt tiêu các phần dư đó. Phần này trình bày chi tiết cách tiếp cận này.
 
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;"><video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#10121a;" src="{ site.baseurl }/public/videos/reels/opt-1702-central-path-newton.mp4"></video></div>
+
 ## Phương trình đường trung tâm
 Chuyển toàn bộ vế phải sang vế trái trong hệ phương trình đường trung tâm đã nêu ở [17-01 Điều kiện tối ưu]({% multilang_post_url contents/chapter17/21-05-01-17_01_barrier_method_duality_optimality_revisited %}), ta thu được hệ điều kiện KKT bị nhiễu:
 > $$
