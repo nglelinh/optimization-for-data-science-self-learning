@@ -18,7 +18,7 @@ Một cái bẫy kinh điển mà người học rất hay mắc phải là nh�
 - **Đặc trưng Epigraph:** $$f$$ lồi $$\iff \operatorname{epi} f = \{(x, t) : f(x) \le t\}$$ là tập lồi. Đây là cây cầu biến bài toán $$\min f(x)$$ thành $$\min_{x, t} t$$ với ràng buộc $$(x, t) \in \operatorname{epi} f$$.
 - **Tập mức dưới (Sublevel Set $$S_\alpha = \{x : f(x) \le \alpha\}$$):** Nếu $$f$$ lồi thì **mọi** $$S_\alpha$$ đều là tập lồi. **Cảnh báo:** Chiều ngược lại **SAI**! (Hàm có mọi tập mức dưới lồi chỉ mới là *hàm giả lồi*, chưa chắc lồi.)
 - **Đặc trưng bậc nhất ($$f$$ khả vi):** $$f$$ lồi $$\iff f(y) \ge f(x) + \nabla f(x)^T(y - x)\ \forall x, y \in \operatorname{dom} f$$. Hệ quả tức thì: nếu $$\nabla f(x^*) = 0$$ thì $$f(y) \ge f(x^*)\ \forall y$$!
-- **Đặc trưng bậc hai ($$f$$ khả vi cấp 2):** $$f$$ lồi $$\iff \operatorname{dom} f$$ lồi và $$\nabla^2 f(x) \succeq 0\ \forall x \in \operatorname{dom} f$$.
+- **Đặc trưng bậc hai ($$f$$ khả vi cấp 2 trên $$\operatorname{dom} f$$ mở):** $$f$$ lồi $$\iff \operatorname{dom} f$$ lồi và $$\nabla^2 f(x) \succeq 0\ \forall x \in \operatorname{dom} f$$.
 
 ### Giải thích: Bẫy chiều ngược của tập mức dưới qua ví dụ $$g(x) = x^3$$
 
@@ -83,10 +83,10 @@ Bất đẳng thức này luôn đúng với mọi số thực $$x$$ và $$x_0$$
 
 ## Đặc trưng bậc hai
 
-Nếu $$f$$ khả vi hai lần với miền xác định $$\text{dom} f$$ lồi, ta có các tiêu chuẩn sau:
+Nếu $$f$$ khả vi hai lần với miền xác định $$\text{dom} f$$ mở và lồi, ta có các tiêu chuẩn sau:
 
-- $$f$$ lồi khi và chỉ khi ma trận Hessian $$\nabla^2 f(x)$$ nửa xác định dương với mọi $$x \in \text{dom} f$$:
-> $$f$$ lồi $$\iff \nabla^2f(x) \succeq 0$$ với mọi $$x \in \text{dom} f$$, $$\text{dom} f$$ lồi
+- $$f$$ lồi khi và chỉ khi $$\text{dom} f$$ lồi và ma trận Hessian $$\nabla^2 f(x)$$ nửa xác định dương với mọi $$x \in \text{dom} f$$:
+> $$f$$ lồi $$\iff \text{dom} f$$ lồi và $$\nabla^2f(x) \succeq 0$$ với mọi $$x \in \text{dom} f$$
 
 - Nếu $$\nabla^2 f(x)$$ xác định dương với mọi $$x \in \text{dom} f$$ thì $$f$$ lồi chặt:
 > nếu $$\nabla^2f(x) \succ 0$$ với mọi $$x \in \text{dom} f$$, thì $$f$$ lồi chặt

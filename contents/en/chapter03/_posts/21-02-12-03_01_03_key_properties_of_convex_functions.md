@@ -16,7 +16,7 @@ How do you prove a multivariable function is convex without testing every pair o
 - **Epigraph Characterization:** $$f$$ is convex iff $$\text{epi}\,f = \{(x, t) : f(x) \le t\}$$ is a convex set—bridging Chapter 02 directly into Chapter 03.
 - **Convex Sublevel Sets:** Every convex function has convex sublevel sets $$\{x : f(x) \le \alpha\}$$ (note: the converse fails—functions with convex sublevel sets are *quasiconvex*, not necessarily convex!).
 - **First-Order Condition:** Differentiable $$f$$ is convex iff $$f(y) \ge f(x) + \nabla f(x)^T(y - x)$$ everywhere—the tangent plane is a *global underestimator*, which immediately proves $$\nabla f(x^*) = 0 \implies f(y) \ge f(x^*)$$.
-- **Second-Order Condition & Jensen's Inequality:** Twice-differentiable $$f$$ is convex iff $$\nabla^2 f(x) \succeq 0$$ everywhere; Jensen's inequality $$f(\mathbb{E}[X]) \le \mathbb{E}[f(X)]$$ generalizes convexity to expectations and underlies KL divergence nonnegativity.
+- **Second-Order Condition & Jensen's Inequality:** Twice-differentiable $$f$$ on an open convex domain $$\operatorname{dom} f$$ is convex iff $$\nabla^2 f(x) \succeq 0$$ for all $$x \in \operatorname{dom} f$$; Jensen's inequality $$f(\mathbb{E}[X]) \le \mathbb{E}[f(X)]$$ generalizes convexity to expectations and underlies KL divergence nonnegativity.
 
 ### Worked example: First- and Second-Order Tests on a Coupled Quadratic
 
@@ -89,7 +89,7 @@ $$(x - x_0)^2 \geq 0$$
 This inequality is always true for any real numbers $$x$$ and $$x_0$$, because the square of any real number is always non-negative. This confirms that $$f(x) = x^2$$ satisfies the tangent line condition and is indeed a convex function.
 
 ## Second-order characterization
-If a function $$f$$ is twice differentiable, it has the following property:
+If a function $$f$$ is twice differentiable with an open domain $$\text{dom} f$$, it has the following property:
 
 - If the second derivative $$\nabla^2f(x)$$ is positive semidefinite for all $$x \in \text{dom} f$$ and $$\text{dom} f$$ is convex, then $$f$$ is convex, and vice versa.
 > $$f$$ is convex $$\iff \nabla^2f(x) \succeq 0$$ for all $$x \in \text{dom} f, \text{dom} f$$: convex

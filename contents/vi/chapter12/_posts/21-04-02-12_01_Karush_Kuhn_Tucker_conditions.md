@@ -18,7 +18,7 @@ Vì hai đầu chuỗi đều là $$f(x^*)$$, mọi dấu $$\le$$ ở giữa **b
 
 ## Kiến thức cần nhớ: Bốn trụ cột logic về điều kiện KKT
 
-- **Điều kiện cần (Necessity — Cần đối ngẫu mạnh!):** Cho bài toán bất kỳ (kể cả không lồi) có nghiệm tối ưu gốc $$x^*$$ và đối ngẫu $$(u^*, v^*)$$ thỏa **đối ngẫu mạnh** ($$f^* = g^*$$), thì $$(x^*, u^*, v^*)$$ *bắt buộc* thỏa mãn cả 4 điều kiện KKT. (Lưu ý: nếu bài toán lồi *không* có đối ngẫu mạnh vì vi phạm Slater, nghiệm tối ưu có thể không thỏa KKT!)
+- **Điều kiện cần (Necessity — Cần đối ngẫu mạnh!):** Cho bài toán bất kỳ (kể cả không lồi) với các hàm $$f, h_i, l_j$$ khả vi tại $$x^*$$ (hoặc dùng dưới vi phân $$0 \in \partial_x L$$ nếu hàm lồi không trơn), có nghiệm tối ưu gốc $$x^*$$ và đối ngẫu $$(u^*, v^*)$$ thỏa **đối ngẫu mạnh** ($$f^* = g^*$$), thì $$(x^*, u^*, v^*)$$ *bắt buộc* thỏa mãn cả 4 điều kiện KKT. (Lưu ý: nếu bài toán lồi *không* có đối ngẫu mạnh vì vi phạm Slater, nghiệm tối ưu có thể không thỏa KKT!)
 - **Điều kiện đủ (Sufficiency — Cần tính lồi!):** Nếu bài toán là **bài toán lồi** ($$f, h_i$$ lồi và $$l_j$$ affine), thì bất kỳ bộ $$(x^*, u^*, v^*)$$ nào thỏa 4 điều kiện KKT đều **chắc chắn** là cặp nghiệm tối ưu toàn cục gốc–đối ngẫu với khoảng cách đối ngẫu bằng $$0$$!
 - **Hợp nhất cho bài toán lồi thỏa Slater:** Khi bài toán lồi và thỏa điều kiện Slater, KKT trở thành **điều kiện cần và đủ ($$\Longleftrightarrow$$)** để đặc trưng toàn bộ tập nghiệm tối ưu!
 - **Lưu ý quan trọng về bài toán không lồi:** Với bài toán không lồi, một điểm thỏa KKT chỉ là *ứng viên dừng* — nó có thể là cực tiểu địa phương, điểm yên ngựa, thậm chí cực đại địa phương!
