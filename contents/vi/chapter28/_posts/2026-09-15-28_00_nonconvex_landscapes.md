@@ -44,6 +44,14 @@ Hàm này **không lồi** (ví dụ trung điểm của hai nghiệm tối ưu 
    Hai trị riêng của $$H(0, 0)$$ là $$\lambda_1 = +1$$ và $$\lambda_2 = -1$$!
 3. **Kết luận tuyệt đẹp:** Gốc tọa độ $$(0, 0)$$ là một **điểm yên ngựa chặt** (trượt xuống dọc hướng $$u = v$$), và **không tồn tại bất kỳ cực tiểu địa phương xấu nào** trên toàn bộ mặt phẳng $$\mathbb{R}^2$$! Chỉ một đa thức bậc 4 hai biến đã tái hiện trọn vẹn bức tranh hình học của Chương 28.
 
+### Minh họa 3D: Địa hình không lồi và đường hạ gradient qua yên ngựa
+
+<div class="reel-video" style="text-align:center;margin:1.5rem 0;">
+<video controls playsinline preload="metadata" style="width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#000000;" src="{{ site.baseurl }}/public/videos/reels/opt-2800-nonconvex-saddle-3d.mp4"></video>
+</div>
+
+Đám mây điểm 3D của $$F(u, v) = \tfrac{1}{2}(uv - 1)^2$$ (cắt đỉnh tại $$F = 3{,}2$$): dòng hạ gradient xuất phát từ sườn cao, chậm lại sát điểm yên ngựa $$(0, 0)$$ ($$\lambda_1 = +1, \lambda_2 = -1$$) rồi bẻ hướng trượt về thung lũng cực tiểu toàn cục $$uv = 1$$.
+
 # Địa hình hàm mất mát không lồi trong học sâu
 
 Tính lồi là nền tảng bảo đảm ở các Chương 02–25: mọi cực tiểu địa phương đều là cực tiểu toàn cục và điều kiện bậc nhất đủ để chứng nhận nghiệm tối ưu. Tuy nhiên, hàm mất mát huấn luyện $$F(w)$$ của mạng nơ-ron sâu là **không lồi**. Chương này khảo sát cụ thể những dạng phi lồi thực sự xuất hiện trong học sâu.
