@@ -1,0 +1,27 @@
+# Group chapters into parts in the left sidebar (see _includes/sidebar-chapters.html).
+# Chapters marked hidden in their front matter (15, 16, 17, 20) stay hidden in the sidebar.
+parts:
+  - title_vi: "Phần I: Kiến thức chuẩn bị và giải tích lồi"
+    title_en: "Part I: Preliminaries and Convex Analysis"
+    chapters: [0, 1, 2, 3]
+  - title_vi: "Phần II: Bài toán tối ưu hóa lồi"
+    title_en: "Part II: Convex Optimization Problems"
+    chapters: [4, 5]
+  - title_vi: "Phần III: Phương pháp bậc nhất"
+    title_en: "Part III: First-Order Methods"
+    chapters: [6, 7, 8, 9]
+  - title_vi: "Phần IV: Đối ngẫu và điều kiện tối ưu"
+    title_en: "Part IV: Duality and Optimality Conditions"
+    chapters: [10, 11, 12, 13]
+  - title_vi: "Phần V: Phương pháp bậc hai và phương pháp điểm trong"
+    title_en: "Part V: Second-Order and Interior-Point Methods"
+    chapters: [14, 15, 16, 17, 18, 19]
+  - title_vi: "Phần VI: Phương pháp đối ngẫu, tách biến và theo tọa độ"
+    title_en: "Part VI: Dual, Splitting and Coordinate Methods"
+    chapters: [20, 21, 22, 23]
+  - title_vi: "Phần VII: Quy hoạch số nguyên hỗn hợp"
+    title_en: "Part VII: Mixed Integer Programming"
+    chapters: [24, 25]
+  - title_vi: "Phần VIII: Tối ưu hóa cho học máy"
+    title_en: "Part VIII: Optimization for Machine Learning"
+    chapters: [26, 27, 28, 29, 30]
