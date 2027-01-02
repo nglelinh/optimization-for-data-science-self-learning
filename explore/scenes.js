@@ -17,7 +17,7 @@ window.EXPLORE_SCENES = {};
     K.block(svg, "convex-hull", 66, 212, 104, 92, { label: "Convex Set", targetId: "convexity", go: go });
     K.block(svg, "optimization-valley", 188, 212, 104, 92, { label: "Convex Bowl", targetId: "convexity", go: go });
     K.block(svg, "loss-landscape", 94, 344, 170, 108, { label: "Non-Convex", targetId: "convexity", go: go });
-    K.mathPill(svg, 179, 498, 224, "\u2207\u00b2f(x) \u2ab0 0 (PSD)", { accent: "#10b981" });
+    K.mathPill(svg, 67, 498, 224, "\u2207\u00b2f(x) \u2ab0 0 (PSD)", { accent: "#10b981" });
     const c2 = K.card(svg, 343, 102, 274, 466, {
       accent: "#2563eb",
       badge: L === "en" ? "PILLAR 2 \u00b7 SOLVERS" : "TR\u1ee4 C\u1ed8T 2 \u00b7 THU\u1eacT TO\u00c1N",
@@ -29,7 +29,7 @@ window.EXPLORE_SCENES = {};
     K.block(svg, "derivative-tangent", 367, 212, 104, 92, { label: "Gradient", targetId: "solvers-1st-2nd", go: go });
     K.block(svg, "optimization-valley", 489, 212, 104, 92, { label: "Momentum", targetId: "solvers-1st-2nd", go: go });
     K.block(svg, "matrix-grid", 395, 344, 170, 108, { label: "Hessian", targetId: "solvers-1st-2nd", go: go });
-    K.mathPill(svg, 480, 498, 224, "Newton: x - [\u2207\u00b2f]\u207b\u00b9\u2207f", { accent: "#2563eb" });
+    K.mathPill(svg, 368, 498, 224, "Newton: x - [\u2207\u00b2f]\u207b\u00b9\u2207f", { accent: "#2563eb" });
     const c3 = K.card(svg, 644, 102, 274, 466, {
       accent: "#7c3aed",
       badge: L === "en" ? "PILLAR 3 \u00b7 CONSTRAINTS" : "TR\u1ee4 C\u1ed8T 3 \u00b7 R\u00c0NG BU\u1ed8C",
@@ -41,7 +41,7 @@ window.EXPLORE_SCENES = {};
     K.block(svg, "convex-hull", 668, 212, 104, 92, { label: "Constraints", targetId: "kkt-duality", go: go });
     K.block(svg, "matrix-grid", 790, 212, 104, 92, { label: "Lagrange", targetId: "kkt-duality", go: go });
     K.block(svg, "eigen-transform", 696, 344, 170, 108, { label: "Dual View", targetId: "kkt-duality", go: go });
-    K.mathPill(svg, 781, 498, 224, "\u03bb\u1d62 g\u1d62(x*) = 0 (Complementarity)", { accent: "#7c3aed" });
+    K.mathPill(svg, 669, 498, 224, "\u03bb\u1d62 g\u1d62(x*) = 0 (Complementarity)", { accent: "#7c3aed" });
     K.connector(svg, [[316, 330], [343, 330]], { arrow: true, flow: true, color: "#10b981" });
     K.connector(svg, [[617, 330], [644, 330]], { arrow: true, flow: true, color: "#2563eb" });
     const steps = [
@@ -95,7 +95,7 @@ window.EXPLORE_SCENES = {};
       formula: "\u03b8x+(1-\u03b8)y \u2208 C"
     });
     K.block(svg, "convex-hull", 102, 256, 140, 118, { label: "Convex Hull" });
-    K.mathPill(svg, 172, 428, 208, "Feasible region", { accent: "#10b981" });
+    K.mathPill(svg, 68, 420, 208, "Feasible region", { accent: "#10b981" });
     const s2 = K.card(svg, 356, 134, 248, 360, {
       accent: "#2563eb",
       badge: "STEP 02",
@@ -104,7 +104,7 @@ window.EXPLORE_SCENES = {};
       formula: "\u2207\u00b2f(x) \u2ab0 0"
     });
     K.block(svg, "optimization-valley", 410, 256, 140, 118, { label: "Convex Bowl" });
-    K.mathPill(svg, 480, 428, 208, "Local = Global", { accent: "#2563eb" });
+    K.mathPill(svg, 376, 420, 208, "Local = Global", { accent: "#2563eb" });
     const s3 = K.card(svg, 664, 134, 248, 360, {
       accent: "#7c3aed",
       badge: "STEP 03",
@@ -113,10 +113,10 @@ window.EXPLORE_SCENES = {};
       formula: "Deep Loss L(\u03b8)"
     });
     K.block(svg, "loss-landscape", 718, 256, 140, 118, { label: "Saddles" });
-    K.mathPill(svg, 788, 428, 208, "Momentum escapes", { accent: "#7c3aed" });
+    K.mathPill(svg, 684, 420, 208, "Momentum escapes", { accent: "#7c3aed" });
     K.connector(svg, [[296, 314], [356, 314]], { arrow: true, flow: true, color: "#10b981" });
     K.connector(svg, [[604, 314], [664, 314]], { arrow: true, flow: true, color: "#2563eb" });
-    K.mathPill(svg, 480, 540, 560, "Strong convexity \u03bc > 0 \u21d2 linear convergence", { accent: "#10b981" });
+    K.mathPill(svg, 200, 540, 560, "Strong convexity \u03bc > 0 \u21d2 linear convergence", { accent: "#10b981" });
     const steps = [
       {
             "ch": "01",
@@ -168,7 +168,7 @@ window.EXPLORE_SCENES = {};
       formula: "x - \u03b7\u2207f(x)"
     });
     K.block(svg, "derivative-tangent", 102, 256, 140, 118, { label: "Slope \u2207f" });
-    K.mathPill(svg, 172, 428, 208, "O(d) per step", { accent: "#10b981" });
+    K.mathPill(svg, 68, 420, 208, "O(d) per step", { accent: "#10b981" });
     const s2 = K.card(svg, 356, 134, 248, 360, {
       accent: "#2563eb",
       badge: "STEP 02",
@@ -177,7 +177,7 @@ window.EXPLORE_SCENES = {};
       formula: "v \u2190 \u03b2v + \u2207f"
     });
     K.block(svg, "optimization-valley", 410, 256, 140, 118, { label: "Accelerated" });
-    K.mathPill(svg, 480, 428, 208, "Adaptive LR", { accent: "#2563eb" });
+    K.mathPill(svg, 376, 420, 208, "Adaptive LR", { accent: "#2563eb" });
     const s3 = K.card(svg, 664, 134, 248, 360, {
       accent: "#7c3aed",
       badge: "STEP 03",
@@ -186,10 +186,10 @@ window.EXPLORE_SCENES = {};
       formula: "H\u207b\u00b9\u2207f"
     });
     K.block(svg, "matrix-grid", 718, 256, 140, 118, { label: "Hessian H" });
-    K.mathPill(svg, 788, 428, 208, "Quadratic rate", { accent: "#7c3aed" });
+    K.mathPill(svg, 684, 420, 208, "Quadratic rate", { accent: "#7c3aed" });
     K.connector(svg, [[296, 314], [356, 314]], { arrow: true, flow: true, color: "#10b981" });
     K.connector(svg, [[604, 314], [664, 314]], { arrow: true, flow: true, color: "#2563eb" });
-    K.mathPill(svg, 480, 540, 560, "GD: O(d) cost \u00b7 Newton: O(d\u00b3) cost, quadratic rate", { accent: "#2563eb" });
+    K.mathPill(svg, 200, 540, 560, "GD: O(d) cost \u00b7 Newton: O(d\u00b3) cost, quadratic rate", { accent: "#2563eb" });
     const steps = [
       {
             "ch": "02",
@@ -241,7 +241,7 @@ window.EXPLORE_SCENES = {};
       formula: "f + \u03bb\u1d40g + \u03bd\u1d40h"
     });
     K.block(svg, "matrix-grid", 102, 256, 140, 118, { label: "L(x,\u03bb,\u03bd)" });
-    K.mathPill(svg, 172, 428, 208, "Shadow prices", { accent: "#10b981" });
+    K.mathPill(svg, 68, 420, 208, "Shadow prices", { accent: "#10b981" });
     const s2 = K.card(svg, 356, 134, 248, 360, {
       accent: "#2563eb",
       badge: "STEP 02",
@@ -250,7 +250,7 @@ window.EXPLORE_SCENES = {};
       formula: "\u2207\u2093L = 0"
     });
     K.block(svg, "convex-hull", 410, 256, 140, 118, { label: "Boundary" });
-    K.mathPill(svg, 480, 428, 208, "Active constraints", { accent: "#2563eb" });
+    K.mathPill(svg, 376, 420, 208, "Active constraints", { accent: "#2563eb" });
     const s3 = K.card(svg, 664, 134, 248, 360, {
       accent: "#7c3aed",
       badge: "STEP 03",
@@ -259,10 +259,10 @@ window.EXPLORE_SCENES = {};
       formula: "p* = d*"
     });
     K.block(svg, "eigen-transform", 718, 256, 140, 118, { label: "Duality" });
-    K.mathPill(svg, 788, 428, 208, "Kernel trick ready", { accent: "#7c3aed" });
+    K.mathPill(svg, 684, 420, 208, "Kernel trick ready", { accent: "#7c3aed" });
     K.connector(svg, [[296, 314], [356, 314]], { arrow: true, flow: true, color: "#10b981" });
     K.connector(svg, [[604, 314], [664, 314]], { arrow: true, flow: true, color: "#2563eb" });
-    K.mathPill(svg, 480, 540, 560, "Strong duality (Slater): p* = d*", { accent: "#7c3aed" });
+    K.mathPill(svg, 200, 540, 560, "Strong duality (Slater): p* = d*", { accent: "#7c3aed" });
     const steps = [
       {
             "ch": "03",
