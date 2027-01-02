@@ -206,11 +206,6 @@
         "vi": "Visualize Optimization Algorithms",
         "en": "Visualize Optimization Algorithms",
         "url": "https://github.com/jiupinjia/Visualize-Optimization-Algorithms"
-      },
-      {
-        "vi": "Interactive Math — Optimization",
-        "en": "Interactive Math — Optimization",
-        "url": "https://github.com/nglelinh/interactive_math/tree/main/optimization"
       }
     ]
   }
