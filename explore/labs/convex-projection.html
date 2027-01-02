@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phép chiếu lên Tập lồi · Khám phá Tối ưu hóa cho Khoa học Dữ liệu</title>
+  <link rel="stylesheet" href="lab-shell.css">
+  <script data-mj-inline="1">
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body class="explore-lab-2pane" data-theme-key="opt-explore-theme">
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="btn" href="../../">← Trang chủ</a>
+      <a class="btn" href="../">☰ Khám phá</a>
+      <span class="brand"><span class="brand-dot"></span><span>Phép chiếu lên Tập lồi</span></span>
+      <nav class="breadcrumb" aria-label="Vị trí"><span>/</span><span class="crumb-current">Interactive Lab</span></nav>
+    </div>
+    <div class="topbar-right">
+      <button type="button" class="btn" id="lab-theme-toggle">☾ Tối</button>
+    </div>
+  </header>
+
+  <div class="chipbar" role="tablist" aria-label="Các bước thực hành">
+    <span class="chip-label">Các bước</span>
+    <button type="button" class="chip active" role="tab" data-step-target="1"><span class="chip-dot"></span> 1. Phòng thí nghiệm tương tác</button>
+  </div>
+
+  <main class="workspace">
+    <section class="stage-pane" aria-label="Khu vực tương tác">
+      <div class="step-banner">
+        <span class="step-badge" id="lab-step-badge">BƯỚC 1/1</span>
+        <span id="lab-step-summary">Thay đổi tham số và quan sát kết quả trực quan cho Phép chiếu lên Tập lồi.</span>
+      </div>
+      <div class="stage-body">
+        <div class="lab-step-panel is-active" data-lab-step="1" data-step-summary="Thay đổi tham số và quan sát kết quả trực quan cho Phép chiếu lên Tập lồi.">
+<div class="lab-card"><div class="main-container">
+<!-- Theory Panel -->
+<div class="theory-panel">
+<h2>📚 Theory &amp; Definitions</h2>
+<div class="definition-box">
+<h4>🎯 What is a Convex Function?</h4>
+<p>A function $f(x)$ is <strong>convex</strong> if for any two points $x_1, x_2$ and any $\lambda \in [0,1]$:</p>
+</div>
+<div class="formula-highlight">
+        $$f(\lambda x_1 + (1-\lambda)x_2) \leq \lambda f(x_1) + (1-\lambda)f(x_2)$$
+      </div>
+<div class="key-insight">
+<h4>🚀 Key Insight</h4>
+<p><strong>Any local minimum is a global minimum!</strong></p>
+<p>This makes optimization much easier and guarantees we'll find the best solution.</p>
+</div>
+<h3>🔍 Visual Test</h3>
+<div class="property-card">
+<h5>Line Segment Test</h5>
+<p>Draw a line between any two points on the function. If the line segment lies <strong>above</strong> the function curve, it's convex.</p>
+</div>
+<h3>🧮 Mathematical Test</h3>
+<div class="property-card">
+<h5>Second Derivative Test</h5>
+<p>If $f''(x) \geq 0$ for all $x$ in the domain, then $f(x)$ is convex.</p>
+</div>
+<h3>📊 Function Examples</h3>
+<div class="property-grid">
+<div class="property-card">
+<h5>✅ Convex Functions</h5>
+<ul class="examples-list">
+<li><span class="highlight-text">Quadratic:</span> $f(x) = ax^2 + bx + c$ (when $a &gt; 0$)</li>
+<li><span class="highlight-text">Exponential:</span> $f(x) = e^x$ (always convex)</li>
+<li><span class="highlight-text">Absolute Value:</span> $f(x) = |x|$</li>
+<li><span class="highlight-text">Logarithmic:</span> $f(x) = -\log(-x)$ for $x &lt; 0$</li>
+</ul>
+</div>
+<div class="property-card">
+<h5>❌ Non-Convex Functions</h5>
+<ul class="examples-list">
+<li><span class="highlight-text">Sine:</span> $f(x) = \sin(x)$ (oscillating)</li>
+<li><span class="highlight-text">Cubic:</span> $f(x) = x^3$ (S-shaped)</li>
+<li><span class="highlight-text">Negative Quadratic:</span> $f(x) = -x^2$ (upside-down parabola)</li>
+</ul>
+</div>
+</div>
+<h3>🎯 Why Convexity Matters</h3>
+<div class="property-grid">
+<div class="property-card">
+<h5>🚀 Optimization Guarantees</h5>
+<p>Gradient descent will always find the global minimum, no matter where you start!</p>
+</div>
+<div class="property-card">
+<h5>🧠 Machine Learning Applications</h5>
+<p>Linear regression, logistic regression, and SVM all use convex loss functions for guaranteed optimal solutions.</p>
+</div>
+</div>
+</div>
+<!-- Interactive Panel -->
+<div class="interactive-panel">
+<h2>🎮 Interactive Exploration</h2>
+<div class="controls">
+<div class="control-group">
+<label for="functionSelect">Function Type:</label>
+<select id="functionSelect">
+<option value="quadratic">🔵 Quadratic (x²)</option>
+<option value="exponential">🟠 Exponential (eˣ)</option>
+<option value="absolute">🟢 Absolute Value (|x|)</option>
+<option value="log">🟣 -Log(-x)</option>
+<option value="logistic">🔴 Logistic Function</option>
+<option value="hinge">🟡 Hinge Function</option>
+<option value="sine">❌ Sine (Non-convex)</option>
+<option value="cubic">❌ Cubic (Non-convex)</option>
+</select>
+</div>
+<div class="control-group">
+<label for="aParam">Parameter a:</label>
+<input id="aParam" max="3" min="0.1" step="0.1" type="range" value="1"/>
+<span id="aValue">1.0</span>
+</div>
+<div class="control-group">
+<label for="bParam">Parameter b:</label>
+<input id="bParam" max="2" min="-2" step="0.1" type="range" value="0"/>
+<span id="bValue">0.0</span>
+</div>
+<div class="control-group">
+<label for="learningRate">Learning Rate:</label>
+<input id="learningRate" max="0.5" min="0.01" step="0.01" type="range" value="0.1"/>
+<span id="learningRateValue">0.10</span>
+</div>
+</div>
+<div class="checkbox-group">
+<input id="showSecondDerivative" type="checkbox"/>
+<label for="showSecondDerivative">Show Second Derivative (Orange)</label>
+</div>
+<div class="checkbox-group">
+<input id="showConvexTest" type="checkbox"/>
+<label for="showConvexTest">Show Convexity Test (Green Line)</label>
+</div>
+<div class="checkbox-group">
+<input id="showGradientDescent" type="checkbox"/>
+<label for="showGradientDescent">Show Gradient Descent Path</label>
+</div>
+<canvas height="600" id="canvas" width="900"></canvas>
+<div class="info">
+<h3>🔍 Function Analysis</h3>
+<div id="convexInfo"></div>
+</div>
+</div>
+</div></div>
+        </div>
+      </div>
+      <div class="stage-controls">
+        <button type="button" class="btn" id="lab-prev-btn">← Bước trước</button>
+        <span class="ctrl-hint" id="lab-step-hint">Bước 1 / 1 · Dùng phím ← / → để chuyển bước</span>
+        <button type="button" class="btn btn-primary" id="lab-next-btn">Bước tiếp →</button>
+      </div>
+    </section>
+
+    <aside class="info-pane" aria-label="Giải thích lý thuyết">
+      <div class="lab-info-panel is-active" data-lab-info="1">
+        <span class="level-tag">Bước 1 / 1 · Thực hành & Lý thuyết</span>
+        <h1 class="info-title">Phép chiếu lên Tập lồi</h1>
+        <p class="info-lead">Quan sát phép chiếu Euclidean duy nhất lên hình cầu, hình hộp và đơn hình xác suất.</p>
+<div class="info-sec"><h2>Câu chuyện mở đầu: Khi bước Gradient văng ra ngoài biên ràng buộc, làm sao kéo về gần nhất?</h2>
+<p>Trong tối ưu có ràng buộc (Projected Gradient Descent), sau mỗi bước giảm gradient ta chiếu điểm mới về điểm <em>gần nhất</em> trong tập lồi $C$. Nhờ tính lồi đóng, điểm chiếu $\Pi_C(x)$ luôn tồn tại duy nhất!</p>
+</div>
+<div class="info-sec">
+<h2>✏️ Ví dụ tính tay: Chiếu điểm $x = (3, 4)$ lên hình tròn đơn vị $\|p\|_2 \le 1$</h2>
+<p>1. Độ dài $\|x\|_2 = \sqrt{3^2+4^2} = 5 &gt; 1$.<br/>2. Điểm chiếu duy nhất: $\Pi_C(x) = \frac{x}{\|x\|_2} = (0{,}6,\; 0{,}8)$.</p>
+</div>
+<div class="fact-box accent">
+<strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="convex_demo.html">Demo Hàm lồi</a> → <strong>Trọng tâm: Phép chiếu Euclidean $\Pi_C(x)$ &amp; góc tù đặc trưng</strong> → Mở rộng: <a href="../optimization/proximal_operator_demo.html">Toán tử Proximal</a>
+</div><div class="info-sec"><h2>🎬 Video tham khảo</h2><ul class="lesson-links"><li><a href="https://www.youtube.com/watch?v=l5OUNaVdxqs" target="_blank" rel="noopener noreferrer">↗ Convex Functions</a></li><li><a href="https://www.youtube.com/watch?v=Ab4WatONh9E" target="_blank" rel="noopener noreferrer">↗ Properties of Convex Functions</a></li></ul></div>
+      </div>
+    </aside>
+  </main>
+
+<script>
+
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  
+</script>
+<script>
+
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const width = canvas.width;
+    const height = canvas.height;
+    
+    // Parameters
+    let functionType = 'quadratic';
+    let aParam = 1.0;
+    let bParam = 0.0;
+    let showSecondDerivative = false;
+    let showConvexTest = false;
+    let showGradientDescent = false;
+    let learningRate = 0.1;
+    let gdPath = [];
+    let gdStep = 0;
+    
+    // Define functions
+    const functions = {
+      quadratic: {
+        f: (x) => aParam * x * x + bParam * x,
+        f_prime: (x) => 2 * aParam * x + bParam,
+        f_double_prime: (x) => 2 * aParam,
+        name: `${aParam.toFixed(1)}x² + ${bParam.toFixed(1)}x`,
+        isConvex: () => aParam > 0,
+        description: "Quadratic Function - Parabola",
+        mlContext: "Used in linear regression as MSE loss function."
+      },
+      exponential: {
+        f: (x) => Math.exp(aParam * x),
+        f_prime: (x) => aParam * Math.exp(aParam * x),
+        f_double_prime: (x) => aParam * aParam * Math.exp(aParam * x),
+        name: `e^(${aParam.toFixed(1)}x)`,
+        isConvex: () => true,
+        description: "Exponential Function - Always Convex",
+        mlContext: "Used in exponential family distributions."
+      },
+      absolute: {
+        f: (x) => aParam * Math.abs(x + bParam),
+        f_prime: (x) => x + bParam >= 0 ? aParam : -aParam,
+        f_double_prime: (x) => 0,
+        name: `${aParam.toFixed(1)}|x + ${bParam.toFixed(1)}|`,
+        isConvex: () => aParam > 0,
+        description: "Absolute Value - V-shaped Function",
+        mlContext: "Used in L1 regularization (Lasso regression)."
+      },
+      log: {
+        f: (x) => x < 0 ? -aParam * Math.log(-x) : NaN,
+        f_prime: (x) => x < 0 ? -aParam / x : NaN,
+        f_double_prime: (x) => x < 0 ? aParam / (x * x) : NaN,
+        name: `-${aParam.toFixed(1)}ln(-x)`,
+        isConvex: () => aParam > 0,
+        description: "Negative Logarithm - Convex on Domain",
+        mlContext: "Used in maximum likelihood estimation."
+      },
+      logistic: {
+        f: (x) => Math.log(1 + Math.exp(aParam * x)),
+        f_prime: (x) => aParam * Math.exp(aParam * x) / (1 + Math.exp(aParam * x)),
+        f_double_prime: (x) => {
+          const exp_ax = Math.exp(aParam * x);
+          return aParam * aParam * exp_ax / Math.pow(1 + exp_ax, 2);
+        },
+        name: `log(1 + e^(${aParam.toFixed(1)}x))`,
+        isConvex: () => true,
+        description: "Logistic Function - Smooth S-curve",
+        mlContext: "Used in logistic regression classification."
+      },
+      hinge: {
+        f: (x) => Math.max(0, aParam - bParam * x),
+        f_prime: (x) => (aParam - bParam * x) > 0 ? -bParam : 0,
+        f_double_prime: (x) => 0,
+        name: `max(0, ${aParam.toFixed(1)} - ${bParam.toFixed(1)}x)`,
+        isConvex: () => true,
+        description: "Hinge Function - Piecewise Linear",
+        mlContext: "Used in Support Vector Machines (SVM)."
+      },
+      sine: {
+        f: (x) => aParam * Math.sin(x + bParam),
+        f_prime: (x) => aParam * Math.cos(x + bParam),
+        f_double_prime: (x) => -aParam * Math.sin(x + bParam),
+        name: `${aParam.toFixed(1)}sin(x + ${bParam.toFixed(1)})`,
+        isConvex: () => false,
+        description: "Sine Function - Oscillating Non-Convex",
+        mlContext: "Example of non-convex optimization challenges."
+      },
+      cubic: {
+        f: (x) => aParam * x * x * x + bParam * x,
+        f_prime: (x) => 3 * aParam * x * x + bParam,
+        f_double_prime: (x) => 6 * aParam * x,
+        name: `${aParam.toFixed(1)}x³ + ${bParam.toFixed(1)}x`,
+        isConvex: () => false,
+        description: "Cubic Function - S-shaped Non-Convex",
+        mlContext: "Complex optimization landscapes with multiple minima."
+      }
+    };
+    
+    // Coordinate transformation
+    const xMin = -5, xMax = 5;
+    const yMin = -10, yMax = 10;
+    
+    function toCanvasX(x) {
+      return (x - xMin) / (xMax - xMin) * width;
+    }
+    
+    function toCanvasY(y) {
+      return height - (y - yMin) / (yMax - yMin) * height;
+    }
+    
+    function fromCanvasX(canvasX) {
+      return xMin + (canvasX / width) * (xMax - xMin);
+    }
+    
+    // Draw axes with larger, more visible elements
+    function drawAxes() {
+      ctx.strokeStyle = '#ddd';
+      ctx.lineWidth = 1;
+      
+      // Grid
+      for (let x = -5; x <= 5; x++) {
+        ctx.beginPath();
+        ctx.moveTo(toCanvasX(x), 0);
+        ctx.lineTo(toCanvasX(x), height);
+        ctx.stroke();
+      }
+      
+      for (let y = -10; y <= 10; y += 2) {
+        ctx.beginPath();
+        ctx.moveTo(0, toCanvasY(y));
+        ctx.lineTo(width, toCanvasY(y));
+        ctx.stroke();
+      }
+      
+      // Main axes
+      ctx.strokeStyle = '#333';
+      ctx.lineWidth = 4;
+      
+      // X-axis
+      ctx.beginPath();
+      ctx.moveTo(0, toCanvasY(0));
+      ctx.lineTo(width, toCanvasY(0));
+      ctx.stroke();
+      
+      // Y-axis
+      ctx.beginPath();
+      ctx.moveTo(toCanvasX(0), 0);
+      ctx.lineTo(toCanvasX(0), height);
+      ctx.stroke();
+      
+      // Labels with larger font
+      ctx.fillStyle = '#333';
+      ctx.font = 'bold 16px Arial';
+      for (let x = -4; x <= 4; x += 2) {
+        if (x !== 0) {
+          ctx.fillText(x.toString(), toCanvasX(x) - 8, toCanvasY(0) + 25);
+        }
+      }
+      for (let y = -8; y <= 8; y += 4) {
+        if (y !== 0) {
+          ctx.fillText(y.toString(), toCanvasX(0) + 10, toCanvasY(y) + 6);
+        }
+      }
+    }
+    
+    // Draw function with thicker line
+    function drawFunction() {
+      const func = functions[functionType];
+      if (!func) return;
+      
+      ctx.strokeStyle = '#2196F3';
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      
+      let started = false;
+      for (let canvasX = 0; canvasX <= width; canvasX++) {
+        const x = fromCanvasX(canvasX);
+        const y = func.f(x);
+        
+        if (isFinite(y) && y >= yMin && y <= yMax) {
+          if (!started) {
+            ctx.moveTo(canvasX, toCanvasY(y));
+            started = true;
+          } else {
+            ctx.lineTo(canvasX, toCanvasY(y));
+          }
+        } else {
+          started = false;
+        }
+      }
+      ctx.stroke();
+    }
+    
+    // Draw second derivative
+    function drawSecondDerivative() {
+      if (!showSecondDerivative) return;
+      
+      const func = functions[functionType];
+      if (!func) return;
+      
+      ctx.strokeStyle = '#FF9800';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      
+      let started = false;
+      for (let canvasX = 0; canvasX <= width; canvasX++) {
+        const x = fromCanvasX(canvasX);
+        const y = func.f_double_prime(x);
+        
+        if (isFinite(y) && y >= yMin && y <= yMax) {
+          if (!started) {
+            ctx.moveTo(canvasX, toCanvasY(y));
+            started = true;
+          } else {
+            ctx.lineTo(canvasX, toCanvasY(y));
+          }
+        } else {
+          started = false;
+        }
+      }
+      ctx.stroke();
+    }
+    
+    // Draw convex test with larger elements
+    function drawConvexTest() {
+      if (!showConvexTest) return;
+      
+      const func = functions[functionType];
+      if (!func) return;
+      
+      // Choose two test points
+      const x1 = -2, x2 = 2;
+      const y1 = func.f(x1), y2 = func.f(x2);
+      
+      if (!isFinite(y1) || !isFinite(y2)) return;
+      
+      // Draw line segment
+      ctx.strokeStyle = '#4CAF50';
+      ctx.lineWidth = 4;
+      ctx.setLineDash([10, 8]);
+      ctx.beginPath();
+      ctx.moveTo(toCanvasX(x1), toCanvasY(y1));
+      ctx.lineTo(toCanvasX(x2), toCanvasY(y2));
+      ctx.stroke();
+      ctx.setLineDash([]);
+      
+      // Draw points
+      ctx.fillStyle = '#4CAF50';
+      ctx.beginPath();
+      ctx.arc(toCanvasX(x1), toCanvasY(y1), 8, 0, 2 * Math.PI);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(toCanvasX(x2), toCanvasY(y2), 8, 0, 2 * Math.PI);
+      ctx.fill();
+      
+      // Test convexity at midpoint
+      const xMid = (x1 + x2) / 2;
+      const yMid = (y1 + y2) / 2;
+      const fMid = func.f(xMid);
+      
+      if (isFinite(fMid)) {
+        const isConvexAtMid = fMid <= yMid;
+        ctx.fillStyle = isConvexAtMid ? '#4CAF50' : '#F44336';
+        ctx.beginPath();
+        ctx.arc(toCanvasX(xMid), toCanvasY(fMid), 8, 0, 2 * Math.PI);
+        ctx.fill();
+        
+        // Draw vertical line showing the test
+        ctx.strokeStyle = isConvexAtMid ? '#4CAF50' : '#F44336';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(toCanvasX(xMid), toCanvasY(fMid));
+        ctx.lineTo(toCanvasX(xMid), toCanvasY(yMid));
+        ctx.stroke();
+      }
+    }
+    
+    // Initialize gradient descent
+    function initializeGradientDescent() {
+      gdPath = [];
+      gdStep = 0;
+      
+      // Start from a random point
+      let startX = (Math.random() - 0.5) * 8; // Random point between -4 and 4
+      
+      // Ensure we start from a valid domain
+      const func = functions[functionType];
+      if (functionType === 'log') {
+        startX = -Math.abs(startX) - 0.5; // Ensure x < 0 for log function
+      }
+      
+      gdPath.push({ x: startX, y: func.f(startX) });
+      
+      // Perform gradient descent steps
+      let currentX = startX;
+      for (let i = 0; i < 50 && Math.abs(currentX) < 10; i++) {
+        const gradient = func.f_prime(currentX);
+        if (!isFinite(gradient)) break;
+        
+        currentX = currentX - learningRate * gradient;
+        const currentY = func.f(currentX);
+        
+        if (isFinite(currentY)) {
+          gdPath.push({ x: currentX, y: currentY });
+        } else {
+          break;
+        }
+        
+        // Stop if converged
+        if (Math.abs(gradient) < 0.001) break;
+      }
+    }
+    
+    // Draw gradient descent path with larger elements
+    function drawGradientDescent() {
+      if (!showGradientDescent || gdPath.length < 2) return;
+      
+      // Draw path
+      ctx.strokeStyle = '#FF4444';
+      ctx.lineWidth = 4;
+      ctx.setLineDash([15, 8]);
+      ctx.beginPath();
+      
+      for (let i = 0; i < gdPath.length; i++) {
+        const point = gdPath[i];
+        const canvasX = toCanvasX(point.x);
+        const canvasY = toCanvasY(point.y);
+        
+        if (i === 0) {
+          ctx.moveTo(canvasX, canvasY);
+        } else {
+          ctx.lineTo(canvasX, canvasY);
+        }
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+      
+      // Draw points along path
+      gdPath.forEach((point, index) => {
+        const canvasX = toCanvasX(point.x);
+        const canvasY = toCanvasY(point.y);
+        
+        if (index === 0) {
+          // Starting point
+          ctx.fillStyle = '#FF6B6B';
+          ctx.beginPath();
+          ctx.arc(canvasX, canvasY, 10, 0, 2 * Math.PI);
+          ctx.fill();
+          ctx.fillStyle = '#333';
+          ctx.font = 'bold 14px Arial';
+          ctx.fillText('START', canvasX + 15, canvasY - 15);
+        } else if (index === gdPath.length - 1) {
+          // End point
+          ctx.fillStyle = '#4CAF50';
+          ctx.beginPath();
+          ctx.arc(canvasX, canvasY, 12, 0, 2 * Math.PI);
+          ctx.fill();
+          ctx.fillStyle = '#333';
+          ctx.font = 'bold 14px Arial';
+          ctx.fillText('MINIMUM', canvasX + 15, canvasY - 15);
+        } else if (index % 5 === 0) {
+          // Intermediate points (every 5th step)
+          ctx.fillStyle = '#FFA726';
+          ctx.beginPath();
+          ctx.arc(canvasX, canvasY, 5, 0, 2 * Math.PI);
+          ctx.fill();
+        }
+      });
+    }
+    
+    // Update convex info with larger text
+    function updateConvexInfo() {
+      const func = functions[functionType];
+      if (!func) return;
+      
+      const infoDiv = document.getElementById('convexInfo');
+      const isConvex = func.isConvex();
+      
+      infoDiv.innerHTML = `
+        <div class="${isConvex ? 'convex-property' : 'non-convex-property'}">
+          <strong>📊 Function:</strong> f(x) = ${func.name}<br><br>
+          <strong>🎯 Status:</strong> ${isConvex ? '✅ CONVEX FUNCTION' : '❌ NON-CONVEX FUNCTION'}<br><br>
+          <strong>📝 Type:</strong> ${func.description}<br><br>
+          <strong>🧠 ML Application:</strong> ${func.mlContext}<br><br>
+          <strong>🔢 Second Derivative:</strong> f''(x) = ${getFSecondDerivativeString()}<br><br>
+          <strong>${isConvex ? '🚀 Optimization Guarantee:' : '⚠️ Optimization Challenge:'}</strong> 
+          ${isConvex ? 'Global minimum guaranteed!' : 'Multiple local minima possible'}
+        </div>
+      `;
+    }
+    
+    function getFSecondDerivativeString() {
+      switch(functionType) {
+        case 'quadratic':
+          return `${(2 * aParam).toFixed(1)}`;
+        case 'exponential':
+          return `${(aParam * aParam).toFixed(1)}e^(${aParam.toFixed(1)}x)`;
+        case 'absolute':
+          return '0 (undefined at corner)';
+        case 'log':
+          return `${aParam.toFixed(1)}/x²`;
+        case 'logistic':
+          return `${aParam.toFixed(1)}²⋅σ(x)⋅(1-σ(x))`;
+        case 'hinge':
+          return '0 (undefined at kink)';
+        case 'sine':
+          return `-${aParam.toFixed(1)}sin(x + ${bParam.toFixed(1)})`;
+        case 'cubic':
+          return `${(6 * aParam).toFixed(1)}x`;
+        default:
+          return 'Unknown';
+      }
+    }
+    
+    // Main draw function
+    function draw() {
+      ctx.clearRect(0, 0, width, height);
+      drawAxes();
+      drawFunction();
+      drawSecondDerivative();
+      drawConvexTest();
+      drawGradientDescent();
+      updateConvexInfo();
+    }
+    
+    // Event listeners
+    document.getElementById('showSecondDerivative').addEventListener('change', (e) => {
+      showSecondDerivative = e.target.checked;
+      draw();
+    });
+    
+    document.getElementById('showConvexTest').addEventListener('change', (e) => {
+      showConvexTest = e.target.checked;
+      draw();
+    });
+    
+    document.getElementById('showGradientDescent').addEventListener('change', (e) => {
+      showGradientDescent = e.target.checked;
+      if (showGradientDescent) {
+        initializeGradientDescent();
+      }
+      draw();
+    });
+    
+    document.getElementById('learningRate').addEventListener('input', (e) => {
+      learningRate = parseFloat(e.target.value);
+      document.getElementById('learningRateValue').textContent = learningRate.toFixed(2);
+      if (showGradientDescent) {
+        initializeGradientDescent();
+        draw();
+      }
+    });
+    
+    document.getElementById('functionSelect').addEventListener('change', (e) => {
+      functionType = e.target.value;
+      if (showGradientDescent) {
+        initializeGradientDescent();
+      }
+      draw();
+    });
+    
+    document.getElementById('aParam').addEventListener('input', (e) => {
+      aParam = parseFloat(e.target.value);
+      document.getElementById('aValue').textContent = aParam.toFixed(1);
+      if (showGradientDescent) {
+        initializeGradientDescent();
+      }
+      draw();
+    });
+    
+    document.getElementById('bParam').addEventListener('input', (e) => {
+      bParam = parseFloat(e.target.value);
+      document.getElementById('bValue').textContent = bParam.toFixed(1);
+      if (showGradientDescent) {
+        initializeGradientDescent();
+      }
+      draw();
+    });
+    
+    // Initial draw
+    draw();
+  
+</script>
+  <script src="lab-shell.js"></script>
+</body>
+</html>

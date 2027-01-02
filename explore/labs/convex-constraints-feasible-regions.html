@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ràng buộc lồi & Miền chấp nhận được · Khám phá Tối ưu hóa cho Khoa học Dữ liệu</title>
+  <link rel="stylesheet" href="lab-shell.css">
+  <script data-mj-inline="1">
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body class="explore-lab-2pane" data-theme-key="opt-explore-theme">
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="btn" href="../../">← Trang chủ</a>
+      <a class="btn" href="../">☰ Khám phá</a>
+      <span class="brand"><span class="brand-dot"></span><span>Ràng buộc lồi & Miền chấp nhận được</span></span>
+      <nav class="breadcrumb" aria-label="Vị trí"><span>/</span><span class="crumb-current">Interactive Lab</span></nav>
+    </div>
+    <div class="topbar-right">
+      <button type="button" class="btn" id="lab-theme-toggle">☾ Tối</button>
+    </div>
+  </header>
+
+  <div class="chipbar" role="tablist" aria-label="Các bước thực hành">
+    <span class="chip-label">Các bước</span>
+    <button type="button" class="chip active" role="tab" data-step-target="1"><span class="chip-dot"></span> 1. Phòng thí nghiệm tương tác</button>
+  </div>
+
+  <main class="workspace">
+    <section class="stage-pane" aria-label="Khu vực tương tác">
+      <div class="step-banner">
+        <span class="step-badge" id="lab-step-badge">BƯỚC 1/1</span>
+        <span id="lab-step-summary">Thay đổi tham số và quan sát kết quả trực quan cho Ràng buộc lồi & Miền chấp nhận được.</span>
+      </div>
+      <div class="stage-body">
+        <div class="lab-step-panel is-active" data-lab-step="1" data-step-summary="Thay đổi tham số và quan sát kết quả trực quan cho Ràng buộc lồi & Miền chấp nhận được.">
+<div class="lab-card"><div class="canvas-container">
+<canvas height="600" id="canvas" width="800"></canvas>
+<div class="info-panel">
+<strong>🎯 Ràng Buộc Lồi &amp; Miền Khả Thi</strong><br/>
+                                Khám phá tương tác về tối ưu hóa có ràng buộc và hình học miền khả thi.
+                                <div class="legend">
+<div class="legend-item" style="color: #4caf50;">🟢 Miền Khả Thi</div>
+<div class="legend-item" style="color: #f44336;">🔴 Đường Ràng Buộc</div>
+<div class="legend-item" style="color: #ff9800;">🟠 Hàm Mục Tiêu</div>
+<div class="legend-item" style="color: #9c27b0;">🟣 Điểm Tối Ưu</div>
+<div class="legend-item" style="color: #2196f3;">🔵 Hướng Gradient</div>
+<div class="legend-item" style="color: #ff5722;">🟤 Điểm Đỉnh</div>
+</div>
+</div>
+</div></div><div class="lab-card"><div class="controls">
+<div class="control-section">
+<h3>Hàm Mục Tiêu</h3>
+<div class="objective-inputs">
+<input id="objA" placeholder="coeff x" step="0.1" type="number" value="1"/>
+<input id="objB" placeholder="coeff y" step="0.1" type="number" value="1"/>
+<select id="objType">
+<option value="minimize">Tối thiểu hóa</option>
+<option value="maximize">Tối đa hóa</option>
+</select>
+</div>
+<div class="problem-info" id="objective-display">
+                    Tối thiểu hóa: f(x,y) = x + y
+                </div>
+</div>
+<div class="control-section">
+<h3>Thêm Ràng Buộc</h3>
+<div class="constraint-inputs">
+<input id="constraintA" placeholder="a" step="0.1" type="number" value="1"/>
+<input id="constraintB" placeholder="b" step="0.1" type="number" value="0"/>
+<select id="constraintType">
+<option value="≤">≤</option>
+<option value="≥">≥</option>
+<option value="=">=</option>
+</select>
+<input id="constraintC" placeholder="c" step="0.1" type="number" value="1"/>
+</div>
+<div class="constraint-type">
+<button class="constraint-button" onclick="addConstraint()">Thêm Ràng Buộc</button>
+<button class="constraint-button" onclick="clearConstraints()">Xóa Tất Cả</button>
+<button class="constraint-button" onclick="solveOptimization()">🎯 Giải</button>
+</div>
+</div>
+<div class="control-section">
+<h3>Bài Toán Mẫu</h3>
+<div class="preset-problems">
+<button class="preset-button" onclick="loadPreset('simple')">LP Đơn Giản</button>
+<button class="preset-button" onclick="loadPreset('bounded')">Miền Bị Chặn</button>
+<button class="preset-button" onclick="loadPreset('unbounded')">Không Bị Chặn</button>
+<button class="preset-button" onclick="loadPreset('infeasible')">Vô Nghiệm</button>
+<button class="preset-button" onclick="loadPreset('degenerate')">Suy Biến</button>
+<button class="preset-button" onclick="loadPreset('polytope')">Đa Diện Phức Tạp</button>
+</div>
+</div>
+<div class="control-section">
+<h3>Ràng Buộc Hiện Tại</h3>
+<div class="constraint-list" id="constraint-list">
+<!-- Constraints will be displayed here -->
+</div>
+</div>
+<div class="control-section">
+<h3>Tùy Chọn Hiển Thị</h3>
+<div class="toggle-section">
+<div class="toggle-button active" id="toggle-feasible" onclick="toggleVisualization('feasible')">
+                        Miền Khả Thi
+                    </div>
+<div class="toggle-button active" id="toggle-constraints" onclick="toggleVisualization('constraints')">
+                        Đường Ràng Buộc
+                    </div>
+<div class="toggle-button active" id="toggle-objective" onclick="toggleVisualization('objective')">
+                        Đường Mục Tiêu
+                    </div>
+<div class="toggle-button active" id="toggle-gradient" onclick="toggleVisualization('gradient')">
+                        Gradient
+                    </div>
+<div class="toggle-button active" id="toggle-vertices" onclick="toggleVisualization('vertices')">
+                        Điểm Đỉnh
+                    </div>
+<div class="toggle-button active" id="toggle-optimal" onclick="toggleVisualization('optimal')">
+                        Điểm Tối Ưu
+                    </div>
+</div>
+</div>
+<div class="control-section">
+<h3>Phân Tích Bài Toán</h3>
+<div class="feasible-stats" id="feasible-stats">
+<!-- Problem statistics will be displayed here -->
+</div>
+</div>
+<div class="control-section">
+<h3>Điều Khiển Tương Tác</h3>
+<div class="slider-group">
+<label>Mức Hàm Mục Tiêu:</label>
+<input id="objectiveLevel" max="10" min="-10" step="0.1" type="range" value="0"/>
+<div class="slider-value" id="objectiveLevelValue">0.0</div>
+</div>
+<div class="toggle-section">
+<div class="toggle-button" onclick="resetView()">
+                        🔄 Đặt Lại
+                    </div>
+<div class="toggle-button" onclick="randomProblem()">
+                        🎲 Bài Toán Ngẫu Nhiên
+                    </div>
+</div>
+</div>
+</div></div><div class="lab-card"><div class="main-container">
+<div class="header">
+<h1>Ràng Buộc Lồi và Miền Khả Thi</h1>
+
+<p>Khám phá tương tác về tối ưu hóa có ràng buộc và hình học miền khả thi</p>
+</div>
+<div class="content-wrapper">
+<div class="theory-section">
+<h2>📖 LÝ THUYẾT</h2>
+<div class="math-content">
+<h3>1. Ràng Buộc Lồi (Convex Constraints)</h3>
+<p><strong>Định nghĩa:</strong> Một ràng buộc được gọi là <em>lồi</em> nếu nó có dạng:</p>
+                    $$g(x) \leq 0$$
+                    trong đó $g: \mathbb{R}^n \to \mathbb{R}$ là một hàm lồi.
+                    
+                    <div class="concept-box">
+<h4>Các loại ràng buộc lồi phổ biến:</h4>
+<ul>
+<li><strong>Ràng buộc tuyến tính:</strong> $a^T x \leq b$</li>
+<li><strong>Ràng buộc bậc hai:</strong> $x^T Q x + p^T x + r \leq 0$ (với $Q \succeq 0$)</li>
+<li><strong>Ràng buộc chuẩn:</strong> $\|x\|_p \leq t$ (với $p \geq 1$)</li>
+</ul>
+</div>
+</div>
+<div class="math-content">
+<h3>2. Miền Khả Thi (Feasible Region)</h3>
+<p><strong>Định nghĩa:</strong> Miền khả thi $\mathcal{F}$ là tập hợp tất cả các điểm thỏa mãn các ràng buộc:</p>
+                    $$\mathcal{F} = \{x \in \mathbb{R}^n : g_i(x) \leq 0, \; i = 1,\ldots,m\}$$
+                    
+                    <div class="concept-box">
+<h4>Tính chất quan trọng:</h4>
+<ul>
+<li><strong>Tập lồi:</strong> Giao của các tập lồi là tập lồi</li>
+<li><strong>Đóng:</strong> Miền khả thi thường là tập đóng</li>
+<li><strong>Đa diện:</strong> Với ràng buộc tuyến tính, miền khả thi là đa diện lồi</li>
+</ul>
+</div>
+</div>
+<div class="math-content">
+<h3>3. Bài Toán Tối Ưu Lồi với Ràng Buộc</h3>
+<p>Dạng tổng quát:</p>
+                    $$\begin{align}
+                    \min \quad &amp; f(x) \\
+                    \text{s.t.} \quad &amp; g_i(x) \leq 0, \quad i = 1,\ldots,m \\
+                    &amp; h_j(x) = 0, \quad j = 1,\ldots,p
+                    \end{align}$$
+                    
+                    <div class="concept-box">
+<h4>Điều kiện KKT (Karush-Kuhn-Tucker):</h4>
+<p>Cho điểm tối ưu $x^*$, tồn tại $\lambda \geq 0, \mu$ sao cho:</p>
+<ul>
+<li>$\nabla f(x^*) + \sum\limits_{i=1}^m \lambda_i \nabla g_i(x^*) + \sum\limits_{j=1}^p \mu_j \nabla h_j(x^*) = 0$</li>
+<li>$g_i(x^*) \leq 0, \; \lambda_i \geq 0, \; \lambda_i g_i(x^*) = 0$</li>
+<li>$h_j(x^*) = 0$</li>
+</ul>
+</div>
+</div>
+<div class="math-content">
+<h3>4. Lập Trình Tuyến Tính</h3>
+<p>Trường hợp đặc biệt với hàm mục tiêu và ràng buộc đều tuyến tính:</p>
+                    $$\begin{align}
+                    \min \quad &amp; c^T x \\
+                    \text{s.t.} \quad &amp; Ax \leq b \\
+                    &amp; x \geq 0
+                    \end{align}$$
+                    
+                    <div class="concept-box">
+<h4>Định lý cơ bản:</h4>
+<ul>
+<li><strong>Điểm cực trị:</strong> Nghiệm tối ưu nằm tại đỉnh của đa diện</li>
+<li><strong>Duality:</strong> Bài toán đối ngẫu cung cấp cận dưới</li>
+<li><strong>Simplex:</strong> Thuật toán di chuyển giữa các đỉnh liền kề</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="interactive-section">
+<h2>🎮 MINH HỌA TƯƠNG TÁC</h2>
+<div class="visualization-container">
+<p><strong>Hướng dẫn sử dụng:</strong></p>
+<ul>
+<li>🎯 <strong>Thêm ràng buộc:</strong> Nhập hệ số a, b, c cho ràng buộc ax + by ≤/≥/= c</li>
+<li>📊 <strong>Thiết lập hàm mục tiêu:</strong> Chọn hệ số và loại tối ưu (min/max)</li>
+<li>🎲 <strong>Dùng mẫu có sẵn:</strong> Chọn các bài toán mẫu để khám phá</li>
+<li>👁️ <strong>Tùy chỉnh hiển thị:</strong> Bật/tắt các thành phần trực quan</li>
+</ul>
+<div class="container">
+<div class="canvas-container">
+<canvas height="600" id="canvas" width="800"></canvas>
+<div class="info-panel">
+<strong>🎯 Ràng Buộc Lồi &amp; Miền Khả Thi</strong><br/>
+                                Khám phá tương tác về tối ưu hóa có ràng buộc và hình học miền khả thi.
+                                <div class="legend">
+<div class="legend-item" style="color: #4caf50;">🟢 Miền Khả Thi</div>
+<div class="legend-item" style="color: #f44336;">🔴 Đường Ràng Buộc</div>
+<div class="legend-item" style="color: #ff9800;">🟠 Hàm Mục Tiêu</div>
+<div class="legend-item" style="color: #9c27b0;">🟣 Điểm Tối Ưu</div>
+<div class="legend-item" style="color: #2196f3;">🔵 Hướng Gradient</div>
+<div class="legend-item" style="color: #ff5722;">🟤 Điểm Đỉnh</div>
+</div>
+</div>
+</div>
+<div class="controls">
+<div class="control-section">
+<h3>Hàm Mục Tiêu</h3>
+<div class="objective-inputs">
+<input id="objA" placeholder="coeff x" step="0.1" type="number" value="1"/>
+<input id="objB" placeholder="coeff y" step="0.1" type="number" value="1"/>
+<select id="objType">
+<option value="minimize">Tối thiểu hóa</option>
+<option value="maximize">Tối đa hóa</option>
+</select>
+</div>
+<div class="problem-info" id="objective-display">
+                    Tối thiểu hóa: f(x,y) = x + y
+                </div>
+</div>
+<div class="control-section">
+<h3>Thêm Ràng Buộc</h3>
+<div class="constraint-inputs">
+<input id="constraintA" placeholder="a" step="0.1" type="number" value="1"/>
+<input id="constraintB" placeholder="b" step="0.1" type="number" value="0"/>
+<select id="constraintType">
+<option value="≤">≤</option>
+<option value="≥">≥</option>
+<option value="=">=</option>
+</select>
+<input id="constraintC" placeholder="c" step="0.1" type="number" value="1"/>
+</div>
+<div class="constraint-type">
+<button class="constraint-button" onclick="addConstraint()">Thêm Ràng Buộc</button>
+<button class="constraint-button" onclick="clearConstraints()">Xóa Tất Cả</button>
+<button class="constraint-button" onclick="solveOptimization()">🎯 Giải</button>
+</div>
+</div>
+<div class="control-section">
+<h3>Bài Toán Mẫu</h3>
+<div class="preset-problems">
+<button class="preset-button" onclick="loadPreset('simple')">LP Đơn Giản</button>
+<button class="preset-button" onclick="loadPreset('bounded')">Miền Bị Chặn</button>
+<button class="preset-button" onclick="loadPreset('unbounded')">Không Bị Chặn</button>
+<button class="preset-button" onclick="loadPreset('infeasible')">Vô Nghiệm</button>
+<button class="preset-button" onclick="loadPreset('degenerate')">Suy Biến</button>
+<button class="preset-button" onclick="loadPreset('polytope')">Đa Diện Phức Tạp</button>
+</div>
+</div>
+<div class="control-section">
+<h3>Ràng Buộc Hiện Tại</h3>
+<div class="constraint-list" id="constraint-list">
+<!-- Constraints will be displayed here -->
+</div>
+</div>
+<div class="control-section">
+<h3>Tùy Chọn Hiển Thị</h3>
+<div class="toggle-section">
+<div class="toggle-button active" id="toggle-feasible" onclick="toggleVisualization('feasible')">
+                        Miền Khả Thi
+                    </div>
+<div class="toggle-button active" id="toggle-constraints" onclick="toggleVisualization('constraints')">
+                        Đường Ràng Buộc
+                    </div>
+<div class="toggle-button active" id="toggle-objective" onclick="toggleVisualization('objective')">
+                        Đường Mục Tiêu
+                    </div>
+<div class="toggle-button active" id="toggle-gradient" onclick="toggleVisualization('gradient')">
+                        Gradient
+                    </div>
+<div class="toggle-button active" id="toggle-vertices" onclick="toggleVisualization('vertices')">
+                        Điểm Đỉnh
+                    </div>
+<div class="toggle-button active" id="toggle-optimal" onclick="toggleVisualization('optimal')">
+                        Điểm Tối Ưu
+                    </div>
+</div>
+</div>
+<div class="control-section">
+<h3>Phân Tích Bài Toán</h3>
+<div class="feasible-stats" id="feasible-stats">
+<!-- Problem statistics will be displayed here -->
+</div>
+</div>
+<div class="control-section">
+<h3>Điều Khiển Tương Tác</h3>
+<div class="slider-group">
+<label>Mức Hàm Mục Tiêu:</label>
+<input id="objectiveLevel" max="10" min="-10" step="0.1" type="range" value="0"/>
+<div class="slider-value" id="objectiveLevelValue">0.0</div>
+</div>
+<div class="toggle-section">
+<div class="toggle-button" onclick="resetView()">
+                        🔄 Đặt Lại
+                    </div>
+<div class="toggle-button" onclick="randomProblem()">
+                        🎲 Bài Toán Ngẫu Nhiên
+                    </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+
+
+
+
+
+
+
+</div></div>
+        </div>
+      </div>
+      <div class="stage-controls">
+        <button type="button" class="btn" id="lab-prev-btn">← Bước trước</button>
+        <span class="ctrl-hint" id="lab-step-hint">Bước 1 / 1 · Dùng phím ← / → để chuyển bước</span>
+        <button type="button" class="btn btn-primary" id="lab-next-btn">Bước tiếp →</button>
+      </div>
+    </section>
+
+    <aside class="info-pane" aria-label="Giải thích lý thuyết">
+      <div class="lab-info-panel is-active" data-lab-info="1">
+        <span class="level-tag">Bước 1 / 1 · Thực hành & Lý thuyết</span>
+        <h1 class="info-title">Ràng buộc lồi & Miền chấp nhận được</h1>
+        <p class="info-lead">Trực quan hóa giao của các nửa không gian và miền ràng buộc lồi.</p>
+<div class="info-sec"><h2>Câu chuyện mở đầu: Lập lịch sản xuất dưới hàng trăm giới hạn tài nguyên</h2>
+<p>Mỗi bất đẳng thức ràng buộc $g_i(x) \le 0$ cắt không gian thành một miền cho phép. Khi tất cả $g_i$ đều lồi, giao của chúng tạo thành một miền khả thi lồi duy nhất — đảm bảo không có 'hòn đảo nghiệm bị cô lập'.</p>
+</div>
+<div class="info-sec">
+<h2>✏️ Ví dụ tính tay: Giao 2 ràng buộc $x^2+y^2 \le 4$ và $x+y \le 2$</h2>
+<p>1. Điểm $(1, 1)$ thỏa $1^2+1^2 = 2 \le 4$ và $1+1 = 2 \le 2$ ⇒ nằm trên biên miền khả thi.<br/>2. Điểm $(2, 1)$ vi phạm cả hai ràng buộc ⇒ cần phép chiếu (projection) kéo về miền khả thi.</p>
+</div>
+<div class="fact-box accent">
+<strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="convex_sets_illustration.html">Tập lồi</a> → <strong>Trọng tâm: Giao các tập lồi &amp; miền khả thi (Feasible Region)</strong> → Mở rộng: <a href="convex_optimization_illustration.html">Tối ưu hóa lồi</a>
+</div><div class="info-sec"><h2>🎬 Video tham khảo</h2><ul class="lesson-links"><li><a href="https://www.youtube.com/watch?v=eUhnyZ--kGY" target="_blank" rel="noopener noreferrer">↗ Convex Sets</a></li><li><a href="https://www.youtube.com/watch?v=npVcj7AJRcg" target="_blank" rel="noopener noreferrer">↗ Intersections of Convex Sets are Convex</a></li><li><a href="https://www.youtube.com/watch?v=Egu5DPSBxdk" target="_blank" rel="noopener noreferrer">↗ Ex 3:  Graph the Feasible Region of a System of Linear Inequalities</a></li></ul></div>
+      </div>
+    </aside>
+  </main>
+
+<script>
+
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        
+        const width = canvas.width;
+        const height = canvas.height;
+        const centerX = width / 2;
+        const centerY = height / 2;
+        const scale = 60;
+        
+        // Problem state
+        let constraints = [];
+        let objective = { a: 1, b: 1, type: 'minimize' };
+        let feasibleRegion = [];
+        let vertices = [];
+        let optimalPoint = null;
+        let optimalValue = null;
+        let objectiveLevel = 0;
+        
+        // Visualization options
+        let showOptions = {
+            feasible: true,
+            constraints: true,
+            objective: true,
+            gradient: true,
+            vertices: true,
+            optimal: true
+        };
+        
+        function toCanvasX(x) {
+            return centerX + x * scale;
+        }
+        
+        function toCanvasY(y) {
+            return centerY - y * scale;
+        }
+        
+        function fromCanvasX(canvasX) {
+            return (canvasX - centerX) / scale;
+        }
+        
+        function fromCanvasY(canvasY) {
+            return (centerY - canvasY) / scale;
+        }
+        
+        function addConstraint() {
+            const a = parseFloat(document.getElementById('constraintA').value) || 0;
+            const b = parseFloat(document.getElementById('constraintB').value) || 0;
+            const type = document.getElementById('constraintType').value;
+            const c = parseFloat(document.getElementById('constraintC').value) || 0;
+            
+            if (Math.abs(a) < 1e-10 && Math.abs(b) < 1e-10) {
+                alert('Cả hai hệ số không thể bằng 0');
+                return;
+            }
+            
+            const constraint = { a, b, type, c, id: Date.now() };
+            constraints.push(constraint);
+            
+            updateConstraintList();
+            updateProblem();
+        }
+        
+        function removeConstraint(id) {
+            constraints = constraints.filter(c => c.id !== id);
+            updateConstraintList();
+            updateProblem();
+        }
+        
+        function clearConstraints() {
+            constraints = [];
+            updateConstraintList();
+            updateProblem();
+        }
+        
+        function updateConstraintList() {
+            const list = document.getElementById('constraint-list');
+            list.innerHTML = '';
+            
+            constraints.forEach((constraint, index) => {
+                const div = document.createElement('div');
+                div.className = 'constraint-item';
+                div.innerHTML = `
+                    <span>${constraint.a.toFixed(2)}x + ${constraint.b.toFixed(2)}y ${constraint.type} ${constraint.c.toFixed(2)}</span>
+                    <button class="remove-btn" onclick="removeConstraint(${constraint.id})">×</button>
+                `;
+                list.appendChild(div);
+            });
+        }
+        
+        function updateObjective() {
+            const a = parseFloat(document.getElementById('objA').value) || 0;
+            const b = parseFloat(document.getElementById('objB').value) || 0;
+            const type = document.getElementById('objType').value;
+            
+            objective = { a, b, type };
+            
+            const typeText = type === 'minimize' ? 'Tối thiểu hóa' : 'Tối đa hóa';
+            document.getElementById('objective-display').innerHTML = 
+                `${typeText}: f(x,y) = ${a.toFixed(2)}x + ${b.toFixed(2)}y`;
+            
+            updateProblem();
+        }
+        
+        function updateProblem() {
+            findFeasibleRegion();
+            findVertices();
+            solveOptimization();
+            updateProblemStats();
+            draw();
+        }
+        
+        function findFeasibleRegion() {
+            feasibleRegion = [];
+            
+            // Create a grid of points and test each one
+            const step = 0.2;
+            for (let x = -8; x <= 8; x += step) {
+                for (let y = -6; y <= 6; y += step) {
+                    if (isPointFeasible(x, y)) {
+                        feasibleRegion.push({ x, y });
+                    }
+                }
+            }
+        }
+        
+        function isPointFeasible(x, y) {
+            return constraints.every(constraint => {
+                const value = constraint.a * x + constraint.b * y;
+                switch (constraint.type) {
+                    case '≤': return value <= constraint.c + 1e-10;
+                    case '≥': return value >= constraint.c - 1e-10;
+                    case '=': return Math.abs(value - constraint.c) < 1e-6;
+                    default: return true;
+                }
+            });
+        }
+        
+        function findVertices() {
+            vertices = [];
+            
+            if (constraints.length < 2) return;
+            
+            // Find intersections of constraint lines
+            for (let i = 0; i < constraints.length; i++) {
+                for (let j = i + 1; j < constraints.length; j++) {
+                    const intersection = findIntersection(constraints[i], constraints[j]);
+                    if (intersection && isPointFeasible(intersection.x, intersection.y)) {
+                        // Check if vertex is not too close to existing vertices
+                        const isDuplicate = vertices.some(v => 
+                            Math.abs(v.x - intersection.x) < 1e-6 && 
+                            Math.abs(v.y - intersection.y) < 1e-6
+                        );
+                        
+                        if (!isDuplicate && Math.abs(intersection.x) < 20 && Math.abs(intersection.y) < 20) {
+                            vertices.push(intersection);
+                        }
+                    }
+                }
+            }
+            
+            // Also check intersections with axes bounds
+            const bounds = [
+                { a: 1, b: 0, c: 8 },   // x ≤ 8
+                { a: -1, b: 0, c: 8 },  // x ≥ -8
+                { a: 0, b: 1, c: 6 },   // y ≤ 6
+                { a: 0, b: -1, c: 6 }   // y ≥ -6
+            ];
+            
+            bounds.forEach(bound => {
+                constraints.forEach(constraint => {
+                    const intersection = findIntersection(bound, constraint);
+                    if (intersection && isPointFeasible(intersection.x, intersection.y)) {
+                        const isDuplicate = vertices.some(v => 
+                            Math.abs(v.x - intersection.x) < 1e-6 && 
+                            Math.abs(v.y - intersection.y) < 1e-6
+                        );
+                        
+                        if (!isDuplicate) {
+                            vertices.push(intersection);
+                        }
+                    }
+                });
+            });
+        }
+        
+        function findIntersection(constraint1, constraint2) {
+            const { a: a1, b: b1, c: c1 } = constraint1;
+            const { a: a2, b: b2, c: c2 } = constraint2;
+            
+            const det = a1 * b2 - a2 * b1;
+            if (Math.abs(det) < 1e-10) return null; // Parallel lines
+            
+            const x = (c1 * b2 - c2 * b1) / det;
+            const y = (a1 * c2 - a2 * c1) / det;
+            
+            return { x, y };
+        }
+        
+        function solveOptimization() {
+            optimalPoint = null;
+            optimalValue = null;
+            
+            if (vertices.length === 0) return;
+            
+            let bestPoint = null;
+            let bestValue = objective.type === 'minimize' ? Infinity : -Infinity;
+            
+            vertices.forEach(vertex => {
+                const value = objective.a * vertex.x + objective.b * vertex.y;
+                
+                if ((objective.type === 'minimize' && value < bestValue) ||
+                    (objective.type === 'maximize' && value > bestValue)) {
+                    bestValue = value;
+                    bestPoint = vertex;
+                }
+            });
+            
+            optimalPoint = bestPoint;
+            optimalValue = bestValue;
+        }
+        
+        function updateProblemStats() {
+            const stats = document.getElementById('feasible-stats');
+            
+            let status = 'Chưa xác định';
+            if (feasibleRegion.length === 0) {
+                status = 'Vô nghiệm - Không tìm thấy điểm khả thi';
+            } else if (vertices.length === 0) {
+                status = 'Không bị chặn - Không có điểm đỉnh';
+            } else if (optimalPoint) {
+                status = 'Đã tìm thấy nghiệm tối ưu';
+            }
+            
+            stats.innerHTML = `
+                <strong>Phân tích bài toán:</strong><br/>
+                Trạng thái: ${status}<br/>
+                Điểm khả thi: ${feasibleRegion.length}<br/>
+                Điểm đỉnh: ${vertices.length}<br/>
+                ${optimalPoint ? `Điểm tối ưu: (${optimalPoint.x.toFixed(3)}, ${optimalPoint.y.toFixed(3)})<br/>` : ''}
+                ${optimalValue !== null ? `Giá trị tối ưu: ${optimalValue.toFixed(3)}` : ''}
+            `;
+        }
+        
+        function drawGrid() {
+            ctx.strokeStyle = '#222';
+            ctx.lineWidth = 1;
+            
+            for (let i = -20; i <= 20; i++) {
+                // Vertical lines
+                ctx.beginPath();
+                ctx.moveTo(toCanvasX(i), 0);
+                ctx.lineTo(toCanvasX(i), height);
+                ctx.stroke();
+                
+                // Horizontal lines
+                ctx.beginPath();
+                ctx.moveTo(0, toCanvasY(i));
+                ctx.lineTo(width, toCanvasY(i));
+                ctx.stroke();
+            }
+            
+            // Axes
+            ctx.strokeStyle = '#444';
+            ctx.lineWidth = 2;
+            
+            ctx.beginPath();
+            ctx.moveTo(0, centerY);
+            ctx.lineTo(width, centerY);
+            ctx.stroke();
+            
+            ctx.beginPath();
+            ctx.moveTo(centerX, 0);
+            ctx.lineTo(centerX, height);
+            ctx.stroke();
+        }
+        
+        function drawFeasibleRegion() {
+            if (!showOptions.feasible || feasibleRegion.length === 0) return;
+            
+            ctx.fillStyle = 'rgba(46, 204, 113, 0.3)';
+            feasibleRegion.forEach(point => {
+                ctx.fillRect(toCanvasX(point.x) - 1, toCanvasY(point.y) - 1, 2, 2);
+            });
+        }
+        
+        function drawConstraints() {
+            if (!showOptions.constraints) return;
+            
+            constraints.forEach((constraint, index) => {
+                const colors = ['#e74c3c', '#3498db', '#f39c12', '#9b59b6', '#e67e22', '#2ecc71'];
+                ctx.strokeStyle = colors[index % colors.length];
+                ctx.lineWidth = 2;
+                
+                // Draw constraint line
+                drawConstraintLine(constraint);
+                
+                // Draw constraint label
+                ctx.fillStyle = colors[index % colors.length];
+                ctx.font = '12px Arial';
+                ctx.fillText(
+                    `${constraint.a.toFixed(1)}x + ${constraint.b.toFixed(1)}y ${constraint.type} ${constraint.c.toFixed(1)}`,
+                    10,
+                    20 + index * 16
+                );
+            });
+        }
+        
+        function drawConstraintLine(constraint) {
+            const { a, b, c } = constraint;
+            
+            // Find two points on the line ax + by = c
+            let x1, y1, x2, y2;
+            
+            if (Math.abs(b) > 1e-10) {
+                // Vertical line case
+                x1 = -10;
+                y1 = (c - a * x1) / b;
+                x2 = 10;
+                y2 = (c - a * x2) / b;
+            } else {
+                // Horizontal line case
+                x1 = c / a;
+                y1 = -10;
+                x2 = c / a;
+                y2 = 10;
+            }
+            
+            ctx.beginPath();
+            ctx.moveTo(toCanvasX(x1), toCanvasY(y1));
+            ctx.lineTo(toCanvasX(x2), toCanvasY(y2));
+            ctx.stroke();
+        }
+        
+        function drawObjectiveFunction() {
+            if (!showOptions.objective) return;
+            
+            const { a, b } = objective;
+            
+            // Draw objective function level curves
+            for (let level = -10; level <= 10; level += 2) {
+                ctx.strokeStyle = `rgba(243, 156, 18, ${level === objectiveLevel ? 1 : 0.3})`;
+                ctx.lineWidth = level === objectiveLevel ? 3 : 1;
+                
+                // Draw line ax + by = level
+                let x1, y1, x2, y2;
+                
+                if (Math.abs(b) > 1e-10) {
+                    x1 = -10;
+                    y1 = (level - a * x1) / b;
+                    x2 = 10;
+                    y2 = (level - a * x2) / b;
+                } else {
+                    x1 = level / a;
+                    y1 = -10;
+                    x2 = level / a;
+                    y2 = 10;
+                }
+                
+                ctx.beginPath();
+                ctx.moveTo(toCanvasX(x1), toCanvasY(y1));
+                ctx.lineTo(toCanvasX(x2), toCanvasY(y2));
+                ctx.stroke();
+            }
+        }
+        
+        function drawGradient() {
+            if (!showOptions.gradient) return;
+            
+            const { a, b } = objective;
+            const magnitude = Math.sqrt(a * a + b * b);
+            
+            if (magnitude > 0) {
+                const direction = objective.type === 'minimize' ? 1 : -1;
+                const arrowLength = 2;
+                
+                ctx.strokeStyle = '#3498db';
+                ctx.fillStyle = '#3498db';
+                ctx.lineWidth = 3;
+                
+                const startX = 0;
+                const startY = 0;
+                const endX = direction * a * arrowLength / magnitude;
+                const endY = direction * b * arrowLength / magnitude;
+                
+                // Draw arrow
+                ctx.beginPath();
+                ctx.moveTo(toCanvasX(startX), toCanvasY(startY));
+                ctx.lineTo(toCanvasX(endX), toCanvasY(endY));
+                ctx.stroke();
+                
+                // Draw arrowhead
+                const angle = Math.atan2(endY - startY, endX - startX);
+                const headLength = 0.3;
+                
+                ctx.beginPath();
+                ctx.moveTo(toCanvasX(endX), toCanvasY(endY));
+                ctx.lineTo(
+                    toCanvasX(endX - headLength * Math.cos(angle - Math.PI / 6)),
+                    toCanvasY(endY - headLength * Math.sin(angle - Math.PI / 6))
+                );
+                ctx.moveTo(toCanvasX(endX), toCanvasY(endY));
+                ctx.lineTo(
+                    toCanvasX(endX - headLength * Math.cos(angle + Math.PI / 6)),
+                    toCanvasY(endY - headLength * Math.sin(angle + Math.PI / 6))
+                );
+                ctx.stroke();
+                
+                // Label
+                ctx.fillStyle = '#3498db';
+                ctx.font = '12px Arial';
+                ctx.fillText(
+                    `∇f = (${a.toFixed(1)}, ${b.toFixed(1)})`,
+                    toCanvasX(endX) + 10,
+                    toCanvasY(endY) - 10
+                );
+            }
+        }
+        
+        function drawVertices() {
+            if (!showOptions.vertices) return;
+            
+            ctx.fillStyle = '#e67e22';
+            vertices.forEach(vertex => {
+                ctx.beginPath();
+                ctx.arc(toCanvasX(vertex.x), toCanvasY(vertex.y), 6, 0, 2 * Math.PI);
+                ctx.fill();
+            });
+        }
+        
+        function drawOptimalPoint() {
+            if (!showOptions.optimal || !optimalPoint) return;
+            
+            ctx.fillStyle = '#9b59b6';
+            ctx.strokeStyle = '#9b59b6';
+            ctx.lineWidth = 3;
+            
+            ctx.beginPath();
+            ctx.arc(toCanvasX(optimalPoint.x), toCanvasY(optimalPoint.y), 8, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            ctx.beginPath();
+            ctx.arc(toCanvasX(optimalPoint.x), toCanvasY(optimalPoint.y), 12, 0, 2 * Math.PI);
+            ctx.stroke();
+            
+            // Label
+            ctx.fillStyle = '#9b59b6';
+            ctx.font = '12px Arial';
+            ctx.fillText(
+                `Tối ưu: (${optimalPoint.x.toFixed(2)}, ${optimalPoint.y.toFixed(2)})`,
+                toCanvasX(optimalPoint.x) + 15,
+                toCanvasY(optimalPoint.y) - 15
+            );
+        }
+        
+        function draw() {
+            ctx.clearRect(0, 0, width, height);
+            
+            drawGrid();
+            drawFeasibleRegion();
+            drawConstraints();
+            drawObjectiveFunction();
+            drawGradient();
+            drawVertices();
+            drawOptimalPoint();
+        }
+        
+        function toggleVisualization(option) {
+            showOptions[option] = !showOptions[option];
+            const button = document.getElementById(`toggle-${option}`);
+            button.classList.toggle('active', showOptions[option]);
+            draw();
+        }
+        
+        function resetView() {
+            clearConstraints();
+            objective = { a: 1, b: 1, type: 'minimize' };
+            document.getElementById('objA').value = 1;
+            document.getElementById('objB').value = 1;
+            document.getElementById('objType').value = 'minimize';
+            objectiveLevel = 0;
+            document.getElementById('objectiveLevel').value = 0;
+            document.getElementById('objectiveLevelValue').textContent = '0.0';
+            updateObjective();
+        }
+        
+        function randomProblem() {
+            clearConstraints();
+            
+            // Generate random objective
+            const objA = Math.round((Math.random() - 0.5) * 4 * 10) / 10;
+            const objB = Math.round((Math.random() - 0.5) * 4 * 10) / 10;
+            document.getElementById('objA').value = objA;
+            document.getElementById('objB').value = objB;
+            
+            // Generate random constraints
+            const numConstraints = 3 + Math.floor(Math.random() * 3);
+            for (let i = 0; i < numConstraints; i++) {
+                const a = Math.round((Math.random() - 0.5) * 4 * 10) / 10;
+                const b = Math.round((Math.random() - 0.5) * 4 * 10) / 10;
+                const c = Math.round(Math.random() * 6);
+                const type = Math.random() < 0.7 ? '≤' : '≥';
+                
+                if (Math.abs(a) > 0.1 || Math.abs(b) > 0.1) {
+                    constraints.push({ a, b, type, c, id: Date.now() + i });
+                }
+            }
+            
+            updateObjective();
+            updateConstraintList();
+        }
+        
+        function loadPreset(presetName) {
+            clearConstraints();
+            
+            const presets = {
+                simple: {
+                    objective: { a: 1, b: 1, type: 'minimize' },
+                    constraints: [
+                        { a: 1, b: 0, type: '≥', c: 0 },
+                        { a: 0, b: 1, type: '≥', c: 0 },
+                        { a: 1, b: 1, type: '≤', c: 3 }
+                    ]
+                },
+                bounded: {
+                    objective: { a: 3, b: 2, type: 'maximize' },
+                    constraints: [
+                        { a: 1, b: 0, type: '≥', c: 0 },
+                        { a: 0, b: 1, type: '≥', c: 0 },
+                        { a: 2, b: 1, type: '≤', c: 6 },
+                        { a: 1, b: 2, type: '≤', c: 6 },
+                        { a: 1, b: 0, type: '≤', c: 4 }
+                    ]
+                },
+                unbounded: {
+                    objective: { a: 1, b: 1, type: 'maximize' },
+                    constraints: [
+                        { a: 1, b: -1, type: '≤', c: 2 },
+                        { a: -1, b: 1, type: '≤', c: 2 }
+                    ]
+                },
+                infeasible: {
+                    objective: { a: 1, b: 1, type: 'minimize' },
+                    constraints: [
+                        { a: 1, b: 0, type: '≤', c: 1 },
+                        { a: 1, b: 0, type: '≥', c: 2 },
+                        { a: 0, b: 1, type: '≥', c: 0 }
+                    ]
+                },
+                degenerate: {
+                    objective: { a: 1, b: 0, type: 'minimize' },
+                    constraints: [
+                        { a: 1, b: 0, type: '≥', c: 0 },
+                        { a: 0, b: 1, type: '≥', c: 0 },
+                        { a: 1, b: 1, type: '≤', c: 2 },
+                        { a: 1, b: -1, type: '≤', c: 0 }
+                    ]
+                },
+                polytope: {
+                    objective: { a: 2, b: 3, type: 'maximize' },
+                    constraints: [
+                        { a: 1, b: 0, type: '≥', c: 0 },
+                        { a: 0, b: 1, type: '≥', c: 0 },
+                        { a: 3, b: 2, type: '≤', c: 18 },
+                        { a: 2, b: 3, type: '≤', c: 18 },
+                        { a: 1, b: 3, type: '≤', c: 12 },
+                        { a: 4, b: 1, type: '≤', c: 16 }
+                    ]
+                }
+            };
+            
+            const preset = presets[presetName];
+            if (!preset) return;
+            
+            // Set objective
+            document.getElementById('objA').value = preset.objective.a;
+            document.getElementById('objB').value = preset.objective.b;
+            document.getElementById('objType').value = preset.objective.type;
+            
+            // Set constraints
+            preset.constraints.forEach((constraint, index) => {
+                constraints.push({ ...constraint, id: Date.now() + index });
+            });
+            
+            updateObjective();
+            updateConstraintList();
+        }
+        
+        // Event listeners
+        document.getElementById('objA').addEventListener('input', updateObjective);
+        document.getElementById('objB').addEventListener('input', updateObjective);
+        document.getElementById('objType').addEventListener('change', updateObjective);
+        
+        document.getElementById('objectiveLevel').addEventListener('input', function() {
+            objectiveLevel = parseFloat(this.value);
+            document.getElementById('objectiveLevelValue').textContent = objectiveLevel.toFixed(1);
+            draw();
+        });
+        
+        // Initialize
+        loadPreset('simple');
+        draw();
+    
+</script>
+  <script src="lab-shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đối ngẫu Quy hoạch tuyến tính · Khám phá Tối ưu hóa cho Khoa học Dữ liệu</title>
+  <link rel="stylesheet" href="lab-shell.css">
+  <script data-mj-inline="1">
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body class="explore-lab-2pane" data-theme-key="opt-explore-theme">
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="btn" href="../../">← Trang chủ</a>
+      <a class="btn" href="../">☰ Khám phá</a>
+      <span class="brand"><span class="brand-dot"></span><span>Đối ngẫu Quy hoạch tuyến tính</span></span>
+      <nav class="breadcrumb" aria-label="Vị trí"><span>/</span><span class="crumb-current">Interactive Lab</span></nav>
+    </div>
+    <div class="topbar-right">
+      <button type="button" class="btn" id="lab-theme-toggle">☾ Tối</button>
+    </div>
+  </header>
+
+  <div class="chipbar" role="tablist" aria-label="Các bước thực hành">
+    <span class="chip-label">Các bước</span>
+    <button type="button" class="chip active" role="tab" data-step-target="1"><span class="chip-dot"></span> 1. Phòng thí nghiệm tương tác</button>
+  </div>
+
+  <main class="workspace">
+    <section class="stage-pane" aria-label="Khu vực tương tác">
+      <div class="step-banner">
+        <span class="step-badge" id="lab-step-badge">BƯỚC 1/1</span>
+        <span id="lab-step-summary">Thay đổi tham số và quan sát kết quả trực quan cho Đối ngẫu Quy hoạch tuyến tính.</span>
+      </div>
+      <div class="stage-body">
+        <div class="lab-step-panel is-active" data-lab-step="1" data-step-summary="Thay đổi tham số và quan sát kết quả trực quan cho Đối ngẫu Quy hoạch tuyến tính.">
+<div class="lab-card"><div class="controls">
+<div class="control-group">
+<h3>📊 Primal Problem</h3>
+<div class="problem-selector">
+<button class="active" onclick="setProblem('simple')">Simple LP</button>
+<button onclick="setProblem('svm')">SVM</button>
+</div>
+<div class="control-row">
+<label>c₁:</label>
+<input id="c1" max="5" min="1" step="0.5" type="range" value="3"/>
+<input id="c1Value" max="5" min="1" step="0.5" type="number" value="3"/>
+</div>
+<div class="control-row">
+<label>c₂:</label>
+<input id="c2" max="5" min="1" step="0.5" type="range" value="4"/>
+<input id="c2Value" max="5" min="1" step="0.5" type="number" value="4"/>
+</div>
+<div class="control-row">
+<label>b₁:</label>
+<input id="b1" max="10" min="5" step="0.5" type="range" value="7"/>
+<input id="b1Value" max="10" min="5" step="0.5" type="number" value="7"/>
+</div>
+<div class="control-row">
+<label>b₂:</label>
+<input id="b2" max="15" min="5" step="0.5" type="range" value="9"/>
+<input id="b2Value" max="15" min="5" step="0.5" type="number" value="9"/>
+</div>
+<div class="duality-info">
+<strong>Primal Problem:</strong><br/>
+<span id="primalProblem">Đang tính...</span>
+</div>
+</div>
+<div class="control-group">
+<h3>🎯 Dual Problem</h3>
+<div class="control-row">
+<label>y₁:</label>
+<input id="y1" max="3" min="0" step="0.1" type="range" value="1"/>
+<input id="y1Value" max="3" min="0" step="0.1" type="number" value="1"/>
+</div>
+<div class="control-row">
+<label>y₂:</label>
+<input id="y2" max="3" min="0" step="0.1" type="range" value="0.5"/>
+<input id="y2Value" max="3" min="0" step="0.1" type="number" value="0.5"/>
+</div>
+<div class="control-row">
+<button onclick="solveDual()">🔍 Giải Dual</button>
+<button onclick="checkDuality()">✅ Kiểm tra Duality</button>
+</div>
+<div class="optimization-info">
+<strong>Dual Problem:</strong><br/>
+<span id="dualProblem">Đang tính...</span>
+</div>
+<div class="duality-info">
+<strong>Duality Results:</strong><br/>
+<span id="dualityResult">Chưa tính</span>
+</div>
+</div>
+</div></div><div class="lab-card"><div class="canvas-container">
+<canvas height="600" id="dualityCanvas" width="800"></canvas>
+</div></div>
+        </div>
+      </div>
+      <div class="stage-controls">
+        <button type="button" class="btn" id="lab-prev-btn">← Bước trước</button>
+        <span class="ctrl-hint" id="lab-step-hint">Bước 1 / 1 · Dùng phím ← / → để chuyển bước</span>
+        <button type="button" class="btn btn-primary" id="lab-next-btn">Bước tiếp →</button>
+      </div>
+    </section>
+
+    <aside class="info-pane" aria-label="Giải thích lý thuyết">
+      <div class="lab-info-panel is-active" data-lab-info="1">
+        <span class="level-tag">Bước 1 / 1 · Thực hành & Lý thuyết</span>
+        <h1 class="info-title">Đối ngẫu Quy hoạch tuyến tính</h1>
+        <p class="info-lead">Hiểu trực quan bài toán gốc (Primal), bài toán đối ngẫu (Dual) và giá bóng (Shadow Price).</p>
+<div class="info-sec"><h2>Câu chuyện mở đầu: Giá bóng (Shadow Price) — bạn sẵn sàng trả bao nhiêu để mua thêm 1 giờ máy?</h2>
+<p>Mỗi bài toán LP gốc (Primal — tối đa hóa lợi nhuận) luôn đi kèm một bài toán Đối ngẫu (Dual — tối thiểu hóa chi phí định giá tài nguyên). Giá trị nghiệm đối ngẫu $y_i^*$ chính là mức lợi nhuận tăng thêm nếu bạn có thêm 1 đơn vị tài nguyên thứ $i$.</p>
+</div>
+<div class="info-sec">
+<h2>✏️ Ví dụ tính tay: Đối ngẫu yếu $c^T x \le b^T y$</h2>
+<p>1. Với mọi nghiệm khả thi gốc $x$ và nghiệm khả thi đối ngẫu $y$: $c^T x \le (A^T y)^T x = y^T (Ax) \le y^T b$.<br/>2. Khi hai vế bằng nhau ($Z_{\text{primal}} = W_{\text{dual}}$), ta có ngay chứng chỉ tối ưu 100%!</p>
+</div>
+<div class="fact-box accent">
+<strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="simplex_optimization_demo.html">Simplex 3D</a> → <strong>Trọng tâm: Bài toán Gốc (Primal) ↔ Đối ngẫu (Dual) &amp; Giá bóng</strong> → Mở rộng: <a href="duality_linear_programming.html">Đối ngẫu LP 3D</a>
+</div><div class="info-sec"><div class="info-panel">
+<h3>📚 Thông tin Chi tiết</h3>
+<div class="comparison-grid">
+<div class="comparison-card">
+<h4>📊 Primal Problem</h4>
+<div class="formula">
+<strong>Minimize:</strong> c₁x₁ + c₂x₂<br/>
+<strong>Subject to:</strong><br/>
+                        • x₁ + 2x₂ ≥ b₁<br/>
+                        • 3x₁ + x₂ ≥ b₂<br/>
+                        • x₁, x₂ ≥ 0
+                    </div>
+<ul>
+<li>Decision variables: x₁, x₂</li>
+<li>Objective: minimize cost</li>
+<li>Constraints: resource requirements</li>
+<li>Feasible region: convex polyhedron</li>
+</ul>
+</div>
+<div class="comparison-card">
+<h4>🎯 Dual Problem</h4>
+<div class="formula">
+<strong>Maximize:</strong> b₁y₁ + b₂y₂<br/>
+<strong>Subject to:</strong><br/>
+                        • y₁ + 3y₂ ≤ c₁<br/>
+                        • 2y₁ + y₂ ≤ c₂<br/>
+                        • y₁, y₂ ≥ 0
+                    </div>
+<ul>
+<li>Dual variables: y₁, y₂</li>
+<li>Objective: maximize value</li>
+<li>Constraints: price constraints</li>
+<li>Shadow prices interpretation</li>
+</ul>
+</div>
+</div>
+<div class="formula">
+<strong>Weak Duality:</strong> bᵀy ≤ cᵀx (for any feasible x, y)<br/>
+<strong>Strong Duality:</strong> bᵀy* = cᵀx* (at optimal solutions)<br/>
+<strong>Complementary Slackness:</strong> yᵢ(Ax - b)ᵢ = 0, xⱼ(c - Aᵀy)ⱼ = 0
+            </div>
+<div class="mathematical-theory">
+<h3>🔬 Mathematical Foundation of Duality Theory</h3>
+<div class="theorem-section">
+<h4>📐 Fundamental Duality Theorems</h4>
+<div class="theorem-box">
+<h5>Theorem 1: Weak Duality</h5>
+<p><strong>Statement:</strong> If x* is feasible for the primal and y* is feasible for the dual, then:</p>
+<div class="formula-display">
+                            $$\mathbf{b}^T\mathbf{y}^* \leq \mathbf{c}^T\mathbf{x}^*$$
+                        </div>
+<p><strong>Proof:</strong> Since x* is primal feasible: 𝐀x* ≥ 𝐛, and y* is dual feasible: 𝐀ᵀy* ≤ 𝐜 with y* ≥ 𝟎, x* ≥ 𝟎</p>
+<div class="formula-display">
+                            $$\mathbf{b}^T\mathbf{y}^* \leq (\mathbf{A}\mathbf{x}^*)^T\mathbf{y}^* = (\mathbf{x}^*)^T\mathbf{A}^T\mathbf{y}^* \leq (\mathbf{x}^*)^T\mathbf{c} = \mathbf{c}^T\mathbf{x}^*$$
+                        </div>
+<p><strong>Corollary:</strong> If primal is unbounded below, then dual is infeasible. If dual is unbounded above, then primal is infeasible.</p>
+</div>
+<div class="theorem-box">
+<h5>Theorem 2: Strong Duality</h5>
+<p><strong>Statement:</strong> If the primal LP has a finite optimal solution x*, then the dual LP has a finite optimal solution y*, and:</p>
+<div class="formula-display">
+                            $$\mathbf{c}^T\mathbf{x}^* = \mathbf{b}^T\mathbf{y}^*$$
+                        </div>
+<p><strong>Economic Interpretation:</strong> The minimum cost equals the maximum value of resources at optimal shadow prices.</p>
+</div>
+<div class="theorem-box">
+<h5>Theorem 3: Complementary Slackness</h5>
+<p><strong>Statement:</strong> Let x* and y* be optimal solutions to primal and dual respectively. Then:</p>
+<div class="formula-display">
+                            $$\begin{align}
+                            y_i^* &gt; 0 &amp;\Rightarrow \text{primal constraint } i \text{ is tight: } (\mathbf{A}\mathbf{x}^*)_i = b_i \\
+                            (\mathbf{A}\mathbf{x}^*)_i &gt; b_i &amp;\Rightarrow y_i^* = 0 \\
+                            x_j^* &gt; 0 &amp;\Rightarrow \text{dual constraint } j \text{ is tight: } (\mathbf{A}^T\mathbf{y}^*)_j = c_j \\
+                            (\mathbf{A}^T\mathbf{y}^*)_j &lt; c_j &amp;\Rightarrow x_j^* = 0
+                            \end{align}$$
+                        </div>
+<p><strong>Intuition:</strong> Either a constraint is binding, or its corresponding dual variable is zero.</p>
+</div>
+</div>
+<div class="duality-rules">
+<h4>🔄 Comprehensive Duality Rules</h4>
+<table class="duality-table">
+<thead>
+<tr>
+<th>Primal</th>
+<th>⟷</th>
+<th>Dual</th>
+<th>Mathematical Relationship</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>minimize 𝐜ᵀ𝐱</td>
+<td>⟷</td>
+<td>maximize 𝐛ᵀ𝐲</td>
+<td>Objectives are transposes</td>
+</tr>
+<tr>
+<td>𝐀𝐱 ≥ 𝐛</td>
+<td>⟷</td>
+<td>𝐲 ≥ 𝟎</td>
+<td>≥ constraint ⟷ ≥ 0 variable</td>
+</tr>
+<tr>
+<td>𝐀𝐱 ≤ 𝐛</td>
+<td>⟷</td>
+<td>𝐲 ≤ 𝟎</td>
+<td>≤ constraint ⟷ ≤ 0 variable</td>
+</tr>
+<tr>
+<td>𝐀𝐱 = 𝐛</td>
+<td>⟷</td>
+<td>𝐲 free</td>
+<td>= constraint ⟷ unrestricted variable</td>
+</tr>
+<tr>
+<td>𝐱 ≥ 𝟎</td>
+<td>⟷</td>
+<td>𝐀ᵀ𝐲 ≤ 𝐜</td>
+<td>≥ 0 variable ⟷ ≤ constraint</td>
+</tr>
+<tr>
+<td>𝐱 ≤ 𝟎</td>
+<td>⟷</td>
+<td>𝐀ᵀ𝐲 ≥ 𝐜</td>
+<td>≤ 0 variable ⟷ ≥ constraint</td>
+</tr>
+<tr>
+<td>𝐱 free</td>
+<td>⟷</td>
+<td>𝐀ᵀ𝐲 = 𝐜</td>
+<td>unrestricted variable ⟷ = constraint</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="economic-interpretation">
+<h4>💰 Economic Interpretation of Duality</h4>
+<div class="interpretation-grid">
+<div class="interpretation-card">
+<h5>🏭 Primal Problem (Producer's Perspective)</h5>
+<ul>
+<li><strong>Variables:</strong> Production quantities (x₁, x₂, ...)</li>
+<li><strong>Objective:</strong> Minimize production cost</li>
+<li><strong>Constraints:</strong> Meet demand requirements</li>
+<li><strong>Question:</strong> "How much to produce?"</li>
+</ul>
+</div>
+<div class="interpretation-card">
+<h5>💼 Dual Problem (Consumer's Perspective)</h5>
+<ul>
+<li><strong>Variables:</strong> Shadow prices (y₁, y₂, ...)</li>
+<li><strong>Objective:</strong> Maximize value of resources</li>
+<li><strong>Constraints:</strong> Don't exceed production costs</li>
+<li><strong>Question:</strong> "What are resources worth?"</li>
+</ul>
+</div>
+</div>
+<div class="shadow-price-analysis">
+<h5>📊 Shadow Price Analysis</h5>
+<p>Shadow price y*ᵢ represents the <strong>marginal value</strong> of resource i:</p>
+<div class="formula-display">
+                            $$y_i^* = \frac{\partial z^*}{\partial b_i}$$
+                        </div>
+<ul>
+<li><strong>Positive shadow price:</strong> Resource is scarce and valuable</li>
+<li><strong>Zero shadow price:</strong> Resource is abundant (non-binding constraint)</li>
+<li><strong>Range of validity:</strong> Shadow prices valid only within certain ranges</li>
+</ul>
+</div>
+</div>
+<div class="advanced-applications">
+<h4>🚀 Advanced Duality Applications</h4>
+<div class="application-examples">
+<div class="example-card">
+<h5>🤖 Support Vector Machines (SVM)</h5>
+<div class="formula-display">
+<strong>Primal:</strong> 
+                                $$\min_{\mathbf{w},b,\boldsymbol{\xi}} \frac{1}{2}\|\mathbf{w}\|^2 + C\sum_{i=1}^n \xi_i$$
+                                $$\text{s.t. } y_i(\mathbf{w}^T\mathbf{x}_i + b) \geq 1 - \xi_i, \quad \xi_i \geq 0$$
+                            </div>
+<div class="formula-display">
+<strong>Dual:</strong>
+                                $$\max_{\boldsymbol{\alpha}} \sum_{i=1}^n \alpha_i - \frac{1}{2}\sum_{i,j=1}^n \alpha_i\alpha_j y_i y_j \mathbf{x}_i^T\mathbf{x}_j$$
+                                $$\text{s.t. } \sum_{i=1}^n \alpha_i y_i = 0, \quad 0 \leq \alpha_i \leq C$$
+                            </div>
+<p><strong>Advantage:</strong> Dual depends only on inner products → Kernel trick!</p>
+</div>
+<div class="example-card">
+<h5>📈 Portfolio Optimization</h5>
+<div class="formula-display">
+<strong>Primal:</strong> 
+                                $$\min_{\mathbf{x}} \mathbf{x}^T\Sigma\mathbf{x}$$
+                                $$\text{s.t. } \boldsymbol{\mu}^T\mathbf{x} = r, \quad \mathbf{1}^T\mathbf{x} = 1, \quad \mathbf{x} \geq \mathbf{0}$$
+                            </div>
+<div class="formula-display">
+<strong>Dual:</strong>
+                                $$\max_{\lambda,\nu} -\frac{1}{2}(\lambda\boldsymbol{\mu} + \nu\mathbf{1})^T\Sigma^{-1}(\lambda\boldsymbol{\mu} + \nu\mathbf{1}) + \lambda r + \nu$$
+                            </div>
+<p><strong>Interpretation:</strong> λ = marginal utility of return, ν = marginal cost of budget constraint</p>
+</div>
+<div class="example-card">
+<h5>⚡ Network Flow</h5>
+<div class="formula-display">
+<strong>Min-Cost Flow Primal:</strong>
+                                $$\min \sum_{(i,j)} c_{ij}x_{ij}$$
+                                $$\text{s.t. } \sum_j x_{ij} - \sum_j x_{ji} = b_i \quad \forall i$$
+                            </div>
+<div class="formula-display">
+<strong>Dual (Node Potentials):</strong>
+                                $$\max \sum_i b_i \pi_i$$
+                                $$\text{s.t. } \pi_i - \pi_j \leq c_{ij} \quad \forall (i,j)$$
+                            </div>
+<p><strong>Interpretation:</strong> πᵢ = potential at node i, reduced cost = cᵢⱼ - πᵢ + πⱼ</p>
+</div>
+</div>
+</div>
+<div class="computational-aspects">
+<h4>🔧 Computational Aspects of Duality</h4>
+<div class="algorithm-grid">
+<div class="algorithm-card">
+<h5>🔄 Dual Simplex Method</h5>
+<ul>
+<li><strong>Strategy:</strong> Maintain dual feasibility, achieve primal feasibility</li>
+<li><strong>Advantage:</strong> Excellent for reoptimization after constraint changes</li>
+<li><strong>Applications:</strong> Branch-and-bound, sensitivity analysis</li>
+<li><strong>Complexity:</strong> Same as primal simplex in practice</li>
+</ul>
+</div>
+<div class="algorithm-card">
+<h5>⚡ Interior Point Methods</h5>
+<ul>
+<li><strong>Strategy:</strong> Solve primal and dual simultaneously</li>
+<li><strong>Barrier function:</strong> -μ∑ln(xⱼ) - μ∑ln(yᵢ)</li>
+<li><strong>Complexity:</strong> Polynomial time O(n³L)</li>
+<li><strong>Advantage:</strong> Better for very large problems</li>
+</ul>
+</div>
+<div class="algorithm-card">
+<h5>🎯 Lagrangian Duality</h5>
+<ul>
+<li><strong>Lagrangian:</strong> L(x,λ,μ) = f(x) + λᵀ(Ax-b) + μᵀ(-x)</li>
+<li><strong>Dual function:</strong> g(λ,μ) = inf_{x} L(x,λ,μ)</li>
+<li><strong>Dual problem:</strong> max g(λ,μ) s.t. λ≥0, μ≥0</li>
+<li><strong>Applications:</strong> Nonlinear programming, convex optimization</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sensitivity-analysis">
+<h4>📊 Sensitivity Analysis via Duality</h4>
+<div class="sensitivity-content">
+<h5>🎯 Parameter Changes and Optimal Value</h5>
+<div class="formula-display">
+                            $$\frac{\partial z^*}{\partial b_i} = y_i^*, \quad \frac{\partial z^*}{\partial c_j} = x_j^*$$
+                        </div>
+<h5>📈 Right-Hand-Side Sensitivity</h5>
+<p>For changes Δb in the right-hand side:</p>
+<div class="formula-display">
+                            $$z^*(b + \Delta b) \approx z^*(b) + (\mathbf{y}^*)^T\Delta b$$
+                        </div>
+<p><strong>Valid range:</strong> As long as new solution remains optimal basis</p>
+<h5>💰 Cost Coefficient Sensitivity</h5>
+<p>For changes Δc in objective coefficients:</p>
+<div class="formula-display">
+                            $$z^*(c + \Delta c) \approx z^*(c) + (\mathbf{x}^*)^T\Delta c$$
+                        </div>
+<h5>🔄 Adding New Variables/Constraints</h5>
+<ul>
+<li><strong>New variable:</strong> Check reduced cost = cⱼ - (𝐀ⱼ)ᵀ𝐲*</li>
+<li><strong>New constraint:</strong> Check violation in current optimal solution</li>
+<li><strong>Dual solution provides immediate insight</strong> without resolving</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="formula">
+<strong>SVM Duality:</strong><br/>
+<strong>Primal:</strong> min ½||w||² + CΣξᵢ s.t. yᵢ(w·xᵢ + b) ≥ 1 - ξᵢ<br/>
+<strong>Dual:</strong> max Σαᵢ - ½Σαᵢαⱼyᵢyⱼ(xᵢ·xⱼ) s.t. 0 ≤ αᵢ ≤ C
+            </div>
+</div></div><div class="info-sec"><h2>🎬 Video tham khảo</h2><ul class="lesson-links"><li><a href="https://www.youtube.com/watch?v=ZmKtJ45syUU" target="_blank" rel="noopener noreferrer">↗ Linear Programming (LP) Duality, part 1: Introduction and Physical Interpretation</a></li><li><a href="https://www.youtube.com/watch?v=d0CF3d5aEGc" target="_blank" rel="noopener noreferrer">↗ Convexity and The Principle of Duality</a></li></ul></div>
+      </div>
+    </aside>
+  </main>
+
+<script>
+
+        // Canvas setup
+        const canvas = document.getElementById('dualityCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        // State
+        let currentProblem = 'simple';
+        let c1 = 3, c2 = 4, b1 = 7, b2 = 9;
+        let y1 = 1, y2 = 0.5;
+        let primalSolution = { x1: 0, x2: 0 };
+        let dualSolution = { y1: 0, y2: 0 };
+        
+        // Update parameters
+        function updateParameters() {
+            c1 = parseFloat(document.getElementById('c1Value').value);
+            c2 = parseFloat(document.getElementById('c2Value').value);
+            b1 = parseFloat(document.getElementById('b1Value').value);
+            b2 = parseFloat(document.getElementById('b2Value').value);
+            y1 = parseFloat(document.getElementById('y1Value').value);
+            y2 = parseFloat(document.getElementById('y2Value').value);
+        }
+        
+        // Set problem
+        function setProblem(problemName) {
+            currentProblem = problemName;
+            document.querySelectorAll('.problem-selector button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            updateProblemInfo();
+            drawVisualization();
+        }
+        
+        // Update problem info
+        function updateProblemInfo() {
+            if (currentProblem === 'simple') {
+                document.getElementById('primalProblem').innerHTML = `
+                    <strong>Minimize:</strong> ${c1}x₁ + ${c2}x₂<br>
+                    <strong>Subject to:</strong><br>
+                    • x₁ + 2x₂ ≥ ${b1}<br>
+                    • 3x₁ + x₂ ≥ ${b2}<br>
+                    • x₁, x₂ ≥ 0
+                `;
+                
+                document.getElementById('dualProblem').innerHTML = `
+                    <strong>Maximize:</strong> ${b1}y₁ + ${b2}y₂<br>
+                    <strong>Subject to:</strong><br>
+                    • y₁ + 3y₂ ≤ ${c1}<br>
+                    • 2y₁ + y₂ ≤ ${c2}<br>
+                    • y₁, y₂ ≥ 0
+                `;
+            } else {
+                document.getElementById('primalProblem').innerHTML = `
+                    <strong>SVM Primal:</strong><br>
+                    <strong>Minimize:</strong> ½||w||² + CΣξᵢ<br>
+                    <strong>Subject to:</strong><br>
+                    • yᵢ(w·xᵢ + b) ≥ 1 - ξᵢ<br>
+                    • ξᵢ ≥ 0
+                `;
+                
+                document.getElementById('dualProblem').innerHTML = `
+                    <strong>SVM Dual:</strong><br>
+                    <strong>Maximize:</strong> Σαᵢ - ½Σαᵢαⱼyᵢyⱼ(xᵢ·xⱼ)<br>
+                    <strong>Subject to:</strong><br>
+                    • 0 ≤ αᵢ ≤ C<br>
+                    • Σαᵢyᵢ = 0
+                `;
+            }
+        }
+        
+        // Solve dual problem
+        function solveDual() {
+            updateParameters();
+            
+            // Simple analytical solution for the dual
+            // y₁ + 3y₂ ≤ c₁ and 2y₁ + y₂ ≤ c₂
+            // We'll find the intersection of these constraints
+            
+            const det = 1 * 1 - 2 * 3; // determinant of coefficient matrix
+            if (Math.abs(det) > 1e-6) {
+                dualSolution.y1 = (c1 * 1 - c2 * 3) / det;
+                dualSolution.y2 = (c2 * 1 - c1 * 2) / det;
+                
+                // Ensure non-negativity
+                dualSolution.y1 = Math.max(0, dualSolution.y1);
+                dualSolution.y2 = Math.max(0, dualSolution.y2);
+            }
+            
+            updateDualityResult();
+            drawVisualization();
+        }
+        
+        // Check duality conditions
+        function checkDuality() {
+            updateParameters();
+            
+            // Calculate primal objective
+            const primalObj = c1 * primalSolution.x1 + c2 * primalSolution.x2;
+            
+            // Calculate dual objective
+            const dualObj = b1 * y1 + b2 * y2;
+            
+            // Check weak duality
+            const weakDuality = dualObj <= primalObj;
+            
+            // Check complementary slackness
+            const constraint1 = primalSolution.x1 + 2 * primalSolution.x2 - b1;
+            const constraint2 = 3 * primalSolution.x1 + primalSolution.x2 - b2;
+            const dualConstraint1 = c1 - (y1 + 3 * y2);
+            const dualConstraint2 = c2 - (2 * y1 + y2);
+            
+            const compSlack1 = y1 * constraint1;
+            const compSlack2 = y2 * constraint2;
+            const compSlack3 = primalSolution.x1 * dualConstraint1;
+            const compSlack4 = primalSolution.x2 * dualConstraint2;
+            
+            const complementarySlackness = Math.abs(compSlack1) < 1e-6 && 
+                                        Math.abs(compSlack2) < 1e-6 &&
+                                        Math.abs(compSlack3) < 1e-6 && 
+                                        Math.abs(compSlack4) < 1e-6;
+            
+            document.getElementById('dualityResult').innerHTML = `
+                <strong>Weak Duality:</strong> ${weakDuality ? '✅' : '❌'} (${dualObj.toFixed(3)} ≤ ${primalObj.toFixed(3)})<br>
+                <strong>Complementary Slackness:</strong> ${complementarySlackness ? '✅' : '❌'}<br>
+                <strong>Primal Objective:</strong> ${primalObj.toFixed(3)}<br>
+                <strong>Dual Objective:</strong> ${dualObj.toFixed(3)}
+            `;
+        }
+        
+        // Update duality result
+        function updateDualityResult() {
+            const primalObj = c1 * primalSolution.x1 + c2 * primalSolution.x2;
+            const dualObj = b1 * dualSolution.y1 + b2 * dualSolution.y2;
+            
+            document.getElementById('dualityResult').innerHTML = `
+                <strong>Primal Solution:</strong> x₁=${primalSolution.x1.toFixed(2)}, x₂=${primalSolution.x2.toFixed(2)}<br>
+                <strong>Dual Solution:</strong> y₁=${dualSolution.y1.toFixed(2)}, y₂=${dualSolution.y2.toFixed(2)}<br>
+                <strong>Primal Objective:</strong> ${primalObj.toFixed(3)}<br>
+                <strong>Dual Objective:</strong> ${dualObj.toFixed(3)}
+            `;
+        }
+        
+        // Draw visualization
+        function drawVisualization() {
+            // Clear canvas
+            ctx.fillStyle = 'white';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Set up coordinate system
+            const margin = 50;
+            const width = canvas.width - 2 * margin;
+            const height = canvas.height - 2 * margin;
+            const xMin = 0;
+            const xMax = 10;
+            const yMin = 0;
+            const yMax = 10;
+            const scaleX = width / (xMax - xMin);
+            const scaleY = height / (yMax - yMin);
+            
+            // Transform function
+            function transform(x, y) {
+                return {
+                    x: margin + (x - xMin) * scaleX,
+                    y: canvas.height - margin - (y - yMin) * scaleY
+                };
+            }
+            
+            // Draw grid
+            ctx.strokeStyle = '#f0f0f0';
+            ctx.lineWidth = 1;
+            for (let i = xMin; i <= xMax; i++) {
+                const pos = transform(i, 0);
+                ctx.beginPath();
+                ctx.moveTo(pos.x, margin);
+                ctx.lineTo(pos.x, canvas.height - margin);
+                ctx.stroke();
+            }
+            for (let i = yMin; i <= yMax; i++) {
+                const pos = transform(0, i);
+                ctx.beginPath();
+                ctx.moveTo(margin, pos.y);
+                ctx.lineTo(canvas.width - margin, pos.y);
+                ctx.stroke();
+            }
+            
+            // Draw axes
+            ctx.strokeStyle = '#333';
+            ctx.lineWidth = 2;
+            const origin = transform(0, 0);
+            ctx.beginPath();
+            ctx.moveTo(origin.x, margin);
+            ctx.lineTo(origin.x, canvas.height - margin);
+            ctx.moveTo(margin, origin.y);
+            ctx.lineTo(canvas.width - margin, origin.y);
+            ctx.stroke();
+            
+            // Draw axis labels
+            ctx.fillStyle = '#333';
+            ctx.font = '14px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('x₁', canvas.width / 2, canvas.height - 10);
+            ctx.save();
+            ctx.translate(20, canvas.height / 2);
+            ctx.rotate(-Math.PI / 2);
+            ctx.fillText('x₂', 0, 0);
+            ctx.restore();
+            
+            // Draw constraint lines
+            // Constraint 1: x₁ + 2x₂ ≥ b₁
+            const constraint1_x1 = 0;
+            const constraint1_x2 = b1 / 2;
+            const constraint1_y1 = b1;
+            const constraint1_y2 = 0;
+            
+            ctx.strokeStyle = '#ff6b6b';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(transform(constraint1_x1, constraint1_x2).x, transform(constraint1_x1, constraint1_x2).y);
+            ctx.lineTo(transform(constraint1_y1, constraint1_y2).x, transform(constraint1_y1, constraint1_y2).y);
+            ctx.stroke();
+            
+            // Constraint 2: 3x₁ + x₂ ≥ b₂
+            const constraint2_x1 = 0;
+            const constraint2_x2 = b2;
+            const constraint2_y1 = b2 / 3;
+            const constraint2_y2 = 0;
+            
+            ctx.strokeStyle = '#4ecdc4';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(transform(constraint2_x1, constraint2_x2).x, transform(constraint2_x1, constraint2_x2).y);
+            ctx.lineTo(transform(constraint2_y1, constraint2_y2).x, transform(constraint2_y1, constraint2_y2).y);
+            ctx.stroke();
+            
+            // Find feasible region vertices
+            const vertices = [];
+            
+            // Intersection of constraints
+            const det = 1 * 1 - 2 * 3;
+            if (Math.abs(det) > 1e-6) {
+                const x1 = (b1 * 1 - b2 * 2) / det;
+                const x2 = (b2 * 1 - b1 * 3) / det;
+                if (x1 >= 0 && x2 >= 0) {
+                    vertices.push({ x: x1, y: x2 });
+                }
+            }
+            
+            // Intersection with axes
+            if (b1 >= 0) vertices.push({ x: b1, y: 0 });
+            if (b2 / 3 >= 0) vertices.push({ x: b2 / 3, y: 0 });
+            if (b1 / 2 >= 0) vertices.push({ x: 0, y: b1 / 2 });
+            if (b2 >= 0) vertices.push({ x: 0, y: b2 });
+            
+            // Draw feasible region
+            if (vertices.length > 2) {
+                ctx.fillStyle = 'rgba(102, 126, 234, 0.2)';
+                ctx.beginPath();
+                vertices.forEach((vertex, index) => {
+                    const pos = transform(vertex.x, vertex.y);
+                    if (index === 0) {
+                        ctx.moveTo(pos.x, pos.y);
+                    } else {
+                        ctx.lineTo(pos.x, pos.y);
+                    }
+                });
+                ctx.closePath();
+                ctx.fill();
+            }
+            
+            // Draw objective function contours
+            const contourLevels = [10, 20, 30, 40, 50];
+            ctx.strokeStyle = '#667eea';
+            ctx.lineWidth = 1;
+            ctx.setLineDash([5, 5]);
+            
+            contourLevels.forEach(level => {
+                const x1 = 0;
+                const y1 = level / c2;
+                const x2 = level / c1;
+                const y2 = 0;
+                
+                if (y1 <= yMax && x2 <= xMax) {
+                    ctx.beginPath();
+                    ctx.moveTo(transform(x1, y1).x, transform(x1, y1).y);
+                    ctx.lineTo(transform(x2, y2).x, transform(x2, y2).y);
+                    ctx.stroke();
+                    
+                    // Add contour label
+                    const midX = (transform(x1, y1).x + transform(x2, y2).x) / 2;
+                    const midY = (transform(x1, y1).y + transform(x2, y2).y) / 2;
+                    ctx.fillStyle = '#667eea';
+                    ctx.font = '10px Arial';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(level.toString(), midX, midY - 5);
+                }
+            });
+            ctx.setLineDash([]);
+            
+            // Draw optimal solution
+            if (vertices.length > 0) {
+                // Find minimum objective value
+                let minObj = Infinity;
+                let optimalVertex = vertices[0];
+                
+                vertices.forEach(vertex => {
+                    const obj = c1 * vertex.x + c2 * vertex.y;
+                    if (obj < minObj) {
+                        minObj = obj;
+                        optimalVertex = vertex;
+                    }
+                });
+                
+                primalSolution = optimalVertex;
+                
+                // Draw optimal point
+                const optimalPos = transform(optimalVertex.x, optimalVertex.y);
+                ctx.fillStyle = '#28a745';
+                ctx.beginPath();
+                ctx.arc(optimalPos.x, optimalPos.y, 8, 0, 2 * Math.PI);
+                ctx.fill();
+                
+                ctx.fillStyle = '#333';
+                ctx.font = '12px Arial';
+                ctx.textAlign = 'left';
+                ctx.fillText(`Optimal: (${optimalVertex.x.toFixed(2)}, ${optimalVertex.y.toFixed(2)})`, optimalPos.x + 10, optimalPos.y - 10);
+                ctx.fillText(`Obj: ${minObj.toFixed(2)}`, optimalPos.x + 10, optimalPos.y + 5);
+            }
+            
+            // Draw dual space (if selected)
+            if (currentProblem === 'simple') {
+                // Draw dual constraints
+                const dualMargin = 50;
+                const dualWidth = 200;
+                const dualHeight = 200;
+                const dualX = canvas.width - dualWidth - dualMargin;
+                const dualY = dualMargin;
+                
+                // Dual constraint 1: y₁ + 3y₂ ≤ c₁
+                ctx.strokeStyle = '#ff6b6b';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(dualX, dualY + dualHeight - (c1 / 3) * (dualHeight / 3));
+                ctx.lineTo(dualX + dualWidth - (c1) * (dualWidth / 3), dualY + dualHeight);
+                ctx.stroke();
+                
+                // Dual constraint 2: 2y₁ + y₂ ≤ c₂
+                ctx.strokeStyle = '#4ecdc4';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(dualX, dualY + dualHeight - (c2) * (dualHeight / 2));
+                ctx.lineTo(dualX + dualWidth - (c2 / 2) * (dualWidth / 2), dualY + dualHeight);
+                ctx.stroke();
+                
+                // Draw dual solution
+                const dualPos = {
+                    x: dualX + y1 * (dualWidth / 3),
+                    y: dualY + dualHeight - y2 * (dualHeight / 3)
+                };
+                
+                ctx.fillStyle = '#ffc107';
+                ctx.beginPath();
+                ctx.arc(dualPos.x, dualPos.y, 6, 0, 2 * Math.PI);
+                ctx.fill();
+                
+                // Dual space labels
+                ctx.fillStyle = '#333';
+                ctx.font = '12px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText('Dual Space', dualX + dualWidth / 2, dualY - 10);
+                ctx.fillText('y₁', dualX + dualWidth / 2, dualY + dualHeight + 15);
+                ctx.save();
+                ctx.translate(dualX - 10, dualY + dualHeight / 2);
+                ctx.rotate(-Math.PI / 2);
+                ctx.fillText('y₂', 0, 0);
+                ctx.restore();
+            }
+            
+            // Draw labels
+            ctx.fillStyle = '#333';
+            ctx.font = '12px Arial';
+            ctx.textAlign = 'left';
+            ctx.fillText(`Constraint 1: x₁ + 2x₂ ≥ ${b1}`, margin + 10, margin + 20);
+            ctx.fillText(`Constraint 2: 3x₁ + x₂ ≥ ${b2}`, margin + 10, margin + 40);
+            ctx.fillText(`Objective: ${c1}x₁ + ${c2}x₂`, margin + 10, margin + 60);
+        }
+        
+        // Event listeners
+        document.getElementById('c1').addEventListener('input', function() {
+            document.getElementById('c1Value').value = this.value;
+            updateParameters();
+            updateProblemInfo();
+            drawVisualization();
+        });
+        
+        document.getElementById('c1Value').addEventListener('input', function() {
+            document.getElementById('c1').value = this.value;
+            updateParameters();
+            updateProblemInfo();
+            drawVisualization();
+        });
+        
+        document.getElementById('c2').addEventListener('input', function() {
+            document.getElementById('c2Value').value = this.value;
+            updateParameters();
+            updateProblemInfo();
+            drawVisualization();
+        });
+        
+        document.getElementById('c2Value').addEventListener('input', function() {
+            document.getElementById('c2').value = this.value;
+            updateParameters();
+            updateProblemInfo();
+            drawVisualization();
+        });
+        
+        document.getElementById('b1').addEventListener('input', function() {
+            document.getElementById('b1Value').value = this.value;
+            updateParameters();
+            updateProblemInfo();
+            drawVisualization();
+        });
+        
+        document.getElementById('b1Value').addEventListener('input', function() {
+            document.getElementById('b1').value = this.value;
+            updateParameters();
+            updateProblemInfo();
+            drawVisualization();
+        });
+        
+        document.getElementById('b2').addEventListener('input', function() {
+            document.getElementById('b2Value').value = this.value;
+            updateParameters();
+            updateProblemInfo();
+            drawVisualization();
+        });
+        
+        document.getElementById('b2Value').addEventListener('input', function() {
+            document.getElementById('b2').value = this.value;
+            updateParameters();
+            updateProblemInfo();
+            drawVisualization();
+        });
+        
+        document.getElementById('y1').addEventListener('input', function() {
+            document.getElementById('y1Value').value = this.value;
+            updateParameters();
+            checkDuality();
+            drawVisualization();
+        });
+        
+        document.getElementById('y1Value').addEventListener('input', function() {
+            document.getElementById('y1').value = this.value;
+            updateParameters();
+            checkDuality();
+            drawVisualization();
+        });
+        
+        document.getElementById('y2').addEventListener('input', function() {
+            document.getElementById('y2Value').value = this.value;
+            updateParameters();
+            checkDuality();
+            drawVisualization();
+        });
+        
+        document.getElementById('y2Value').addEventListener('input', function() {
+            document.getElementById('y2').value = this.value;
+            updateParameters();
+            checkDuality();
+            drawVisualization();
+        });
+        
+        // Initialize
+        updateParameters();
+        updateProblemInfo();
+        drawVisualization();
+    
+</script>
+<script>
+
+(function(){ function boot3d(){ if(window.Wired3D) Wired3D.mountLesson3D({"kind": "surface", "preset": "saddle", "title": "Điểm yên ngựa đối ngẫu Lagrangian L(x, λ) trong 3D"}); } if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", function(){ setTimeout(boot3d, 220); }); else setTimeout(boot3d, 220); })();
+
+</script>
+  <script src="lab-shell.js"></script>
+</body>
+</html>

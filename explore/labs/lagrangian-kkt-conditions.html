@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lagrangian & KKT đầy đủ · Khám phá Tối ưu hóa cho Khoa học Dữ liệu</title>
+  <link rel="stylesheet" href="lab-shell.css">
+  <script data-mj-inline="1">
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body class="explore-lab-2pane" data-theme-key="opt-explore-theme">
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="btn" href="../../">← Trang chủ</a>
+      <a class="btn" href="../">☰ Khám phá</a>
+      <span class="brand"><span class="brand-dot"></span><span>Lagrangian & KKT đầy đủ</span></span>
+      <nav class="breadcrumb" aria-label="Vị trí"><span>/</span><span class="crumb-current">Interactive Lab</span></nav>
+    </div>
+    <div class="topbar-right">
+      <button type="button" class="btn" id="lab-theme-toggle">☾ Tối</button>
+    </div>
+  </header>
+
+  <div class="chipbar" role="tablist" aria-label="Các bước thực hành">
+    <span class="chip-label">Các bước</span>
+    <button type="button" class="chip active" role="tab" data-step-target="1"><span class="chip-dot"></span> 1. Phòng thí nghiệm tương tác</button>
+  </div>
+
+  <main class="workspace">
+    <section class="stage-pane" aria-label="Khu vực tương tác">
+      <div class="step-banner">
+        <span class="step-badge" id="lab-step-badge">BƯỚC 1/1</span>
+        <span id="lab-step-summary">Thay đổi tham số và quan sát kết quả trực quan cho Lagrangian & KKT đầy đủ.</span>
+      </div>
+      <div class="stage-body">
+        <div class="lab-step-panel is-active" data-lab-step="1" data-step-summary="Thay đổi tham số và quan sát kết quả trực quan cho Lagrangian & KKT đầy đủ.">
+<div class="lab-card"><div class="app-container">
+<!-- Header -->
+<header class="app-header">
+<h1 class="app-title">⚖️ Lagrangian &amp; Điều Kiện KKT</h1>
+
+<p class="app-subtitle">Tối ưu hóa có ràng buộc - Interactive Learning</p>
+</header>
+<!-- Tab Navigation -->
+<nav class="tab-navigation">
+<button class="tab-button active" onclick="switchTab('interactive', event)">
+                🎯 Trực Quan Tương Tác
+            </button>
+<button class="tab-button" onclick="switchTab('theory', event)">
+                📐 Nền Tảng Toán Học
+            </button>
+</nav>
+<!-- Tab Content Container -->
+<main class="tab-content-container">
+<!-- Interactive Tab -->
+<div class="tab-content active" id="interactive-tab">
+<div class="interactive-content">
+<!-- 2D Visualization Row -->
+<div class="visualization-row">
+<div class="canvas-container">
+<canvas height="600" id="canvas" width="800"></canvas>
+<div class="info-panel">
+<strong>⚖️ 2D Lagrangian Visualization</strong><br/>
+                                Khám phá tương tác giữa hàm mục tiêu, ràng buộc và nhân tử Lagrange.
+                                <div class="legend">
+<div class="legend-item">🔵 Đường mức hàm mục tiêu</div>
+<div class="legend-item">🔴 Đường ràng buộc</div>
+<div class="legend-item">🟢 Vùng khả thi</div>
+<div class="legend-item">⭐ Điểm tối ưu</div>
+<div class="legend-item">→ Vector gradient</div>
+</div>
+</div>
+</div>
+<!-- Controls -->
+<div class="controls">
+<div class="control-section">
+<h3>🎯 Lựa Chọn Bài Toán</h3>
+<div class="toggle-section">
+<div class="toggle-button active" onclick="selectProblem('standard', event)">
+                                        Cơ Bản
+                                    </div>
+<div class="toggle-button" onclick="selectProblem('equality', event)">
+                                        Ràng Buộc Đẳng Thức
+                                    </div>
+<div class="toggle-button" onclick="selectProblem('inequality', event)">
+                                        Ràng Buộc Bất Đẳng Thức
+                                    </div>
+<div class="toggle-button" onclick="selectProblem('mixed', event)">
+                                        Hỗn Hợp
+                                    </div>
+</div>
+<div class="problem-description" id="problem-setup">
+<!-- Problem description will be generated here -->
+</div>
+</div>
+<div class="control-section">
+<h3>📊 Hàm Lagrangian</h3>
+<div class="lagrangian-display" id="lagrangian-display">
+<!-- Lagrangian function will be displayed here -->
+</div>
+</div>
+<div class="control-section">
+<h3>⚖️ Nhân Tử Lagrange</h3>
+<div class="multiplier-controls" id="multiplier-controls">
+<!-- Multiplier controls will be generated here -->
+</div>
+<div class="toggle-section">
+<div class="toggle-button" onclick="findOptimalMultipliers()">
+                                        🎯 Tìm λ Tối Ưu
+                                    </div>
+<div class="toggle-button" onclick="resetMultipliers()">
+                                        🔄 Đặt Lại λ
+                                    </div>
+</div>
+</div>
+<div class="control-section">
+<h3>⚡ Điều Kiện KKT</h3>
+<div class="kkt-conditions" id="kkt-conditions">
+<!-- KKT conditions will be displayed here -->
+</div>
+</div>
+<div class="control-section">
+<h3>🎨 Tùy Chọn Hiển Thị</h3>
+<div class="toggle-section">
+<div class="toggle-button active" id="toggle-objective" onclick="toggleVisualization('objective')">
+                                        Đường Mức f(x,y)
+                                    </div>
+<div class="toggle-button active" id="toggle-constraints" onclick="toggleVisualization('constraints')">
+                                        Đường Ràng Buộc
+                                    </div>
+<div class="toggle-button active" id="toggle-feasible" onclick="toggleVisualization('feasible')">
+                                        Vùng Khả Thi
+                                    </div>
+<div class="toggle-button active" id="toggle-gradients" onclick="toggleVisualization('gradients')">
+                                        Vector Gradient
+                                    </div>
+</div>
+</div>
+</div>
+</div>
+<!-- Section Divider -->
+<div class="section-divider">
+<h3>🔄 3D Surface Visualization - Khám phá bề mặt tối ưu hóa trong không gian 3D</h3>
+</div>
+<!-- 3D Visualization Row -->
+<div class="visualization-row">
+<div class="canvas-3d-container">
+<div id="canvas3d"></div>
+<div class="info-panel-3d">
+<strong>🌐 3D Lagrangian Surface</strong><br/>
+                                Bề mặt hàm mục tiêu và ràng buộc trong không gian 3D
+                                <div class="legend">
+<div class="legend-item">🌊 Bề mặt hàm mục tiêu f(x,y)</div>
+<div class="legend-item">🔴 Mặt phẳng ràng buộc</div>
+<div class="legend-item">🟣 Điểm tối ưu</div>
+<div class="legend-item">🎮 Kéo để xoay, cuộn để zoom</div>
+</div>
+</div>
+</div>
+<!-- 3D Controls -->
+<div class="controls">
+<div class="control-section">
+<h3>🌐 Điều Khiển 3D</h3>
+<div class="toggle-section">
+<label>
+<input checked="" id="show3DSurface" onchange="update3DVisualization()" type="checkbox"/>
+                                        Hiển thị bề mặt hàm mục tiêu
+                                    </label><br/>
+<label>
+<input checked="" id="show3DConstraints" onchange="update3DVisualization()" type="checkbox"/>
+                                        Hiển thị ràng buộc
+                                    </label><br/>
+<label>
+<input checked="" id="show3DOptimal" onchange="update3DVisualization()" type="checkbox"/>
+                                        Hiển thị điểm tối ưu
+                                    </label>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Theory Tab -->
+<div class="tab-content" id="theory-tab">
+<div class="theory-content">
+<div class="theory-header">
+<h1>⚖️ Lagrangian &amp; Điều Kiện KKT - Tối Ưu Hóa Có Ràng Buộc</h1>
+<p><strong>🎯 Mục Tiêu:</strong> Khám phá phương pháp Lagrange và điều kiện Karush-Kuhn-Tucker (KKT) trong tối ưu hóa có ràng buộc</p>
+<p><strong>💡 Ý Nghĩa:</strong> Tìm điểm tối ưu khi có các ràng buộc đẳng thức và bất đẳng thức</p>
+</div>
+<div class="mathematical-foundation">
+<h3 style="color: #FFD700; margin: 0 0 15px 0; font-size: 1.2em;">📐 Nền Tảng Toán Học</h3>
+<div class="foundation-grid">
+<div class="foundation-item">
+<h4>🔍 Bài Toán Tổng Quát</h4>
+<p>
+                                    $$\min_{x} f(x)$$
+                                    $$\text{s.t. } g_i(x) = 0, \quad i = 1,\ldots,m$$
+                                    $$h_j(x) \leq 0, \quad j = 1,\ldots,p$$
+                                </p>
+</div>
+<div class="foundation-item">
+<h4>📚 Hàm Lagrangian</h4>
+<p>
+                                    $$L(x,\lambda,\mu) = f(x) + \sum_{i=1}^m \lambda_i g_i(x) + \sum_{j=1}^p \mu_j h_j(x)$$
+                                    <br/><strong>λ:</strong> nhân tử Lagrange cho ràng buộc đẳng thức
+                                    <br/><strong>μ:</strong> nhân tử KKT cho ràng buộc bất đẳng thức
+                                </p>
+</div>
+<div class="foundation-item">
+<h4>⚡ Điều Kiện KKT</h4>
+<p>
+                                    1. <strong>Stationarity:</strong> $\nabla_x L = 0$<br/>
+                                    2. <strong>Primal feasibility:</strong> $g_i(x) = 0$, $h_j(x) \leq 0$<br/>
+                                    3. <strong>Dual feasibility:</strong> $\mu_j \geq 0$<br/>
+                                    4. <strong>Complementary slackness:</strong> $\mu_j h_j(x) = 0$
+                                </p>
+</div>
+<div class="foundation-item">
+<h4>🎯 Ý Nghĩa Hình Học</h4>
+<p>
+                                    Tại điểm tối ưu, gradient của hàm mục tiêu là tổ hợp tuyến tính của gradient các ràng buộc active:
+                                    $$\nabla f(x^*) = -\sum_i \lambda_i^* \nabla g_i(x^*) - \sum_j \mu_j^* \nabla h_j(x^*)$$
+                                </p>
+</div>
+</div>
+<div class="theory-box">
+<h4>🧮 Định Lý Cơ Bản</h4>
+<p>
+<strong>Điều kiện cần:</strong> Nếu $x^*$ là điểm tối ưu địa phương và LICQ (Linear Independence Constraint Qualification) thỏa mãn, 
+                                thì tồn tại $(\lambda^*, \mu^*)$ sao cho điều kiện KKT được thỏa mãn.<br/><br/>
+<strong>Điều kiện đủ:</strong> Nếu hàm mục tiêu và ràng buộc bất đẳng thức là convex, ràng buộc đẳng thức là affine, 
+                                và điều kiện KKT thỏa mãn tại $(x^*, \lambda^*, \mu^*)$, thì $x^*$ là điểm tối ưu toàn cục.
+                            </p>
+</div>
+<div class="example-box">
+<h4>📋 Ứng Dụng Thực Tế</h4>
+<p>
+                                • <strong>Portfolio Optimization:</strong> Tối ưu hóa danh mục đầu tư với ràng buộc ngân sách và rủi ro<br/>
+                                • <strong>Machine Learning:</strong> Support Vector Machines (SVM) với ràng buộc margin<br/>
+                                • <strong>Engineering Design:</strong> Thiết kế tối ưu với ràng buộc về vật liệu và an toàn<br/>
+                                • <strong>Resource Allocation:</strong> Phân bổ tài nguyên với ràng buộc về dung lượng
+                            </p>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div></div>
+        </div>
+      </div>
+      <div class="stage-controls">
+        <button type="button" class="btn" id="lab-prev-btn">← Bước trước</button>
+        <span class="ctrl-hint" id="lab-step-hint">Bước 1 / 1 · Dùng phím ← / → để chuyển bước</span>
+        <button type="button" class="btn btn-primary" id="lab-next-btn">Bước tiếp →</button>
+      </div>
+    </section>
+
+    <aside class="info-pane" aria-label="Giải thích lý thuyết">
+      <div class="lab-info-panel is-active" data-lab-info="1">
+        <span class="level-tag">Bước 1 / 1 · Thực hành & Lý thuyết</span>
+        <h1 class="info-title">Lagrangian & KKT đầy đủ</h1>
+        <p class="info-lead">Phân tích bài toán ràng buộc bất đẳng thức, ràng buộc tích cực và nhân tử KKT.</p>
+<div class="info-sec"><h2>Câu chuyện mở đầu: Khi gradient hàm mục tiêu phải song song với pháp tuyến của biên ràng buộc</h2>
+<p>Trong tối ưu có ràng buộc, nghiệm tối ưu hiếm khi có $\nabla f(x^*) = 0$. Thay vào đó, lực kéo của $-\nabla f(x^*)$ bị cân bằng hoàn toàn bởi phản lực từ các tường ràng buộc đang chạm phải — đó chính là ý nghĩa hình học của điều kiện KKT!</p>
+</div>
+<div class="info-sec">
+<h2>✏️ Ví dụ tính tay: $\min x^2+y^2$ thỏa $x+y \ge 2$</h2>
+<p>1. Lagrangian: $\mathcal{L} = x^2+y^2 - \lambda(x+y-2)$ với $\lambda \ge 0$.<br/>2. Dừng: $2x = \lambda, 2y = \lambda \implies x = y$. Thay vào $x+y=2 \implies x^*=y^*=1, \lambda^* = 2 &gt; 0$ (thỏa đủ 4 điều kiện KKT!).</p>
+</div>
+<div class="fact-box accent">
+<strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="../linear-programming/general_duality_illustration.html">Đối ngẫu Tổng quát</a> → <strong>Trọng tâm: Hàm Lagrange &amp; 4 điều kiện KKT</strong> → Mở rộng: <a href="kkt_conditions_demo.html">KKT 3D</a>
+</div><div class="info-sec"><h2>🎬 Video tham khảo</h2><ul class="lesson-links"><li><a href="https://www.youtube.com/watch?v=yuqB-d5MjZA" target="_blank" rel="noopener noreferrer">↗ Lagrange multipliers, using tangency to solve constrained optimization</a></li><li><a href="https://www.youtube.com/watch?v=m-G3K2GPmEQ" target="_blank" rel="noopener noreferrer">↗ Meaning of Lagrange multiplier</a></li><li><a href="https://www.youtube.com/watch?v=mVduN0fNwgw" target="_blank" rel="noopener noreferrer">↗ Lecture 16: KKT conditions</a></li></ul></div>
+      </div>
+    </aside>
+  </main>
+
+<script src="https://cdn.jsdelivr.net/npm/es6-promise@4/dist/es6-promise.auto.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/examples/js/controls/OrbitControls.js"></script>
+<script>
+
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            chtml: {
+                displayAlign: 'left'
+            }
+        };
+    
+</script>
+<script>
+
+        // Global variables
+        let currentTab = 'interactive';
+        let currentProblem = 'standard';
+        let canvas, ctx;
+        let problems = {};
+        let visualizationOptions = {
+            objective: true,
+            constraints: true,
+            feasible: true,
+            gradients: true,
+            optimal: true,
+            lagrangian: false
+        };
+
+        // Tab Management
+        function switchTab(tabName, event) {
+            // Remove active class from all tabs and buttons
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Add active class to selected tab and button
+            document.getElementById(tabName + '-tab').classList.add('active');
+            if (event && event.target) {
+                event.target.classList.add('active');
+            } else {
+                // Fallback: find the button by tab name
+                document.querySelector(`[onclick*="${tabName}"]`).classList.add('active');
+            }
+            
+            currentTab = tabName;
+            
+            // Redraw canvas when switching to interactive tab
+            if (tabName === 'interactive' && typeof draw === 'function') {
+                setTimeout(() => draw(), 100);
+            }
+        }
+
+        // Initialize the application
+        function init() {
+            console.log('Initializing main application...');
+            canvas = document.getElementById('canvas');
+            if (!canvas) {
+                console.error('Canvas element not found');
+                return;
+            }
+            ctx = canvas.getContext('2d');
+            
+            setupProblems();
+            selectProblem('standard');
+            draw();
+            
+            // Initialize 3D visualization with longer delay to ensure Three.js is loaded
+            console.log('Scheduling 3D initialization...');
+            setTimeout(init3D, 1000);
+        }
+
+        // Problem definitions
+        function setupProblems() {
+            problems = {
+                standard: {
+                    name: 'Bài Toán Cơ Bản',
+                    description: 'Tối thiểu hóa hàm bậc hai với ràng buộc tuyến tính.',
+                    objective: {
+                        func: (x, y) => x*x + y*y,
+                        gradient: (x, y) => [2*x, 2*y]
+                    },
+                    constraints: [
+                        {
+                            type: 'inequality',
+                            func: (x, y) => x + y - 2,
+                            gradient: (x, y) => [1, 1],
+                            description: 'x + y ≤ 2'
+                        }
+                    ],
+                    optimalPoint: { x: 1, y: 1 },
+                    optimalValue: 2,
+                    optimalMultipliers: { mu1: 2 }
+                }
+            };
+        }
+
+        // Problem selection
+        function selectProblem(problemType, event = null) {
+            if (!problems[problemType]) return;
+            
+            currentProblem = problemType;
+            
+            // Update active button
+            document.querySelectorAll('.toggle-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Only try to set active class if event is provided
+            if (event && event.target) {
+                event.target.classList.add('active');
+            } else {
+                // Fallback: find the button for this problem type and make it active
+                const buttons = document.querySelectorAll('.toggle-button');
+                buttons.forEach(btn => {
+                    if (btn.textContent.includes('Cơ Bản') && problemType === 'standard') {
+                        btn.classList.add('active');
+                    }
+                });
+            }
+            
+            // Update displays
+            updateProblemDisplay();
+            updateLagrangianDisplay();
+            updateMultiplierControls();
+            updateKKTConditions();
+            
+            draw();
+        }
+
+        // Update problem display
+        function updateProblemDisplay() {
+            const problem = problems[currentProblem];
+            const html = `
+                <h4>${problem.name}</h4>
+                <p>${problem.description}</p>
+                <div style="margin-top: 10px;">
+                    <strong>Hàm mục tiêu:</strong> f(x,y) = x² + y²<br>
+                    <strong>Ràng buộc:</strong> ${problem.constraints[0].description}
+                </div>
+            `;
+            document.getElementById('problem-setup').innerHTML = html;
+        }
+
+        // Update Lagrangian display
+        function updateLagrangianDisplay() {
+            const html = `
+                <div style="font-family: monospace; background: rgba(255,255,255,0.1); padding: 10px; border-radius: 5px;">
+                    L(x,y,μ) = x² + y² + μ(x + y - 2)
+                </div>
+                <div style="margin-top: 10px; font-size: 0.9em;">
+                    <strong>Gradient:</strong><br>
+                    ∂L/∂x = 2x + μ = 0<br>
+                    ∂L/∂y = 2y + μ = 0<br>
+                    ∂L/∂μ = x + y - 2 ≤ 0
+                </div>
+            `;
+            document.getElementById('lagrangian-display').innerHTML = html;
+        }
+
+        // Update multiplier controls
+        function updateMultiplierControls() {
+            const html = `
+                <div class="slider-group">
+                    <label>μ₁ (nhân tử bất đẳng thức):</label>
+                    <input type="range" id="mu1" min="0" max="5" step="0.1" value="2">
+                    <div class="slider-value" id="mu1Value">2.0</div>
+                </div>
+            `;
+            document.getElementById('multiplier-controls').innerHTML = html;
+            
+            // Add event listener
+            document.getElementById('mu1').addEventListener('input', function() {
+                document.getElementById('mu1Value').textContent = this.value;
+                updateKKTConditions();
+                draw();
+            });
+        }
+
+        // Update KKT conditions
+        function updateKKTConditions() {
+            const mu1 = parseFloat(document.getElementById('mu1')?.value || 2);
+            const problem = problems[currentProblem];
+            const optimal = problem.optimalPoint;
+            
+            const constraint_value = optimal.x + optimal.y - 2;
+            const complementary_slack = mu1 * constraint_value;
+            
+            const html = `
+                <div style="font-size: 0.9em;">
+                    <div style="margin: 5px 0; color: ${Math.abs(2*optimal.x + mu1) < 0.1 ? '#00FF00' : '#FF6B6B'};">
+                        ✓ Stationarity X: ∂L/∂x = ${(2*optimal.x + mu1).toFixed(2)} ${Math.abs(2*optimal.x + mu1) < 0.1 ? '≈ 0' : '≠ 0'}
+                    </div>
+                    <div style="margin: 5px 0; color: ${Math.abs(2*optimal.y + mu1) < 0.1 ? '#00FF00' : '#FF6B6B'};">
+                        ✓ Stationarity Y: ∂L/∂y = ${(2*optimal.y + mu1).toFixed(2)} ${Math.abs(2*optimal.y + mu1) < 0.1 ? '≈ 0' : '≠ 0'}
+                    </div>
+                    <div style="margin: 5px 0; color: ${constraint_value <= 0.1 ? '#00FF00' : '#FF6B6B'};">
+                        ✓ Primal feasibility: x + y - 2 = ${constraint_value.toFixed(2)} ${constraint_value <= 0.1 ? '≤ 0' : '> 0'}
+                    </div>
+                    <div style="margin: 5px 0; color: ${mu1 >= 0 ? '#00FF00' : '#FF6B6B'};">
+                        ✓ Dual feasibility: μ = ${mu1.toFixed(2)} ${mu1 >= 0 ? '≥ 0' : '< 0'}
+                    </div>
+                    <div style="margin: 5px 0; color: ${Math.abs(complementary_slack) < 0.1 ? '#00FF00' : '#FF6B6B'};">
+                        ✓ Complementary slackness: μ·h = ${complementary_slack.toFixed(2)} ${Math.abs(complementary_slack) < 0.1 ? '≈ 0' : '≠ 0'}
+                    </div>
+                </div>
+            `;
+            document.getElementById('kkt-conditions').innerHTML = html;
+        }
+
+        // Visualization toggle
+        function toggleVisualization(option) {
+            visualizationOptions[option] = !visualizationOptions[option];
+            const button = document.getElementById(`toggle-${option}`);
+            if (button) {
+                button.classList.toggle('active');
+            }
+            draw();
+        }
+
+        // Drawing function
+        function draw() {
+            if (!ctx) return;
+            
+            // Clear canvas
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            const problem = problems[currentProblem];
+            if (!problem) return;
+            
+            // Draw coordinate system
+            drawCoordinateSystem();
+            
+            // Draw objective function contours
+            if (visualizationOptions.objective) {
+                drawObjectiveContours(problem);
+            }
+            
+            // Draw constraints
+            if (visualizationOptions.constraints) {
+                drawConstraints(problem);
+            }
+            
+            // Draw feasible region
+            if (visualizationOptions.feasible) {
+                drawFeasibleRegion(problem);
+            }
+            
+            // Draw optimal point
+            if (visualizationOptions.optimal) {
+                drawOptimalPoint(problem);
+            }
+            
+            // Draw gradients
+            if (visualizationOptions.gradients) {
+                drawGradients(problem);
+            }
+        }
+
+        // Draw coordinate system
+        function drawCoordinateSystem() {
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)';
+            ctx.lineWidth = 1;
+            
+            // Grid
+            for (let i = 0; i <= 8; i++) {
+                const x = i * 100;
+                ctx.beginPath();
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, 600);
+                ctx.stroke();
+                
+                const y = i * 75;
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(800, y);
+                ctx.stroke();
+            }
+            
+            // Axes
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.8)';
+            ctx.lineWidth = 2;
+            
+            // X-axis
+            ctx.beginPath();
+            ctx.moveTo(0, 300);
+            ctx.lineTo(800, 300);
+            ctx.stroke();
+            
+            // Y-axis
+            ctx.beginPath();
+            ctx.moveTo(400, 0);
+            ctx.lineTo(400, 600);
+            ctx.stroke();
+        }
+
+        // Draw objective function contours
+        function drawObjectiveContours(problem) {
+            ctx.strokeStyle = '#00BFFF';
+            ctx.lineWidth = 2;
+            
+            const levels = [1, 2, 4, 6, 8, 10];
+            
+            levels.forEach(level => {
+                ctx.beginPath();
+                
+                for (let angle = 0; angle <= 2 * Math.PI; angle += 0.1) {
+                    const radius = Math.sqrt(level);
+                    const x = 400 + radius * 100 * Math.cos(angle);
+                    const y = 300 - radius * 75 * Math.sin(angle);
+                    
+                    if (angle === 0) {
+                        ctx.moveTo(x, y);
+                    } else {
+                        ctx.lineTo(x, y);
+                    }
+                }
+                
+                ctx.stroke();
+            });
+        }
+
+        // Draw constraints
+        function drawConstraints(problem) {
+            ctx.strokeStyle = '#FF6B6B';
+            ctx.lineWidth = 3;
+            
+            // Draw x + y = 2 line
+            ctx.beginPath();
+            ctx.moveTo(0, 450); // y = 2 when x = 0 -> screen y = 300 - 2*75 = 150, but we need y = 300 + 2*75 = 450 for inverted y
+            ctx.lineTo(800, -150); // When x = 8, y = -6, screen y = 300 - (-6)*75 = 750
+            
+            // Actually, let's be more careful with coordinate transformation
+            // x = 0 to 8, y = 2 to -6
+            const x1 = 0, y1 = 2;
+            const x2 = 8, y2 = -6;
+            
+            const screenX1 = x1 * 100;
+            const screenY1 = 300 - y1 * 75;
+            const screenX2 = x2 * 100;
+            const screenY2 = 300 - y2 * 75;
+            
+            ctx.moveTo(screenX1, screenY1);
+            ctx.lineTo(screenX2, screenY2);
+            ctx.stroke();
+            
+            // Add constraint label
+            ctx.fillStyle = '#FF6B6B';
+            ctx.font = '14px Arial';
+            ctx.fillText('x + y = 2', 200, 180);
+        }
+
+        // Draw feasible region
+        function drawFeasibleRegion(problem) {
+            ctx.fillStyle = 'rgba(0, 255, 0, 0.1)';
+            
+            ctx.beginPath();
+            // Feasible region is below the line x + y = 2
+            ctx.moveTo(0, 450); // (0, 2)
+            ctx.lineTo(800, 750); // (8, -6)
+            ctx.lineTo(800, 600); // bottom right
+            ctx.lineTo(0, 600); // bottom left
+            ctx.closePath();
+            ctx.fill();
+        }
+
+        // Draw optimal point
+        function drawOptimalPoint(problem) {
+            const optimal = problem.optimalPoint;
+            const screenX = optimal.x * 100;
+            const screenY = 300 - optimal.y * 75;
+            
+            // Draw point
+            ctx.fillStyle = '#FFD700';
+            ctx.beginPath();
+            ctx.arc(screenX, screenY, 8, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            // Draw label
+            ctx.fillStyle = '#FFD700';
+            ctx.font = 'bold 14px Arial';
+            ctx.fillText(`(${optimal.x}, ${optimal.y})`, screenX + 15, screenY - 10);
+        }
+
+        // Draw gradients
+        function drawGradients(problem) {
+            const optimal = problem.optimalPoint;
+            const screenX = optimal.x * 100;
+            const screenY = 300 - optimal.y * 75;
+            
+            // Objective gradient
+            const objGrad = problem.objective.gradient(optimal.x, optimal.y);
+            ctx.strokeStyle = '#00FFFF';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(screenX, screenY);
+            ctx.lineTo(screenX + objGrad[0] * 30, screenY - objGrad[1] * 30);
+            ctx.stroke();
+            
+            // Constraint gradient
+            if (problem.constraints.length > 0) {
+                const constGrad = problem.constraints[0].gradient(optimal.x, optimal.y);
+                ctx.strokeStyle = '#FF69B4';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(screenX, screenY);
+                ctx.lineTo(screenX + constGrad[0] * 30, screenY - constGrad[1] * 30);
+                ctx.stroke();
+            }
+        }
+
+        // Find optimal multipliers
+        function findOptimalMultipliers() {
+            const problem = problems[currentProblem];
+            const optimal = problem.optimalMultipliers;
+            
+            if (optimal.mu1 !== undefined) {
+                document.getElementById('mu1').value = optimal.mu1;
+                document.getElementById('mu1Value').textContent = optimal.mu1.toFixed(1);
+            }
+            
+            updateKKTConditions();
+            draw();
+        }
+
+        // Reset multipliers
+        function resetMultipliers() {
+            document.getElementById('mu1').value = 0;
+            document.getElementById('mu1Value').textContent = '0.0';
+            updateKKTConditions();
+            draw();
+        }
+
+        // 3D Visualization
+        let scene3D, camera3D, renderer3D, controls3D;
+        
+        function init3D() {
+            console.log('Starting 3D initialization...');
+            const container = document.getElementById('canvas3d');
+            if (!container) {
+                console.error('3D container not found');
+                return;
+            }
+            
+            console.log('3D container found, initializing Three.js...');
+            
+            // Set container dimensions if needed
+            const width = container.clientWidth || 600;
+            const height = container.clientHeight || 400;
+            
+            // Check if Three.js is loaded
+            if (typeof THREE === 'undefined') {
+                console.error('Three.js not loaded');
+                setTimeout(init3D, 1000); // Retry after 1 second
+                return;
+            }
+            
+            console.log('Three.js version:', THREE.REVISION);
+            console.log('Container dimensions:', width, 'x', height);
+            
+            // Scene setup
+            scene3D = new THREE.Scene();
+            scene3D.background = new THREE.Color(0x0a0a0a);
+            
+            camera3D = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000);
+            renderer3D = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            
+            renderer3D.setSize(width, height);
+            renderer3D.setClearColor(0x0a0a0a, 1);
+            container.appendChild(renderer3D.domElement);
+            
+            // Check if OrbitControls is available
+            if (typeof THREE.OrbitControls !== 'undefined' || window.THREE?.OrbitControls) {
+                try {
+                    controls3D = new THREE.OrbitControls(camera3D, renderer3D.domElement);
+                    controls3D.enableDamping = true;
+                    controls3D.dampingFactor = 0.1;
+                    controls3D.enableZoom = true;
+                    controls3D.enableRotate = true;
+                    controls3D.enablePan = true;
+                    console.log('OrbitControls initialized successfully');
+                } catch (error) {
+                    console.warn('OrbitControls failed to initialize:', error);
+                    controls3D = null;
+                }
+            } else {
+                console.warn('OrbitControls not available, using manual camera control');
+                controls3D = null;
+            }
+            
+            // Add manual camera control if OrbitControls not available
+            if (!controls3D) {
+                let mouseDown = false;
+                let mouseX = 0, mouseY = 0;
+                let cameraAngleX = 0, cameraAngleY = 0;
+                const radius = 7;
+                
+                renderer3D.domElement.addEventListener('mousedown', (event) => {
+                    mouseDown = true;
+                    mouseX = event.clientX;
+                    mouseY = event.clientY;
+                });
+                
+                renderer3D.domElement.addEventListener('mouseup', () => {
+                    mouseDown = false;
+                });
+                
+                renderer3D.domElement.addEventListener('mousemove', (event) => {
+                    if (!mouseDown) return;
+                    
+                    const deltaX = event.clientX - mouseX;
+                    const deltaY = event.clientY - mouseY;
+                    
+                    cameraAngleY += deltaX * 0.01;
+                    cameraAngleX += deltaY * 0.01;
+                    
+                    cameraAngleX = Math.max(-Math.PI/2, Math.min(Math.PI/2, cameraAngleX));
+                    
+                    camera3D.position.x = radius * Math.cos(cameraAngleX) * Math.cos(cameraAngleY);
+                    camera3D.position.y = radius * Math.sin(cameraAngleX);
+                    camera3D.position.z = radius * Math.cos(cameraAngleX) * Math.sin(cameraAngleY);
+                    camera3D.lookAt(0, 0, 0);
+                    
+                    mouseX = event.clientX;
+                    mouseY = event.clientY;
+                });
+                
+                console.log('Manual camera controls added');
+            }
+            
+            // Camera position
+            camera3D.position.set(5, 5, 5);
+            camera3D.lookAt(0, 0, 0);
+            
+            if (controls3D) {
+                controls3D.update();
+            }
+            
+            // Create 3D visualization
+            create3DVisualization();
+            
+            console.log('3D scene created, starting animation...');
+            
+            // Start animation loop
+            animate3D();
+        }
+
+        function create3DVisualization() {
+            console.log('Creating 3D visualization objects...');
+            
+            // Create objective function surface (paraboloid z = x² + y²)
+            const geometry = new THREE.PlaneGeometry(8, 8, 32, 32);
+            const vertices = geometry.attributes.position.array;
+            
+            // Modify vertices to create paraboloid surface
+            for (let i = 0; i < vertices.length; i += 3) {
+                const x = vertices[i];
+                const y = vertices[i + 1];
+                vertices[i + 2] = (x*x + y*y) * 0.05; // z = f(x,y) scaled down
+            }
+            
+            geometry.attributes.position.needsUpdate = true;
+            geometry.computeVertexNormals();
+            
+            const material = new THREE.MeshPhongMaterial({
+                color: 0x00BFFF,
+                transparent: true,
+                opacity: 0.8,
+                side: THREE.DoubleSide,
+                wireframe: false
+            });
+            
+            const surface = new THREE.Mesh(geometry, material);
+            scene3D.add(surface);
+            console.log('Objective surface added');
+            
+            // Add wireframe version for better visibility
+            const wireframeMaterial = new THREE.MeshBasicMaterial({
+                color: 0x0080FF,
+                wireframe: true,
+                transparent: true,
+                opacity: 0.3
+            });
+            const wireframeSurface = new THREE.Mesh(geometry.clone(), wireframeMaterial);
+            scene3D.add(wireframeSurface);
+            
+            // Add lighting
+            const directionalLight = new THREE.DirectionalLight(0xffffff, 1.2);
+            directionalLight.position.set(5, 5, 5);
+            scene3D.add(directionalLight);
+            
+            const ambientLight = new THREE.AmbientLight(0x404040, 0.6);
+            scene3D.add(ambientLight);
+            
+            // Add a point light for better illumination
+            const pointLight = new THREE.PointLight(0xffffff, 0.8, 100);
+            pointLight.position.set(0, 0, 10);
+            scene3D.add(pointLight);
+            
+            console.log('Lighting added');
+            
+            // Add constraint plane (x + y = 2)
+            const constraintGeometry = new THREE.PlaneGeometry(8, 8);
+            const constraintMaterial = new THREE.MeshBasicMaterial({
+                color: 0xFF6B6B,
+                transparent: true,
+                opacity: 0.4,
+                side: THREE.DoubleSide
+            });
+            
+            const constraintPlane = new THREE.Mesh(constraintGeometry, constraintMaterial);
+            // Rotate to represent x + y = 2 plane
+            constraintPlane.rotation.z = Math.PI / 4;
+            constraintPlane.position.set(0, 0, 2);
+            scene3D.add(constraintPlane);
+            console.log('Constraint plane added');
+            
+            // Add optimal point
+            const pointGeometry = new THREE.SphereGeometry(0.2, 16, 16);
+            const pointMaterial = new THREE.MeshPhongMaterial({ 
+                color: 0xFFD700,
+                emissive: 0x333300
+            });
+            const optimalPoint3D = new THREE.Mesh(pointGeometry, pointMaterial);
+            optimalPoint3D.position.set(1, 1, (1*1 + 1*1) * 0.05); // Position at (1,1) with correct z
+            scene3D.add(optimalPoint3D);
+            console.log('Optimal point added');
+            
+            // Add coordinate axes for reference
+            const axesHelper = new THREE.AxesHelper(3);
+            scene3D.add(axesHelper);
+            console.log('Axes helper added');
+            
+            console.log('3D visualization creation complete');
+        }
+
+        function update3DVisualization() {
+            // This function can be called when 3D controls change
+            if (renderer3D && scene3D && camera3D) {
+                renderer3D.render(scene3D, camera3D);
+            }
+        }
+
+        function animate3D() {
+            requestAnimationFrame(animate3D);
+            
+            if (controls3D) {
+                controls3D.update();
+            }
+            
+            if (renderer3D && scene3D && camera3D) {
+                renderer3D.render(scene3D, camera3D);
+            }
+        }
+
+        // Window resize handler for 3D
+        window.addEventListener('resize', function() {
+            if (camera3D && renderer3D) {
+                const container = document.getElementById('canvas3d');
+                if (container) {
+                    const width = container.clientWidth;
+                    const height = container.clientHeight;
+                    camera3D.aspect = width / height;
+                    camera3D.updateProjectionMatrix();
+                    renderer3D.setSize(width, height);
+                }
+            }
+        });
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM loaded, initializing...');
+            init();
+        });
+    
+</script>
+  <script src="lab-shell.js"></script>
+</body>
+</html>

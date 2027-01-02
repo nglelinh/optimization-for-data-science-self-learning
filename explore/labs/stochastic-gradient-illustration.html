@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minh họa SGD & Momentum · Khám phá Tối ưu hóa cho Khoa học Dữ liệu</title>
+  <link rel="stylesheet" href="lab-shell.css">
+  <script data-mj-inline="1">
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body class="explore-lab-2pane" data-theme-key="opt-explore-theme">
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="btn" href="../../">← Trang chủ</a>
+      <a class="btn" href="../">☰ Khám phá</a>
+      <span class="brand"><span class="brand-dot"></span><span>Minh họa SGD & Momentum</span></span>
+      <nav class="breadcrumb" aria-label="Vị trí"><span>/</span><span class="crumb-current">Interactive Lab</span></nav>
+    </div>
+    <div class="topbar-right">
+      <button type="button" class="btn" id="lab-theme-toggle">☾ Tối</button>
+    </div>
+  </header>
+
+  <div class="chipbar" role="tablist" aria-label="Các bước thực hành">
+    <span class="chip-label">Các bước</span>
+    <button type="button" class="chip active" role="tab" data-step-target="1"><span class="chip-dot"></span> 1. Phòng thí nghiệm tương tác</button>
+  </div>
+
+  <main class="workspace">
+    <section class="stage-pane" aria-label="Khu vực tương tác">
+      <div class="step-banner">
+        <span class="step-badge" id="lab-step-badge">BƯỚC 1/1</span>
+        <span id="lab-step-summary">Thay đổi tham số và quan sát kết quả trực quan cho Minh họa SGD & Momentum.</span>
+      </div>
+      <div class="stage-body">
+        <div class="lab-step-panel is-active" data-lab-step="1" data-step-summary="Thay đổi tham số và quan sát kết quả trực quan cho Minh họa SGD & Momentum.">
+<div class="lab-card"><div class="controls">
+<div class="control-group">
+<h3>📊 Phương pháp Tối ưu</h3>
+<div class="method-selector">
+<button class="active" onclick="setMethod('batch')">Batch GD</button>
+<button onclick="setMethod('sgd')">SGD</button>
+<button onclick="setMethod('minibatch')">Mini-batch</button>
+</div>
+<div class="control-row">
+<label>Learning rate:</label>
+<input id="learningRate" max="0.5" min="0.01" step="0.01" type="range" value="0.1"/>
+<input id="learningRateValue" max="0.5" min="0.01" step="0.01" type="number" value="0.1"/>
+</div>
+<div class="control-row">
+<label>Batch size:</label>
+<input id="batchSize" max="20" min="1" step="1" type="range" value="5"/>
+<input id="batchSizeValue" max="20" min="1" step="1" type="number" value="5"/>
+</div>
+<div class="control-row">
+<label>Số bước:</label>
+<input id="maxSteps" max="100" min="10" step="5" type="range" value="50"/>
+<input id="maxStepsValue" max="100" min="10" step="5" type="number" value="50"/>
+</div>
+<div class="control-row">
+<button onclick="startOptimization()">▶️ Bắt đầu</button>
+<button onclick="stepOptimization()">⏭️ Bước tiếp</button>
+<button onclick="resetOptimization()">🔄 Làm lại</button>
+</div>
+<div class="method-info">
+<strong>Thông tin phương pháp:</strong><br/>
+<span id="methodResult">Đang tính...</span>
+</div>
+</div>
+<div class="control-group">
+<h3>🎯 Learning Rate Scheduling</h3>
+<div class="method-selector">
+<button class="active" onclick="setSchedule('constant')">Constant</button>
+<button onclick="setSchedule('decay')">Decay</button>
+<button onclick="setSchedule('adaptive')">Adaptive</button>
+</div>
+<div class="control-row">
+<label>Initial LR:</label>
+<input id="initialLR" max="0.5" min="0.01" step="0.01" type="range" value="0.1"/>
+<input id="initialLRValue" max="0.5" min="0.01" step="0.01" type="number" value="0.1"/>
+</div>
+<div class="control-row">
+<label>Decay rate:</label>
+<input id="decayRate" max="0.1" min="0.001" step="0.001" type="range" value="0.01"/>
+<input id="decayRateValue" max="0.1" min="0.001" step="0.001" type="number" value="0.01"/>
+</div>
+<div class="control-row">
+<label>Noise level:</label>
+<input id="noiseLevel" max="1" min="0" step="0.1" type="range" value="0.3"/>
+<input id="noiseLevelValue" max="1" min="0" step="0.1" type="number" value="0.3"/>
+</div>
+<div class="optimization-info">
+<strong>Kết quả tối ưu:</strong><br/>
+<span id="optimizationResult">Sẵn sàng</span>
+</div>
+</div>
+</div></div><div class="lab-card"><div class="canvas-container">
+<canvas height="600" id="sgdCanvas" width="800"></canvas>
+</div></div>
+        </div>
+      </div>
+      <div class="stage-controls">
+        <button type="button" class="btn" id="lab-prev-btn">← Bước trước</button>
+        <span class="ctrl-hint" id="lab-step-hint">Bước 1 / 1 · Dùng phím ← / → để chuyển bước</span>
+        <button type="button" class="btn btn-primary" id="lab-next-btn">Bước tiếp →</button>
+      </div>
+    </section>
+
+    <aside class="info-pane" aria-label="Giải thích lý thuyết">
+      <div class="lab-info-panel is-active" data-lab-info="1">
+        <span class="level-tag">Bước 1 / 1 · Thực hành & Lý thuyết</span>
+        <h1 class="info-title">Minh họa SGD & Momentum</h1>
+        <p class="info-lead">Quan sát cách quán tính Momentum và Adam vượt qua thung lũng hẹp và điểm yên ngựa.</p>
+<div class="info-sec"><h2>Câu chuyện mở đầu: Tại sao dùng 1 mẫu dữ liệu nhiễu lại nhanh hơn duyệt cả 1 triệu mẫu?</h2>
+<p>Tính gradient chính xác trên toàn bộ tập dữ liệu lớn (Batch GD) cực chậm mỗi bước. SGD ước lượng gradient chỉ từ 1 mẫu hoặc 1 mini-batch nhỏ — quỹ đạo hơi rung lắc nhưng đi nhanh gấp hàng trăm lần và còn giúp thoát khỏi cực tiểu nông!</p>
+</div>
+<div class="info-sec">
+<h2>✏️ Ví dụ tính tay: Ước lượng không chệch của SGD</h2>
+<p>1. Với hàm mục tiêu $F(w) = \frac{1}{N}\sum_{i=1}^N f_i(w)$, chọn ngẫu nhiên $i$ đều trên $\{1..N\}$ cho $\mathbb{E}[\nabla f_i(w)] = \nabla F(w)$.<br/>2. Chi phí mỗi bước giảm đúng $N$ lần, đổi lại cần giảm dần tốc độ học $\eta_k \to 0$ để triệt tiêu rung lắc.</p>
+</div>
+<div class="fact-box accent">
+<strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="gradient_descent_illustration.html">Gradient Descent</a> → <strong>Trọng tâm: Stochastic Gradient Descent (SGD), Mini-batch &amp; phương sai nhiễu</strong> → Mở rộng: <a href="stochastic_gradient_demo.html">SGD 3D</a>
+</div><div class="info-sec"><div class="info-panel">
+<h3>📚 Thông tin Chi tiết</h3>
+<div class="comparison-grid">
+<div class="comparison-card">
+<h4>📊 Batch Gradient Descent</h4>
+<div class="formula">
+<strong>Update:</strong> x_{k+1} = x_k - α∇f(x_k)<br/>
+<strong>Gradient:</strong> ∇f(x) = (1/N)Σ∇f_i(x)
+                    </div>
+<ul>
+<li>Sử dụng toàn bộ dữ liệu</li>
+<li>Gradient chính xác</li>
+<li>Chậm với dữ liệu lớn</li>
+<li>Hội tụ ổn định</li>
+</ul>
+</div>
+<div class="comparison-card">
+<h4>🎲 Stochastic Gradient Descent</h4>
+<div class="formula">
+<strong>Update:</strong> x_{k+1} = x_k - α∇f_i(x_k)<br/>
+<strong>Gradient:</strong> ∇f_i(x) (một mẫu ngẫu nhiên)
+                    </div>
+<ul>
+<li>Sử dụng một mẫu ngẫu nhiên</li>
+<li>Gradient nhiễu</li>
+<li>Nhanh với dữ liệu lớn</li>
+<li>Có thể thoát local minima</li>
+</ul>
+</div>
+</div>
+<div class="formula">
+<strong>Mini-batch Gradient Descent:</strong><br/>
+<strong>Update:</strong> x_{k+1} = x_k - α(1/B)Σ∇f_i(x_k)<br/>
+<strong>Batch size:</strong> B (1 &lt; B &lt; N)
+            </div>
+<div class="formula">
+<strong>Learning Rate Scheduling:</strong><br/>
+<strong>Constant:</strong> α_k = α_0<br/>
+<strong>Decay:</strong> α_k = α_0/(1 + βk)<br/>
+<strong>Adaptive:</strong> α_k = α_0/√(Σg_i²)
+            </div>
+</div></div><div class="info-sec"><h2>🎬 Video tham khảo</h2><ul class="lesson-links"><li><a href="https://www.youtube.com/watch?v=vMh0zPT0tLI" target="_blank" rel="noopener noreferrer">↗ Stochastic Gradient Descent, Clearly Explained!!!</a></li><li><a href="https://www.youtube.com/watch?v=UmathvAKj80" target="_blank" rel="noopener noreferrer">↗ STOCHASTIC Gradient Descent (in 3 minutes)</a></li></ul></div>
+      </div>
+    </aside>
+  </main>
+
+<script>
+
+        // Canvas setup
+        const canvas = document.getElementById('sgdCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        // State
+        let currentMethod = 'batch';
+        let currentSchedule = 'constant';
+        let learningRate = 0.1;
+        let batchSize = 5;
+        let maxSteps = 50;
+        let initialLR = 0.1;
+        let decayRate = 0.01;
+        let noiseLevel = 0.3;
+        let currentStep = 0;
+        let optimizationHistory = [];
+        let isRunning = false;
+        
+        // Generate synthetic data points
+        const dataPoints = [];
+        for (let i = 0; i < 50; i++) {
+            const x = (Math.random() - 0.5) * 4;
+            const y = 2 * x + 1 + (Math.random() - 0.5) * 0.5;
+            dataPoints.push({ x, y });
+        }
+        
+        // Function definitions
+        const functions = {
+            // True function: y = 2x + 1
+            trueFunction: (x) => 2 * x + 1,
+            
+            // Loss function for a single point
+            loss: (w, b, x, y) => Math.pow(y - (w * x + b), 2),
+            
+            // Gradient for a single point
+            gradient: (w, b, x, y) => ({
+                w: -2 * (y - (w * x + b)) * x,
+                b: -2 * (y - (w * x + b))
+            }),
+            
+            // Average gradient for a batch
+            batchGradient: (w, b, points) => {
+                let gradW = 0, gradB = 0;
+                points.forEach(point => {
+                    const grad = functions.gradient(w, b, point.x, point.y);
+                    gradW += grad.w;
+                    gradB += grad.b;
+                });
+                return {
+                    w: gradW / points.length,
+                    b: gradB / points.length
+                };
+            }
+        };
+        
+        // Update parameters
+        function updateParameters() {
+            learningRate = parseFloat(document.getElementById('learningRateValue').value);
+            batchSize = parseInt(document.getElementById('batchSizeValue').value);
+            maxSteps = parseInt(document.getElementById('maxStepsValue').value);
+            initialLR = parseFloat(document.getElementById('initialLRValue').value);
+            decayRate = parseFloat(document.getElementById('decayRateValue').value);
+            noiseLevel = parseFloat(document.getElementById('noiseLevelValue').value);
+        }
+        
+        // Set method
+        function setMethod(methodName) {
+            currentMethod = methodName;
+            document.querySelectorAll('.method-selector button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            updateMethodInfo();
+            resetOptimization();
+        }
+        
+        // Set schedule
+        function setSchedule(scheduleName) {
+            currentSchedule = scheduleName;
+            document.querySelectorAll('.method-selector button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            resetOptimization();
+        }
+        
+        // Get learning rate based on schedule
+        function getLearningRate(step) {
+            switch (currentSchedule) {
+                case 'constant':
+                    return initialLR;
+                case 'decay':
+                    return initialLR / (1 + decayRate * step);
+                case 'adaptive':
+                    return initialLR / Math.sqrt(1 + step);
+                default:
+                    return initialLR;
+            }
+        }
+        
+        // Update method info
+        function updateMethodInfo() {
+            let info = '';
+            switch (currentMethod) {
+                case 'batch':
+                    info = `
+                        <strong>Batch Gradient Descent</strong><br>
+                        Sử dụng toàn bộ ${dataPoints.length} điểm dữ liệu<br>
+                        Gradient chính xác, hội tụ ổn định<br>
+                        Chậm với dữ liệu lớn
+                    `;
+                    break;
+                case 'sgd':
+                    info = `
+                        <strong>Stochastic Gradient Descent</strong><br>
+                        Sử dụng 1 điểm dữ liệu ngẫu nhiên<br>
+                        Gradient nhiễu, cập nhật nhanh<br>
+                        Có thể thoát local minima
+                    `;
+                    break;
+                case 'minibatch':
+                    info = `
+                        <strong>Mini-batch Gradient Descent</strong><br>
+                        Sử dụng ${batchSize} điểm dữ liệu<br>
+                        Cân bằng giữa tốc độ và độ chính xác<br>
+                        Hiệu quả cho GPU
+                    `;
+                    break;
+            }
+            document.getElementById('methodResult').innerHTML = info;
+        }
+        
+        // Start optimization
+        function startOptimization() {
+            updateParameters();
+            resetOptimization();
+            stepOptimization();
+        }
+        
+        // Step optimization
+        function stepOptimization() {
+            if (currentStep >= maxSteps) {
+                document.getElementById('optimizationResult').textContent = 'Hoàn thành';
+                return;
+            }
+            
+            const currentParams = optimizationHistory.length > 0 ? 
+                optimizationHistory[optimizationHistory.length - 1].params : { w: 0, b: 0 };
+            
+            let gradient;
+            let selectedPoints = [];
+            
+            switch (currentMethod) {
+                case 'batch':
+                    gradient = functions.batchGradient(currentParams.w, currentParams.b, dataPoints);
+                    selectedPoints = dataPoints;
+                    break;
+                case 'sgd':
+                    const randomIndex = Math.floor(Math.random() * dataPoints.length);
+                    const randomPoint = dataPoints[randomIndex];
+                    gradient = functions.gradient(currentParams.w, currentParams.b, randomPoint.x, randomPoint.y);
+                    // Add noise to simulate stochastic nature
+                    gradient.w += (Math.random() - 0.5) * noiseLevel;
+                    gradient.b += (Math.random() - 0.5) * noiseLevel;
+                    selectedPoints = [randomPoint];
+                    break;
+                case 'minibatch':
+                    const shuffled = [...dataPoints].sort(() => Math.random() - 0.5);
+                    const batch = shuffled.slice(0, batchSize);
+                    gradient = functions.batchGradient(currentParams.w, currentParams.b, batch);
+                    selectedPoints = batch;
+                    break;
+            }
+            
+            const currentLR = getLearningRate(currentStep);
+            const newW = currentParams.w - currentLR * gradient.w;
+            const newB = currentParams.b - currentLR * gradient.b;
+            
+            const totalLoss = dataPoints.reduce((sum, point) => 
+                sum + functions.loss(currentParams.w, currentParams.b, point.x, point.y), 0) / dataPoints.length;
+            
+            optimizationHistory.push({
+                step: currentStep,
+                params: { w: currentParams.w, b: currentParams.b },
+                newParams: { w: newW, b: newB },
+                gradient: gradient,
+                learningRate: currentLR,
+                loss: totalLoss,
+                selectedPoints: selectedPoints
+            });
+            
+            currentStep++;
+            updateOptimizationResult();
+            drawVisualization();
+        }
+        
+        // Reset optimization
+        function resetOptimization() {
+            currentStep = 0;
+            optimizationHistory = [];
+            isRunning = false;
+            document.getElementById('optimizationResult').textContent = 'Sẵn sàng';
+            drawVisualization();
+        }
+        
+        // Update optimization result
+        function updateOptimizationResult() {
+            if (optimizationHistory.length === 0) return;
+            
+            const lastStep = optimizationHistory[optimizationHistory.length - 1];
+            const optimalParams = { w: 2, b: 1 }; // True parameters
+            const optimalLoss = dataPoints.reduce((sum, point) => 
+                sum + functions.loss(optimalParams.w, optimalParams.b, point.x, point.y), 0) / dataPoints.length;
+            
+            document.getElementById('optimizationResult').innerHTML = `
+                <strong>Bước ${currentStep}:</strong><br>
+                w = ${lastStep.params.w.toFixed(3)} → ${lastStep.newParams.w.toFixed(3)}<br>
+                b = ${lastStep.params.b.toFixed(3)} → ${lastStep.newParams.b.toFixed(3)}<br>
+                Loss = ${lastStep.loss.toFixed(3)}<br>
+                LR = ${lastStep.learningRate.toFixed(3)}<br>
+                <strong>Optimal:</strong> w=2, b=1, Loss=${optimalLoss.toFixed(3)}
+            `;
+        }
+        
+        // Draw visualization
+        function drawVisualization() {
+            // Clear canvas
+            ctx.fillStyle = 'white';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Set up coordinate system
+            const margin = 50;
+            const width = canvas.width - 2 * margin;
+            const height = canvas.height - 2 * margin;
+            const xMin = -2;
+            const xMax = 2;
+            const yMin = -2;
+            const yMax = 6;
+            const scaleX = width / (xMax - xMin);
+            const scaleY = height / (yMax - yMin);
+            
+            // Transform function
+            function transform(x, y) {
+                return {
+                    x: margin + (x - xMin) * scaleX,
+                    y: canvas.height - margin - (y - yMin) * scaleY
+                };
+            }
+            
+            // Draw grid
+            ctx.strokeStyle = '#f0f0f0';
+            ctx.lineWidth = 1;
+            for (let i = xMin; i <= xMax; i++) {
+                const pos = transform(i, 0);
+                ctx.beginPath();
+                ctx.moveTo(pos.x, margin);
+                ctx.lineTo(pos.x, canvas.height - margin);
+                ctx.stroke();
+            }
+            for (let i = yMin; i <= yMax; i++) {
+                const pos = transform(0, i);
+                ctx.beginPath();
+                ctx.moveTo(margin, pos.y);
+                ctx.lineTo(canvas.width - margin, pos.y);
+                ctx.stroke();
+            }
+            
+            // Draw axes
+            ctx.strokeStyle = '#333';
+            ctx.lineWidth = 2;
+            const origin = transform(0, 0);
+            ctx.beginPath();
+            ctx.moveTo(origin.x, margin);
+            ctx.lineTo(origin.x, canvas.height - margin);
+            ctx.moveTo(margin, origin.y);
+            ctx.lineTo(canvas.width - margin, origin.y);
+            ctx.stroke();
+            
+            // Draw axis labels
+            ctx.fillStyle = '#333';
+            ctx.font = '14px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('x', canvas.width / 2, canvas.height - 10);
+            ctx.save();
+            ctx.translate(20, canvas.height / 2);
+            ctx.rotate(-Math.PI / 2);
+            ctx.fillText('y', 0, 0);
+            ctx.restore();
+            
+            // Draw data points
+            ctx.fillStyle = '#6c757d';
+            dataPoints.forEach(point => {
+                const pos = transform(point.x, point.y);
+                ctx.beginPath();
+                ctx.arc(pos.x, pos.y, 3, 0, 2 * Math.PI);
+                ctx.fill();
+            });
+            
+            // Draw true function
+            ctx.strokeStyle = '#28a745';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            
+            for (let i = 0; i <= width; i++) {
+                const x = xMin + (i / width) * (xMax - xMin);
+                const y = functions.trueFunction(x);
+                const pos = transform(x, y);
+                if (i === 0) {
+                    ctx.moveTo(pos.x, pos.y);
+                } else {
+                    ctx.lineTo(pos.x, pos.y);
+                }
+            }
+            ctx.stroke();
+            
+            // Draw current model
+            if (optimizationHistory.length > 0) {
+                const lastStep = optimizationHistory[optimizationHistory.length - 1];
+                const currentModel = (x) => lastStep.newParams.w * x + lastStep.newParams.b;
+                
+                ctx.strokeStyle = '#ff6b6b';
+                ctx.lineWidth = 2;
+                ctx.setLineDash([5, 5]);
+                ctx.beginPath();
+                
+                for (let i = 0; i <= width; i++) {
+                    const x = xMin + (i / width) * (xMax - xMin);
+                    const y = currentModel(x);
+                    const pos = transform(x, y);
+                    if (i === 0) {
+                        ctx.moveTo(pos.x, pos.y);
+                    } else {
+                        ctx.lineTo(pos.x, pos.y);
+                    }
+                }
+                ctx.stroke();
+                ctx.setLineDash([]);
+                
+                // Highlight selected points
+                if (lastStep.selectedPoints.length > 0) {
+                    ctx.fillStyle = '#ff6b6b';
+                    lastStep.selectedPoints.forEach(point => {
+                        const pos = transform(point.x, point.y);
+                        ctx.beginPath();
+                        ctx.arc(pos.x, pos.y, 6, 0, 2 * Math.PI);
+                        ctx.fill();
+                    });
+                }
+            }
+            
+            // Draw optimization path in parameter space
+            if (optimizationHistory.length > 1) {
+                ctx.strokeStyle = '#667eea';
+                ctx.lineWidth = 2;
+                ctx.setLineDash([5, 5]);
+                ctx.beginPath();
+                
+                optimizationHistory.forEach((step, index) => {
+                    const pos = transform(step.params.w, step.params.b);
+                    if (index === 0) {
+                        ctx.moveTo(pos.x, pos.y);
+                    } else {
+                        ctx.lineTo(pos.x, pos.y);
+                    }
+                });
+                
+                ctx.stroke();
+                ctx.setLineDash([]);
+                
+                // Draw points
+                optimizationHistory.forEach((step, index) => {
+                    const pos = transform(step.params.w, step.params.b);
+                    ctx.fillStyle = index === optimizationHistory.length - 1 ? '#667eea' : '#6c757d';
+                    ctx.beginPath();
+                    ctx.arc(pos.x, pos.y, 4, 0, 2 * Math.PI);
+                    ctx.fill();
+                });
+            }
+            
+            // Draw optimal point
+            const optimalPos = transform(2, 1);
+            ctx.fillStyle = '#28a745';
+            ctx.beginPath();
+            ctx.arc(optimalPos.x, optimalPos.y, 8, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            // Draw labels
+            ctx.fillStyle = '#333';
+            ctx.font = '12px Arial';
+            ctx.textAlign = 'left';
+            ctx.fillText(`True: y = 2x + 1`, margin + 10, margin + 20);
+            if (optimizationHistory.length > 0) {
+                const lastStep = optimizationHistory[optimizationHistory.length - 1];
+                ctx.fillText(`Current: y = ${lastStep.newParams.w.toFixed(2)}x + ${lastStep.newParams.b.toFixed(2)}`, margin + 10, margin + 40);
+                ctx.fillText(`Method: ${currentMethod.toUpperCase()}`, margin + 10, margin + 60);
+                ctx.fillText(`Schedule: ${currentSchedule}`, margin + 10, margin + 80);
+            }
+        }
+        
+        // Event listeners
+        document.getElementById('learningRate').addEventListener('input', function() {
+            document.getElementById('learningRateValue').value = this.value;
+            updateParameters();
+        });
+        
+        document.getElementById('learningRateValue').addEventListener('input', function() {
+            document.getElementById('learningRate').value = this.value;
+            updateParameters();
+        });
+        
+        document.getElementById('batchSize').addEventListener('input', function() {
+            document.getElementById('batchSizeValue').value = this.value;
+            updateParameters();
+        });
+        
+        document.getElementById('batchSizeValue').addEventListener('input', function() {
+            document.getElementById('batchSize').value = this.value;
+            updateParameters();
+        });
+        
+        document.getElementById('maxSteps').addEventListener('input', function() {
+            document.getElementById('maxStepsValue').value = this.value;
+            updateParameters();
+        });
+        
+        document.getElementById('maxStepsValue').addEventListener('input', function() {
+            document.getElementById('maxSteps').value = this.value;
+            updateParameters();
+        });
+        
+        document.getElementById('initialLR').addEventListener('input', function() {
+            document.getElementById('initialLRValue').value = this.value;
+            updateParameters();
+        });
+        
+        document.getElementById('initialLRValue').addEventListener('input', function() {
+            document.getElementById('initialLR').value = this.value;
+            updateParameters();
+        });
+        
+        document.getElementById('decayRate').addEventListener('input', function() {
+            document.getElementById('decayRateValue').value = this.value;
+            updateParameters();
+        });
+        
+        document.getElementById('decayRateValue').addEventListener('input', function() {
+            document.getElementById('decayRate').value = this.value;
+            updateParameters();
+        });
+        
+        document.getElementById('noiseLevel').addEventListener('input', function() {
+            document.getElementById('noiseLevelValue').value = this.value;
+            updateParameters();
+        });
+        
+        document.getElementById('noiseLevelValue').addEventListener('input', function() {
+            document.getElementById('noiseLevel').value = this.value;
+            updateParameters();
+        });
+        
+        // Initialize
+        updateParameters();
+        updateMethodInfo();
+        drawVisualization();
+    
+</script>
+<script>
+
+(function(){ function boot3d(){ if(window.Wired3D) Wired3D.mountLesson3D({"kind": "surface", "preset": "ackley", "title": "Bề mặt gợn sóng nhiều cực tiểu địa phương Ackley 3D"}); } if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", function(){ setTimeout(boot3d, 220); }); else setTimeout(boot3d, 220); })();
+
+</script>
+  <script src="lab-shell.js"></script>
+</body>
+</html>

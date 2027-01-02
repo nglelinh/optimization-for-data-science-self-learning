@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tập lồi & Bao lồi · Khám phá Tối ưu hóa cho Khoa học Dữ liệu</title>
+  <link rel="stylesheet" href="lab-shell.css">
+  <script data-mj-inline="1">
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body class="explore-lab-2pane" data-theme-key="opt-explore-theme">
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="btn" href="../../">← Trang chủ</a>
+      <a class="btn" href="../">☰ Khám phá</a>
+      <span class="brand"><span class="brand-dot"></span><span>Tập lồi & Bao lồi</span></span>
+      <nav class="breadcrumb" aria-label="Vị trí"><span>/</span><span class="crumb-current">Interactive Lab</span></nav>
+    </div>
+    <div class="topbar-right">
+      <button type="button" class="btn" id="lab-theme-toggle">☾ Tối</button>
+    </div>
+  </header>
+
+  <div class="chipbar" role="tablist" aria-label="Các bước thực hành">
+    <span class="chip-label">Các bước</span>
+    <button type="button" class="chip active" role="tab" data-step-target="1"><span class="chip-dot"></span> 1. Phòng thí nghiệm tương tác</button>
+  </div>
+
+  <main class="workspace">
+    <section class="stage-pane" aria-label="Khu vực tương tác">
+      <div class="step-banner">
+        <span class="step-badge" id="lab-step-badge">BƯỚC 1/1</span>
+        <span id="lab-step-summary">Thay đổi tham số và quan sát kết quả trực quan cho Tập lồi & Bao lồi.</span>
+      </div>
+      <div class="stage-body">
+        <div class="lab-step-panel is-active" data-lab-step="1" data-step-summary="Thay đổi tham số và quan sát kết quả trực quan cho Tập lồi & Bao lồi.">
+<div class="lab-card"><div class="controls">
+<div class="control-group">
+<h3>🎯 Loại tập hợp</h3>
+<div class="control-row">
+<button onclick="setType('circle')">⭕ Hình tròn</button>
+<button onclick="setType('rectangle')">⬜ Hình chữ nhật</button>
+</div>
+<div class="control-row">
+<button onclick="setType('polygon')">🔷 Đa giác</button>
+<button onclick="setType('halfspace')">📐 Nửa mặt phẳng</button>
+</div>
+<div class="formula">
+<strong>Định nghĩa: </strong> Tập C là lồi nếu ∀x,y ∈ C và θ ∈ [0,1], ta có θx + (1-θ)y ∈ C
+                </div>
+</div>
+<div class="control-group">
+<h3>📏 Tham số hình dạng</h3>
+<div class="control-row">
+<label>Bán kính:</label>
+<input id="radius" max="150" min="20" step="5" type="range" value="80"/>
+<input id="radiusValue" max="150" min="20" type="number" value="80"/>
+</div>
+<div class="control-row">
+<label>Chiều rộng:</label>
+<input id="width" max="200" min="50" step="10" type="range" value="120"/>
+<input id="widthValue" max="200" min="50" type="number" value="120"/>
+</div>
+<div class="control-row">
+<label>Chiều cao:</label>
+<input id="height" max="200" min="50" step="10" type="range" value="100"/>
+<input id="heightValue" max="200" min="50" type="number" value="100"/>
+</div>
+</div>
+<div class="control-group">
+<h3>🎲 Điểm thử nghiệm</h3>
+<div class="control-row">
+<label>Điểm A (x):</label>
+<input id="pointAx" max="200" min="-200" step="5" type="range" value="-50"/>
+<input id="pointAxValue" max="200" min="-200" type="number" value="-50"/>
+</div>
+<div class="control-row">
+<label>Điểm A (y):</label>
+<input id="pointAy" max="200" min="-200" step="5" type="range" value="-30"/>
+<input id="pointAyValue" max="200" min="-200" type="number" value="-30"/>
+</div>
+<div class="control-row">
+<label>Điểm B (x):</label>
+<input id="pointBx" max="200" min="-200" step="5" type="range" value="50"/>
+<input id="pointBxValue" max="200" min="-200" type="number" value="50"/>
+</div>
+<div class="control-row">
+<label>Điểm B (y):</label>
+<input id="pointBy" max="200" min="-200" step="5" type="range" value="40"/>
+<input id="pointByValue" max="200" min="-200" type="number" value="40"/>
+</div>
+<div class="control-row">
+<label>θ (0-1):</label>
+<input id="theta" max="1" min="0" step="0.05" type="range" value="0.5"/>
+<input id="thetaValue" max="1" min="0" step="0.05" type="number" value="0.5"/>
+</div>
+</div>
+</div></div><div class="lab-card"><div class="canvas-container">
+<canvas height="600" id="convexCanvas" width="800"></canvas>
+</div></div><div class="lab-card"><div class="main-container">
+<div class="header">
+<h1>Tập Lồi (Convex Sets)</h1>
+
+<p>Khám phá tương tác về lý thuyết và tính chất của tập lồi</p>
+</div>
+<div class="content-wrapper">
+<div class="theory-section">
+<h2>📖 LÝ THUYẾT</h2>
+<div class="math-content">
+<h3>1. Định Nghĩa Tập Lồi</h3>
+<p><strong>Định nghĩa:</strong> Tập $C \subseteq \mathbb{R}^n$ được gọi là <em>lồi</em> nếu:</p>
+                    $$\lambda x + (1-\lambda)y \in C$$
+                    với mọi $x, y \in C$ và $\lambda \in [0,1]$.
+                    
+                    <div class="concept-box">
+<h4>Ý nghĩa hình học:</h4>
+<ul>
+<li><strong>Đoạn thẳng:</strong> Đoạn thẳng nối hai điểm bất kì nằm hoàn toàn trong tập</li>
+<li><strong>Không có "lổ hổng":</strong> Tập lồi không thể có phần lõm vào trong</li>
+<li><strong>Tổ hợp lồi:</strong> Mọi điểm có thể biểu diễn qua tổ hợp lồi của các điểm cực trị</li>
+</ul>
+</div>
+</div>
+<div class="math-content">
+<h3>2. Ví Dụ Tập Lồi</h3>
+<div class="concept-box">
+<h4>Tập lồi cơ bản:</h4>
+<ul>
+<li><strong>Hình cầu:</strong> $\{x : \|x - x_c\|_2 \leq r\}$</li>
+<li><strong>Ellipsoid:</strong> $\{x : (x-x_c)^T P^{-1} (x-x_c) \leq 1\}$</li>
+<li><strong>Polyhedron:</strong> $\{x : Ax \leq b\}$</li>
+<li><strong>Simplex:</strong> $\{x : x \geq 0, \mathbf{1}^T x = 1\}$</li>
+<li><strong>Hình nón:</strong> $\{x : Ax = 0, x \geq 0\}$</li>
+</ul>
+</div>
+<div class="concept-box">
+<h4>Tập không lồi phổ biến:</h4>
+<ul>
+<li><strong>Hình bán nguyệt:</strong> Hai hình tròn giao nhau</li>
+<li><strong>Hình sao:</strong> Tập có các "nhánh" ra ngoài</li>
+<li><strong>Hình xuyến (torus):</strong> Bề mặt không đơn liên thông</li>
+<li><strong>Tập rời rạc:</strong> Tập có khoảng cách giữa các điểm</li>
+</ul>
+</div>
+</div>
+<div class="math-content">
+<h3>3. Phép Toán Tập Lồi</h3>
+<p><strong>Giao của các tập lồi:</strong></p>
+                    $$\bigcap_{i} C_i \text{ là lồi nếu mọi } C_i \text{ là lồi}$$
+                    
+                    <p><strong>Tổ hợp affine:</strong></p>
+                    $$\sum_{i} \alpha_i C_i = \{\sum_{i} \alpha_i x_i : x_i \in C_i\}$$
+                    
+                    <div class="concept-box">
+<h4>Tính chất bảo toàn:</h4>
+<ul>
+<li><strong>Giao:</strong> Giao của tập lồi luôn là tập lồi</li>
+<li><strong>Tổng Minkowski:</strong> $C_1 + C_2 = \{x + y : x \in C_1, y \in C_2\}$</li>
+<li><strong>Phép chiếu:</strong> Chiếu của tập lồi là tập lồi</li>
+<li><strong>Affine image:</strong> $\{Ax + b : x \in C\}$ là lồi</li>
+</ul>
+</div>
+</div>
+<div class="math-content">
+<h3>4. Convex Hull và Extreme Points</h3>
+<p><strong>Convex Hull:</strong> Tập lồi nhỏ nhất chứa tập $S$:</p>
+                    $$\text{conv}(S) = \{\sum_{i=1}^k \lambda_i x_i : x_i \in S, \lambda_i \geq 0, \sum \lambda_i = 1\}$$
+                    
+                    <p><strong>Extreme Points:</strong> Điểm $x \in C$ là extreme point nếu:</p>
+                    $$x = \lambda y + (1-\lambda)z, y,z \in C, \lambda \in (0,1) \Rightarrow x = y = z$$
+                    
+                    <div class="concept-box">
+<h4>Định lý Carathéodory:</h4>
+<p>Mọi điểm trong convex hull của tập $S \subset \mathbb{R}^n$ có thể biểu diễn bởi tổ hợp lồi của tối đa $n+1$ điểm.</p>
+</div>
+<div class="concept-box">
+<h4>Định lý Krein-Milman:</h4>
+<p>Tập lồi compact là convex hull của các extreme points của nó.</p>
+</div>
+</div>
+<div class="math-content">
+<h3>5. Separating Hyperplanes</h3>
+<p><strong>Định lý tách:</strong> Hai tập lồi rời nhau $C_1, C_2$ luôn tồn tại siêu phẳng tách:</p>
+                    $$a^T x \leq b \text{ với } x \in C_1, \quad a^T x \geq b \text{ với } x \in C_2$$
+                    
+                    <div class="concept-box">
+<h4>Ứng dụng:</h4>
+<ul>
+<li><strong>Support Vector Machines:</strong> Tìm siêu phẳng tối ưu tách các lớp</li>
+<li><strong>Linear Programming:</strong> Kiểm tra tính khả thi và tìm nghiệm</li>
+<li><strong>Convex Analysis:</strong> Chứng minh tính chất của hàm lồi</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="interactive-section">
+<h2>🎮 MINH HỌA TƯƠNG TÁC</h2>
+<div class="visualization-container">
+<p><strong>Hướng dẫn sử dụng:</strong></p>
+<ul>
+<li>🔷 <strong>Chọn loại tập:</strong> Thay đổi giữa các hình dạng khác nhau</li>
+<li>⚙️ <strong>Điều chỉnh tham số:</strong> Thay đổi kích thước, vị trí, hình dạng</li>
+<li>🔍 <strong>Kiểm tra tính lồi:</strong> Quan sát đoạn thẳng nối hai điểm</li>
+<li>🎯 <strong>Thích nghiệm:</strong> Click để chọn hai điểm và xem đoạn nối</li>
+</ul>
+<div class="container">
+<h1>🔷 Minh họa Tập Lồi</h1>
+<div class="controls">
+<div class="control-group">
+<h3>🎯 Loại tập hợp</h3>
+<div class="control-row">
+<button onclick="setType('circle')">⭕ Hình tròn</button>
+<button onclick="setType('rectangle')">⬜ Hình chữ nhật</button>
+</div>
+<div class="control-row">
+<button onclick="setType('polygon')">🔷 Đa giác</button>
+<button onclick="setType('halfspace')">📐 Nửa mặt phẳng</button>
+</div>
+<div class="formula">
+<strong>Định nghĩa: </strong> Tập C là lồi nếu ∀x,y ∈ C và θ ∈ [0,1], ta có θx + (1-θ)y ∈ C
+                </div>
+</div>
+<div class="control-group">
+<h3>📏 Tham số hình dạng</h3>
+<div class="control-row">
+<label>Bán kính:</label>
+<input id="radius" max="150" min="20" step="5" type="range" value="80"/>
+<input id="radiusValue" max="150" min="20" type="number" value="80"/>
+</div>
+<div class="control-row">
+<label>Chiều rộng:</label>
+<input id="width" max="200" min="50" step="10" type="range" value="120"/>
+<input id="widthValue" max="200" min="50" type="number" value="120"/>
+</div>
+<div class="control-row">
+<label>Chiều cao:</label>
+<input id="height" max="200" min="50" step="10" type="range" value="100"/>
+<input id="heightValue" max="200" min="50" type="number" value="100"/>
+</div>
+</div>
+<div class="control-group">
+<h3>🎲 Điểm thử nghiệm</h3>
+<div class="control-row">
+<label>Điểm A (x):</label>
+<input id="pointAx" max="200" min="-200" step="5" type="range" value="-50"/>
+<input id="pointAxValue" max="200" min="-200" type="number" value="-50"/>
+</div>
+<div class="control-row">
+<label>Điểm A (y):</label>
+<input id="pointAy" max="200" min="-200" step="5" type="range" value="-30"/>
+<input id="pointAyValue" max="200" min="-200" type="number" value="-30"/>
+</div>
+<div class="control-row">
+<label>Điểm B (x):</label>
+<input id="pointBx" max="200" min="-200" step="5" type="range" value="50"/>
+<input id="pointBxValue" max="200" min="-200" type="number" value="50"/>
+</div>
+<div class="control-row">
+<label>Điểm B (y):</label>
+<input id="pointBy" max="200" min="-200" step="5" type="range" value="40"/>
+<input id="pointByValue" max="200" min="-200" type="number" value="40"/>
+</div>
+<div class="control-row">
+<label>θ (0-1):</label>
+<input id="theta" max="1" min="0" step="0.05" type="range" value="0.5"/>
+<input id="thetaValue" max="1" min="0" step="0.05" type="number" value="0.5"/>
+</div>
+</div>
+</div>
+<div class="canvas-container">
+<canvas height="600" id="convexCanvas" width="800"></canvas>
+</div>
+<div class="info-panel">
+<h3>📊 Kết quả phân tích</h3>
+<div class="convexity-test" id="convexityResult">
+<strong>Kết quả kiểm tra tính lồi:</strong> <span id="convexityStatus">Đang tính...</span>
+</div>
+<h4>🔍 Thông tin điểm:</h4>
+<div class="set-info" id="pointInfo">
+<!-- Point information will be displayed here -->
+</div>
+<h4>📐 Công thức tính:</h4>
+<div id="formulaInfo">
+<p><strong>Điểm A:</strong> <span id="pointAFormula">(-50, -30)</span></p>
+<p><strong>Điểm B:</strong> <span id="pointBFormula">(50, 40)</span></p>
+<p><strong>Điểm trung gian:</strong> <span id="intermediateFormula">θA + (1-θ)B</span></p>
+<p><strong>Kết quả:</strong> <span id="resultFormula">Đang tính...</span></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></div>
+        </div>
+      </div>
+      <div class="stage-controls">
+        <button type="button" class="btn" id="lab-prev-btn">← Bước trước</button>
+        <span class="ctrl-hint" id="lab-step-hint">Bước 1 / 1 · Dùng phím ← / → để chuyển bước</span>
+        <button type="button" class="btn btn-primary" id="lab-next-btn">Bước tiếp →</button>
+      </div>
+    </section>
+
+    <aside class="info-pane" aria-label="Giải thích lý thuyết">
+      <div class="lab-info-panel is-active" data-lab-info="1">
+        <span class="level-tag">Bước 1 / 1 · Thực hành & Lý thuyết</span>
+        <h1 class="info-title">Tập lồi & Bao lồi</h1>
+        <p class="info-lead">Kiểm tra tính lồi của tập hợp qua đoạn thẳng nối hai điểm và siêu phẳng tách.</p>
+<div class="info-sec"><h2>Câu chuyện mở đầu: Tại sao chỉ một 'vết lõm' nhỏ cũng làm bài toán tối ưu trở nên khó gấp bội?</h2>
+<p>Nếu miền ràng buộc là tập lồi, bạn luôn đi thẳng được từ mọi nghiệm khả thi này sang nghiệm khả thi khác mà không bao giờ vượt rào. Chính tính chất đơn giản đó là chìa khóa cho định lý siêu phẳng tách và bộ phân loại SVM.</p>
+</div>
+<div class="info-sec">
+<h2>✏️ Ví dụ tính tay: Kiểm tra tổ hợp lồi của $x=(0,0)$ và $y=(4,2)$</h2>
+<p>1. Với $\theta = 0{,}25$: $z = (1-0{,}25)(0,0) + 0{,}25(4,2) = (1,\; 0{,}5)$.<br/>2. Nếu cả $x, y$ thuộc đĩa tròn $\|p\|_2 \le 5$, bất đẳng thức tam giác đảm bảo $\|z\|_2 \le 0{,}75\|x\| + 0{,}25\|y\| \le 5$ ⇒ đĩa tròn là tập lồi.</p>
+</div>
+<div class="fact-box accent">
+<strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="../calculus/convex_functions_multivariable.html">Hàm lồi nhiều biến</a> → <strong>Trọng tâm: Tập lồi, bao lồi &amp; siêu phẳng tách</strong> → Mở rộng: <a href="convex_constraints_feasible_regions.html">Miền khả thi &amp; Ràng buộc lồi</a>
+</div><div class="info-sec"><div class="info-panel">
+<h3>📊 Kết quả phân tích</h3>
+<div class="convexity-test" id="convexityResult">
+<strong>Kết quả kiểm tra tính lồi:</strong> <span id="convexityStatus">Đang tính...</span>
+</div>
+<h4>🔍 Thông tin điểm:</h4>
+<div class="set-info" id="pointInfo">
+<!-- Point information will be displayed here -->
+</div>
+<h4>📐 Công thức tính:</h4>
+<div id="formulaInfo">
+<p><strong>Điểm A:</strong> <span id="pointAFormula">(-50, -30)</span></p>
+<p><strong>Điểm B:</strong> <span id="pointBFormula">(50, 40)</span></p>
+<p><strong>Điểm trung gian:</strong> <span id="intermediateFormula">θA + (1-θ)B</span></p>
+<p><strong>Kết quả:</strong> <span id="resultFormula">Đang tính...</span></p>
+</div>
+</div></div><div class="info-sec"><h2>🎬 Video tham khảo</h2><ul class="lesson-links"><li><a href="https://www.youtube.com/watch?v=eUhnyZ--kGY" target="_blank" rel="noopener noreferrer">↗ Convex Sets</a></li><li><a href="https://www.youtube.com/watch?v=npVcj7AJRcg" target="_blank" rel="noopener noreferrer">↗ Intersections of Convex Sets are Convex</a></li><li><a href="https://www.youtube.com/watch?v=oX_WK5co4HY" target="_blank" rel="noopener noreferrer">↗ Convex Sets | Introduction, Definition and Examples</a></li></ul></div>
+      </div>
+    </aside>
+  </main>
+
+<script>
+
+        // Canvas setup
+        const canvas = document.getElementById('convexCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        // Set parameters
+        let currentSetType = 'circle';
+        let radius = 80;
+        let width = 120;
+        let height = 100;
+        let pointA = {x: -50, y: -30};
+        let pointB = {x: 50, y: 40};
+        let theta = 0.5;
+        
+        // Update parameters
+        function updateParameters() {
+            radius = parseFloat(document.getElementById('radiusValue').value);
+            width = parseFloat(document.getElementById('widthValue').value);
+            height = parseFloat(document.getElementById('heightValue').value);
+            pointA.x = parseFloat(document.getElementById('pointAxValue').value);
+            pointA.y = parseFloat(document.getElementById('pointAyValue').value);
+            pointB.x = parseFloat(document.getElementById('pointBxValue').value);
+            pointB.y = parseFloat(document.getElementById('pointByValue').value);
+            theta = parseFloat(document.getElementById('thetaValue').value);
+            
+            drawConvexSet();
+            updatePointInfo();
+        }
+        
+        // Set set type
+        function setType(type) {
+            currentSetType = type;
+            drawConvexSet();
+            updatePointInfo();
+        }
+        
+        // Check if point is inside set
+        function isPointInSet(x, y) {
+            const centerX = 0;
+            const centerY = 0;
+            
+            switch(currentSetType) {
+                case 'circle':
+                    const distance = Math.sqrt((x - centerX) ** 2 + (y - centerY) ** 2);
+                    return distance <= radius;
+                case 'rectangle':
+                    return Math.abs(x) <= width/2 && Math.abs(y) <= height/2;
+                case 'polygon':
+                    // Simple hexagon
+                    const angle = Math.atan2(y, x);
+                    const distanceFromCenter = Math.sqrt(x**2 + y**2);
+                    const maxRadius = radius * (1 + 0.3 * Math.cos(6 * angle));
+                    return distanceFromCenter <= maxRadius;
+                case 'halfspace':
+                    return x + y <= radius;
+                default:
+                    return false;
+            }
+        }
+        
+        // Calculate intermediate point
+        function calculateIntermediatePoint() {
+            return {
+                x: theta * pointA.x + (1 - theta) * pointB.x,
+                y: theta * pointA.y + (1 - theta) * pointB.y
+            };
+        }
+        
+        // Check convexity
+        function checkConvexity() {
+            const intermediate = calculateIntermediatePoint();
+            const pointAInSet = isPointInSet(pointA.x, pointA.y);
+            const pointBInSet = isPointInSet(pointB.x, pointB.y);
+            const intermediateInSet = isPointInSet(intermediate.x, intermediate.y);
+            
+            return {
+                pointAInSet,
+                pointBInSet,
+                intermediateInSet,
+                isConvex: pointAInSet && pointBInSet && intermediateInSet
+            };
+        }
+        
+        // Draw the convex set
+        function drawConvexSet() {
+            // Clear canvas
+            ctx.fillStyle = 'white';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Set up coordinate system
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const scale = 2;
+            
+            // Transform function
+            function transform(x, y) {
+                return {
+                    x: centerX + x * scale,
+                    y: centerY - y * scale
+                };
+            }
+            
+            // Draw grid
+            ctx.strokeStyle = '#f0f0f0';
+            ctx.lineWidth = 1;
+            for (let i = -200; i <= 200; i += 20) {
+                const pos = transform(i, 0);
+                ctx.beginPath();
+                ctx.moveTo(pos.x, 0);
+                ctx.lineTo(pos.x, canvas.height);
+                ctx.stroke();
+            }
+            for (let i = -200; i <= 200; i += 20) {
+                const pos = transform(0, i);
+                ctx.beginPath();
+                ctx.moveTo(0, pos.y);
+                ctx.lineTo(canvas.width, pos.y);
+                ctx.stroke();
+            }
+            
+            // Draw axes
+            ctx.strokeStyle = '#333';
+            ctx.lineWidth = 2;
+            const origin = transform(0, 0);
+            ctx.beginPath();
+            ctx.moveTo(origin.x, 0);
+            ctx.lineTo(origin.x, canvas.height);
+            ctx.moveTo(0, origin.y);
+            ctx.lineTo(canvas.width, origin.y);
+            ctx.stroke();
+            
+            // Draw axis labels
+            ctx.fillStyle = '#333';
+            ctx.font = '14px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('x', canvas.width / 2, canvas.height - 10);
+            ctx.save();
+            ctx.translate(20, canvas.height / 2);
+            ctx.rotate(-Math.PI / 2);
+            ctx.fillText('y', 0, 0);
+            ctx.restore();
+            
+            // Draw the set
+            ctx.fillStyle = 'rgba(255, 107, 107, 0.3)';
+            ctx.strokeStyle = '#ff6b6b';
+            ctx.lineWidth = 3;
+            
+            switch(currentSetType) {
+                case 'circle':
+                    const circlePos = transform(0, 0);
+                    ctx.beginPath();
+                    ctx.arc(circlePos.x, circlePos.y, radius * scale, 0, 2 * Math.PI);
+                    ctx.fill();
+                    ctx.stroke();
+                    break;
+                    
+                case 'rectangle':
+                    const rectPos = transform(-width/2, height/2);
+                    ctx.fillRect(rectPos.x, rectPos.y, width * scale, height * scale);
+                    ctx.strokeRect(rectPos.x, rectPos.y, width * scale, height * scale);
+                    break;
+                    
+                case 'polygon':
+                    ctx.beginPath();
+                    for (let i = 0; i < 6; i++) {
+                        const angle = (i * Math.PI) / 3;
+                        const x = radius * Math.cos(angle);
+                        const y = radius * Math.sin(angle);
+                        const pos = transform(x, y);
+                        if (i === 0) {
+                            ctx.moveTo(pos.x, pos.y);
+                        } else {
+                            ctx.lineTo(pos.x, pos.y);
+                        }
+                    }
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.stroke();
+                    break;
+                    
+                case 'halfspace':
+                    const halfspacePoints = [
+                        transform(-200, radius + 200),
+                        transform(200, radius + 200),
+                        transform(200, -200),
+                        transform(-200, -200)
+                    ];
+                    ctx.beginPath();
+                    ctx.moveTo(halfspacePoints[0].x, halfspacePoints[0].y);
+                    for (let i = 1; i < halfspacePoints.length; i++) {
+                        ctx.lineTo(halfspacePoints[i].x, halfspacePoints[i].y);
+                    }
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.stroke();
+                    break;
+            }
+            
+            // Draw test points
+            const pointAPos = transform(pointA.x, pointA.y);
+            const pointBPos = transform(pointB.x, pointB.y);
+            const intermediate = calculateIntermediatePoint();
+            const intermediatePos = transform(intermediate.x, intermediate.y);
+            
+            // Draw line segment between A and B
+            ctx.strokeStyle = '#333';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([5, 5]);
+            ctx.beginPath();
+            ctx.moveTo(pointAPos.x, pointAPos.y);
+            ctx.lineTo(pointBPos.x, pointBPos.y);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            
+            // Draw points
+            const convexity = checkConvexity();
+            
+            // Point A
+            ctx.fillStyle = convexity.pointAInSet ? '#4CAF50' : '#f44336';
+            ctx.beginPath();
+            ctx.arc(pointAPos.x, pointAPos.y, 8, 0, 2 * Math.PI);
+            ctx.fill();
+            ctx.fillStyle = '#333';
+            ctx.font = '12px Arial';
+            ctx.textAlign = 'left';
+            ctx.fillText('A', pointAPos.x + 10, pointAPos.y - 10);
+            
+            // Point B
+            ctx.fillStyle = convexity.pointBInSet ? '#4CAF50' : '#f44336';
+            ctx.beginPath();
+            ctx.arc(pointBPos.x, pointBPos.y, 8, 0, 2 * Math.PI);
+            ctx.fill();
+            ctx.fillStyle = '#333';
+            ctx.font = '12px Arial';
+            ctx.textAlign = 'left';
+            ctx.fillText('B', pointBPos.x + 10, pointBPos.y - 10);
+            
+            // Intermediate point
+            ctx.fillStyle = convexity.intermediateInSet ? '#4CAF50' : '#f44336';
+            ctx.beginPath();
+            ctx.arc(intermediatePos.x, intermediatePos.y, 6, 0, 2 * Math.PI);
+            ctx.fill();
+            ctx.fillStyle = '#333';
+            ctx.font = '12px Arial';
+            ctx.textAlign = 'left';
+            ctx.fillText(`θ=${theta.toFixed(2)}`, intermediatePos.x + 10, intermediatePos.y - 10);
+            
+            // Update convexity result
+            const status = convexity.isConvex ? '✅ TẬP LỒI' : '❌ KHÔNG LỒI';
+            document.getElementById('convexityStatus').textContent = status;
+            document.getElementById('convexityResult').className = 
+                convexity.isConvex ? 'convexity-test' : 'convexity-test non-convex';
+        }
+        
+        // Update point information
+        function updatePointInfo() {
+            const intermediate = calculateIntermediatePoint();
+            const convexity = checkConvexity();
+            
+            document.getElementById('pointAFormula').textContent = `(${pointA.x}, ${pointA.y})`;
+            document.getElementById('pointBFormula').textContent = `(${pointB.x}, ${pointB.y})`;
+            document.getElementById('intermediateFormula').textContent = 
+                `θA + (1-θ)B = ${theta.toFixed(2)}×(${pointA.x}, ${pointA.y}) + ${(1-theta).toFixed(2)}×(${pointB.x}, ${pointB.y})`;
+            document.getElementById('resultFormula').textContent = 
+                `= (${intermediate.x.toFixed(1)}, ${intermediate.y.toFixed(1)})`;
+            
+            const container = document.getElementById('pointInfo');
+            container.innerHTML = `
+                <div class="set-card ${convexity.pointAInSet ? 'convex' : 'non-convex'}">
+                    <strong>Điểm A</strong><br>
+                    (${pointA.x}, ${pointA.y})<br>
+                    ${convexity.pointAInSet ? '✅ Trong tập' : '❌ Ngoài tập'}
+                </div>
+                <div class="set-card ${convexity.pointBInSet ? 'convex' : 'non-convex'}">
+                    <strong>Điểm B</strong><br>
+                    (${pointB.x}, ${pointB.y})<br>
+                    ${convexity.pointBInSet ? '✅ Trong tập' : '❌ Ngoài tập'}
+                </div>
+                <div class="set-card ${convexity.intermediateInSet ? 'convex' : 'non-convex'}">
+                    <strong>Điểm trung gian</strong><br>
+                    (${intermediate.x.toFixed(1)}, ${intermediate.y.toFixed(1)})<br>
+                    ${convexity.intermediateInSet ? '✅ Trong tập' : '❌ Ngoài tập'}
+                </div>
+                <div class="set-card ${convexity.isConvex ? 'convex' : 'non-convex'}">
+                    <strong>Kết luận</strong><br>
+                    ${convexity.isConvex ? '✅ TẬP LỒI' : '❌ KHÔNG LỒI'}<br>
+                    θ = ${theta.toFixed(2)}
+                </div>
+            `;
+        }
+        
+        // Event listeners
+        document.getElementById('radius').addEventListener('input', function() {
+            document.getElementById('radiusValue').value = this.value;
+            updateParameters();
+        });
+        
+        document.getElementById('radiusValue').addEventListener('input', function() {
+            document.getElementById('radius').value = this.value;
+            updateParameters();
+        });
+        
+        document.getElementById('width').addEventListener('input', function() {
+            document.getElementById('widthValue').value = this.value;
+            updateParameters();
+        });
+        
+        document.getElementById('widthValue').addEventListener('input', function() {
+            document.getElementById('width').value = this.value;
+            updateParameters();
+        });
+        
+        document.getElementById('height').addEventListener('input', function() {
+            document.getElementById('heightValue').value = this.value;
+            updateParameters();
+        });
+        
+        document.getElementById('heightValue').addEventListener('input', function() {
+            document.getElementById('height').value = this.value;
+            updateParameters();
+        });
+        
+        document.getElementById('pointAx').addEventListener('input', function() {
+            document.getElementById('pointAxValue').value = this.value;
+            updateParameters();
+        });
+        
+        document.getElementById('pointAxValue').addEventListener('input', function() {
+            document.getElementById('pointAx').value = this.value;
+            updateParameters();
+        });
+        
+        document.getElementById('pointAy').addEventListener('input', function() {
+            document.getElementById('pointAyValue').value = this.value;
+            updateParameters();
+        });
+        
+        document.getElementById('pointAyValue').addEventListener('input', function() {
+            document.getElementById('pointAy').value = this.value;
+            updateParameters();
+        });
+        
+        document.getElementById('pointBx').addEventListener('input', function() {
+            document.getElementById('pointBxValue').value = this.value;
+            updateParameters();
+        });
+        
+        document.getElementById('pointBxValue').addEventListener('input', function() {
+            document.getElementById('pointBx').value = this.value;
+            updateParameters();
+        });
+        
+        document.getElementById('pointBy').addEventListener('input', function() {
+            document.getElementById('pointByValue').value = this.value;
+            updateParameters();
+        });
+        
+        document.getElementById('pointByValue').addEventListener('input', function() {
+            document.getElementById('pointBy').value = this.value;
+            updateParameters();
+        });
+        
+        document.getElementById('theta').addEventListener('input', function() {
+            document.getElementById('thetaValue').value = this.value;
+            updateParameters();
+        });
+        
+        document.getElementById('thetaValue').addEventListener('input', function() {
+            document.getElementById('theta').value = this.value;
+            updateParameters();
+        });
+        
+        // Initialize
+        updateParameters();
+    
+</script>
+<script>
+
+(function(){ function boot3d(){ if(window.Wired3D) Wired3D.mountLesson3D({"kind": "vectors", "mode": "transform", "title": "Khối đa diện lồi 3D và bảo toàn tổ hợp lồi"}); } if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", function(){ setTimeout(boot3d, 220); }); else setTimeout(boot3d, 220); })();
+
+</script>
+  <script src="lab-shell.js"></script>
+</body>
+</html>

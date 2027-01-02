@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minh họa BFGS & L-BFGS · Khám phá Tối ưu hóa cho Khoa học Dữ liệu</title>
+  <link rel="stylesheet" href="lab-shell.css">
+  <script data-mj-inline="1">
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body class="explore-lab-2pane" data-theme-key="opt-explore-theme">
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="btn" href="../../">← Trang chủ</a>
+      <a class="btn" href="../">☰ Khám phá</a>
+      <span class="brand"><span class="brand-dot"></span><span>Minh họa BFGS & L-BFGS</span></span>
+      <nav class="breadcrumb" aria-label="Vị trí"><span>/</span><span class="crumb-current">Interactive Lab</span></nav>
+    </div>
+    <div class="topbar-right">
+      <button type="button" class="btn" id="lab-theme-toggle">☾ Tối</button>
+    </div>
+  </header>
+
+  <div class="chipbar" role="tablist" aria-label="Các bước thực hành">
+    <span class="chip-label">Các bước</span>
+    <button type="button" class="chip active" role="tab" data-step-target="1"><span class="chip-dot"></span> 1. Phòng thí nghiệm tương tác</button>
+  </div>
+
+  <main class="workspace">
+    <section class="stage-pane" aria-label="Khu vực tương tác">
+      <div class="step-banner">
+        <span class="step-badge" id="lab-step-badge">BƯỚC 1/1</span>
+        <span id="lab-step-summary">Thay đổi tham số và quan sát kết quả trực quan cho Minh họa BFGS & L-BFGS.</span>
+      </div>
+      <div class="stage-body">
+        <div class="lab-step-panel is-active" data-lab-step="1" data-step-summary="Thay đổi tham số và quan sát kết quả trực quan cho Minh họa BFGS & L-BFGS.">
+<div class="lab-card"><div class="controls">
+<div class="control-group">
+<label for="function-select">Hàm mục tiêu:</label>
+<select id="function-select">
+<option value="rosenbrock">Rosenbrock Function</option>
+<option value="quadratic">Quadratic Function</option>
+<option value="beale">Beale Function</option>
+<option value="himmelblau">Himmelblau Function</option>
+</select>
+</div>
+<div class="control-group">
+<label for="learning-rate">Learning Rate (α):</label>
+<input id="learning-rate" max="0.5" min="0.01" step="0.01" type="range" value="0.1"/>
+<span id="lr-value">0.1</span>
+</div>
+<div class="control-group">
+<label for="max-iterations">Số lần lặp tối đa:</label>
+<input id="max-iterations" max="100" min="10" step="5" type="range" value="50"/>
+<span id="iter-value">50</span>
+</div>
+<div class="control-group">
+<label for="tolerance">Tolerance:</label>
+<input id="tolerance" max="0.1" min="0.001" step="0.001" type="range" value="0.01"/>
+<span id="tol-value">0.01</span>
+</div>
+<div class="control-group">
+<button onclick="startOptimization()">🚀 Bắt đầu tối ưu hóa</button>
+<button onclick="resetOptimization()">🔄 Reset</button>
+</div>
+</div></div>
+        </div>
+      </div>
+      <div class="stage-controls">
+        <button type="button" class="btn" id="lab-prev-btn">← Bước trước</button>
+        <span class="ctrl-hint" id="lab-step-hint">Bước 1 / 1 · Dùng phím ← / → để chuyển bước</span>
+        <button type="button" class="btn btn-primary" id="lab-next-btn">Bước tiếp →</button>
+      </div>
+    </section>
+
+    <aside class="info-pane" aria-label="Giải thích lý thuyết">
+      <div class="lab-info-panel is-active" data-lab-info="1">
+        <span class="level-tag">Bước 1 / 1 · Thực hành & Lý thuyết</span>
+        <h1 class="info-title">Minh họa BFGS & L-BFGS</h1>
+        <p class="info-lead">Theo dõi quá trình cập nhật ma trận xấp xỉ độ cong qua từng vòng lặp.</p>
+<div class="info-sec"><h2>Câu chuyện mở đầu: BFGS — có gần trọn sức mạnh của Newton mà không cần tính ma trận Hessian!</h2>
+<p>Với $n = 10{,}000$ biến, tính và nghịch đảo ma trận Hessian $n\times n$ tốn $O(n^3)$ cực kỳ đắt đỏ. Các thuật toán Quasi-Newton (BFGS, L-BFGS) chỉ dùng sự thay đổi của gradient $y_k = \nabla f_{k+1} - \nabla f_k$ để xấp xỉ dần $H_k^{-1}$ với chi phí chỉ $O(n^2)$!</p>
+</div>
+<div class="info-sec">
+<h2>✏️ Ví dụ tính tay: Phương trình cát tuyến (Secant Equation) 1D</h2>
+<p>1. Từ $s_k = x_{k+1} - x_k$ và $y_k = f'(x_{k+1}) - f'(x_k)$, độ cong xấp xỉ là $B_{k+1} = y_k / s_k$.<br/>2. Trong nhiều chiều, BFGS cập nhật hạng 2 giữ nguyên tính đối xứng xác định dương của $B_k$.</p>
+</div>
+<div class="fact-box accent">
+<strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="newton_method_illustration.html">Phương pháp Newton</a> → <strong>Trọng tâm: Quasi-Newton (BFGS / L-BFGS) &amp; phương trình cát tuyến</strong> → Mở rộng: <a href="stochastic_gradient_illustration.html">Stochastic Gradient Descent</a>
+</div><div class="info-sec"><div class="info-panel">
+<h3>📚 Giới thiệu về Quasi-Newton Methods</h3>
+<p>
+<strong>Quasi-Newton methods</strong> là các thuật toán tối ưu hóa sử dụng xấp xỉ của ma trận Hessian 
+                thay vì tính toán chính xác. Điều này giúp giảm chi phí tính toán đáng kể so với Newton's method 
+                trong khi vẫn duy trì tốc độ hội tụ nhanh.
+            </p>
+<p>
+<strong>Ý tưởng chính:</strong> Thay vì tính toán Hessian chính xác ∇²f(xₖ), chúng ta duy trì 
+                một xấp xỉ Bₖ ≈ ∇²f(xₖ) và cập nhật nó dựa trên thông tin gradient.
+            </p>
+</div></div><div class="info-sec"><div class="plot-container">
+<div class="plot" id="contour-plot"></div>
+<div class="plot" id="convergence-plot"></div>
+</div></div><div class="info-sec"><div class="method-comparison">
+<div class="method-card">
+<h4>🔬 Newton's Method</h4>
+<p><strong>Ưu điểm:</strong></p>
+<ul>
+<li>Hội tụ bậc hai (quadratic convergence)</li>
+<li>Chính xác với Hessian thực</li>
+</ul>
+<p><strong>Nhược điểm:</strong></p>
+<ul>
+<li>Chi phí tính toán Hessian cao</li>
+<li>Khó khăn với hàm không khả vi</li>
+</ul>
+<div class="matrix-display" id="newton-hessian">
+                    Hessian Matrix sẽ hiển thị ở đây
+                </div>
+</div>
+<div class="method-card">
+<h4>🎯 Quasi-Newton Method (BFGS)</h4>
+<p><strong>Ưu điểm:</strong></p>
+<ul>
+<li>Chi phí tính toán thấp hơn</li>
+<li>Hội tụ siêu tuyến tính</li>
+<li>Duy trì tính positive definite</li>
+</ul>
+<p><strong>Nhược điểm:</strong></p>
+<ul>
+<li>Xấp xỉ Hessian có thể không chính xác</li>
+<li>Cần lưu trữ ma trận Hessian</li>
+</ul>
+<div class="matrix-display" id="quasi-hessian">
+                    Approximated Hessian sẽ hiển thị ở đây
+                </div>
+</div>
+</div></div><div class="info-sec"><div class="iteration-info">
+<h3>📊 Thông tin lặp hiện tại</h3>
+<div class="step-info">
+<div class="step-item">
+<strong>Lặp:</strong><br/>
+<span id="current-iteration">0</span>
+</div>
+<div class="step-item">
+<strong>Vị trí hiện tại:</strong><br/>
+<span id="current-position">(0, 0)</span>
+</div>
+<div class="step-item">
+<strong>Giá trị hàm:</strong><br/>
+<span id="current-value">0</span>
+</div>
+<div class="step-item">
+<strong>Norm gradient:</strong><br/>
+<span id="gradient-norm">0</span>
+</div>
+</div>
+</div></div><div class="info-sec"><h2>🎬 Video tham khảo</h2><ul class="lesson-links"><li><a href="https://www.youtube.com/watch?v=QGFct_3HMzk" target="_blank" rel="noopener noreferrer">↗ 8.2 Quasi Newton and BFGS</a></li><li><a href="https://www.youtube.com/watch?v=VIoWzHlz7k8" target="_blank" rel="noopener noreferrer">↗ Understanding scipy.minimize part 1: The BFGS algorithm</a></li></ul></div>
+      </div>
+    </aside>
+  </main>
+
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<script>
+
+        // Global variables
+        let currentIteration = 0;
+        let newtonPath = [];
+        let quasiNewtonPath = [];
+        let newtonValues = [];
+        let quasiNewtonValues = [];
+        let currentFunction = 'rosenbrock';
+        let learningRate = 0.1;
+        let maxIterations = 50;
+        let tolerance = 0.01;
+        let isOptimizing = false;
+
+        // Function definitions
+        const functions = {
+            rosenbrock: {
+                name: 'Rosenbrock Function',
+                f: (x, y) => Math.pow(1 - x, 2) + 100 * Math.pow(y - x * x, 2),
+                grad: (x, y) => [
+                    -2 * (1 - x) - 400 * x * (y - x * x),
+                    200 * (y - x * x)
+                ],
+                hessian: (x, y) => [
+                    [2 + 1200 * x * x - 400 * y, -400 * x],
+                    [-400 * x, 200]
+                ],
+                domain: { x: [-2, 2], y: [-1, 3] }
+            },
+            quadratic: {
+                name: 'Quadratic Function',
+                f: (x, y) => x * x + 2 * y * y,
+                grad: (x, y) => [2 * x, 4 * y],
+                hessian: (x, y) => [[2, 0], [0, 4]],
+                domain: { x: [-3, 3], y: [-3, 3] }
+            },
+            beale: {
+                name: 'Beale Function',
+                f: (x, y) => Math.pow(1.5 - x + x * y, 2) + Math.pow(2.25 - x + x * y * y, 2) + Math.pow(2.625 - x + x * y * y * y, 2),
+                grad: (x, y) => [
+                    2 * (1.5 - x + x * y) * (-1 + y) + 2 * (2.25 - x + x * y * y) * (-1 + y * y) + 2 * (2.625 - x + x * y * y * y) * (-1 + y * y * y),
+                    2 * (1.5 - x + x * y) * x + 2 * (2.25 - x + x * y * y) * 2 * x * y + 2 * (2.625 - x + x * y * y * y) * 3 * x * y * y
+                ],
+                hessian: (x, y) => {
+                    // Simplified Hessian for demonstration
+                    return [[2, 0], [0, 2]];
+                },
+                domain: { x: [-4.5, 4.5], y: [-4.5, 4.5] }
+            },
+            himmelblau: {
+                name: 'Himmelblau Function',
+                f: (x, y) => Math.pow(x * x + y - 11, 2) + Math.pow(x + y * y - 7, 2),
+                grad: (x, y) => [
+                    4 * x * (x * x + y - 11) + 2 * (x + y * y - 7),
+                    2 * (x * x + y - 11) + 4 * y * (x + y * y - 7)
+                ],
+                hessian: (x, y) => {
+                    // Simplified Hessian for demonstration
+                    return [[12 * x * x + 4 * y - 42, 4 * x + 4 * y], [4 * x + 4 * y, 12 * y * y + 4 * x - 26]];
+                },
+                domain: { x: [-5, 5], y: [-5, 5] }
+            }
+        };
+
+        // Initialize plots
+        function initializePlots() {
+            // Check if Plotly is loaded
+            if (typeof Plotly === 'undefined') {
+                console.error('Plotly is not loaded yet. Retrying in 100ms...');
+                setTimeout(initializePlots, 100);
+                return;
+            }
+
+            const func = functions[currentFunction];
+            
+            // Generate contour data
+            const xRange = func.domain.x;
+            const yRange = func.domain.y;
+            const x = [];
+            const y = [];
+            const z = [];
+            
+            for (let i = 0; i < 100; i++) {
+                x[i] = xRange[0] + (xRange[1] - xRange[0]) * i / 99;
+                y[i] = [];
+                z[i] = [];
+                for (let j = 0; j < 100; j++) {
+                    y[i][j] = yRange[0] + (yRange[1] - yRange[0]) * j / 99;
+                    z[i][j] = func.f(x[i], y[i][j]);
+                }
+            }
+
+            // Contour plot
+            const contourData = [{
+                type: 'contour',
+                x: x,
+                y: y[0],
+                z: z,
+                colorscale: 'Viridis',
+                showscale: true,
+                name: 'Function Contours'
+            }];
+
+            const contourLayout = {
+                title: `Contour Plot: ${func.name}`,
+                xaxis: { title: 'x' },
+                yaxis: { title: 'y' },
+                width: 600,
+                height: 500,
+                paper_bgcolor: 'rgba(0,0,0,0)',
+                plot_bgcolor: 'rgba(0,0,0,0)',
+                font: { color: 'white' }
+            };
+
+            Plotly.newPlot('contour-plot', contourData, contourLayout);
+
+            // Convergence plot
+            const convergenceData = [{
+                x: [],
+                y: [],
+                type: 'scatter',
+                mode: 'lines+markers',
+                name: 'Newton',
+                line: { color: 'red' }
+            }, {
+                x: [],
+                y: [],
+                type: 'scatter',
+                mode: 'lines+markers',
+                name: 'Quasi-Newton',
+                line: { color: 'blue' }
+            }];
+
+            const convergenceLayout = {
+                title: 'Convergence Comparison',
+                xaxis: { title: 'Iteration' },
+                yaxis: { title: 'Function Value', type: 'log' },
+                width: 600,
+                height: 500,
+                paper_bgcolor: 'rgba(0,0,0,0)',
+                plot_bgcolor: 'rgba(0,0,0,0)',
+                font: { color: 'white' }
+            };
+
+            Plotly.newPlot('convergence-plot', convergenceData, convergenceLayout);
+        }
+
+        // BFGS update formula
+        function bfgsUpdate(H, s, y) {
+            const rho = 1 / (y[0] * s[0] + y[1] * s[1]);
+            const I = [[1, 0], [0, 1]];
+            
+            // (I - ρsy^T)
+            const term1 = [
+                [I[0][0] - rho * s[0] * y[0], I[0][1] - rho * s[0] * y[1]],
+                [I[1][0] - rho * s[1] * y[0], I[1][1] - rho * s[1] * y[1]]
+            ];
+            
+            // (I - ρys^T)
+            const term2 = [
+                [I[0][0] - rho * y[0] * s[0], I[0][1] - rho * y[0] * s[1]],
+                [I[1][0] - rho * y[1] * s[0], I[1][1] - rho * y[1] * s[1]]
+            ];
+            
+            // H_{k+1} = (I - ρsy^T)H_k(I - ρys^T) + ρss^T
+            const H_new = matrixMultiply(matrixMultiply(term1, H), term2);
+            const ssT = [[rho * s[0] * s[0], rho * s[0] * s[1]], [rho * s[1] * s[0], rho * s[1] * s[1]]];
+            
+            return matrixAdd(H_new, ssT);
+        }
+
+        // Matrix operations
+        function matrixMultiply(A, B) {
+            return [
+                [A[0][0] * B[0][0] + A[0][1] * B[1][0], A[0][0] * B[0][1] + A[0][1] * B[1][1]],
+                [A[1][0] * B[0][0] + A[1][1] * B[1][0], A[1][0] * B[0][1] + A[1][1] * B[1][1]]
+            ];
+        }
+
+        function matrixAdd(A, B) {
+            return [
+                [A[0][0] + B[0][0], A[0][1] + B[0][1]],
+                [A[1][0] + B[1][0], A[1][1] + B[1][1]]
+            ];
+        }
+
+        function matrixInverse(A) {
+            const det = A[0][0] * A[1][1] - A[0][1] * A[1][0];
+            return [
+                [A[1][1] / det, -A[0][1] / det],
+                [-A[1][0] / det, A[0][0] / det]
+            ];
+        }
+
+        // Optimization algorithms
+        function newtonStep(x, y, func) {
+            const grad = func.grad(x, y);
+            const hessian = func.hessian(x, y);
+            const hessianInv = matrixInverse(hessian);
+            
+            const step = [
+                hessianInv[0][0] * grad[0] + hessianInv[0][1] * grad[1],
+                hessianInv[1][0] * grad[0] + hessianInv[1][1] * grad[1]
+            ];
+            
+            return [x - learningRate * step[0], y - learningRate * step[1]];
+        }
+
+        function quasiNewtonStep(x, y, func, H) {
+            const grad = func.grad(x, y);
+            
+            const step = [
+                H[0][0] * grad[0] + H[0][1] * grad[1],
+                H[1][0] * grad[0] + H[1][1] * grad[1]
+            ];
+            
+            return [x - learningRate * step[0], y - learningRate * step[1]];
+        }
+
+        // Main optimization function
+        async function startOptimization() {
+            if (isOptimizing) return;
+            isOptimizing = true;
+            
+            const func = functions[currentFunction];
+            
+            // Initialize starting points
+            let newtonX = -1, newtonY = -1;
+            let quasiX = -1, quasiY = -1;
+            
+            // Initialize Hessian approximation for Quasi-Newton
+            let H = [[1, 0], [0, 1]]; // Identity matrix as initial approximation
+            
+            newtonPath = [[newtonX, newtonY]];
+            quasiNewtonPath = [[quasiX, quasiY]];
+            newtonValues = [func.f(newtonX, newtonY)];
+            quasiNewtonValues = [func.f(quasiX, quasiY)];
+            
+            currentIteration = 0;
+            
+            // Update displays
+            updateMatrixDisplay('newton-hessian', func.hessian(newtonX, newtonY), 'Newton Hessian');
+            updateMatrixDisplay('quasi-hessian', H, 'Quasi-Newton Hessian Approx.');
+            updateIterationInfo(newtonX, newtonY, func.f(newtonX, newtonY), func.grad(newtonX, newtonY));
+            
+            // Optimization loop
+            for (let i = 0; i < maxIterations; i++) {
+                currentIteration = i + 1;
+                
+                // Newton step
+                const [newNewtonX, newNewtonY] = newtonStep(newtonX, newtonY, func);
+                newtonPath.push([newNewtonX, newNewtonY]);
+                newtonValues.push(func.f(newNewtonX, newNewtonY));
+                
+                // Quasi-Newton step
+                const [newQuasiX, newQuasiY] = quasiNewtonStep(quasiX, quasiY, func, H);
+                quasiNewtonPath.push([newQuasiX, newQuasiY]);
+                quasiNewtonValues.push(func.f(newQuasiX, newQuasiY));
+                
+                // Update Hessian approximation for Quasi-Newton
+                const s = [newQuasiX - quasiX, newQuasiY - quasiY];
+                const y = [
+                    func.grad(newQuasiX, newQuasiY)[0] - func.grad(quasiX, quasiY)[0],
+                    func.grad(newQuasiX, newQuasiY)[1] - func.grad(quasiX, quasiY)[1]
+                ];
+                
+                if (i > 0) { // Skip first iteration for BFGS update
+                    H = bfgsUpdate(H, s, y);
+                }
+                
+                // Update positions
+                newtonX = newNewtonX;
+                newtonY = newNewtonY;
+                quasiX = newQuasiX;
+                quasiY = newQuasiY;
+                
+                // Update displays
+                updateMatrixDisplay('newton-hessian', func.hessian(newtonX, newtonY), 'Newton Hessian');
+                updateMatrixDisplay('quasi-hessian', H, 'Quasi-Newton Hessian Approx.');
+                updateIterationInfo(quasiX, quasiY, func.f(quasiX, quasiY), func.grad(quasiX, quasiY));
+                
+                // Update plots
+                updatePlots();
+                
+                // Check convergence
+                const gradNorm = Math.sqrt(func.grad(quasiX, quasiY)[0]**2 + func.grad(quasiX, quasiY)[1]**2);
+                if (gradNorm < tolerance) {
+                    console.log(`Converged after ${i + 1} iterations`);
+                    break;
+                }
+                
+                // Add delay for visualization
+                await new Promise(resolve => setTimeout(resolve, 100));
+            }
+            
+            isOptimizing = false;
+        }
+
+        function updatePlots() {
+            const func = functions[currentFunction];
+            
+            // Update contour plot with paths
+            const contourData = [{
+                type: 'contour',
+                x: Array.from({length: 100}, (_, i) => func.domain.x[0] + (func.domain.x[1] - func.domain.x[0]) * i / 99),
+                y: Array.from({length: 100}, (_, i) => func.domain.y[0] + (func.domain.y[1] - func.domain.y[0]) * i / 99),
+                z: Array.from({length: 100}, (_, i) => 
+                    Array.from({length: 100}, (_, j) => {
+                        const x = func.domain.x[0] + (func.domain.x[1] - func.domain.x[0]) * i / 99;
+                        const y = func.domain.y[0] + (func.domain.y[1] - func.domain.y[0]) * j / 99;
+                        return func.f(x, y);
+                    })
+                ),
+                colorscale: 'Viridis',
+                showscale: true,
+                name: 'Function Contours'
+            }, {
+                x: newtonPath.map(p => p[0]),
+                y: newtonPath.map(p => p[1]),
+                type: 'scatter',
+                mode: 'lines+markers',
+                name: 'Newton Path',
+                line: { color: 'red', width: 3 },
+                marker: { size: 8 }
+            }, {
+                x: quasiNewtonPath.map(p => p[0]),
+                y: quasiNewtonPath.map(p => p[1]),
+                type: 'scatter',
+                mode: 'lines+markers',
+                name: 'Quasi-Newton Path',
+                line: { color: 'blue', width: 3 },
+                marker: { size: 8 }
+            }];
+
+            Plotly.react('contour-plot', contourData, {
+                title: `Contour Plot: ${func.name}`,
+                xaxis: { title: 'x' },
+                yaxis: { title: 'y' },
+                width: 600,
+                height: 500,
+                paper_bgcolor: 'rgba(0,0,0,0)',
+                plot_bgcolor: 'rgba(0,0,0,0)',
+                font: { color: 'white' }
+            });
+
+            // Update convergence plot
+            const convergenceData = [{
+                x: Array.from({length: newtonValues.length}, (_, i) => i),
+                y: newtonValues,
+                type: 'scatter',
+                mode: 'lines+markers',
+                name: 'Newton',
+                line: { color: 'red' }
+            }, {
+                x: Array.from({length: quasiNewtonValues.length}, (_, i) => i),
+                y: quasiNewtonValues,
+                type: 'scatter',
+                mode: 'lines+markers',
+                name: 'Quasi-Newton',
+                line: { color: 'blue' }
+            }];
+
+            Plotly.react('convergence-plot', convergenceData, {
+                title: 'Convergence Comparison',
+                xaxis: { title: 'Iteration' },
+                yaxis: { title: 'Function Value', type: 'log' },
+                width: 600,
+                height: 500,
+                paper_bgcolor: 'rgba(0,0,0,0)',
+                plot_bgcolor: 'rgba(0,0,0,0)',
+                font: { color: 'white' }
+            });
+        }
+
+        function updateMatrixDisplay(elementId, matrix, title) {
+            const display = document.getElementById(elementId);
+            display.innerHTML = `
+                <strong>${title}:</strong><br>
+                [${matrix[0][0].toFixed(3)}, ${matrix[0][1].toFixed(3)}]<br>
+                [${matrix[1][0].toFixed(3)}, ${matrix[1][1].toFixed(3)}]
+            `;
+        }
+
+        function updateIterationInfo(x, y, value, grad) {
+            document.getElementById('current-iteration').textContent = currentIteration;
+            document.getElementById('current-position').textContent = `(${x.toFixed(4)}, ${y.toFixed(4)})`;
+            document.getElementById('current-value').textContent = value.toFixed(6);
+            document.getElementById('gradient-norm').textContent = Math.sqrt(grad[0]**2 + grad[1]**2).toFixed(6);
+        }
+
+        function resetOptimization() {
+            newtonPath = [];
+            quasiNewtonPath = [];
+            newtonValues = [];
+            quasiNewtonValues = [];
+            currentIteration = 0;
+            isOptimizing = false;
+            
+            initializePlots();
+            
+            document.getElementById('current-iteration').textContent = '0';
+            document.getElementById('current-position').textContent = '(0, 0)';
+            document.getElementById('current-value').textContent = '0';
+            document.getElementById('gradient-norm').textContent = '0';
+            
+            updateMatrixDisplay('newton-hessian', [[0, 0], [0, 0]], 'Newton Hessian');
+            updateMatrixDisplay('quasi-hessian', [[1, 0], [0, 1]], 'Quasi-Newton Hessian Approx.');
+        }
+
+        // Event listeners
+        document.getElementById('function-select').addEventListener('change', function() {
+            currentFunction = this.value;
+            resetOptimization();
+        });
+
+        document.getElementById('learning-rate').addEventListener('input', function() {
+            learningRate = parseFloat(this.value);
+            document.getElementById('lr-value').textContent = this.value;
+        });
+
+        document.getElementById('max-iterations').addEventListener('input', function() {
+            maxIterations = parseInt(this.value);
+            document.getElementById('iter-value').textContent = this.value;
+        });
+
+        document.getElementById('tolerance').addEventListener('input', function() {
+            tolerance = parseFloat(this.value);
+            document.getElementById('tol-value').textContent = this.value;
+        });
+
+        // Initialize when DOM and Plotly are ready
+        function initialize() {
+            if (typeof Plotly === 'undefined') {
+                console.log('Waiting for Plotly to load...');
+                setTimeout(initialize, 100);
+                return;
+            }
+            
+            console.log('Initializing quasi-newton visualization...');
+            initializePlots();
+        }
+
+        // Start initialization when DOM is ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initialize);
+        } else {
+            initialize();
+        }
+    
+</script>
+<script>
+
+(function(){ function boot3d(){ if(window.Wired3D) Wired3D.mountLesson3D({"kind": "surface", "preset": "rosenbrock", "title": "Thung lũng cong Rosenbrock 3D cho phương pháp BFGS"}); } if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", function(){ setTimeout(boot3d, 220); }); else setTimeout(boot3d, 220); })();
+
+</script>
+  <script src="lab-shell.js"></script>
+</body>
+</html>

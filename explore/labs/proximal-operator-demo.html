@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toán tử Cận kề (Proximal Operator) · Khám phá Tối ưu hóa cho Khoa học Dữ liệu</title>
+  <link rel="stylesheet" href="lab-shell.css">
+  <script data-mj-inline="1">
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body class="explore-lab-2pane" data-theme-key="opt-explore-theme">
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="btn" href="../../">← Trang chủ</a>
+      <a class="btn" href="../">☰ Khám phá</a>
+      <span class="brand"><span class="brand-dot"></span><span>Toán tử Cận kề (Proximal Operator)</span></span>
+      <nav class="breadcrumb" aria-label="Vị trí"><span>/</span><span class="crumb-current">Interactive Lab</span></nav>
+    </div>
+    <div class="topbar-right">
+      <button type="button" class="btn" id="lab-theme-toggle">☾ Tối</button>
+    </div>
+  </header>
+
+  <div class="chipbar" role="tablist" aria-label="Các bước thực hành">
+    <span class="chip-label">Các bước</span>
+    <button type="button" class="chip active" role="tab" data-step-target="1"><span class="chip-dot"></span> 1. Phòng thí nghiệm tương tác</button>
+  </div>
+
+  <main class="workspace">
+    <section class="stage-pane" aria-label="Khu vực tương tác">
+      <div class="step-banner">
+        <span class="step-badge" id="lab-step-badge">BƯỚC 1/1</span>
+        <span id="lab-step-summary">Thay đổi tham số và quan sát kết quả trực quan cho Toán tử Cận kề (Proximal Operator).</span>
+      </div>
+      <div class="stage-body">
+        <div class="lab-step-panel is-active" data-lab-step="1" data-step-summary="Thay đổi tham số và quan sát kết quả trực quan cho Toán tử Cận kề (Proximal Operator).">
+<div class="lab-card"><div id="canvas-container">
+<svg id="canvas"></svg>
+</div></div><div class="lab-card"><div id="info">
+<h3>🎯 Demo Toán tử Proximal Interactive</h3>
+<div class="section theory-section">
+<h4>📐 Định nghĩa &amp; Lý thuyết</h4>
+<div>Cho hàm $g: \mathbb{R}^n \to \mathbb{R} \cup \{+\infty\}$ và tham số $\lambda &gt; 0$, <strong>toán tử proximal</strong> được định nghĩa:</div>
+<div class="formula-box">
+          $$\text{prox}_{\lambda g}(v) = \underset{x}{\arg\min} \left\{ g(x) + \frac{1}{2\lambda}\|x - v\|^2 \right\}$$
+        </div>
+<div><strong>Ý nghĩa hình học:</strong></div>
+<div>• Tìm điểm $x$ cân bằng giữa việc minimize $g(x)$ và gần với $v$</div>
+<div>• $\lambda$ điều khiển độ "mượt" của phép chiếu</div>
+<div>• Khi $\lambda \to 0$: $\text{prox}_{\lambda g}(v) \to v$</div>
+<div>• Khi $\lambda \to \infty$: $\text{prox}_{\lambda g}(v) \to \arg\min g$</div>
+<div class="formula-box">
+<strong>Định lý Moreau-Yosida:</strong><br/>
+          Moreau envelope: $g_\lambda(v) = \inf_x \left\{ g(x) + \frac{1}{2\lambda}\|x-v\|^2 \right\}$<br/>
+          Moreau decomposition: $v = \text{prox}_{\lambda g}(v) + \lambda \cdot \text{prox}_{g^*/\lambda}(v/\lambda)$<br/>
+          where $g^*$ is conjugate function of $g$
+        </div>
+</div>
+<div class="section algorithm-section">
+<h4>🔬 Thuật toán &amp; Tính chất</h4>
+<div class="formula-box">
+<strong>1. Firmly Non-expansive:</strong><br/>
+          $\|\text{prox}_{\lambda g}(u) - \text{prox}_{\lambda g}(v)\| \leq \|u - v\|$<br/><br/>
+<strong>2. Resolvent Identity:</strong><br/>
+          $\text{prox}_{\lambda g} = (I + \lambda \partial g)^{-1}$<br/><br/>
+<strong>3. Fixed Point Characterization:</strong><br/>
+          $x^* = \text{prox}_{\lambda g}(x^*) \iff 0 \in \partial g(x^*)$<br/><br/>
+<strong>4. Scaling Property:</strong><br/>
+          $\text{prox}_{\lambda g}(\alpha v) = \alpha \cdot \text{prox}_{\lambda g/\alpha^2}(v)$ (for $g$ homogeneous)
+        </div>
+</div>
+<div class="section examples-section">
+<h4>📊 Lựa chọn Hàm &amp; Tham số</h4>
+<div class="control-group">
+<label>Hàm g(x):</label>
+<select id="functionSelect">
+<option value="l1">L1 Norm: |x| (Soft Thresholding)</option>
+<option value="l2">L2 Norm: ½x² (Shrinkage)</option>
+<option value="huber">Huber Loss (Robust Regression)</option>
+<option value="hinge">Hinge Loss: max(0, 1-x) (SVM)</option>
+<option value="indicator">Indicator: I[−1,1](x) (Projection)</option>
+<option value="elastic">Elastic Net: |x| + ½x² (LASSO+Ridge)</option>
+<option value="logistic">Logistic: log(1+exp(x)) (Classification)</option>
+<option value="quadratic">Quadratic: x² + x + 1 (General Quadratic)</option>
+<option value="nuclear">Nuclear Norm Approximation</option>
+<option value="group">Group LASSO Approximation</option>
+</select>
+</div>
+<div class="control-group">
+<label>Điểm đầu vào (v):</label>
+<input id="inputPoint" max="4" min="-4" step="0.05" type="range" value="2.0"/>
+<span id="inputPointValue">2.0</span>
+</div>
+<div class="control-group">
+<label>Tham số Proximal (λ):</label>
+<input id="lambda" max="3" min="0.01" step="0.01" type="range" value="0.5"/>
+<span id="lambdaValue">0.5</span>
+</div>
+<div class="control-group">
+<label>Số lượng iterations (cho animation):</label>
+<input id="iterations" max="100" min="10" step="5" type="range" value="50"/>
+<span id="iterationsValue">50</span>
+</div>
+<div class="control-group">
+<button class="compute-btn" id="computeBtn">🔍 Tính Proximal Operator</button>
+<button id="animateBtn">🎬 Animate λ</button>
+<button id="convergenceBtn">📈 Hiển thị hội tụ</button>
+<button class="reset-btn" id="resetBtn">🔄 Reset</button>
+</div>
+</div>
+<div class="section computation-section">
+<h4>💻 Tính toán Hiện tại</h4>
+<div id="functionInfo">
+<div><strong>Hàm:</strong> <span id="functionName">|x|</span></div>
+<div><strong>Điểm đầu vào (v):</strong> <span class="value-display" id="currentInput">2.0</span></div>
+<div><strong>Lambda (λ):</strong> <span class="value-display" id="currentLambda">0.5</span></div>
+</div>
+<div class="result-info">
+<div><strong>Kết quả Proximal:</strong> <span class="value-display" id="proximalResult">-</span></div>
+<div><strong>Giá trị Objective:</strong> <span class="value-display" id="objectiveValue">-</span></div>
+<div><strong>Khoảng cách đến Input:</strong> <span class="value-display" id="distanceValue">-</span></div>
+<div><strong>Shrinkage Factor:</strong> <span class="value-display" id="shrinkageValue">-</span></div>
+</div>
+<div class="formula-box" id="closedFormula">
+<div><strong>Closed Form Solution:</strong></div>
+<div id="formulaText">Chọn một hàm để xem công thức</div>
+</div>
+<div class="formula-box" id="subdifferentialInfo">
+<div><strong>Subdifferential Analysis:</strong></div>
+<div id="subdifferentialText">Phân tích subdifferential sẽ hiển thị ở đây</div>
+</div>
+</div>
+<div class="section application-section">
+<h4>🚀 Ứng dụng trong Machine Learning</h4>
+<div class="formula-box">
+<strong>1. FISTA (Fast Iterative Shrinkage-Thresholding):</strong><br/>
+          $x_{k+1} = \text{prox}_{\lambda R}(y_k - \lambda \nabla f(y_k))$<br/>
+          $y_{k+1} = x_{k+1} + \frac{t_k - 1}{t_{k+1}}(x_{k+1} - x_k)$<br/><br/>
+<strong>2. ADMM (Alternating Direction Method of Multipliers):</strong><br/>
+          $x^{k+1} = \text{prox}_{f/\rho}(z^k - u^k)$<br/>
+          $z^{k+1} = \text{prox}_{g/\rho}(x^{k+1} + u^k)$<br/>
+          $u^{k+1} = u^k + x^{k+1} - z^{k+1}$<br/><br/>
+<strong>3. Proximal Gradient Method:</strong><br/>
+          $x_{k+1} = \text{prox}_{\lambda g}(x_k - \lambda \nabla f(x_k))$
+        </div>
+<div style="font-size: 12px; margin-top: 10px;">
+<div><strong>• LASSO Regression:</strong> prox của L1 norm (soft thresholding)</div>
+<div><strong>• Image Denoising:</strong> prox của Total Variation</div>
+<div><strong>• Matrix Completion:</strong> prox của Nuclear norm</div>
+<div><strong>• Support Vector Machines:</strong> prox của Hinge loss</div>
+<div><strong>• Group LASSO:</strong> prox của Group L1 norm</div>
+<div><strong>• Elastic Net:</strong> prox của L1 + L2 regularization</div>
+</div>
+</div>
+<div class="section convergence-section">
+<h4>📈 Phân tích Hội tụ</h4>
+<div class="formula-box">
+<strong>Proximal Gradient Convergence:</strong><br/>
+          For $f$ convex with $L$-smooth gradient, $g$ convex:<br/>
+          $f(x_k) + g(x_k) - f(x^*) - g(x^*) \leq \frac{L\|x_0 - x^*\|^2}{2k}$<br/><br/>
+<strong>FISTA Acceleration:</strong><br/>
+          $f(x_k) + g(x_k) - f(x^*) - g(x^*) \leq \frac{2L\|x_0 - x^*\|^2}{(k+1)^2}$<br/><br/>
+<strong>Strong Convexity ($\mu$-strongly convex):</strong><br/>
+          $\|x_k - x^*\| \leq \left(1 - \frac{\mu}{L}\right)^k \|x_0 - x^*\|$
+        </div>
+</div>
+<div class="section interpretation-section">
+<h4>🎨 Giải thích Hình học</h4>
+<div class="proximity-interpretation">
+<div><strong>Ý nghĩa của các thành phần trong visualization:</strong></div>
+<div>• <span style="color: #f44336;">Điểm đỏ</span>: Điểm đầu vào v</div>
+<div>• <span style="color: #4CAF50;">Điểm xanh</span>: Kết quả proximal operator</div>
+<div>• <span style="color: #2196F3;">Đường cong xanh</span>: Hàm gốc g(x)</div>
+<div>• <span style="color: #FF9800;">Đường cong cam</span>: Moreau envelope (g làm mượt)</div>
+<div>• <span style="color: #9C27B0;">Đường cong tím</span>: Quadratic penalty term</div>
+<div>• <span style="color: #FFEB3B;">Đường vàng</span>: Kết nối thể hiện "shrinkage"</div>
+<div>• <span style="color: #E91E63;">Mũi tên hồng</span>: Gradient tại điểm proximal</div>
+</div>
+<div id="interpretationText">
+          Toán tử proximal "co" hoặc "chiếu" điểm đầu vào về vùng có g(x) nhỏ, 
+          cân bằng với việc giữ gần điểm gốc. Tham số λ điều khiển độ mạnh của phép co này.
+        </div>
+</div>
+<div class="section">
+<h4>🎛️ Điều khiển Visualization</h4>
+<div class="control-group">
+<div><input checked="" id="showOriginal" type="checkbox"/> Hiển thị hàm gốc g(x)</div>
+<div><input checked="" id="showQuadratic" type="checkbox"/> Hiển thị quadratic term</div>
+<div><input checked="" id="showMoreau" type="checkbox"/> Hiển thị Moreau envelope</div>
+<div><input id="showGradient" type="checkbox"/> Hiển thị gradient tại proximal point</div>
+<div><input id="showLevelCurves" type="checkbox"/> Hiển thị level curves</div>
+<div><input checked="" id="showGrid" type="checkbox"/> Hiển thị lưới tọa độ</div>
+<div><input id="showSubdifferential" type="checkbox"/> Hiển thị subdifferential</div>
+<div><input id="showConvergence" type="checkbox"/> Hiển thị quá trình hội tụ</div>
+</div>
+<div class="control-group">
+<label>Zoom level:</label>
+<input id="zoomLevel" max="3" min="0.5" step="0.1" type="range" value="1"/>
+<span id="zoomValue">1.0</span>
+</div>
+</div>
+</div></div>
+        </div>
+      </div>
+      <div class="stage-controls">
+        <button type="button" class="btn" id="lab-prev-btn">← Bước trước</button>
+        <span class="ctrl-hint" id="lab-step-hint">Bước 1 / 1 · Dùng phím ← / → để chuyển bước</span>
+        <button type="button" class="btn btn-primary" id="lab-next-btn">Bước tiếp →</button>
+      </div>
+    </section>
+
+    <aside class="info-pane" aria-label="Giải thích lý thuyết">
+      <div class="lab-info-panel is-active" data-lab-info="1">
+        <span class="level-tag">Bước 1 / 1 · Thực hành & Lý thuyết</span>
+        <h1 class="info-title">Toán tử Cận kề (Proximal Operator)</h1>
+        <p class="info-lead">Khám phá toán tử Soft-Thresholding và phép chiếu như trường hợp đặc biệt của Prox.</p>
+<div class="info-sec"><h2>Câu chuyện mở đầu: Toán tử Proximal — phép 'co ngưỡng mềm' biến nghiệm thưa (sparse) chính xác về 0</h2>
+<p>Thay vì dùng subgradient chậm chạp cho chuẩn $L_1$, toán tử Proximal giải một bài toán phụ siêu đơn giản $\text{prox}_{\lambda g}(v) = \arg\min_x (g(x) + \frac{1}{2\lambda}\|x-v\|^2)$. Với $g(x)=|x|$, nó chính là hàm Soft-Thresholding đưa các hệ số nhỏ về đúng bằng 0!</p>
+</div>
+<div class="info-sec">
+<h2>✏️ Ví dụ tính tay: $\text{prox}_{\lambda |\cdot|}(v)$ với $\lambda = 0{,}5$</h2>
+<p>1. Với $v = 1{,}2$: $\text{sign}(1{,}2)\max(|1{,}2| - 0{,}5, 0) = 0{,}7$.<br/>2. Với $v = 0{,}3$: $\max(0{,}3 - 0{,}5, 0) = 0$ (triệt tiêu chính xác nhiễu nhỏ về 0!).</p>
+</div>
+<div class="fact-box accent">
+<strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="subgradient_demo.html">Subgradient 3D</a> → <strong>Trọng tâm: Toán tử Proximal &amp; Soft-Thresholding</strong> → Mở rộng: <a href="proximal_gradient_illustration.html">Proximal Gradient (ISTA)</a>
+</div><div class="info-sec"><h2>🎬 Video tham khảo</h2><ul class="lesson-links"><li><a href="https://www.youtube.com/watch?v=oTxKemo3zIg" target="_blank" rel="noopener noreferrer">↗ Alternating method of multiplier (ADMM): proximal operator of L1-norm</a></li><li><a href="https://www.youtube.com/watch?v=sy4pRJ3g530" target="_blank" rel="noopener noreferrer">↗ Proximal Gradient Descent Algorithms</a></li></ul></div>
+      </div>
+    </aside>
+  </main>
+
+<script>
+
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true,
+        processEnvironments: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+      }
+    };
+  
+</script>
+<script>
+
+    const svg = document.getElementById('canvas');
+    const container = document.getElementById('canvas-container');
+    
+    // Parameters
+    let currentFunction = 'l1';
+    let inputPoint = 1.5;
+    let lambda = 0.5;
+    let proximalPoint = null;
+    let isAnimating = false;
+
+    // Enhanced function definitions with more comprehensive examples
+    const functions = {
+      l1: {
+        name: '|x|',
+        f: x => Math.abs(x),
+        prox: (v, lam) => Math.sign(v) * Math.max(0, Math.abs(v) - lam),
+        formula: '$$\\text{prox}_{\\lambda|\\cdot|}(v) = \\text{sign}(v) \\cdot \\max(0, |v| - \\lambda)$$',
+        description: 'Soft thresholding operator - tạo sparsity, dùng trong LASSO',
+        subdifferential: x => x > 0 ? [1] : (x < 0 ? [-1] : [-1, 1]),
+        moreauEnvelope: (v, lam) => {
+          const prox = Math.sign(v) * Math.max(0, Math.abs(v) - lam);
+          return Math.abs(prox) + (1/(2*lam)) * (v - prox) * (v - prox);
+        },
+        applications: 'LASSO regression, sparse coding, compressed sensing'
+      },
+      l2: {
+        name: '½x²',
+        f: x => 0.5 * x * x,
+        prox: (v, lam) => v / (1 + lam),
+        formula: '$$\\text{prox}_{\\lambda \\frac{1}{2}|\\cdot|^2}(v) = \\frac{v}{1 + \\lambda}$$',
+        description: 'Shrinkage operator - thu nhỏ về 0 với tỷ lệ cố định',
+        subdifferential: x => [x],
+        moreauEnvelope: (v, lam) => {
+          const prox = v / (1 + lam);
+          return 0.5 * prox * prox + (1/(2*lam)) * (v - prox) * (v - prox);
+        },
+        applications: 'Ridge regression, Tikhonov regularization'
+      },
+      huber: {
+        name: 'Huber(x, δ=1)',
+        f: x => Math.abs(x) <= 1 ? 0.5 * x * x : Math.abs(x) - 0.5,
+        prox: (v, lam) => {
+          if (Math.abs(v) <= lam + 1) {
+            return v / (1 + lam);
+          } else {
+            return Math.sign(v) * (Math.abs(v) - lam);
+          }
+        },
+        formula: '$$\\text{prox}_{\\lambda \\text{Huber}}(v) = \\begin{cases} \\frac{v}{1+\\lambda} & |v| \\leq \\lambda + 1 \\\\ \\text{sign}(v)(|v| - \\lambda) & |v| > \\lambda + 1 \\end{cases}$$',
+        description: 'Robust loss function - L2 cho small errors, L1 cho large errors',
+        subdifferential: x => Math.abs(x) < 1 ? [x] : (x > 0 ? [1] : [-1]),
+        moreauEnvelope: (v, lam) => {
+          const prox = functions.huber.prox(v, lam);
+          return functions.huber.f(prox) + (1/(2*lam)) * (v - prox) * (v - prox);
+        },
+        applications: 'Robust regression, outlier detection'
+      },
+      hinge: {
+        name: 'max(0, 1-x)',
+        f: x => Math.max(0, 1 - x),
+        prox: (v, lam) => {
+          if (v >= 1 + lam) return v - lam;
+          if (v <= 1) return v;
+          return 1;
+        },
+        formula: '$$\\text{prox}_{\\lambda \\max(0,1-\\cdot)}(v) = \\begin{cases} v - \\lambda & v \\geq 1 + \\lambda \\\\ 1 & 1 < v < 1 + \\lambda \\\\ v & v \\leq 1 \\end{cases}$$',
+        description: 'Hinge loss - dùng trong SVM, tạo margin tại x = 1',
+        subdifferential: x => x < 1 ? [-1] : (x > 1 ? [0] : [-1, 0]),
+        moreauEnvelope: (v, lam) => {
+          const prox = functions.hinge.prox(v, lam);
+          return Math.max(0, 1 - prox) + (1/(2*lam)) * (v - prox) * (v - prox);
+        },
+        applications: 'Support Vector Machines, margin-based classification'
+      },
+      indicator: {
+        name: 'I_{[-1,1]}(x)',
+        f: x => Math.abs(x) <= 1 ? 0 : Infinity,
+        prox: (v, lam) => Math.max(-1, Math.min(1, v)),
+        formula: '$$\\text{prox}_{\\lambda I_C}(v) = \\text{Proj}_C(v) = \\max(-1, \\min(1, v))$$',
+        description: 'Projection operator - chiếu lên constraint set [-1,1]',
+        subdifferential: x => Math.abs(x) < 1 ? [0] : (x > 1 ? [0, Infinity] : [-Infinity, 0]),
+        moreauEnvelope: (v, lam) => {
+          const prox = Math.max(-1, Math.min(1, v));
+          return (1/(2*lam)) * (v - prox) * (v - prox);
+        },
+        applications: 'Constrained optimization, feasible set projection'
+      },
+      elastic: {
+        name: '|x| + ½x²',
+        f: x => Math.abs(x) + 0.5 * x * x,
+        prox: (v, lam) => {
+          const denom = 1 + lam;
+          return Math.sign(v) * Math.max(0, Math.abs(v) - lam) / denom;
+        },
+        formula: '$$\\text{prox}_{\\lambda(|\\cdot| + \\frac{1}{2}|\\cdot|^2)}(v) = \\frac{\\text{sign}(v) \\max(0, |v| - \\lambda)}{1 + \\lambda}$$',
+        description: 'Elastic Net - kết hợp sparsity (L1) và stability (L2)',
+        subdifferential: x => {
+          const l1_sub = x > 0 ? [1] : (x < 0 ? [-1] : [-1, 1]);
+          return l1_sub.map(s => s + x);
+        },
+        moreauEnvelope: (v, lam) => {
+          const prox = functions.elastic.prox(v, lam);
+          return Math.abs(prox) + 0.5 * prox * prox + (1/(2*lam)) * (v - prox) * (v - prox);
+        },
+        applications: 'Elastic Net regression, feature selection with grouping'
+      },
+      logistic: {
+        name: 'log(1+exp(x))',
+        f: x => Math.log(1 + Math.exp(Math.min(x, 700))),
+        prox: (v, lam) => {
+          // Newton's method for numerical solution
+          let x = v;
+          for (let i = 0; i < 15; i++) {
+            const expx = Math.exp(Math.min(x, 700));
+            const sigmoid = expx / (1 + expx);
+            const grad = sigmoid + (x - v) / lam;
+            const hess = sigmoid * (1 - sigmoid) + 1 / lam;
+            const step = grad / hess;
+            x -= step;
+            if (Math.abs(step) < 1e-10) break;
+          }
+          return x;
+        },
+        formula: '$$\\text{Numerical solution via Newton method}$$<br>$$\\frac{d}{dx}\\log(1+e^x) = \\sigma(x) = \\frac{e^x}{1+e^x}$$',
+        description: 'Logistic loss - smooth approximation của hinge loss',
+        subdifferential: x => [Math.exp(Math.min(x, 700)) / (1 + Math.exp(Math.min(x, 700)))],
+        moreauEnvelope: (v, lam) => {
+          const prox = functions.logistic.prox(v, lam);
+          return Math.log(1 + Math.exp(Math.min(prox, 700))) + (1/(2*lam)) * (v - prox) * (v - prox);
+        },
+        applications: 'Logistic regression, neural networks, smooth classification'
+      },
+      quadratic: {
+        name: 'x² + x + 1',
+        f: x => x * x + x + 1,
+        prox: (v, lam) => (v - lam) / (1 + 2 * lam),
+        formula: '$$\\text{prox}_{\\lambda(x^2 + x + c)}(v) = \\frac{v - \\lambda}{1 + 2\\lambda}$$',
+        description: 'General quadratic function với linear term',
+        subdifferential: x => [2 * x + 1],
+        moreauEnvelope: (v, lam) => {
+          const prox = (v - lam) / (1 + 2 * lam);
+          return prox * prox + prox + 1 + (1/(2*lam)) * (v - prox) * (v - prox);
+        },
+        applications: 'Quadratic programming, second-order methods'
+      },
+      nuclear: {
+        name: 'Nuclear Norm Approx',
+        f: x => Math.sqrt(x * x + 0.01), // Smooth approximation
+        prox: (v, lam) => {
+          const norm = Math.sqrt(v * v + 0.01);
+          return v * Math.max(0, 1 - lam / norm);
+        },
+        formula: '$$\\text{prox}_{\\lambda\\|\\cdot\\|_*}(v) \\approx v \\cdot \\max\\left(0, 1 - \\frac{\\lambda}{\\|v\\|_2}\\right)$$',
+        description: 'Nuclear norm approximation - low-rank promotion',
+        subdifferential: x => [x / Math.sqrt(x * x + 0.01)],
+        moreauEnvelope: (v, lam) => {
+          const prox = functions.nuclear.prox(v, lam);
+          return Math.sqrt(prox * prox + 0.01) + (1/(2*lam)) * (v - prox) * (v - prox);
+        },
+        applications: 'Matrix completion, low-rank approximation'
+      },
+      group: {
+        name: 'Group LASSO Approx',
+        f: x => Math.abs(x) + 0.1 * x * x, // Group penalty approximation
+        prox: (v, lam) => {
+          const group_norm = Math.abs(v);
+          const shrink_factor = Math.max(0, 1 - lam / group_norm);
+          return v * shrink_factor / (1 + 0.1 * lam);
+        },
+        formula: '$$\\text{Group shrinkage with quadratic correction}$$',
+        description: 'Group LASSO approximation - group sparsity',
+        subdifferential: x => [Math.sign(x) + 0.2 * x],
+        moreauEnvelope: (v, lam) => {
+          const prox = functions.group.prox(v, lam);
+          return Math.abs(prox) + 0.1 * prox * prox + (1/(2*lam)) * (v - prox) * (v - prox);
+        },
+        applications: 'Group feature selection, structured sparsity'
+      }
+    };
+
+    // Setup SVG
+    function setupSVG() {
+      const rect = container.getBoundingClientRect();
+      svg.setAttribute('width', rect.width);
+      svg.setAttribute('height', rect.height);
+      svg.setAttribute('viewBox', `0 0 ${rect.width} ${rect.height}`);
+    }
+
+    // Coordinate transformation
+    function toSVG(x, y) {
+      const rect = container.getBoundingClientRect();
+      const margin = 40;
+      const xRange = 6; // -3 to 3
+      const yRange = 8; // -2 to 6
+      
+      const scaleX = (rect.width - 2 * margin) / xRange;
+      const scaleY = (rect.height - 2 * margin) / yRange;
+      
+      return {
+        x: margin + (x + 3) * scaleX,
+        y: rect.height - margin - (y + 2) * scaleY
+      };
+    }
+
+    // Compute proximal operator
+    function computeProximal() {
+      const func = functions[currentFunction];
+      proximalPoint = func.prox(inputPoint, lambda);
+      
+      // Calculate objective value at proximal point
+      const gValue = func.f(proximalPoint);
+      const quadraticTerm = 0.5 * (proximalPoint - inputPoint) * (proximalPoint - inputPoint) / lambda;
+      const objectiveValue = gValue + quadraticTerm;
+      
+      // Update display
+      document.getElementById('proximalResult').textContent = proximalPoint.toFixed(4);
+      document.getElementById('objectiveValue').textContent = objectiveValue.toFixed(4);
+      document.getElementById('distanceValue').textContent = Math.abs(proximalPoint - inputPoint).toFixed(4);
+      
+      // Update formula
+      document.getElementById('formulaText').textContent = func.formula;
+      
+      // Update interpretation
+      updateInterpretation();
+      
+      // Redraw
+      drawVisualization();
+    }
+
+    // Update interpretation text
+    function updateInterpretation() {
+      const func = functions[currentFunction];
+      let interpretation = func.description;
+      
+      if (proximalPoint !== null) {
+        const shrinkage = Math.abs(inputPoint - proximalPoint);
+        const direction = proximalPoint < inputPoint ? 'toward zero' : 'away from zero';
+        
+        interpretation += `<br><br><strong>Current result:</strong> Input ${inputPoint.toFixed(2)} → Proximal ${proximalPoint.toFixed(2)}`;
+        interpretation += `<br>Shrinkage: ${shrinkage.toFixed(3)} units ${direction}`;
+        
+        if (currentFunction === 'l1') {
+          interpretation += `<br>Soft thresholding with threshold λ = ${lambda}`;
+        } else if (currentFunction === 'indicator') {
+          interpretation += `<br>Projected to feasible interval [-1, 1]`;
+        }
+      }
+      
+      document.getElementById('interpretationText').innerHTML = interpretation;
+    }
+
+    // Draw visualization
+    function drawVisualization() {
+      svg.innerHTML = '';
+      
+      // Draw grid
+      if (document.getElementById('showGrid').checked) {
+        drawGrid();
+      }
+      
+      // Draw axes
+      drawAxes();
+      
+      // Draw original function
+      if (document.getElementById('showOriginal').checked) {
+        drawFunction();
+      }
+      
+      // Draw quadratic term
+      if (document.getElementById('showQuadratic').checked) {
+        drawQuadraticTerm();
+      }
+      
+      // Draw Moreau envelope
+      if (document.getElementById('showMoreau').checked) {
+        drawMoreauEnvelope();
+      }
+      
+      // Draw level curves
+      if (document.getElementById('showLevelCurves').checked) {
+        drawLevelCurves();
+      }
+      
+      // Draw points and connections
+      drawPoints();
+      
+      // Draw gradient
+      if (document.getElementById('showGradient').checked && proximalPoint !== null) {
+        drawGradient();
+      }
+    }
+
+    // Draw grid
+    function drawGrid() {
+      for (let x = -3; x <= 3; x += 0.5) {
+        const start = toSVG(x, -2);
+        const end = toSVG(x, 6);
+        
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        line.setAttribute('x1', start.x);
+        line.setAttribute('y1', start.y);
+        line.setAttribute('x2', end.x);
+        line.setAttribute('y2', end.y);
+        line.setAttribute('class', x === 0 ? 'axis' : 'grid-line');
+        svg.appendChild(line);
+      }
+      
+      for (let y = -2; y <= 6; y += 0.5) {
+        const start = toSVG(-3, y);
+        const end = toSVG(3, y);
+        
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        line.setAttribute('x1', start.x);
+        line.setAttribute('y1', start.y);
+        line.setAttribute('x2', end.x);
+        line.setAttribute('y2', end.y);
+        line.setAttribute('class', y === 0 ? 'axis' : 'grid-line');
+        svg.appendChild(line);
+      }
+    }
+
+    // Draw axes
+    function drawAxes() {
+      // X-axis
+      const xStart = toSVG(-3, 0);
+      const xEnd = toSVG(3, 0);
+      const xAxis = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      xAxis.setAttribute('x1', xStart.x);
+      xAxis.setAttribute('y1', xStart.y);
+      xAxis.setAttribute('x2', xEnd.x);
+      xAxis.setAttribute('y2', xEnd.y);
+      xAxis.setAttribute('class', 'axis');
+      svg.appendChild(xAxis);
+      
+      // Y-axis
+      const yStart = toSVG(0, -2);
+      const yEnd = toSVG(0, 6);
+      const yAxis = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      yAxis.setAttribute('x1', yStart.x);
+      yAxis.setAttribute('y1', yStart.y);
+      yAxis.setAttribute('x2', yEnd.x);
+      yAxis.setAttribute('y2', yEnd.y);
+      yAxis.setAttribute('class', 'axis');
+      svg.appendChild(yAxis);
+      
+      // Labels
+      const xLabel = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      xLabel.setAttribute('x', toSVG(3, 0).x + 10);
+      xLabel.setAttribute('y', toSVG(3, 0).y + 5);
+      xLabel.setAttribute('class', 'label');
+      xLabel.textContent = 'x';
+      svg.appendChild(xLabel);
+      
+      const yLabel = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      yLabel.setAttribute('x', toSVG(0, 6).x - 15);
+      yLabel.setAttribute('y', toSVG(0, 6).y);
+      yLabel.setAttribute('class', 'label');
+      yLabel.textContent = 'g(x)';
+      svg.appendChild(yLabel);
+    }
+
+    // Draw original function
+    function drawFunction() {
+      const func = functions[currentFunction];
+      const points = [];
+      
+      for (let x = -3; x <= 3; x += 0.02) {
+        const y = func.f(x);
+        if (isFinite(y) && y <= 6) {
+          const svgPoint = toSVG(x, Math.min(y, 6));
+          points.push(`${svgPoint.x},${svgPoint.y}`);
+        } else if (y === Infinity) {
+          // Handle indicator function discontinuity
+          if (points.length > 0) {
+            const polyline = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+            polyline.setAttribute('points', points.join(' '));
+            polyline.setAttribute('class', 'function-curve');
+            svg.appendChild(polyline);
+            points.length = 0;
+          }
+        }
+      }
+      
+      if (points.length > 0) {
+        const polyline = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+        polyline.setAttribute('points', points.join(' '));
+        polyline.setAttribute('class', 'function-curve');
+        svg.appendChild(polyline);
+      }
+      
+      // Add function label
+      const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      label.setAttribute('x', toSVG(2, 5).x);
+      label.setAttribute('y', toSVG(2, 5).y);
+      label.setAttribute('class', 'label');
+      label.setAttribute('fill', '#2196F3');
+      label.textContent = `g(x) = ${func.name}`;
+      svg.appendChild(label);
+    }
+
+    // Draw quadratic penalty term
+    function drawQuadraticTerm() {
+      const points = [];
+      
+      for (let x = -3; x <= 3; x += 0.02) {
+        const y = 0.5 * (x - inputPoint) * (x - inputPoint) / lambda;
+        if (y <= 6) {
+          const svgPoint = toSVG(x, y);
+          points.push(`${svgPoint.x},${svgPoint.y}`);
+        }
+      }
+      
+      const polyline = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+      polyline.setAttribute('points', points.join(' '));
+      polyline.setAttribute('class', 'quadratic-term');
+      svg.appendChild(polyline);
+      
+      // Add label
+      const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      label.setAttribute('x', toSVG(-2, 4).x);
+      label.setAttribute('y', toSVG(-2, 4).y);
+      label.setAttribute('class', 'label');
+      label.setAttribute('fill', '#9C27B0');
+      label.textContent = `½||x - v||²/λ`;
+      svg.appendChild(label);
+    }
+
+    // Draw Moreau envelope
+    function drawMoreauEnvelope() {
+      const func = functions[currentFunction];
+      const points = [];
+      
+      for (let x = -3; x <= 3; x += 0.02) {
+        const prox = func.prox(x, lambda);
+        const envelope = func.f(prox) + 0.5 * (prox - x) * (prox - x) / lambda;
+        
+        if (isFinite(envelope) && envelope <= 6) {
+          const svgPoint = toSVG(x, envelope);
+          points.push(`${svgPoint.x},${svgPoint.y}`);
+        }
+      }
+      
+      if (points.length > 0) {
+        const polyline = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+        polyline.setAttribute('points', points.join(' '));
+        polyline.setAttribute('class', 'proximal-function');
+        svg.appendChild(polyline);
+        
+        // Add label
+        const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        label.setAttribute('x', toSVG(-2, 2).x);
+        label.setAttribute('y', toSVG(-2, 2).y);
+        label.setAttribute('class', 'label');
+        label.setAttribute('fill', '#FF9800');
+        label.textContent = `Moreau envelope`;
+        svg.appendChild(label);
+      }
+    }
+
+    // Draw level curves of the proximal objective
+    function drawLevelCurves() {
+      const func = functions[currentFunction];
+      const levels = [0.5, 1, 2, 3];
+      
+      levels.forEach((level, i) => {
+        const points = [];
+        
+        for (let x = -3; x <= 3; x += 0.05) {
+          const gx = func.f(x);
+          const quadTerm = 0.5 * (x - inputPoint) * (x - inputPoint) / lambda;
+          const totalValue = gx + quadTerm;
+          
+          if (isFinite(totalValue) && Math.abs(totalValue - level) < 0.1) {
+            const svgPoint = toSVG(x, 0.1 * i - 1.5);
+            points.push(`${svgPoint.x},${svgPoint.y}`);
+          }
+        }
+        
+        if (points.length > 1) {
+          const polyline = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+          polyline.setAttribute('points', points.join(' '));
+          polyline.setAttribute('class', 'level-curve');
+          svg.appendChild(polyline);
+        }
+      });
+    }
+
+    // Draw points and connections
+    function drawPoints() {
+      // Input point
+      const inputSVG = toSVG(inputPoint, 0);
+      const inputCircle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      inputCircle.setAttribute('cx', inputSVG.x);
+      inputCircle.setAttribute('cy', inputSVG.y);
+      inputCircle.setAttribute('r', 6);
+      inputCircle.setAttribute('class', 'input-point');
+      svg.appendChild(inputCircle);
+      
+      // Input label
+      const inputLabel = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      inputLabel.setAttribute('x', inputSVG.x + 10);
+      inputLabel.setAttribute('y', inputSVG.y - 10);
+      inputLabel.setAttribute('class', 'label');
+      inputLabel.textContent = `v = ${inputPoint.toFixed(2)}`;
+      svg.appendChild(inputLabel);
+      
+      // Proximal point
+      if (proximalPoint !== null) {
+        const proxSVG = toSVG(proximalPoint, 0);
+        const proxCircle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        proxCircle.setAttribute('cx', proxSVG.x);
+        proxCircle.setAttribute('cy', proxSVG.y);
+        proxCircle.setAttribute('r', 8);
+        proxCircle.setAttribute('class', 'proximal-point');
+        svg.appendChild(proxCircle);
+        
+        // Proximal label
+        const proxLabel = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        proxLabel.setAttribute('x', proxSVG.x + 10);
+        proxLabel.setAttribute('y', proxSVG.y + 20);
+        proxLabel.setAttribute('class', 'label');
+        proxLabel.textContent = `prox = ${proximalPoint.toFixed(2)}`;
+        svg.appendChild(proxLabel);
+        
+        // Connection line
+        const connection = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        connection.setAttribute('x1', inputSVG.x);
+        connection.setAttribute('y1', inputSVG.y);
+        connection.setAttribute('x2', proxSVG.x);
+        connection.setAttribute('y2', proxSVG.y);
+        connection.setAttribute('class', 'connection-line');
+        svg.appendChild(connection);
+        
+        // Show point on function
+        const func = functions[currentFunction];
+        const funcValue = func.f(proximalPoint);
+        if (isFinite(funcValue) && funcValue <= 6) {
+          const funcPoint = toSVG(proximalPoint, funcValue);
+          const funcCircle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          funcCircle.setAttribute('cx', funcPoint.x);
+          funcCircle.setAttribute('cy', funcPoint.y);
+          funcCircle.setAttribute('r', 4);
+          funcCircle.setAttribute('fill', '#4CAF50');
+          funcCircle.setAttribute('stroke', 'white');
+          funcCircle.setAttribute('stroke-width', '1');
+          svg.appendChild(funcCircle);
+        }
+      }
+    }
+
+    // Draw gradient
+    function drawGradient() {
+      if (proximalPoint === null) return;
+      
+      const func = functions[currentFunction];
+      const subdiff = func.subdifferential(proximalPoint);
+      
+      // For simplicity, just show direction of gradient/subgradient
+      const grad = Array.isArray(subdiff) ? subdiff[0] : subdiff;
+      
+      const startPoint = toSVG(proximalPoint, 0);
+      const endPoint = toSVG(proximalPoint + 0.3 * Math.sign(grad), 0.3 * Math.abs(grad));
+      
+      const arrow = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      arrow.setAttribute('x1', startPoint.x);
+      arrow.setAttribute('y1', startPoint.y);
+      arrow.setAttribute('x2', endPoint.x);
+      arrow.setAttribute('y2', endPoint.y);
+      arrow.setAttribute('class', 'gradient-arrow');
+      svg.appendChild(arrow);
+      
+      // Arrow head
+      const angle = Math.atan2(endPoint.y - startPoint.y, endPoint.x - startPoint.x);
+      const arrowLength = 8;
+      const arrowAngle = Math.PI / 6;
+      
+      const arrow1 = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      arrow1.setAttribute('x1', endPoint.x);
+      arrow1.setAttribute('y1', endPoint.y);
+      arrow1.setAttribute('x2', endPoint.x - arrowLength * Math.cos(angle - arrowAngle));
+      arrow1.setAttribute('y2', endPoint.y - arrowLength * Math.sin(angle - arrowAngle));
+      arrow1.setAttribute('class', 'gradient-arrow');
+      svg.appendChild(arrow1);
+      
+      const arrow2 = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      arrow2.setAttribute('x1', endPoint.x);
+      arrow2.setAttribute('y1', endPoint.y);
+      arrow2.setAttribute('x2', endPoint.x - arrowLength * Math.cos(angle + arrowAngle));
+      arrow2.setAttribute('y2', endPoint.y - arrowLength * Math.sin(angle + arrowAngle));
+      arrow2.setAttribute('class', 'gradient-arrow');
+      svg.appendChild(arrow2);
+    }
+
+    // Animate lambda
+    async function animateLambda() {
+      if (isAnimating) return;
+      
+      isAnimating = true;
+      document.getElementById('animateBtn').disabled = true;
+      
+      const originalLambda = lambda;
+      
+      // Animate from 0.1 to 2 and back
+      for (let l = 0.1; l <= 2; l += 0.05) {
+        lambda = l;
+        document.getElementById('lambda').value = lambda;
+        document.getElementById('lambdaValue').textContent = lambda.toFixed(2);
+        document.getElementById('currentLambda').textContent = lambda.toFixed(2);
+        computeProximal();
+        await new Promise(resolve => setTimeout(resolve, 50));
+        if (!isAnimating) break;
+      }
+      
+      for (let l = 2; l >= 0.1; l -= 0.05) {
+        lambda = l;
+        document.getElementById('lambda').value = lambda;
+        document.getElementById('lambdaValue').textContent = lambda.toFixed(2);
+        document.getElementById('currentLambda').textContent = lambda.toFixed(2);
+        computeProximal();
+        await new Promise(resolve => setTimeout(resolve, 50));
+        if (!isAnimating) break;
+      }
+      
+      // Restore original lambda
+      lambda = originalLambda;
+      document.getElementById('lambda').value = lambda;
+      document.getElementById('lambdaValue').textContent = lambda.toFixed(2);
+      document.getElementById('currentLambda').textContent = lambda.toFixed(2);
+      computeProximal();
+      
+      isAnimating = false;
+      document.getElementById('animateBtn').disabled = false;
+    }
+
+    // Event listeners
+    document.getElementById('functionSelect').addEventListener('change', (e) => {
+      currentFunction = e.target.value;
+      document.getElementById('functionName').textContent = functions[currentFunction].name;
+      if (proximalPoint !== null) {
+        computeProximal();
+      } else {
+        drawVisualization();
+      }
+    });
+
+    document.getElementById('inputPoint').addEventListener('input', (e) => {
+      inputPoint = parseFloat(e.target.value);
+      document.getElementById('inputPointValue').textContent = inputPoint.toFixed(1);
+      document.getElementById('currentInput').textContent = inputPoint.toFixed(2);
+      if (proximalPoint !== null) {
+        computeProximal();
+      } else {
+        drawVisualization();
+      }
+    });
+
+    document.getElementById('lambda').addEventListener('input', (e) => {
+      lambda = parseFloat(e.target.value);
+      document.getElementById('lambdaValue').textContent = lambda.toFixed(1);
+      document.getElementById('currentLambda').textContent = lambda.toFixed(2);
+      if (proximalPoint !== null) {
+        computeProximal();
+      }
+    });
+
+    document.getElementById('computeBtn').addEventListener('click', computeProximal);
+    document.getElementById('animateBtn').addEventListener('click', animateLambda);
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      isAnimating = false;
+      proximalPoint = null;
+      document.getElementById('proximalResult').textContent = '-';
+      document.getElementById('objectiveValue').textContent = '-';
+      document.getElementById('distanceValue').textContent = '-';
+      document.getElementById('formulaText').textContent = 'Select a function to see formula';
+      document.getElementById('interpretationText').textContent = 'The proximal operator "shrinks" or "projects" the input point toward regions where g(x) is small, balanced by staying close to the original point.';
+      drawVisualization();
+    });
+
+    // Checkbox event listeners
+    ['showOriginal', 'showQuadratic', 'showMoreau', 'showGradient', 'showLevelCurves', 'showGrid'].forEach(id => {
+      document.getElementById(id).addEventListener('change', drawVisualization);
+    });
+
+    // Mouse interaction
+    svg.addEventListener('click', (event) => {
+      const rect = svg.getBoundingClientRect();
+      const svgX = event.clientX - rect.left;
+      const mouseX = (svgX - 40) * 6 / (rect.width - 80) - 3;
+      
+      if (mouseX >= -3 && mouseX <= 3) {
+        inputPoint = mouseX;
+        document.getElementById('inputPoint').value = inputPoint;
+        document.getElementById('inputPointValue').textContent = inputPoint.toFixed(1);
+        document.getElementById('currentInput').textContent = inputPoint.toFixed(2);
+        
+        if (proximalPoint !== null) {
+          computeProximal();
+        } else {
+          drawVisualization();
+        }
+      }
+    });
+
+    // Window resize
+    window.addEventListener('resize', () => {
+      setupSVG();
+      drawVisualization();
+    });
+
+    // Initialize
+    setupSVG();
+    document.getElementById('functionName').textContent = functions[currentFunction].name;
+    document.getElementById('currentInput').textContent = inputPoint.toFixed(2);
+    document.getElementById('currentLambda').textContent = lambda.toFixed(2);
+    drawVisualization();
+  
+</script>
+  <script src="lab-shell.js"></script>
+</body>
+</html>

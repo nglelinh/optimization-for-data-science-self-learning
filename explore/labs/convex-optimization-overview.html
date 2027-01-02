@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tổng quan Tối ưu hóa Lồi · Khám phá Tối ưu hóa cho Khoa học Dữ liệu</title>
+  <link rel="stylesheet" href="lab-shell.css">
+  <script data-mj-inline="1">
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body class="explore-lab-2pane" data-theme-key="opt-explore-theme">
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="btn" href="../../">← Trang chủ</a>
+      <a class="btn" href="../">☰ Khám phá</a>
+      <span class="brand"><span class="brand-dot"></span><span>Tổng quan Tối ưu hóa Lồi</span></span>
+      <nav class="breadcrumb" aria-label="Vị trí"><span>/</span><span class="crumb-current">Interactive Lab</span></nav>
+    </div>
+    <div class="topbar-right">
+      <button type="button" class="btn" id="lab-theme-toggle">☾ Tối</button>
+    </div>
+  </header>
+
+  <div class="chipbar" role="tablist" aria-label="Các bước thực hành">
+    <span class="chip-label">Các bước</span>
+    <button type="button" class="chip active" role="tab" data-step-target="1"><span class="chip-dot"></span> 1. Phòng thí nghiệm tương tác</button>
+  </div>
+
+  <main class="workspace">
+    <section class="stage-pane" aria-label="Khu vực tương tác">
+      <div class="step-banner">
+        <span class="step-badge" id="lab-step-badge">BƯỚC 1/1</span>
+        <span id="lab-step-summary">Thay đổi tham số và quan sát kết quả trực quan cho Tổng quan Tối ưu hóa Lồi.</span>
+      </div>
+      <div class="stage-body">
+        <div class="lab-step-panel is-active" data-lab-step="1" data-step-summary="Thay đổi tham số và quan sát kết quả trực quan cho Tổng quan Tối ưu hóa Lồi.">
+<div class="lab-card"><div class="controls">
+<div class="control-group">
+<h3>📊 So sánh Hàm Lồi và Không Lồi</h3>
+<div class="function-selector">
+<button class="active" onclick="setComparison('convex')">Hàm Lồi</button>
+<button onclick="setComparison('nonconvex')">Hàm Không Lồi</button>
+</div>
+<div class="control-row">
+<label>Điểm x:</label>
+<input id="pointX" max="3" min="-3" step="0.1" type="range" value="0"/>
+<input id="pointXValue" max="3" min="-3" step="0.1" type="number" value="0"/>
+</div>
+<div class="control-row">
+<label>Điểm y:</label>
+<input id="pointY" max="3" min="-3" step="0.1" type="range" value="1"/>
+<input id="pointYValue" max="3" min="-3" step="0.1" type="number" value="1"/>
+</div>
+<div class="control-row">
+<label>Tham số t:</label>
+<input id="parameterT" max="1" min="0" step="0.01" type="range" value="0.5"/>
+<input id="parameterTValue" max="1" min="0" step="0.01" type="number" value="0.5"/>
+</div>
+<div class="convexity-test">
+<strong>Kiểm tra tính lồi:</strong><br/>
+<span id="convexityResult">Đang tính...</span>
+</div>
+</div>
+<div class="control-group">
+<h3>🎯 Điều kiện Tối ưu Bậc nhất</h3>
+<div class="function-selector">
+<button class="active" onclick="setOptimization('unconstrained')">Không ràng buộc</button>
+<button onclick="setOptimization('constrained')">Có ràng buộc</button>
+</div>
+<div class="control-row">
+<label>Điểm hiện tại:</label>
+<input id="currentPoint" max="2" min="-2" step="0.1" type="range" value="0"/>
+<input id="currentPointValue" max="2" min="-2" step="0.1" type="number" value="0"/>
+</div>
+<div class="control-row">
+<label>Ràng buộc:</label>
+<input id="constraintBound" max="1" min="-1" step="0.1" type="range" value="0.5"/>
+<input id="constraintBoundValue" max="1" min="-1" step="0.1" type="number" value="0.5"/>
+</div>
+<div class="optimality-info">
+<strong>Điều kiện tối ưu:</strong><br/>
+<span id="optimalityResult">Đang tính...</span>
+</div>
+</div>
+</div></div><div class="lab-card"><div class="canvas-container">
+<canvas height="600" id="convexCanvas" width="800"></canvas>
+</div></div><div class="lab-card"><div class="main-container">
+<div class="header">
+<h1>Bài Toán Tối Ưu Lồi</h1>
+
+<p>Khám phá tương tác về lý thuyết và ứng dụng của tối ưu hóa lồi</p>
+</div>
+<div class="content-wrapper">
+<div class="theory-section">
+<h2>📖 LÝ THUYẾT</h2>
+<div class="math-content">
+<h3>1. Bài Toán Tối Ưu Lồi</h3>
+<p><strong>Định nghĩa:</strong> Một bài toán tối ưu được gọi là <em>lồi</em> nếu có dạng:</p>
+                    $$\begin{align}
+                    \min \quad &amp; f(x) \\
+                    \text{s.t.} \quad &amp; g_i(x) \leq 0, \quad i = 1,\ldots,m \\
+                    &amp; Ax = b
+                    \end{align}$$
+                    trong đó $f, g_i$ là các hàm lồi và tập ràng buộc là tập lồi.
+                    
+                    <div class="concept-box">
+<h4>Tính chất quan trọng:</h4>
+<ul>
+<li><strong>Nghiệm địa phương là nghiệm toàn cục:</strong> Mọi cực tiểu địa phương đều là cực tiểu toàn cục</li>
+<li><strong>Tính chất First-Order:</strong> $x^*$ tối ưu ⟺ $\nabla f(x^*)^T(x - x^*) \geq 0, \forall x \in \mathcal{F}$</li>
+<li><strong>Hiệu quả thuật toán:</strong> Nhiều thuật toán hiệu quả với đảm bảo hội tụ</li>
+</ul>
+</div>
+</div>
+<div class="math-content">
+<h3>2. Hàm Lồi và Tính Chất</h3>
+<p><strong>Định nghĩa:</strong> Hàm $f: \mathbb{R}^n \to \mathbb{R}$ là lồi nếu:</p>
+                    $$f(\lambda x + (1-\lambda)y) \leq \lambda f(x) + (1-\lambda)f(y)$$
+                    với mọi $x, y \in \text{dom}(f)$ và $\lambda \in [0,1]$.
+                    
+                    <div class="concept-box">
+<h4>Tiêu chí kiểm tra tính lồi:</h4>
+<ul>
+<li><strong>First-order:</strong> $f$ khả vi và $f(y) \geq f(x) + \nabla f(x)^T(y-x)$</li>
+<li><strong>Second-order:</strong> $f$ khả vi hai lần và $\nabla^2 f(x) \succeq 0$</li>
+<li><strong>Jensen's inequality:</strong> $f(E[X]) \leq E[f(X)]$</li>
+</ul>
+</div>
+</div>
+<div class="math-content">
+<h3>3. Điều Kiện Tối Ưu KKT</h3>
+<p>Cho bài toán tối ưu lồi, tại nghiệm tối ưu $x^*$ tồn tại nhân tử Lagrange $\lambda^* \geq 0, \nu^*$:</p>
+                    $$\begin{align}
+                    \nabla f(x^*) + \sum_{i=1}^m \lambda_i^* \nabla g_i(x^*) + A^T\nu^* &amp;= 0 \\
+                    g_i(x^*) &amp;\leq 0, \quad i = 1,\ldots,m \\
+                    \lambda_i^* &amp;\geq 0, \quad i = 1,\ldots,m \\
+                    \lambda_i^* g_i(x^*) &amp;= 0, \quad i = 1,\ldots,m \\
+                    Ax^* &amp;= b
+                    \end{align}$$
+                    
+                    <div class="concept-box">
+<h4>Ý nghĩa hình học:</h4>
+<ul>
+<li><strong>Stationarity:</strong> Gradient của hàm mục tiêu cân bằng với gradient các ràng buộc</li>
+<li><strong>Complementary slackness:</strong> Chỉ ràng buộc "active" mới có ảnh hưởng</li>
+<li><strong>Dual feasibility:</strong> Nhân tử Lagrange không âm</li>
+</ul>
+</div>
+</div>
+<div class="math-content">
+<h3>4. Thuật Toán Tối Ưu Lồi</h3>
+<div class="concept-box">
+<h4>Gradient Descent:</h4>
+<p>$$x^{(k+1)} = x^{(k)} - \alpha_k \nabla f(x^{(k)})$$</p>
+<ul>
+<li><strong>Tốc độ hội tụ:</strong> $O(1/k)$ cho hàm lồi, $O(\rho^k)$ cho hàm lồi mạnh</li>
+<li><strong>Điều kiện:</strong> $\alpha_k$ thỏa mãn điều kiện Armijo</li>
+</ul>
+</div>
+<div class="concept-box">
+<h4>Newton's Method:</h4>
+<p>$$x^{(k+1)} = x^{(k)} - [\nabla^2 f(x^{(k)})]^{-1} \nabla f(x^{(k)})$$</p>
+<ul>
+<li><strong>Tốc độ hội tụ:</strong> Quadratic convergence gần nghiệm</li>
+<li><strong>Chi phí:</strong> Cần tính toán và nghịch đảo Hessian</li>
+</ul>
+</div>
+</div>
+<div class="math-content">
+<h3>5. Duality trong Tối Ưu Lồi</h3>
+<p><strong>Hàm Lagrange:</strong></p>
+                    $$L(x, \lambda, \nu) = f(x) + \sum_{i=1}^m \lambda_i g_i(x) + \nu^T(Ax - b)$$
+                    
+                    <p><strong>Bài toán đối ngẫu:</strong></p>
+                    $$\max_{\lambda \geq 0, \nu} \min_x L(x, \lambda, \nu) = \max_{\lambda \geq 0, \nu} g(\lambda, \nu)$$
+                    
+                    <div class="concept-box">
+<h4>Strong Duality:</h4>
+<p>Với bài toán lồi và điều kiện Slater, ta có:</p>
+<ul>
+<li><strong>Duality gap = 0:</strong> $f(x^*) = g(\lambda^*, \nu^*)$</li>
+<li><strong>Saddle point property:</strong> $(x^*, \lambda^*, \nu^*)$ là điểm yên ngựa</li>
+<li><strong>Complementary slackness:</strong> $\lambda_i^* g_i(x^*) = 0$</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="interactive-section">
+<h2>🎮 MINH HỌA TƯƠNG TÁC</h2>
+<div class="visualization-container">
+<p><strong>Hướng dẫn sử dụng:</strong></p>
+<ul>
+<li>📊 <strong>So sánh hàm:</strong> Chuyển đổi giữa hàm lồi và không lồi</li>
+<li>🎯 <strong>Điều chỉnh tham số:</strong> Thay đổi các tham số để quan sát tính lồi</li>
+<li>🔍 <strong>Phân tích gradient:</strong> Xem hướng gradient và điều kiện tối ưu</li>
+<li>⚙️ <strong>Thuật toán:</strong> Mô phỏng các thuật toán tối ưu khác nhau</li>
+</ul>
+<div class="container">
+<h1>🔷 Minh họa Bài toán Tối ưu Lồi</h1>
+<div class="controls">
+<div class="control-group">
+<h3>📊 So sánh Hàm Lồi và Không Lồi</h3>
+<div class="function-selector">
+<button class="active" onclick="setComparison('convex')">Hàm Lồi</button>
+<button onclick="setComparison('nonconvex')">Hàm Không Lồi</button>
+</div>
+<div class="control-row">
+<label>Điểm x:</label>
+<input id="pointX" max="3" min="-3" step="0.1" type="range" value="0"/>
+<input id="pointXValue" max="3" min="-3" step="0.1" type="number" value="0"/>
+</div>
+<div class="control-row">
+<label>Điểm y:</label>
+<input id="pointY" max="3" min="-3" step="0.1" type="range" value="1"/>
+<input id="pointYValue" max="3" min="-3" step="0.1" type="number" value="1"/>
+</div>
+<div class="control-row">
+<label>Tham số t:</label>
+<input id="parameterT" max="1" min="0" step="0.01" type="range" value="0.5"/>
+<input id="parameterTValue" max="1" min="0" step="0.01" type="number" value="0.5"/>
+</div>
+<div class="convexity-test">
+<strong>Kiểm tra tính lồi:</strong><br/>
+<span id="convexityResult">Đang tính...</span>
+</div>
+</div>
+<div class="control-group">
+<h3>🎯 Điều kiện Tối ưu Bậc nhất</h3>
+<div class="function-selector">
+<button class="active" onclick="setOptimization('unconstrained')">Không ràng buộc</button>
+<button onclick="setOptimization('constrained')">Có ràng buộc</button>
+</div>
+<div class="control-row">
+<label>Điểm hiện tại:</label>
+<input id="currentPoint" max="2" min="-2" step="0.1" type="range" value="0"/>
+<input id="currentPointValue" max="2" min="-2" step="0.1" type="number" value="0"/>
+</div>
+<div class="control-row">
+<label>Ràng buộc:</label>
+<input id="constraintBound" max="1" min="-1" step="0.1" type="range" value="0.5"/>
+<input id="constraintBoundValue" max="1" min="-1" step="0.1" type="number" value="0.5"/>
+</div>
+<div class="optimality-info">
+<strong>Điều kiện tối ưu:</strong><br/>
+<span id="optimalityResult">Đang tính...</span>
+</div>
+</div>
+</div>
+<div class="canvas-container">
+<canvas height="600" id="convexCanvas" width="800"></canvas>
+</div>
+<div class="info-panel">
+<h3>📚 Thông tin Chi tiết</h3>
+<div class="comparison-grid">
+<div class="comparison-card">
+<h4>🔷 Hàm Lồi</h4>
+<div class="formula">
+<strong>Định nghĩa:</strong> f(tx + (1-t)y) ≤ tf(x) + (1-t)f(y)<br/>
+<strong>Ví dụ:</strong> f(x) = x², f(x) = e^x, f(x) = |x|
+                    </div>
+<ul>
+<li>Mọi cực tiểu cục bộ là cực tiểu toàn cục</li>
+<li>Điều kiện cần và đủ: ∇f(x*) = 0</li>
+<li>Dễ tối ưu hóa</li>
+</ul>
+</div>
+<div class="comparison-card">
+<h4>🔶 Hàm Không Lồi</h4>
+<div class="formula">
+<strong>Định nghĩa:</strong> ∃x,y,t: f(tx + (1-t)y) &gt; tf(x) + (1-t)f(y)<br/>
+<strong>Ví dụ:</strong> f(x) = x³ - 3x, f(x) = sin(x)
+                    </div>
+<ul>
+<li>Có thể có nhiều cực tiểu cục bộ</li>
+<li>Khó tối ưu hóa</li>
+<li>Cần thuật toán đặc biệt</li>
+</ul>
+</div>
+</div>
+<div class="formula">
+<strong>Điều kiện Tối ưu Bậc nhất:</strong><br/>
+<strong>Không ràng buộc:</strong> ∇f(x*) = 0<br/>
+<strong>Có ràng buộc:</strong> ∇f(x*)ᵀ(x - x*) ≥ 0, ∀x ∈ C
+            </div>
+<div class="formula">
+<strong>Ví dụ Bài toán Tối ưu Lồi:</strong><br/>
+                • Linear Programming (LP): min cᵀx s.t. Ax ≤ b<br/>
+                • Quadratic Programming (QP): min ½xᵀQx + cᵀx s.t. Ax ≤ b<br/>
+                • Support Vector Machine (SVM): min ½||w||² s.t. yᵢ(wᵀxᵢ + b) ≥ 1
+            </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+
+
+
+
+
+
+
+
+
+</div></div>
+        </div>
+      </div>
+      <div class="stage-controls">
+        <button type="button" class="btn" id="lab-prev-btn">← Bước trước</button>
+        <span class="ctrl-hint" id="lab-step-hint">Bước 1 / 1 · Dùng phím ← / → để chuyển bước</span>
+        <button type="button" class="btn btn-primary" id="lab-next-btn">Bước tiếp →</button>
+      </div>
+    </section>
+
+    <aside class="info-pane" aria-label="Giải thích lý thuyết">
+      <div class="lab-info-panel is-active" data-lab-info="1">
+        <span class="level-tag">Bước 1 / 1 · Thực hành & Lý thuyết</span>
+        <h1 class="info-title">Tổng quan Tối ưu hóa Lồi</h1>
+        <p class="info-lead">Vì sao mọi cực tiểu địa phương của bài toán lồi đều là cực tiểu toàn cục.</p>
+<div class="info-sec"><h2>Câu chuyện mở đầu: Lời hứa vàng của Tối ưu lồi — 'cực tiểu địa phương = cực tiểu toàn cục'</h2>
+<p>Trong học máy cổ điển (Ridge, Lasso, Logistic Regression, SVM), ta cố tình chọn hàm mất mát lồi để bất kỳ thuật toán hạ dốc nào hội tụ đều tìm đúng đáp án tốt nhất toàn cục mà không phụ thuộc điểm khởi tạo.</p>
+</div>
+<div class="info-sec">
+<h2>✏️ Ví dụ tính tay: $\min_{x \ge 1} f(x) = (x - 0{,}5)^2$</h2>
+<p>1. Cực tiểu tự do nằm tại $x = 0{,}5$, nằm ngoài miền $x \ge 1$.<br/>2. Tại biên $x^* = 1$: $f'(1)(x - 1) = 1 \cdot (x - 1) \ge 0$ với mọi $x \ge 1$ ⇒ thỏa điều kiện tối ưu bậc nhất!</p>
+</div>
+<div class="fact-box accent">
+<strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="convex_constraints_feasible_regions.html">Miền khả thi lồi</a> → <strong>Trọng tâm: Bài toán Tối ưu lồi &amp; điều kiện tối ưu bậc nhất</strong> → Mở rộng: <a href="convex_conjugates_duality.html">Hàm liên hợp &amp; Đối ngẫu</a>
+</div><div class="info-sec"><div class="info-panel">
+<h3>📚 Thông tin Chi tiết</h3>
+<div class="comparison-grid">
+<div class="comparison-card">
+<h4>🔷 Hàm Lồi</h4>
+<div class="formula">
+<strong>Định nghĩa:</strong> f(tx + (1-t)y) ≤ tf(x) + (1-t)f(y)<br/>
+<strong>Ví dụ:</strong> f(x) = x², f(x) = e^x, f(x) = |x|
+                    </div>
+<ul>
+<li>Mọi cực tiểu cục bộ là cực tiểu toàn cục</li>
+<li>Điều kiện cần và đủ: ∇f(x*) = 0</li>
+<li>Dễ tối ưu hóa</li>
+</ul>
+</div>
+<div class="comparison-card">
+<h4>🔶 Hàm Không Lồi</h4>
+<div class="formula">
+<strong>Định nghĩa:</strong> ∃x,y,t: f(tx + (1-t)y) &gt; tf(x) + (1-t)f(y)<br/>
+<strong>Ví dụ:</strong> f(x) = x³ - 3x, f(x) = sin(x)
+                    </div>
+<ul>
+<li>Có thể có nhiều cực tiểu cục bộ</li>
+<li>Khó tối ưu hóa</li>
+<li>Cần thuật toán đặc biệt</li>
+</ul>
+</div>
+</div>
+<div class="formula">
+<strong>Điều kiện Tối ưu Bậc nhất:</strong><br/>
+<strong>Không ràng buộc:</strong> ∇f(x*) = 0<br/>
+<strong>Có ràng buộc:</strong> ∇f(x*)ᵀ(x - x*) ≥ 0, ∀x ∈ C
+            </div>
+<div class="formula">
+<strong>Ví dụ Bài toán Tối ưu Lồi:</strong><br/>
+                • Linear Programming (LP): min cᵀx s.t. Ax ≤ b<br/>
+                • Quadratic Programming (QP): min ½xᵀQx + cᵀx s.t. Ax ≤ b<br/>
+                • Support Vector Machine (SVM): min ½||w||² s.t. yᵢ(wᵀxᵢ + b) ≥ 1
+            </div>
+</div></div><div class="info-sec"><h2>🎬 Video tham khảo</h2><ul class="lesson-links"><li><a href="https://www.youtube.com/watch?v=McLq1hEq3UY" target="_blank" rel="noopener noreferrer">↗ Lecture 1 | Convex Optimization I (Stanford)</a></li><li><a href="https://www.youtube.com/watch?v=l5OUNaVdxqs" target="_blank" rel="noopener noreferrer">↗ Convex Functions</a></li></ul></div>
+      </div>
+    </aside>
+  </main>
+
+<script>
+
+        // Canvas setup
+        const canvas = document.getElementById('convexCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        // State
+        let comparisonType = 'convex';
+        let optimizationType = 'unconstrained';
+        let pointX = 0;
+        let pointY = 1;
+        let parameterT = 0.5;
+        let currentPoint = 0;
+        let constraintBound = 0.5;
+        
+        // Function definitions
+        const functions = {
+            convex: {
+                name: 'f(x) = x²',
+                evaluate: (x) => x * x,
+                derivative: (x) => 2 * x,
+                secondDerivative: (x) => 2
+            },
+            nonconvex: {
+                name: 'f(x) = x³ - 3x',
+                evaluate: (x) => x * x * x - 3 * x,
+                derivative: (x) => 3 * x * x - 3,
+                secondDerivative: (x) => 6 * x
+            }
+        };
+        
+        // Update parameters
+        function updateParameters() {
+            pointX = parseFloat(document.getElementById('pointXValue').value);
+            pointY = parseFloat(document.getElementById('pointYValue').value);
+            parameterT = parseFloat(document.getElementById('parameterTValue').value);
+            currentPoint = parseFloat(document.getElementById('currentPointValue').value);
+            constraintBound = parseFloat(document.getElementById('constraintBoundValue').value);
+        }
+        
+        // Set comparison type
+        function setComparison(type) {
+            comparisonType = type;
+            document.querySelectorAll('.function-selector button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            updateConvexityTest();
+            drawComparison();
+        }
+        
+        // Set optimization type
+        function setOptimization(type) {
+            optimizationType = type;
+            document.querySelectorAll('.function-selector button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            updateOptimalityTest();
+            drawComparison();
+        }
+        
+        // Test convexity
+        function updateConvexityTest() {
+            const func = functions[comparisonType];
+            const f1 = func.evaluate(pointX);
+            const f2 = func.evaluate(pointY);
+            const interpolatedPoint = parameterT * pointX + (1 - parameterT) * pointY;
+            const fInterpolated = func.evaluate(interpolatedPoint);
+            const linearInterpolation = parameterT * f1 + (1 - parameterT) * f2;
+            
+            const isConvex = fInterpolated <= linearInterpolation;
+            
+            document.getElementById('convexityResult').innerHTML = `
+                f(${pointX.toFixed(2)}) = ${f1.toFixed(3)}<br>
+                f(${pointY.toFixed(2)}) = ${f2.toFixed(3)}<br>
+                f(${interpolatedPoint.toFixed(2)}) = ${fInterpolated.toFixed(3)}<br>
+                ${parameterT.toFixed(2)}×f(${pointX.toFixed(2)}) + ${(1-parameterT).toFixed(2)}×f(${pointY.toFixed(2)}) = ${linearInterpolation.toFixed(3)}<br>
+                <strong>Kết quả:</strong> ${isConvex ? '✅ Lồi' : '❌ Không lồi'}
+            `;
+        }
+        
+        // Test optimality
+        function updateOptimalityTest() {
+            const func = functions.convex;
+            const gradient = func.derivative(currentPoint);
+            const functionValue = func.evaluate(currentPoint);
+            
+            let result = '';
+            
+            if (optimizationType === 'unconstrained') {
+                const isOptimal = Math.abs(gradient) < 0.01;
+                result = `
+                    ∇f(${currentPoint.toFixed(2)}) = ${gradient.toFixed(3)}<br>
+                    <strong>Điều kiện:</strong> ∇f(x*) = 0<br>
+                    <strong>Kết quả:</strong> ${isOptimal ? '✅ Tối ưu' : '❌ Không tối ưu'}
+                `;
+            } else {
+                const constraintViolation = currentPoint - constraintBound;
+                const isFeasible = constraintViolation <= 0;
+                const optimalityCondition = gradient * constraintViolation >= 0;
+                
+                result = `
+                    ∇f(${currentPoint.toFixed(2)}) = ${gradient.toFixed(3)}<br>
+                    x - b = ${constraintViolation.toFixed(3)}<br>
+                    <strong>Điều kiện:</strong> ∇f(x*)(x - x*) ≥ 0<br>
+                    <strong>Khả thi:</strong> ${isFeasible ? '✅' : '❌'}<br>
+                    <strong>Tối ưu:</strong> ${optimalityCondition ? '✅' : '❌'}
+                `;
+            }
+            
+            document.getElementById('optimalityResult').innerHTML = result;
+        }
+        
+        // Draw comparison
+        function drawComparison() {
+            // Clear canvas
+            ctx.fillStyle = 'white';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Set up coordinate system
+            const margin = 50;
+            const width = canvas.width - 2 * margin;
+            const height = canvas.height - 2 * margin;
+            const xMin = -3;
+            const xMax = 3;
+            const scaleX = width / (xMax - xMin);
+            const scaleY = height / 20;
+            
+            // Transform function
+            function transform(x, y) {
+                return {
+                    x: margin + (x - xMin) * scaleX,
+                    y: canvas.height - margin - (y + 10) * scaleY
+                };
+            }
+            
+            // Draw grid
+            ctx.strokeStyle = '#f0f0f0';
+            ctx.lineWidth = 1;
+            for (let i = xMin; i <= xMax; i++) {
+                const pos = transform(i, 0);
+                ctx.beginPath();
+                ctx.moveTo(pos.x, margin);
+                ctx.lineTo(pos.x, canvas.height - margin);
+                ctx.stroke();
+            }
+            for (let i = -10; i <= 10; i++) {
+                const pos = transform(0, i);
+                ctx.beginPath();
+                ctx.moveTo(margin, pos.y);
+                ctx.lineTo(canvas.width - margin, pos.y);
+                ctx.stroke();
+            }
+            
+            // Draw axes
+            ctx.strokeStyle = '#333';
+            ctx.lineWidth = 2;
+            const origin = transform(0, 0);
+            ctx.beginPath();
+            ctx.moveTo(origin.x, margin);
+            ctx.lineTo(origin.x, canvas.height - margin);
+            ctx.moveTo(margin, origin.y);
+            ctx.lineTo(canvas.width - margin, origin.y);
+            ctx.stroke();
+            
+            // Draw axis labels
+            ctx.fillStyle = '#333';
+            ctx.font = '14px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('x', canvas.width / 2, canvas.height - 10);
+            ctx.save();
+            ctx.translate(20, canvas.height / 2);
+            ctx.rotate(-Math.PI / 2);
+            ctx.fillText('f(x)', 0, 0);
+            ctx.restore();
+            
+            // Draw function
+            const func = functions[comparisonType];
+            ctx.strokeStyle = comparisonType === 'convex' ? '#28a745' : '#dc3545';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            
+            for (let i = 0; i <= width; i++) {
+                const x = xMin + (i / width) * (xMax - xMin);
+                const y = func.evaluate(x);
+                const pos = transform(x, y);
+                if (i === 0) {
+                    ctx.moveTo(pos.x, pos.y);
+                } else {
+                    ctx.lineTo(pos.x, pos.y);
+                }
+            }
+            ctx.stroke();
+            
+            // Draw test points and line
+            const f1 = func.evaluate(pointX);
+            const f2 = func.evaluate(pointY);
+            const interpolatedPoint = parameterT * pointX + (1 - parameterT) * pointY;
+            const fInterpolated = func.evaluate(interpolatedPoint);
+            const linearInterpolation = parameterT * f1 + (1 - parameterT) * f2;
+            
+            // Draw points
+            const pos1 = transform(pointX, f1);
+            const pos2 = transform(pointY, f2);
+            const posInterpolated = transform(interpolatedPoint, fInterpolated);
+            const posLinear = transform(interpolatedPoint, linearInterpolation);
+            
+            // Draw line segment
+            ctx.strokeStyle = '#007bff';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([5, 5]);
+            ctx.beginPath();
+            ctx.moveTo(pos1.x, pos1.y);
+            ctx.lineTo(pos2.x, pos2.y);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            
+            // Draw points
+            ctx.fillStyle = '#007bff';
+            ctx.beginPath();
+            ctx.arc(pos1.x, pos1.y, 6, 0, 2 * Math.PI);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(pos2.x, pos2.y, 6, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            // Draw interpolated point
+            ctx.fillStyle = '#28a745';
+            ctx.beginPath();
+            ctx.arc(posInterpolated.x, posInterpolated.y, 6, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            // Draw linear interpolation point
+            ctx.fillStyle = '#ffc107';
+            ctx.beginPath();
+            ctx.arc(posLinear.x, posLinear.y, 6, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            // Draw labels
+            ctx.fillStyle = '#333';
+            ctx.font = '12px Arial';
+            ctx.textAlign = 'left';
+            ctx.fillText(`(${pointX.toFixed(1)}, ${f1.toFixed(1)})`, pos1.x + 5, pos1.y - 5);
+            ctx.fillText(`(${pointY.toFixed(1)}, ${f2.toFixed(1)})`, pos2.x + 5, pos2.y - 5);
+            ctx.fillText(`f(tx+(1-t)y)`, posInterpolated.x + 5, posInterpolated.y - 5);
+            ctx.fillText(`tf(x)+(1-t)f(y)`, posLinear.x + 5, posLinear.y + 15);
+            
+            // Draw constraint line if constrained
+            if (optimizationType === 'constrained') {
+                ctx.strokeStyle = '#dc3545';
+                ctx.lineWidth = 2;
+                ctx.setLineDash([10, 5]);
+                const constraintY = constraintBound;
+                const posConstraint1 = transform(xMin, constraintY);
+                const posConstraint2 = transform(xMax, constraintY);
+                ctx.beginPath();
+                ctx.moveTo(posConstraint1.x, posConstraint1.y);
+                ctx.lineTo(posConstraint2.x, posConstraint2.y);
+                ctx.stroke();
+                ctx.setLineDash([]);
+                
+                // Shade feasible region
+                ctx.fillStyle = 'rgba(220, 53, 69, 0.1)';
+                ctx.fillRect(margin, posConstraint1.y, width, canvas.height - margin - posConstraint1.y);
+            }
+            
+            // Draw current point for optimality
+            const currentValue = func.evaluate(currentPoint);
+            const currentPos = transform(currentPoint, currentValue);
+            
+            ctx.fillStyle = '#6f42c1';
+            ctx.beginPath();
+            ctx.arc(currentPos.x, currentPos.y, 8, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            ctx.fillStyle = '#333';
+            ctx.font = '12px Arial';
+            ctx.textAlign = 'left';
+            ctx.fillText(`x* = ${currentPoint.toFixed(2)}`, currentPos.x + 10, currentPos.y - 10);
+            
+            // Draw gradient arrow
+            const gradient = func.derivative(currentPoint);
+            const arrowLength = 40;
+            const arrowAngle = Math.atan2(-gradient, 1);
+            
+            ctx.strokeStyle = '#6f42c1';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(currentPos.x, currentPos.y);
+            ctx.lineTo(
+                currentPos.x + arrowLength * Math.cos(arrowAngle),
+                currentPos.y + arrowLength * Math.sin(arrowAngle)
+            );
+            ctx.stroke();
+            
+            // Draw arrowhead
+            ctx.beginPath();
+            ctx.moveTo(
+                currentPos.x + arrowLength * Math.cos(arrowAngle),
+                currentPos.y + arrowLength * Math.sin(arrowAngle)
+            );
+            ctx.lineTo(
+                currentPos.x + (arrowLength - 10) * Math.cos(arrowAngle - 0.3),
+                currentPos.y + (arrowLength - 10) * Math.sin(arrowAngle - 0.3)
+            );
+            ctx.moveTo(
+                currentPos.x + arrowLength * Math.cos(arrowAngle),
+                currentPos.y + arrowLength * Math.sin(arrowAngle)
+            );
+            ctx.lineTo(
+                currentPos.x + (arrowLength - 10) * Math.cos(arrowAngle + 0.3),
+                currentPos.y + (arrowLength - 10) * Math.sin(arrowAngle + 0.3)
+            );
+            ctx.stroke();
+        }
+        
+        // Event listeners
+        document.getElementById('pointX').addEventListener('input', function() {
+            document.getElementById('pointXValue').value = this.value;
+            updateParameters();
+            updateConvexityTest();
+            drawComparison();
+        });
+        
+        document.getElementById('pointXValue').addEventListener('input', function() {
+            document.getElementById('pointX').value = this.value;
+            updateParameters();
+            updateConvexityTest();
+            drawComparison();
+        });
+        
+        document.getElementById('pointY').addEventListener('input', function() {
+            document.getElementById('pointYValue').value = this.value;
+            updateParameters();
+            updateConvexityTest();
+            drawComparison();
+        });
+        
+        document.getElementById('pointYValue').addEventListener('input', function() {
+            document.getElementById('pointY').value = this.value;
+            updateParameters();
+            updateConvexityTest();
+            drawComparison();
+        });
+        
+        document.getElementById('parameterT').addEventListener('input', function() {
+            document.getElementById('parameterTValue').value = this.value;
+            updateParameters();
+            updateConvexityTest();
+            drawComparison();
+        });
+        
+        document.getElementById('parameterTValue').addEventListener('input', function() {
+            document.getElementById('parameterT').value = this.value;
+            updateParameters();
+            updateConvexityTest();
+            drawComparison();
+        });
+        
+        document.getElementById('currentPoint').addEventListener('input', function() {
+            document.getElementById('currentPointValue').value = this.value;
+            updateParameters();
+            updateOptimalityTest();
+            drawComparison();
+        });
+        
+        document.getElementById('currentPointValue').addEventListener('input', function() {
+            document.getElementById('currentPoint').value = this.value;
+            updateParameters();
+            updateOptimalityTest();
+            drawComparison();
+        });
+        
+        document.getElementById('constraintBound').addEventListener('input', function() {
+            document.getElementById('constraintBoundValue').value = this.value;
+            updateParameters();
+            updateOptimalityTest();
+            drawComparison();
+        });
+        
+        document.getElementById('constraintBoundValue').addEventListener('input', function() {
+            document.getElementById('constraintBound').value = this.value;
+            updateParameters();
+            updateOptimalityTest();
+            drawComparison();
+        });
+        
+        // Initialize
+        updateParameters();
+        updateConvexityTest();
+        updateOptimalityTest();
+        drawComparison();
+    
+</script>
+<script>
+
+(function () {
+  function initTabs() {
+    if (document.getElementById("co-tab-bar")) return;
+    var header = document.querySelector(".header");
+    var theoryBox = document.querySelector(".theory-box");
+    var theorySec = document.querySelector(".theory-section");
+    var interSec = document.querySelector(".interactive-section");
+    var vizCont = document.querySelector(".visualization-container");
+    if (!header || !vizCont) return;
+
+    var bar = document.createElement("div");
+    bar.id = "co-tab-bar";
+    bar.className = "co-tab-bar tex2jax_ignore";
+
+    var btnLab = document.createElement("button");
+    btnLab.type = "button";
+    btnLab.className = "co-tab-btn is-active";
+    btnLab.textContent = "🎛️ Minh họa tương tác";
+
+    var btnTheory = document.createElement("button");
+    btnTheory.type = "button";
+    btnTheory.className = "co-tab-btn";
+    btnTheory.textContent = "📚 Lý thuyết & Ví dụ tính tay";
+
+    bar.appendChild(btnLab);
+    bar.appendChild(btnTheory);
+    header.parentNode.insertBefore(bar, header.nextSibling);
+
+    var labNodes = [interSec, vizCont].filter(Boolean);
+    var theoryNodes = [theoryBox, theorySec].filter(Boolean);
+
+    function showTab(mode) {
+      var isLab = mode === "lab";
+      btnLab.classList.toggle("is-active", isLab);
+      btnTheory.classList.toggle("is-active", !isLab);
+      labNodes.forEach(function (n) { n.classList.toggle("co-tab-hidden", !isLab); });
+      theoryNodes.forEach(function (n) { n.classList.toggle("co-tab-hidden", isLab); });
+      if (!isLab && window.MathJax && window.MathJax.typesetPromise) {
+        window.MathJax.typesetPromise(theoryNodes).catch(function () {});
+      }
+      if (isLab) {
+        setTimeout(function () { window.dispatchEvent(new Event("resize")); }, 60);
+      }
+    }
+
+    btnLab.addEventListener("click", function () { showTab("lab"); });
+    btnTheory.addEventListener("click", function () { showTab("theory"); });
+    showTab("lab");
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initTabs);
+  } else {
+    initTabs();
+  }
+})();
+
+</script>
+<script>
+
+(function(){ function boot3d(){ if(window.Wired3D) Wired3D.mountLesson3D({"kind": "surface", "preset": "paraboloid", "title": "Bề mặt hàm mục tiêu lồi 3D z = f(x,y) và cực tiểu toàn cục"}); } if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", function(){ setTimeout(boot3d, 220); }); else setTimeout(boot3d, 220); })();
+
+</script>
+  <script src="lab-shell.js"></script>
+</body>
+</html>
