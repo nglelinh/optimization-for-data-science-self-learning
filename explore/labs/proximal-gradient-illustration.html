@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minh họa Proximal Gradient · Khám phá Tối ưu hóa cho Khoa học Dữ liệu</title>
+  <link rel="stylesheet" href="lab-shell.css">
+  <script data-mj-inline="1">
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body class="explore-lab-2pane" data-theme-key="opt-explore-theme">
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="btn" href="../../">← Trang chủ</a>
+      <a class="btn" href="../">☰ Khám phá</a>
+      <span class="brand"><span class="brand-dot"></span><span>Minh họa Proximal Gradient</span></span>
+      <nav class="breadcrumb" aria-label="Vị trí"><span>/</span><span class="crumb-current">Interactive Lab</span></nav>
+    </div>
+    <div class="topbar-right">
+      <button type="button" class="btn" id="lab-theme-toggle">☾ Tối</button>
+    </div>
+  </header>
+
+  <div class="chipbar" role="tablist" aria-label="Các bước thực hành">
+    <span class="chip-label">Các bước</span>
+    <button type="button" class="chip active" role="tab" data-step-target="1"><span class="chip-dot"></span> 1. Phòng thí nghiệm tương tác</button>
+  </div>
+
+  <main class="workspace">
+    <section class="stage-pane" aria-label="Khu vực tương tác">
+      <div class="step-banner">
+        <span class="step-badge" id="lab-step-badge">BƯỚC 1/1</span>
+        <span id="lab-step-summary">Thay đổi tham số và quan sát kết quả trực quan cho Minh họa Proximal Gradient.</span>
+      </div>
+      <div class="stage-body">
+        <div class="lab-step-panel is-active" data-lab-step="1" data-step-summary="Thay đổi tham số và quan sát kết quả trực quan cho Minh họa Proximal Gradient.">
+<div class="lab-card"><div class="controls">
+<div class="control-group">
+<h3>📊 Proximal Operator</h3>
+<div class="function-selector">
+<button class="active" onclick="setFunction('l1')">L1 Norm</button>
+<button onclick="setFunction('l2')">L2 Norm</button>
+<button onclick="setFunction('indicator')">Indicator</button>
+</div>
+<div class="control-row">
+<label>Điểm v:</label>
+<input id="pointV" max="3" min="-3" step="0.1" type="range" value="1"/>
+<input id="pointVValue" max="3" min="-3" step="0.1" type="number" value="1"/>
+</div>
+<div class="control-row">
+<label>Tham số α:</label>
+<input id="parameterAlpha" max="2" min="0.1" step="0.1" type="range" value="0.5"/>
+<input id="parameterAlphaValue" max="2" min="0.1" step="0.1" type="number" value="0.5"/>
+</div>
+<div class="control-row">
+<label>Tham số λ:</label>
+<input id="parameterLambda" max="2" min="0.1" step="0.1" type="range" value="1"/>
+<input id="parameterLambdaValue" max="2" min="0.1" step="0.1" type="number" value="1"/>
+</div>
+<div class="proximal-info">
+<strong>Kết quả Proximal Operator:</strong><br/>
+<span id="proximalResult">Đang tính...</span>
+</div>
+</div>
+<div class="control-group">
+<h3>🎯 Proximal Gradient Descent</h3>
+<div class="method-selector">
+<button class="active" onclick="setMethod('proximal')">Proximal GD</button>
+<button onclick="setMethod('gradient')">Gradient Descent</button>
+</div>
+<div class="control-row">
+<label>Điểm bắt đầu:</label>
+<input id="startPoint" max="2" min="-2" step="0.1" type="range" value="1"/>
+<input id="startPointValue" max="2" min="-2" step="0.1" type="number" value="1"/>
+</div>
+<div class="control-row">
+<label>Learning rate:</label>
+<input id="learningRate" max="0.5" min="0.01" step="0.01" type="range" value="0.1"/>
+<input id="learningRateValue" max="0.5" min="0.01" step="0.01" type="number" value="0.1"/>
+</div>
+<div class="control-row">
+<label>Số bước:</label>
+<input id="maxSteps" max="50" min="10" step="5" type="range" value="20"/>
+<input id="maxStepsValue" max="50" min="10" step="5" type="number" value="20"/>
+</div>
+<div class="control-row">
+<button onclick="startOptimization()">▶️ Bắt đầu</button>
+<button onclick="stepOptimization()">⏭️ Bước tiếp</button>
+<button onclick="resetOptimization()">🔄 Làm lại</button>
+</div>
+<div class="optimization-info">
+<strong>Kết quả tối ưu:</strong><br/>
+<span id="optimizationResult">Sẵn sàng</span>
+</div>
+</div>
+</div></div><div class="lab-card"><div class="canvas-container">
+<canvas height="600" id="proximalCanvas" width="800"></canvas>
+</div></div>
+        </div>
+      </div>
+      <div class="stage-controls">
+        <button type="button" class="btn" id="lab-prev-btn">← Bước trước</button>
+        <span class="ctrl-hint" id="lab-step-hint">Bước 1 / 1 · Dùng phím ← / → để chuyển bước</span>
+        <button type="button" class="btn btn-primary" id="lab-next-btn">Bước tiếp →</button>
+      </div>
+    </section>
+
+    <aside class="info-pane" aria-label="Giải thích lý thuyết">
+      <div class="lab-info-panel is-active" data-lab-info="1">
+        <span class="level-tag">Bước 1 / 1 · Thực hành & Lý thuyết</span>
+        <h1 class="info-title">Minh họa Proximal Gradient</h1>
+        <p class="info-lead">Quan sát hiệu ứng co nghiệm về 0 tạo nghiệm thưa trong bài toán điều chuẩn $L_1$.</p>
+<div class="info-sec"><h2>Câu chuyện mở đầu: Tách bài toán 'trơn + không trơn' để đạt tốc độ hội tụ nhanh $O(1/k)$</h2>
+<p>Rất nhiều bài toán ML (như Lasso: MSE + $\lambda\|w\|_1$) gồm một phần trơn $f(x)$ và một phần không trơn đơn giản $g(x)$. Proximal Gradient (ISTA) đi 1 bước Gradient trên $f$ rồi áp ngay toán tử Proximal của $g$!</p>
+</div>
+<div class="info-sec">
+<h2>✏️ Ví dụ tính tay: 1 vòng lặp ISTA cho Lasso 1D $\frac{1}{2}(x-2)^2 + 0{,}5|x|$</h2>
+<p>1. Bước Gradient tại $x_0 = 0$ với $t = 0{,}5$: $v = 0 - 0{,}5(0 - 2) = 1{,}0$.<br/>2. Bước Proximal ($\lambda t = 0{,}25$): $x_1 = \text{soft}(1{,}0,\; 0{,}25) = 0{,}75$.</p>
+</div>
+<div class="fact-box accent">
+<strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="proximal_operator_demo.html">Toán tử Proximal</a> → <strong>Trọng tâm: Thuật toán Proximal Gradient (ISTA / FISTA)</strong> → Mở rộng: <a href="proximal_gradient_demo.html">Proximal Gradient 3D</a>
+</div><div class="info-sec"><div class="info-panel">
+<h3>📚 Thông tin Chi tiết</h3>
+<div class="comparison-grid">
+<div class="comparison-card">
+<h4>🎯 Proximal Operator</h4>
+<div class="formula">
+<strong>Định nghĩa:</strong> prox_{αg}(v) = argmin_x {g(x) + 1/(2α)||x-v||²}<br/>
+<strong>Soft Thresholding:</strong> S_λ(v) = sign(v) max(|v| - λ, 0)
+                    </div>
+<ul>
+<li>Xử lý hàm không khả vi</li>
+<li>Kết hợp gradient và proximal step</li>
+<li>Hiệu quả cho regularization</li>
+<li>Áp dụng cho Lasso, Ridge</li>
+</ul>
+</div>
+<div class="comparison-card">
+<h4>📉 Gradient Descent</h4>
+<div class="formula">
+<strong>Định nghĩa:</strong> x_{k+1} = x_k - α∇f(x_k)<br/>
+<strong>Yêu cầu:</strong> Hàm khả vi
+                    </div>
+<ul>
+<li>Chỉ hoạt động với hàm khả vi</li>
+<li>Không xử lý được regularization</li>
+<li>Đơn giản và nhanh</li>
+<li>Không có proximal step</li>
+</ul>
+</div>
+</div>
+<div class="formula">
+<strong>Proximal Gradient Descent:</strong><br/>
+<strong>Bước 1:</strong> y_k = x_k - α∇f(x_k) (Gradient step)<br/>
+<strong>Bước 2:</strong> x_{k+1} = prox_{αg}(y_k) (Proximal step)
+            </div>
+<div class="formula">
+<strong>Lasso Regression:</strong><br/>
+                min_β {½||y - Xβ||² + λ||β||₁}<br/>
+<strong>Soft Thresholding:</strong> β_j = S_λ(ρ_j) = sign(ρ_j) max(|ρ_j| - λ, 0)
+            </div>
+</div></div><div class="info-sec"><h2>🎬 Video tham khảo</h2><ul class="lesson-links"><li><a href="https://www.youtube.com/watch?v=sy4pRJ3g530" target="_blank" rel="noopener noreferrer">↗ Proximal Gradient Descent Algorithms</a></li><li><a href="https://www.youtube.com/watch?v=oTxKemo3zIg" target="_blank" rel="noopener noreferrer">↗ Alternating method of multiplier (ADMM): proximal operator of L1-norm</a></li></ul></div>
+      </div>
+    </aside>
+  </main>
+
+<script>
+
+        // Canvas setup
+        const canvas = document.getElementById('proximalCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        // State
+        let currentFunction = 'l1';
+        let currentMethod = 'proximal';
+        let pointV = 1;
+        let parameterAlpha = 0.5;
+        let parameterLambda = 1;
+        let startPoint = 1;
+        let learningRate = 0.1;
+        let maxSteps = 20;
+        let currentStep = 0;
+        let optimizationHistory = [];
+        let isRunning = false;
+        
+        // Function definitions
+        const functions = {
+            l1: {
+                name: 'g(x) = λ|x|',
+                evaluate: (x) => parameterLambda * Math.abs(x),
+                proximal: (v, alpha) => {
+                    const threshold = alpha * parameterLambda;
+                    if (v > threshold) return v - threshold;
+                    if (v < -threshold) return v + threshold;
+                    return 0;
+                },
+                gradient: (x) => {
+                    if (x > 0) return parameterLambda;
+                    if (x < 0) return -parameterLambda;
+                    return 0; // Not differentiable at x = 0
+                }
+            },
+            l2: {
+                name: 'g(x) = ½λx²',
+                evaluate: (x) => 0.5 * parameterLambda * x * x,
+                proximal: (v, alpha) => {
+                    return v / (1 + alpha * parameterLambda);
+                },
+                gradient: (x) => parameterLambda * x
+            },
+            indicator: {
+                name: 'g(x) = I_{[-1,1]}(x)',
+                evaluate: (x) => {
+                    if (Math.abs(x) <= 1) return 0;
+                    return Infinity;
+                },
+                proximal: (v, alpha) => {
+                    return Math.max(-1, Math.min(1, v));
+                },
+                gradient: (x) => {
+                    if (Math.abs(x) <= 1) return 0;
+                    return x > 1 ? 1 : -1;
+                }
+            }
+        };
+        
+        // Smooth function (for optimization)
+        const smoothFunction = {
+            name: 'f(x) = ½x²',
+            evaluate: (x) => 0.5 * x * x,
+            gradient: (x) => x
+        };
+        
+        // Update parameters
+        function updateParameters() {
+            pointV = parseFloat(document.getElementById('pointVValue').value);
+            parameterAlpha = parseFloat(document.getElementById('parameterAlphaValue').value);
+            parameterLambda = parseFloat(document.getElementById('parameterLambdaValue').value);
+            startPoint = parseFloat(document.getElementById('startPointValue').value);
+            learningRate = parseFloat(document.getElementById('learningRateValue').value);
+            maxSteps = parseInt(document.getElementById('maxStepsValue').value);
+        }
+        
+        // Set function
+        function setFunction(funcName) {
+            currentFunction = funcName;
+            document.querySelectorAll('.function-selector button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            updateProximalResult();
+            drawVisualization();
+        }
+        
+        // Set method
+        function setMethod(methodName) {
+            currentMethod = methodName;
+            document.querySelectorAll('.method-selector button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            resetOptimization();
+        }
+        
+        // Update proximal result
+        function updateProximalResult() {
+            const func = functions[currentFunction];
+            const proximalResult = func.proximal(pointV, parameterAlpha);
+            const gValue = func.evaluate(proximalResult);
+            const distance = 0.5 / parameterAlpha * Math.pow(pointV - proximalResult, 2);
+            const totalCost = gValue + distance;
+            
+            document.getElementById('proximalResult').innerHTML = `
+                v = ${pointV.toFixed(2)}<br>
+                prox_{αg}(v) = ${proximalResult.toFixed(3)}<br>
+                g(prox) = ${gValue.toFixed(3)}<br>
+                Distance term = ${distance.toFixed(3)}<br>
+                <strong>Tổng chi phí:</strong> ${totalCost.toFixed(3)}
+            `;
+        }
+        
+        // Start optimization
+        function startOptimization() {
+            updateParameters();
+            resetOptimization();
+            stepOptimization();
+        }
+        
+        // Step optimization
+        function stepOptimization() {
+            if (currentStep >= maxSteps) {
+                document.getElementById('optimizationResult').textContent = 'Hoàn thành';
+                return;
+            }
+            
+            const currentX = optimizationHistory.length > 0 ? 
+                optimizationHistory[optimizationHistory.length - 1].x : startPoint;
+            
+            let newX;
+            if (currentMethod === 'proximal') {
+                // Proximal Gradient Descent
+                const gradientStep = currentX - learningRate * smoothFunction.gradient(currentX);
+                const func = functions[currentFunction];
+                newX = func.proximal(gradientStep, learningRate);
+            } else {
+                // Standard Gradient Descent (only on smooth part)
+                newX = currentX - learningRate * smoothFunction.gradient(currentX);
+            }
+            
+            const currentValue = smoothFunction.evaluate(currentX) + functions[currentFunction].evaluate(currentX);
+            const newValue = smoothFunction.evaluate(newX) + functions[currentFunction].evaluate(newX);
+            
+            optimizationHistory.push({
+                step: currentStep,
+                x: currentX,
+                value: currentValue,
+                newX: newX,
+                newValue: newValue
+            });
+            
+            currentStep++;
+            updateOptimizationResult();
+            drawVisualization();
+        }
+        
+        // Reset optimization
+        function resetOptimization() {
+            currentStep = 0;
+            optimizationHistory = [];
+            isRunning = false;
+            document.getElementById('optimizationResult').textContent = 'Sẵn sàng';
+            drawVisualization();
+        }
+        
+        // Update optimization result
+        function updateOptimizationResult() {
+            if (optimizationHistory.length === 0) return;
+            
+            const lastStep = optimizationHistory[optimizationHistory.length - 1];
+            const optimalX = 0; // For our functions, optimal is at x = 0
+            const optimalValue = smoothFunction.evaluate(optimalX) + functions[currentFunction].evaluate(optimalX);
+            
+            document.getElementById('optimizationResult').innerHTML = `
+                <strong>Bước ${currentStep}:</strong><br>
+                x = ${lastStep.x.toFixed(3)} → ${lastStep.newX.toFixed(3)}<br>
+                f(x) + g(x) = ${lastStep.value.toFixed(3)} → ${lastStep.newValue.toFixed(3)}<br>
+                <strong>Giá trị tối ưu:</strong> f(0) + g(0) = ${optimalValue.toFixed(3)}
+            `;
+        }
+        
+        // Draw visualization
+        function drawVisualization() {
+            // Clear canvas
+            ctx.fillStyle = 'white';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Set up coordinate system
+            const margin = 50;
+            const width = canvas.width - 2 * margin;
+            const height = canvas.height - 2 * margin;
+            const xMin = -3;
+            const xMax = 3;
+            const scaleX = width / (xMax - xMin);
+            const scaleY = height / 15;
+            
+            // Transform function
+            function transform(x, y) {
+                return {
+                    x: margin + (x - xMin) * scaleX,
+                    y: canvas.height - margin - (y + 7.5) * scaleY
+                };
+            }
+            
+            // Draw grid
+            ctx.strokeStyle = '#f0f0f0';
+            ctx.lineWidth = 1;
+            for (let i = xMin; i <= xMax; i++) {
+                const pos = transform(i, 0);
+                ctx.beginPath();
+                ctx.moveTo(pos.x, margin);
+                ctx.lineTo(pos.x, canvas.height - margin);
+                ctx.stroke();
+            }
+            for (let i = -7; i <= 7; i++) {
+                const pos = transform(0, i);
+                ctx.beginPath();
+                ctx.moveTo(margin, pos.y);
+                ctx.lineTo(canvas.width - margin, pos.y);
+                ctx.stroke();
+            }
+            
+            // Draw axes
+            ctx.strokeStyle = '#333';
+            ctx.lineWidth = 2;
+            const origin = transform(0, 0);
+            ctx.beginPath();
+            ctx.moveTo(origin.x, margin);
+            ctx.lineTo(origin.x, canvas.height - margin);
+            ctx.moveTo(margin, origin.y);
+            ctx.lineTo(canvas.width - margin, origin.y);
+            ctx.stroke();
+            
+            // Draw axis labels
+            ctx.fillStyle = '#333';
+            ctx.font = '14px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('x', canvas.width / 2, canvas.height - 10);
+            ctx.save();
+            ctx.translate(20, canvas.height / 2);
+            ctx.rotate(-Math.PI / 2);
+            ctx.fillText('f(x) + g(x)', 0, 0);
+            ctx.restore();
+            
+            // Draw smooth function
+            ctx.strokeStyle = '#667eea';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            
+            for (let i = 0; i <= width; i++) {
+                const x = xMin + (i / width) * (xMax - xMin);
+                const y = smoothFunction.evaluate(x);
+                const pos = transform(x, y);
+                if (i === 0) {
+                    ctx.moveTo(pos.x, pos.y);
+                } else {
+                    ctx.lineTo(pos.x, pos.y);
+                }
+            }
+            ctx.stroke();
+            
+            // Draw non-smooth function
+            const func = functions[currentFunction];
+            ctx.strokeStyle = '#ff6b6b';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            
+            for (let i = 0; i <= width; i++) {
+                const x = xMin + (i / width) * (xMax - xMin);
+                const y = func.evaluate(x);
+                if (y !== Infinity) {
+                    const pos = transform(x, y);
+                    if (i === 0) {
+                        ctx.moveTo(pos.x, pos.y);
+                    } else {
+                        ctx.lineTo(pos.x, pos.y);
+                    }
+                }
+            }
+            ctx.stroke();
+            
+            // Draw total function
+            ctx.strokeStyle = '#28a745';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            
+            for (let i = 0; i <= width; i++) {
+                const x = xMin + (i / width) * (xMax - xMin);
+                const y = smoothFunction.evaluate(x) + func.evaluate(x);
+                if (y !== Infinity) {
+                    const pos = transform(x, y);
+                    if (i === 0) {
+                        ctx.moveTo(pos.x, pos.y);
+                    } else {
+                        ctx.lineTo(pos.x, pos.y);
+                    }
+                }
+            }
+            ctx.stroke();
+            
+            // Draw proximal operator visualization
+            const proximalResult = func.proximal(pointV, parameterAlpha);
+            const posV = transform(pointV, 0);
+            const posProx = transform(proximalResult, 0);
+            
+            // Draw input point
+            ctx.fillStyle = '#ff6b6b';
+            ctx.beginPath();
+            ctx.arc(posV.x, posV.y, 6, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            // Draw proximal result
+            ctx.fillStyle = '#28a745';
+            ctx.beginPath();
+            ctx.arc(posProx.x, posProx.y, 6, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            // Draw arrow
+            ctx.strokeStyle = '#ff6b6b';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([5, 5]);
+            ctx.beginPath();
+            ctx.moveTo(posV.x, posV.y);
+            ctx.lineTo(posProx.x, posProx.y);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            
+            // Draw labels
+            ctx.fillStyle = '#333';
+            ctx.font = '12px Arial';
+            ctx.textAlign = 'left';
+            ctx.fillText(`v = ${pointV.toFixed(1)}`, posV.x + 5, posV.y - 5);
+            ctx.fillText(`prox(v) = ${proximalResult.toFixed(2)}`, posProx.x + 5, posProx.y - 5);
+            
+            // Draw optimization path
+            if (optimizationHistory.length > 0) {
+                ctx.strokeStyle = currentMethod === 'proximal' ? '#28a745' : '#dc3545';
+                ctx.lineWidth = 2;
+                ctx.setLineDash([5, 5]);
+                ctx.beginPath();
+                
+                optimizationHistory.forEach((step, index) => {
+                    const totalValue = smoothFunction.evaluate(step.x) + func.evaluate(step.x);
+                    const pos = transform(step.x, totalValue);
+                    if (index === 0) {
+                        ctx.moveTo(pos.x, pos.y);
+                    } else {
+                        ctx.lineTo(pos.x, pos.y);
+                    }
+                });
+                
+                ctx.stroke();
+                ctx.setLineDash([]);
+                
+                // Draw points
+                optimizationHistory.forEach((step, index) => {
+                    const totalValue = smoothFunction.evaluate(step.x) + func.evaluate(step.x);
+                    const pos = transform(step.x, totalValue);
+                    ctx.fillStyle = index === optimizationHistory.length - 1 ? 
+                        (currentMethod === 'proximal' ? '#28a745' : '#dc3545') : '#6c757d';
+                    ctx.beginPath();
+                    ctx.arc(pos.x, pos.y, 4, 0, 2 * Math.PI);
+                    ctx.fill();
+                });
+            }
+            
+            // Draw current point
+            if (optimizationHistory.length > 0) {
+                const lastStep = optimizationHistory[optimizationHistory.length - 1];
+                const totalValue = smoothFunction.evaluate(lastStep.newX) + func.evaluate(lastStep.newX);
+                const currentPos = transform(lastStep.newX, totalValue);
+                
+                ctx.fillStyle = currentMethod === 'proximal' ? '#28a745' : '#dc3545';
+                ctx.beginPath();
+                ctx.arc(currentPos.x, currentPos.y, 8, 0, 2 * Math.PI);
+                ctx.fill();
+                
+                ctx.fillStyle = '#333';
+                ctx.font = '12px Arial';
+                ctx.textAlign = 'left';
+                ctx.fillText(`${currentMethod === 'proximal' ? 'Proximal GD' : 'Gradient Descent'}`, 
+                    currentPos.x + 10, currentPos.y - 10);
+            }
+            
+            // Draw legend
+            ctx.fillStyle = '#333';
+            ctx.font = '12px Arial';
+            ctx.textAlign = 'left';
+            ctx.fillText(`f(x) = ½x²`, margin + 10, margin + 20);
+            ctx.fillText(`g(x) = ${func.name}`, margin + 10, margin + 40);
+            ctx.fillText(`f(x) + g(x)`, margin + 10, margin + 60);
+        }
+        
+        // Event listeners
+        document.getElementById('pointV').addEventListener('input', function() {
+            document.getElementById('pointVValue').value = this.value;
+            updateParameters();
+            updateProximalResult();
+            drawVisualization();
+        });
+        
+        document.getElementById('pointVValue').addEventListener('input', function() {
+            document.getElementById('pointV').value = this.value;
+            updateParameters();
+            updateProximalResult();
+            drawVisualization();
+        });
+        
+        document.getElementById('parameterAlpha').addEventListener('input', function() {
+            document.getElementById('parameterAlphaValue').value = this.value;
+            updateParameters();
+            updateProximalResult();
+            drawVisualization();
+        });
+        
+        document.getElementById('parameterAlphaValue').addEventListener('input', function() {
+            document.getElementById('parameterAlpha').value = this.value;
+            updateParameters();
+            updateProximalResult();
+            drawVisualization();
+        });
+        
+        document.getElementById('parameterLambda').addEventListener('input', function() {
+            document.getElementById('parameterLambdaValue').value = this.value;
+            updateParameters();
+            updateProximalResult();
+            drawVisualization();
+        });
+        
+        document.getElementById('parameterLambdaValue').addEventListener('input', function() {
+            document.getElementById('parameterLambda').value = this.value;
+            updateParameters();
+            updateProximalResult();
+            drawVisualization();
+        });
+        
+        document.getElementById('startPoint').addEventListener('input', function() {
+            document.getElementById('startPointValue').value = this.value;
+            updateParameters();
+        });
+        
+        document.getElementById('startPointValue').addEventListener('input', function() {
+            document.getElementById('startPoint').value = this.value;
+            updateParameters();
+        });
+        
+        document.getElementById('learningRate').addEventListener('input', function() {
+            document.getElementById('learningRateValue').value = this.value;
+            updateParameters();
+        });
+        
+        document.getElementById('learningRateValue').addEventListener('input', function() {
+            document.getElementById('learningRate').value = this.value;
+            updateParameters();
+        });
+        
+        document.getElementById('maxSteps').addEventListener('input', function() {
+            document.getElementById('maxStepsValue').value = this.value;
+            updateParameters();
+        });
+        
+        document.getElementById('maxStepsValue').addEventListener('input', function() {
+            document.getElementById('maxSteps').value = this.value;
+            updateParameters();
+        });
+        
+        // Initialize
+        updateParameters();
+        updateProximalResult();
+        drawVisualization();
+    
+</script>
+<script>
+
+(function(){ function boot3d(){ if(window.Wired3D) Wired3D.mountLesson3D({"kind": "surface", "preset": "l1cone", "title": "Bề mặt L1 + L2 không khả vi 3D (hình nón nhọn tại gốc)"}); } if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", function(){ setTimeout(boot3d, 220); }); else setTimeout(boot3d, 220); })();
+
+</script>
+  <script src="lab-shell.js"></script>
+</body>
+</html>

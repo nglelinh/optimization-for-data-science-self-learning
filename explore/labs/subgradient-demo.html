@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phương pháp Dưới-Gradient (Subgradient) · Khám phá Tối ưu hóa cho Khoa học Dữ liệu</title>
+  <link rel="stylesheet" href="lab-shell.css">
+  <script data-mj-inline="1">
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body class="explore-lab-2pane" data-theme-key="opt-explore-theme">
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="btn" href="../../">← Trang chủ</a>
+      <a class="btn" href="../">☰ Khám phá</a>
+      <span class="brand"><span class="brand-dot"></span><span>Phương pháp Dưới-Gradient (Subgradient)</span></span>
+      <nav class="breadcrumb" aria-label="Vị trí"><span>/</span><span class="crumb-current">Interactive Lab</span></nav>
+    </div>
+    <div class="topbar-right">
+      <button type="button" class="btn" id="lab-theme-toggle">☾ Tối</button>
+    </div>
+  </header>
+
+  <div class="chipbar" role="tablist" aria-label="Các bước thực hành">
+    <span class="chip-label">Các bước</span>
+    <button type="button" class="chip active" role="tab" data-step-target="1"><span class="chip-dot"></span> 1. Phòng thí nghiệm tương tác</button>
+  </div>
+
+  <main class="workspace">
+    <section class="stage-pane" aria-label="Khu vực tương tác">
+      <div class="step-banner">
+        <span class="step-badge" id="lab-step-badge">BƯỚC 1/1</span>
+        <span id="lab-step-summary">Thay đổi tham số và quan sát kết quả trực quan cho Phương pháp Dưới-Gradient (Subgradient).</span>
+      </div>
+      <div class="stage-body">
+        <div class="lab-step-panel is-active" data-lab-step="1" data-step-summary="Thay đổi tham số và quan sát kết quả trực quan cho Phương pháp Dưới-Gradient (Subgradient).">
+<div class="lab-card"><div id="controls">
+<div class="control-group">
+<label>Function:</label>
+<select id="functionSelect">
+<option value="l1norm">L1 Norm (|x| + |y|)</option>
+<option value="l1regularized">L1 Regularized (x² + y² + λ(|x| + |y|))</option>
+<option value="huber">Huber Loss</option>
+<option value="maxabs">Max Absolute (max(|x|, |y|))</option>
+<option value="piecewise">Piecewise Linear</option>
+<option value="elastic">Elastic Net</option>
+<option value="l1ball">L1 Ball Constraint</option>
+</select>
+</div>
+<div class="control-group">
+<label>Learning Rate:</label>
+<input id="learningRate" max="0.3" min="0.001" step="0.001" type="range" value="0.05"/>
+<span id="learningRateValue">0.05</span>
+</div>
+<div class="control-group">
+<label>Animation Speed:</label>
+<input id="animSpeed" max="2000" min="100" step="100" type="range" value="300"/>
+<span id="animSpeedValue">300ms</span>
+</div>
+<div class="control-group">
+<label>Regularization λ:</label>
+<input id="lambda" max="2" min="0.1" step="0.1" type="range" value="0.5"/>
+<span id="lambdaValue">0.5</span>
+</div>
+<div class="control-group">
+<label>Starting Point:</label>
+<div>
+        X: <input id="startX" max="5" min="-5" step="0.1" type="number" value="3"/>
+        Y: <input id="startY" max="5" min="-5" step="0.1" type="number" value="2"/>
+</div>
+</div>
+<div class="control-group">
+<button id="startBtn">Start Subgradient Descent</button>
+<button disabled="" id="stopBtn">Stop</button>
+<button class="reset-btn" id="resetBtn">Reset</button>
+</div>
+<div class="control-group">
+<button id="stepBtn">Single Step</button>
+<input checked="" id="showPath" type="checkbox"/> Show Path
+    </div>
+<div class="control-group">
+<input checked="" id="showNonDiff" type="checkbox"/> Show Non-Diff Points
+    </div>
+</div></div>
+        </div>
+      </div>
+      <div class="stage-controls">
+        <button type="button" class="btn" id="lab-prev-btn">← Bước trước</button>
+        <span class="ctrl-hint" id="lab-step-hint">Bước 1 / 1 · Dùng phím ← / → để chuyển bước</span>
+        <button type="button" class="btn btn-primary" id="lab-next-btn">Bước tiếp →</button>
+      </div>
+    </section>
+
+    <aside class="info-pane" aria-label="Giải thích lý thuyết">
+      <div class="lab-info-panel is-active" data-lab-info="1">
+        <span class="level-tag">Bước 1 / 1 · Thực hành & Lý thuyết</span>
+        <h1 class="info-title">Phương pháp Dưới-Gradient (Subgradient)</h1>
+        <p class="info-lead">Tối ưu hóa các hàm không khả vi như chuẩn $L_1$ và hàm bản lề (Hinge Loss).</p>
+<div class="info-sec"><h2>Câu chuyện mở đầu: Tại sao phương pháp Subgradient không đảm bảo hàm giảm ở MỌI bước?</h2>
+<p>Khác với Gradient Descent trên hàm trơn, một bước đi ngược subgradient có thể tạm thời làm giá trị hàm tăng nhẹ — vì vậy ta luôn lưu lại điểm tốt nhất $f_{\text{best}}$ đã gặp và dùng bước giảm dần $1/\sqrt{k}$.</p>
+</div>
+<div class="info-sec">
+<h2>✏️ Ví dụ tính tay: Điều kiện bước hội tụ $O(1/\sqrt{k})$</h2>
+<p>1. Với bước $\alpha_k = c / \sqrt{k}$ (thỏa $\sum \alpha_k = \infty$ và $\sum \alpha_k^2 &lt; \infty$ khi chọn $1/k$), khoảng cách tới nghiệm $x^*$ co dần về 0.</p>
+</div>
+<div class="fact-box accent">
+<strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="subgradient_illustration.html">Minh họa Subgradient</a> → <strong>Trọng tâm: Quỹ đạo Subgradient 3D trên mặt không trơn</strong> → Mở rộng: <a href="proximal_operator_demo.html">Toán tử Proximal</a>
+</div><div class="info-sec"><div id="info">
+<h3>Subgradient Descent Demo</h3>
+<div>Function: <span id="functionName">f(x,y) = |x| + |y|</span></div>
+<div>Current Position: (<span id="currentX">0.00</span>, <span id="currentY">0.00</span>)</div>
+<div>Function Value: <span class="value-display" id="currentValue">0.00</span></div>
+<div>Subgradient: (∂f = <span id="subgradientX">0.00</span>, <span id="subgradientY">0.00</span>)</div>
+<div>Iteration: <span id="iteration">0</span></div>
+<div>Step Size: <span id="stepDisplay">0.1</span></div>
+<div class="non-diff-point" id="nonDiffInfo"></div>
+<br/>
+<div><strong>About Subgradients:</strong></div>
+<div>• Used for non-differentiable functions</div>
+<div>• At non-differentiable points, any vector in the subdifferential works</div>
+<div>• Convergence may be slower than gradient descent</div>
+<div>• Red points show non-differentiable locations</div>
+<div class="warning">Note: May oscillate near non-differentiable points</div>
+</div></div><div class="info-sec"><h2>🎬 Video tham khảo</h2><ul class="lesson-links"><li><a href="https://www.youtube.com/watch?v=o0rOaN5uo64" target="_blank" rel="noopener noreferrer">↗ Subgradients/Subderivatives - Convex Analysis</a></li><li><a href="https://www.youtube.com/watch?v=urbBxgc7_DE" target="_blank" rel="noopener noreferrer">↗ Understanding Subgradients Using Examples</a></li></ul></div>
+      </div>
+    </aside>
+  </main>
+
+<script type="module">
+
+    import * as THREE from 'https://unpkg.com/three@0.126.1/build/three.module.js';
+    import { OrbitControls } from 'https://unpkg.com/three@0.126.1/examples/jsm/controls/OrbitControls.js';
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 1000);
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    document.body.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    camera.position.set(6, 6, 6);
+    controls.update();
+
+    // Subgradient descent parameters
+    let currentX = 3, currentY = 2;
+    let learningRate = 0.05;
+    let animationSpeed = 300;
+    let lambda = 0.5;
+    let isRunning = false;
+    let iteration = 0;
+    let currentFunction = 'l1norm';
+    let pathPoints = [];
+    let animationId = null;
+
+    // Helper functions
+    function sign(x) {
+      if (x > 0) return 1;
+      if (x < 0) return -1;
+      return Math.random() > 0.5 ? 1 : -1; // Random subgradient at 0
+    }
+
+    function subgradientSign(x, epsilon = 1e-6) {
+      if (Math.abs(x) < epsilon) {
+        return Math.random() * 2 - 1; // Random value in [-1, 1]
+      }
+      return x > 0 ? 1 : -1;
+    }
+
+    function huberLoss(x, delta = 1) {
+      if (Math.abs(x) <= delta) {
+        return 0.5 * x * x;
+      }
+      return delta * Math.abs(x) - 0.5 * delta * delta;
+    }
+
+    function huberSubgradient(x, delta = 1) {
+      if (Math.abs(x) <= delta) {
+        return x;
+      }
+      return delta * sign(x);
+    }
+
+    // Function definitions with subgradients
+    const functions = {
+      l1norm: {
+        f: (x, y) => Math.abs(x) + Math.abs(y),
+        subgradX: (x, y) => subgradientSign(x),
+        subgradY: (x, y) => subgradientSign(y),
+        name: '|x| + |y|',
+        range: 4,
+        scale: 0.5,
+        nonDiffPoints: [[0, 0]]
+      },
+      l1regularized: {
+        f: (x, y) => x*x + y*y + lambda * (Math.abs(x) + Math.abs(y)),
+        subgradX: (x, y) => 2*x + lambda * subgradientSign(x),
+        subgradY: (x, y) => 2*y + lambda * subgradientSign(y),
+        name: `x² + y² + ${lambda}(|x| + |y|)`,
+        range: 4,
+        scale: 0.2,
+        nonDiffPoints: [[0, 0]]
+      },
+      huber: {
+        f: (x, y) => huberLoss(x, 1) + huberLoss(y, 1),
+        subgradX: (x, y) => huberSubgradient(x, 1),
+        subgradY: (x, y) => huberSubgradient(y, 1),
+        name: 'Huber(x) + Huber(y)',
+        range: 4,
+        scale: 0.3,
+        nonDiffPoints: [[1, 0], [-1, 0], [0, 1], [0, -1]]
+      },
+      maxabs: {
+        f: (x, y) => Math.max(Math.abs(x), Math.abs(y)),
+        subgradX: (x, y) => {
+          const ax = Math.abs(x), ay = Math.abs(y);
+          if (ax > ay) return subgradientSign(x);
+          if (ax < ay) return 0;
+          return subgradientSign(x) * Math.random(); // Random when |x| = |y|
+        },
+        subgradY: (x, y) => {
+          const ax = Math.abs(x), ay = Math.abs(y);
+          if (ay > ax) return subgradientSign(y);
+          if (ay < ax) return 0;
+          return subgradientSign(y) * Math.random(); // Random when |x| = |y|
+        },
+        name: 'max(|x|, |y|)',
+        range: 4,
+        scale: 0.8,
+        nonDiffPoints: [[0, 0]]
+      },
+      piecewise: {
+        f: (x, y) => Math.max(0, x) + Math.max(0, y) + Math.max(0, -x-y+1),
+        subgradX: (x, y) => {
+          let grad = 0;
+          if (x > 0) grad += 1;
+          if (x < 0) grad += 0;
+          if (x === 0) grad += Math.random(); // Random subgradient
+          if (-x-y+1 > 0) grad -= 1;
+          return grad;
+        },
+        subgradY: (x, y) => {
+          let grad = 0;
+          if (y > 0) grad += 1;
+          if (y < 0) grad += 0;
+          if (y === 0) grad += Math.random(); // Random subgradient
+          if (-x-y+1 > 0) grad -= 1;
+          return grad;
+        },
+        name: 'max(0,x) + max(0,y) + max(0,-x-y+1)',
+        range: 3,
+        scale: 0.6,
+        nonDiffPoints: [[0, 0], [1, 0], [0, 1]]
+      },
+      elastic: {
+        f: (x, y) => 0.5*(x*x + y*y) + lambda*Math.abs(x) + 0.5*lambda*Math.abs(y),
+        subgradX: (x, y) => x + lambda * subgradientSign(x),
+        subgradY: (x, y) => y + 0.5*lambda * subgradientSign(y),
+        name: `0.5(x² + y²) + ${lambda}|x| + ${0.5*lambda}|y|`,
+        range: 4,
+        scale: 0.3,
+        nonDiffPoints: [[0, 0]]
+      },
+      l1ball: {
+        f: (x, y) => {
+          const r = Math.sqrt(x*x + y*y);
+          return r > 2 ? (r - 2) * 10 : 0;
+        },
+        subgradX: (x, y) => {
+          const r = Math.sqrt(x*x + y*y);
+          if (r > 2) return 10 * x / r;
+          if (r < 2) return 0;
+          return 10 * Math.random() - 5; // Random subgradient at boundary
+        },
+        subgradY: (x, y) => {
+          const r = Math.sqrt(x*x + y*y);
+          if (r > 2) return 10 * y / r;
+          if (r < 2) return 0;
+          return 10 * Math.random() - 5; // Random subgradient at boundary
+        },
+        name: 'L1 Ball Constraint',
+        range: 4,
+        scale: 0.1,
+        nonDiffPoints: [] // Boundary circle
+      }
+    };
+
+    // Create surface
+    let surface;
+    function createSurface() {
+      if (surface) scene.remove(surface);
+      
+      const func = functions[currentFunction];
+      const range = func.range;
+      const steps = 80;
+      const geo = new THREE.PlaneGeometry(range * 2, range * 2, steps, steps);
+      const pos = geo.attributes.position;
+
+      for (let i = 0; i < pos.count; i++) {
+        const x = pos.getX(i);
+        const y = pos.getY(i);
+        const z = func.f(x, y) * func.scale;
+        pos.setZ(i, z);
+      }
+      geo.computeVertexNormals();
+
+      const mat = new THREE.MeshLambertMaterial({
+        color: 0x9C27B0,
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 0.7
+      });
+
+      surface = new THREE.Mesh(geo, mat);
+      scene.add(surface);
+    }
+
+    // Lights
+    scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+    const light = new THREE.DirectionalLight(0xffffff, 0.8);
+    light.position.set(5, 5, 5);
+    scene.add(light);
+
+    // Current position marker
+    const pointGeo = new THREE.SphereGeometry(0.08, 16, 16);
+    const pointMat = new THREE.MeshBasicMaterial({ color: 0xff0000 });
+    const currentPoint = new THREE.Mesh(pointGeo, pointMat);
+    scene.add(currentPoint);
+
+    // Subgradient arrow
+    const arrowHelper = new THREE.ArrowHelper(
+      new THREE.Vector3(0, 0, 1), 
+      new THREE.Vector3(), 
+      1, 
+      0xE91E63,
+      1,
+      0.5
+    );
+    scene.add(arrowHelper);
+
+    // Non-differentiable points markers
+    let nonDiffMarkers = [];
+    function updateNonDiffMarkers() {
+      // Remove existing markers
+      nonDiffMarkers.forEach(marker => scene.remove(marker));
+      nonDiffMarkers = [];
+
+      if (!document.getElementById('showNonDiff').checked) return;
+
+      const func = functions[currentFunction];
+      const markerGeo = new THREE.SphereGeometry(0.05, 8, 8);
+      const markerMat = new THREE.MeshBasicMaterial({ color: 0xff5722 });
+
+      func.nonDiffPoints.forEach(([x, y]) => {
+        const marker = new THREE.Mesh(markerGeo, markerMat);
+        const z = func.f(x, y) * func.scale;
+        marker.position.set(x, y, z);
+        scene.add(marker);
+        nonDiffMarkers.push(marker);
+      });
+    }
+
+    // Path visualization
+    let pathLine;
+    function updatePath() {
+      if (pathLine) scene.remove(pathLine);
+      
+      if (pathPoints.length < 2 || !document.getElementById('showPath').checked) return;
+      
+      const geometry = new THREE.BufferGeometry().setFromPoints(pathPoints);
+      const material = new THREE.LineBasicMaterial({ color: 0xff9800, linewidth: 3 });
+      pathLine = new THREE.Line(geometry, material);
+      scene.add(pathLine);
+    }
+
+    // Check if point is non-differentiable
+    function isNonDifferentiable(x, y, epsilon = 0.1) {
+      const func = functions[currentFunction];
+      return func.nonDiffPoints.some(([px, py]) => 
+        Math.abs(x - px) < epsilon && Math.abs(y - py) < epsilon
+      );
+    }
+
+    // Update display
+    function updateDisplay() {
+      const func = functions[currentFunction];
+      const z = func.f(currentX, currentY);
+      const sx = func.subgradX(currentX, currentY);
+      const sy = func.subgradY(currentX, currentY);
+      
+      document.getElementById('functionName').textContent = `f(x,y) = ${func.name}`;
+      document.getElementById('currentX').textContent = currentX.toFixed(3);
+      document.getElementById('currentY').textContent = currentY.toFixed(3);
+      document.getElementById('currentValue').textContent = z.toFixed(3);
+      document.getElementById('subgradientX').textContent = sx.toFixed(3);
+      document.getElementById('subgradientY').textContent = sy.toFixed(3);
+      document.getElementById('iteration').textContent = iteration;
+      document.getElementById('stepDisplay').textContent = learningRate.toFixed(3);
+      
+      // Check if at non-differentiable point
+      const nonDiffInfo = document.getElementById('nonDiffInfo');
+      if (isNonDifferentiable(currentX, currentY)) {
+        nonDiffInfo.textContent = '⚠ Near non-differentiable point';
+      } else {
+        nonDiffInfo.textContent = '';
+      }
+      
+      // Update 3D visualization
+      const scaledZ = z * func.scale;
+      currentPoint.position.set(currentX, currentY, scaledZ);
+      
+      // Update subgradient arrow
+      const subgradMagnitude = Math.sqrt(sx*sx + sy*sy);
+      if (subgradMagnitude > 0) {
+        const normalizedSubgrad = new THREE.Vector3(-sx, -sy, 0).normalize();
+        arrowHelper.setDirection(normalizedSubgrad);
+        arrowHelper.position.set(currentX, currentY, scaledZ);
+        arrowHelper.setLength(Math.min(subgradMagnitude * 0.2, 1.5));
+      }
+    }
+
+    // Subgradient descent step
+    function subgradientDescentStep() {
+      const func = functions[currentFunction];
+      const sx = func.subgradX(currentX, currentY);
+      const sy = func.subgradY(currentX, currentY);
+      
+      // Add current point to path
+      const z = func.f(currentX, currentY) * func.scale;
+      pathPoints.push(new THREE.Vector3(currentX, currentY, z));
+      
+      // Update position using subgradient
+      currentX -= learningRate * sx;
+      currentY -= learningRate * sy;
+      
+      // Clamp to bounds
+      const range = func.range;
+      currentX = Math.max(-range, Math.min(range, currentX));
+      currentY = Math.max(-range, Math.min(range, currentY));
+      
+      iteration++;
+      updateDisplay();
+      updatePath();
+      
+      // Check convergence (more lenient for subgradient methods)
+      const subgradMagnitude = Math.sqrt(sx*sx + sy*sy);
+      if (subgradMagnitude < 0.01 && iteration > 50) {
+        stopSubgradientDescent();
+      }
+    }
+
+    // Animation loop
+    function animate() {
+      if (isRunning) {
+        subgradientDescentStep();
+        animationId = setTimeout(animate, animationSpeed);
+      }
+    }
+
+    // Start subgradient descent
+    function startSubgradientDescent() {
+      isRunning = true;
+      document.getElementById('startBtn').disabled = true;
+      document.getElementById('stopBtn').disabled = false;
+      animate();
+    }
+
+    // Stop subgradient descent
+    function stopSubgradientDescent() {
+      isRunning = false;
+      if (animationId) {
+        clearTimeout(animationId);
+        animationId = null;
+      }
+      document.getElementById('startBtn').disabled = false;
+      document.getElementById('stopBtn').disabled = true;
+    }
+
+    // Reset
+    function reset() {
+      stopSubgradientDescent();
+      currentX = parseFloat(document.getElementById('startX').value);
+      currentY = parseFloat(document.getElementById('startY').value);
+      iteration = 0;
+      pathPoints = [];
+      updateDisplay();
+      updatePath();
+    }
+
+    // Mouse interaction
+    const raycaster = new THREE.Raycaster();
+    const mouse = new THREE.Vector2();
+
+    window.addEventListener('pointerdown', (event) => {
+      if (isRunning) return;
+      
+      const rect = renderer.domElement.getBoundingClientRect();
+      mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+      mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+      
+      raycaster.setFromCamera(mouse, camera);
+      const intersects = raycaster.intersectObject(surface);
+      
+      if (intersects.length > 0) {
+        const point = intersects[0].point;
+        currentX = point.x;
+        currentY = point.y;
+        iteration = 0;
+        pathPoints = [];
+        updateDisplay();
+        updatePath();
+      }
+    });
+
+    // Event listeners
+    document.getElementById('functionSelect').addEventListener('change', (e) => {
+      currentFunction = e.target.value;
+      createSurface();
+      updateNonDiffMarkers();
+      reset();
+    });
+
+    document.getElementById('learningRate').addEventListener('input', (e) => {
+      learningRate = parseFloat(e.target.value);
+      document.getElementById('learningRateValue').textContent = learningRate.toFixed(3);
+    });
+
+    document.getElementById('animSpeed').addEventListener('input', (e) => {
+      animationSpeed = parseInt(e.target.value);
+      document.getElementById('animSpeedValue').textContent = animationSpeed + 'ms';
+    });
+
+    document.getElementById('lambda').addEventListener('input', (e) => {
+      lambda = parseFloat(e.target.value);
+      document.getElementById('lambdaValue').textContent = lambda.toFixed(1);
+      // Update functions that use lambda
+      functions.l1regularized.name = `x² + y² + ${lambda}(|x| + |y|)`;
+      functions.elastic.name = `0.5(x² + y²) + ${lambda}|x| + ${0.5*lambda}|y|`;
+      if (currentFunction === 'l1regularized' || currentFunction === 'elastic') {
+        createSurface();
+        updateDisplay();
+      }
+    });
+
+    document.getElementById('startBtn').addEventListener('click', startSubgradientDescent);
+    document.getElementById('stopBtn').addEventListener('click', stopSubgradientDescent);
+    document.getElementById('resetBtn').addEventListener('click', reset);
+
+    document.getElementById('stepBtn').addEventListener('click', () => {
+      if (!isRunning) {
+        subgradientDescentStep();
+      }
+    });
+
+    document.getElementById('showPath').addEventListener('change', updatePath);
+    document.getElementById('showNonDiff').addEventListener('change', updateNonDiffMarkers);
+
+    document.getElementById('startX').addEventListener('change', reset);
+    document.getElementById('startY').addEventListener('change', reset);
+
+    // Main render loop
+    function render() {
+      requestAnimationFrame(render);
+      controls.update();
+      renderer.render(scene, camera);
+    }
+
+    // Window resize
+    function syncViewportSize() {
+      const host = renderer.domElement.parentElement;
+      const w = (host && host.classList.contains('wired-3d-viewport') && host.clientWidth > 50) ? host.clientWidth : window.innerWidth;
+      const h = (host && host.classList.contains('wired-3d-viewport') && host.clientHeight > 50) ? host.clientHeight : window.innerHeight;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    }
+    window.addEventListener('resize', syncViewportSize);
+    setTimeout(syncViewportSize, 150);
+
+    // Initialize
+    createSurface();
+    updateNonDiffMarkers();
+    updateDisplay();
+    render();
+  
+</script>
+  <script src="lab-shell.js"></script>
+</body>
+</html>

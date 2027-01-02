@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minh họa Dưới-vi phân (Subdifferential) · Khám phá Tối ưu hóa cho Khoa học Dữ liệu</title>
+  <link rel="stylesheet" href="lab-shell.css">
+  <script data-mj-inline="1">
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body class="explore-lab-2pane" data-theme-key="opt-explore-theme">
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="btn" href="../../">← Trang chủ</a>
+      <a class="btn" href="../">☰ Khám phá</a>
+      <span class="brand"><span class="brand-dot"></span><span>Minh họa Dưới-vi phân (Subdifferential)</span></span>
+      <nav class="breadcrumb" aria-label="Vị trí"><span>/</span><span class="crumb-current">Interactive Lab</span></nav>
+    </div>
+    <div class="topbar-right">
+      <button type="button" class="btn" id="lab-theme-toggle">☾ Tối</button>
+    </div>
+  </header>
+
+  <div class="chipbar" role="tablist" aria-label="Các bước thực hành">
+    <span class="chip-label">Các bước</span>
+    <button type="button" class="chip active" role="tab" data-step-target="1"><span class="chip-dot"></span> 1. Phòng thí nghiệm tương tác</button>
+  </div>
+
+  <main class="workspace">
+    <section class="stage-pane" aria-label="Khu vực tương tác">
+      <div class="step-banner">
+        <span class="step-badge" id="lab-step-badge">BƯỚC 1/1</span>
+        <span id="lab-step-summary">Thay đổi tham số và quan sát kết quả trực quan cho Minh họa Dưới-vi phân (Subdifferential).</span>
+      </div>
+      <div class="stage-body">
+        <div class="lab-step-panel is-active" data-lab-step="1" data-step-summary="Thay đổi tham số và quan sát kết quả trực quan cho Minh họa Dưới-vi phân (Subdifferential).">
+<div class="lab-card"><div class="controls">
+<div class="control-group">
+<h3>📊 Hàm và Subgradient</h3>
+<div class="function-selector">
+<button class="active" onclick="setFunction('absolute')">f(x) = |x|</button>
+<button onclick="setFunction('max')">f(x) = max(x, 0)</button>
+<button onclick="setFunction('piecewise')">f(x) = piecewise</button>
+</div>
+<div class="control-row">
+<label>Điểm x:</label>
+<input id="pointX" max="3" min="-3" step="0.1" type="range" value="0"/>
+<input id="pointXValue" max="3" min="-3" step="0.1" type="number" value="0"/>
+</div>
+<div class="control-row">
+<label>Subgradient g:</label>
+<input id="subgradientG" max="2" min="-2" step="0.1" type="range" value="0"/>
+<input id="subgradientGValue" max="2" min="-2" step="0.1" type="number" value="0"/>
+</div>
+<div class="subgradient-info">
+<strong>Thông tin Subgradient:</strong><br/>
+<span id="subgradientResult">Đang tính...</span>
+</div>
+</div>
+<div class="control-group">
+<h3>🎯 Phương pháp Tối ưu</h3>
+<div class="method-selector">
+<button class="active" onclick="setMethod('subgradient')">Subgradient Method</button>
+<button onclick="setMethod('gradient')">Gradient Descent</button>
+<button onclick="setMethod('proximal')">Proximal Gradient</button>
+</div>
+<div class="control-row">
+<label>Điểm bắt đầu x₀:</label>
+<input id="startPoint" max="2.5" min="-2.5" step="0.1" type="range" value="1.5"/>
+<input id="startPointValue" max="2.5" min="-2.5" step="0.1" type="number" value="1.5"/>
+</div>
+<div class="control-row">
+<label>Step size α₀:</label>
+<input id="learningRate" max="0.8" min="0.01" step="0.01" type="range" value="0.3"/>
+<input id="learningRateValue" max="0.8" min="0.01" step="0.01" type="number" value="0.3"/>
+</div>
+<div class="control-row">
+<label>Step size rule:</label>
+<select id="stepSizeRule" onchange="updateStepSizeRule()">
+<option value="constant">Constant: αₖ = α</option>
+<option value="diminishing">Diminishing: αₖ = α/√k</option>
+<option value="square_summable">Square summable: αₖ = α/k</option>
+</select>
+</div>
+<div class="control-row">
+<label>Số iterations:</label>
+<input id="maxSteps" max="100" min="20" step="10" type="range" value="50"/>
+<input id="maxStepsValue" max="100" min="20" step="10" type="number" value="50"/>
+</div>
+<div class="control-row">
+<button onclick="startOptimization()">▶️ Bắt đầu tối ưu</button>
+<button onclick="stepOptimization()">⏭️ Bước tiếp theo</button>
+<button onclick="resetOptimization()">🔄 Reset</button>
+<button onclick="runComparison()">⚡ So sánh phương pháp</button>
+</div>
+<div class="comparison-info">
+<strong>Kết quả tối ưu:</strong><br/>
+<span id="optimizationResult">Sẵn sàng để chạy</span>
+</div>
+</div>
+</div></div><div class="lab-card"><div class="canvas-container">
+<canvas height="600" id="subgradientCanvas" width="800"></canvas>
+</div></div>
+        </div>
+      </div>
+      <div class="stage-controls">
+        <button type="button" class="btn" id="lab-prev-btn">← Bước trước</button>
+        <span class="ctrl-hint" id="lab-step-hint">Bước 1 / 1 · Dùng phím ← / → để chuyển bước</span>
+        <button type="button" class="btn btn-primary" id="lab-next-btn">Bước tiếp →</button>
+      </div>
+    </section>
+
+    <aside class="info-pane" aria-label="Giải thích lý thuyết">
+      <div class="lab-info-panel is-active" data-lab-info="1">
+        <span class="level-tag">Bước 1 / 1 · Thực hành & Lý thuyết</span>
+        <h1 class="info-title">Minh họa Dưới-vi phân (Subdifferential)</h1>
+        <p class="info-lead">Trực quan tập hợp các đường tựa tại điểm gãy không khả vi của hàm lồi.</p>
+<div class="info-sec"><h2>Câu chuyện mở đầu: Điều gì xảy ra tại 'đỉnh nhọn' của hàm $|x|$ nơi không có đạo hàm?</h2>
+<p>Các hàm phổ biến trong AI như chuẩn $L_1$ ($\|x\|_1$) hay Hinge Loss của SVM có góc gãy sắc nơi đạo hàm không tồn tại. <strong>Dưới vi phân (Subgradient)</strong> mở rộng tiếp tuyến thành cả một bó đường thẳng đỡ phía dưới đồ thị!</p>
+</div>
+<div class="info-sec">
+<h2>✏️ Ví dụ tính tay: Tập dưới vi phân $\partial |x|$ tại $x = 0$</h2>
+<p>1. Mọi hệ số góc $g \in [-1, 1]$ đều thỏa $|y| \ge |0| + g(y - 0)$ với mọi $y \in \mathbb{R}$.<br/>2. Do đó $\partial |0| = [-1, 1]$ — và vì $0 \in \partial |0|$, $x^* = 0$ chính là cực tiểu toàn cục!</p>
+</div>
+<div class="fact-box accent">
+<strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="gradient_descent_illustration.html">Gradient Descent</a> → <strong>Trọng tâm: Dưới vi phân (Subgradient) cho hàm lồi không khả vi</strong> → Mở rộng: <a href="subgradient_demo.html">Subgradient 3D</a>
+</div><div class="info-sec"><div class="info-panel">
+<h3>📚 Lý thuyết Subgradient và Tối ưu</h3>
+<div class="theory-section">
+<h4>🎯 Định nghĩa Subgradient</h4>
+<div class="formula">
+                    Cho hàm lồi $f: \mathbb{R}^n \to \mathbb{R}$ và điểm $x \in \text{dom}(f)$. Vector $g \in \mathbb{R}^n$ được gọi là <strong>subgradient</strong> của $f$ tại $x$ nếu:
+                    <br/><br/>
+                    $$f(y) \geq f(x) + g^T(y - x) \quad \forall y \in \text{dom}(f)$$
+                    <br/>
+                    Tập hợp tất cả subgradients tại $x$ được gọi là <strong>subdifferential</strong>: $\partial f(x)$
+                </div>
+<div class="algorithm-box">
+<strong>Thuật toán Subgradient Method:</strong><br/>
+                    1. Khởi tạo: $x_0 \in \text{dom}(f)$<br/>
+                    2. For $k = 0, 1, 2, \ldots$<br/>
+                       • Chọn $g_k \in \partial f(x_k)$<br/>
+                       • $x_{k+1} = x_k - \alpha_k g_k$<br/>
+                    3. End for
+                </div>
+</div>
+<div class="comparison-grid">
+<div class="comparison-card">
+<h4>📐 Subgradient Method</h4>
+<div class="formula">
+<strong>Cập nhật:</strong> $x_{k+1} = x_k - \alpha_k g_k$<br/>
+<strong>Điều kiện:</strong> $g_k \in \partial f(x_k)$
+                    </div>
+<ul>
+<li>✅ Hoạt động với hàm lồi không khả vi</li>
+<li>⚠️ Không đảm bảo giảm giá trị hàm mỗi bước</li>
+<li>📊 Hội tụ chậm: O(1/√k) hoặc O(log k/k)</li>
+<li>🔧 Cần step size giảm dần để hội tụ</li>
+<li>🎯 Hội tụ đến optimal value, không nhất thiết optimal point</li>
+</ul>
+</div>
+<div class="comparison-card">
+<h4>📉 Gradient Descent</h4>
+<div class="formula">
+<strong>Cập nhật:</strong> $x_{k+1} = x_k - \alpha_k \nabla f(x_k)$<br/>
+<strong>Điều kiện:</strong> $f$ khả vi
+                    </div>
+<ul>
+<li>⚠️ Yêu cầu hàm khả vi</li>
+<li>✅ Đảm bảo giảm giá trị hàm (với step size phù hợp)</li>
+<li>🚀 Hội tụ nhanh: O(1/k) cho strongly convex</li>
+<li>🔧 Có thể dùng line search hoặc constant step size</li>
+<li>🎯 Hội tụ đến optimal point</li>
+</ul>
+</div>
+<div class="comparison-card">
+<h4>⚡ Proximal Gradient</h4>
+<div class="formula">
+<strong>Cập nhật:</strong> $x_{k+1} = \text{prox}_{\alpha_k h}(x_k - \alpha_k \nabla g(x_k))$<br/>
+<strong>Cho:</strong> $f(x) = g(x) + h(x)$
+                    </div>
+<ul>
+<li>🎯 Kết hợp gradient descent + proximal operator</li>
+<li>✅ Xử lý được f = smooth + non-smooth</li>
+<li>🚀 Hội tụ nhanh hơn subgradient method</li>
+<li>💡 Ví dụ: LASSO, Total Variation denoising</li>
+</ul>
+</div>
+<div class="comparison-card">
+<h4>📏 Step Size Rules</h4>
+<div class="step-size-info">
+<strong>1. Constant:</strong> $\alpha_k = \alpha &gt; 0$<br/>
+                        • Không hội tụ chính xác đến optimal<br/>
+                        • Hội tụ đến neighborhood của optimal<br/><br/>
+<strong>2. Diminishing:</strong> $\alpha_k \to 0$, $\sum \alpha_k = \infty$<br/>
+                        • Ví dụ: $\alpha_k = \alpha/\sqrt{k}$, $\alpha_k = \alpha/(k+1)$<br/>
+                        • Đảm bảo hội tụ chính xác<br/><br/>
+<strong>3. Square Summable:</strong> $\sum \alpha_k^2 &lt; \infty$<br/>
+                        • Ví dụ: $\alpha_k = \alpha/k$<br/>
+                        • Hội tụ nhanh nhất trong các diminishing rules
+                    </div>
+</div>
+</div>
+<div class="theory-section">
+<h4>🧮 Ví dụ cụ thể về Subdifferentials</h4>
+<div class="formula">
+<strong>1. Hàm $|x|$:</strong><br/>
+                    • $x &gt; 0$: $\partial f(x) = \{1\}$<br/>
+                    • $x &lt; 0$: $\partial f(x) = \{-1\}$<br/>
+                    • $x = 0$: $\partial f(x) = [-1, 1]$<br/><br/>
+<strong>2. Hàm $\max(x, 0)$:</strong><br/>
+                    • $x &gt; 0$: $\partial f(x) = \{1\}$<br/>
+                    • $x &lt; 0$: $\partial f(x) = \{0\}$<br/>
+                    • $x = 0$: $\partial f(x) = [0, 1]$<br/><br/>
+<strong>3. Hàm L1 norm $\|x\|_1$:</strong><br/>
+                    • $\partial \|x\|_1 = \{g \in \mathbb{R}^n : g_i = \text{sign}(x_i) \text{ if } x_i \neq 0, |g_i| \leq 1 \text{ if } x_i = 0\}$
+                </div>
+</div>
+<div class="theory-section">
+<h4>📈 Phân tích hội tụ</h4>
+<div class="formula">
+<strong>Định lý hội tụ Subgradient Method:</strong><br/>
+                    Giả sử $f$ lồi, $\|g_k\| \leq G$ $\forall k$, và step sizes thỏa mãn:<br/>
+                    • $\sum_k \alpha_k = \infty$ và $\sum_k \alpha_k^2 &lt; \infty$<br/><br/>
+                    
+                    Thì: $\liminf f(x_k) = f^*$<br/><br/>
+<strong>Tốc độ hội tụ:</strong><br/>
+                    • Với $\alpha_k = \alpha/\sqrt{k}$: $f(\bar{x}_k) - f^* \leq O(1/\sqrt{k})$<br/>
+                    • Với $\alpha_k = \alpha/k$: $f(\bar{x}_k) - f^* \leq O(\log k/k)$<br/>
+                    
+                    ($\bar{x}_k = \frac{1}{k}\sum_{i=1}^k x_i$ là average của các iterates)
+                </div>
+</div>
+</div></div><div class="info-sec"><h2>🎬 Video tham khảo</h2><ul class="lesson-links"><li><a href="https://www.youtube.com/watch?v=o0rOaN5uo64" target="_blank" rel="noopener noreferrer">↗ Subgradients/Subderivatives - Convex Analysis</a></li><li><a href="https://www.youtube.com/watch?v=urbBxgc7_DE" target="_blank" rel="noopener noreferrer">↗ Understanding Subgradients Using Examples</a></li></ul></div>
+      </div>
+    </aside>
+  </main>
+
+<script>
+
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            }
+        };
+    
+</script>
+<script>
+
+        // Canvas setup
+        const canvas = document.getElementById('subgradientCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        // State
+        let currentFunction = 'absolute';
+        let currentMethod = 'subgradient';
+        let stepSizeRule = 'constant';
+        let pointX = 0;
+        let subgradientG = 0;
+        let startPoint = 1.5;
+        let learningRate = 0.3;
+        let maxSteps = 50;
+        let currentStep = 0;
+        let optimizationHistory = [];
+        let comparisonResults = [];
+        let isRunning = false;
+        let animationId = null;
+        
+        // Function definitions
+        const functions = {
+            absolute: {
+                name: 'f(x) = |x|',
+                evaluate: (x) => Math.abs(x),
+                subgradient: (x) => {
+                    if (x > 0) return [1];
+                    if (x < 0) return [-1];
+                    return [-1, 1]; // Range at x = 0
+                },
+                gradient: (x) => {
+                    if (x > 0) return 1;
+                    if (x < 0) return -1;
+                    return 0; // Not differentiable at x = 0
+                }
+            },
+            max: {
+                name: 'f(x) = max(x, 0)',
+                evaluate: (x) => Math.max(x, 0),
+                subgradient: (x) => {
+                    if (x > 0) return [1];
+                    if (x < 0) return [0];
+                    return [0, 1]; // Range at x = 0
+                },
+                gradient: (x) => {
+                    if (x > 0) return 1;
+                    if (x < 0) return 0;
+                    return 0.5; // Not differentiable at x = 0
+                }
+            },
+            piecewise: {
+                name: 'f(x) = max(|x|-1, 0)',
+                evaluate: (x) => Math.max(Math.abs(x) - 1, 0),
+                subgradient: (x) => {
+                    if (x > 1) return [1];
+                    if (x < -1) return [-1];
+                    if (Math.abs(x) < 1) return [0];
+                    // At x = ±1, non-differentiable
+                    return x > 0 ? [0, 1] : [-1, 0];
+                },
+                gradient: (x) => {
+                    if (x > 1) return 1;
+                    if (x < -1) return -1;
+                    return 0; // Not differentiable at x = ±1
+                }
+            }
+        };
+        
+        // Step size calculation
+        function calculateStepSize(k, initialRate) {
+            switch(stepSizeRule) {
+                case 'constant':
+                    return initialRate;
+                case 'diminishing':
+                    return initialRate / Math.sqrt(k + 1);
+                case 'square_summable':
+                    return initialRate / (k + 1);
+                default:
+                    return initialRate;
+            }
+        }
+        
+        // Proximal operator for |x| (soft thresholding)
+        function proximalOperator(x, lambda) {
+            if (x > lambda) return x - lambda;
+            if (x < -lambda) return x + lambda;
+            return 0;
+        }
+        
+        // Update parameters
+        function updateParameters() {
+            pointX = parseFloat(document.getElementById('pointXValue').value);
+            subgradientG = parseFloat(document.getElementById('subgradientGValue').value);
+            startPoint = parseFloat(document.getElementById('startPointValue').value);
+            learningRate = parseFloat(document.getElementById('learningRateValue').value);
+            maxSteps = parseInt(document.getElementById('maxStepsValue').value);
+            stepSizeRule = document.getElementById('stepSizeRule').value;
+        }
+        
+        // Update step size rule
+        function updateStepSizeRule() {
+            updateParameters();
+            resetOptimization();
+        }
+        
+        // Set function
+        function setFunction(funcName) {
+            currentFunction = funcName;
+            document.querySelectorAll('.function-selector button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            updateSubgradientTest();
+            drawVisualization();
+        }
+        
+        // Set method
+        function setMethod(methodName) {
+            currentMethod = methodName;
+            document.querySelectorAll('.method-selector button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            resetOptimization();
+        }
+        
+        // Test subgradient
+        function updateSubgradientTest() {
+            const func = functions[currentFunction];
+            const fx = func.evaluate(pointX);
+            const subgradients = func.subgradient(pointX);
+            
+            // Test if g is a valid subgradient
+            let isValid = false;
+            if (Array.isArray(subgradients)) {
+                // Check if g is in the subdifferential range
+                if (subgradients.length === 1) {
+                    isValid = Math.abs(subgradientG - subgradients[0]) < 0.01;
+                } else {
+                    isValid = subgradientG >= subgradients[0] && subgradientG <= subgradients[1];
+                }
+            }
+            
+            // Test the subgradient inequality
+            const testY = pointX + 0.5;
+            const fy = func.evaluate(testY);
+            const inequality = fy >= fx + subgradientG * (testY - pointX);
+            
+            document.getElementById('subgradientResult').innerHTML = `
+                f(${pointX.toFixed(2)}) = ${fx.toFixed(3)}<br>
+                ∂f(${pointX.toFixed(2)}) = [${subgradients.join(', ')}]<br>
+                g = ${subgradientG.toFixed(2)}<br>
+                <strong>Trong ∂f:</strong> ${isValid ? '✅' : '❌'}<br>
+                <strong>Bất đẳng thức:</strong> ${inequality ? '✅' : '❌'}
+            `;
+        }
+        
+        // Start optimization
+        function startOptimization() {
+            updateParameters();
+            resetOptimization();
+            stepOptimization();
+        }
+        
+        // Step optimization
+        function stepOptimization() {
+            if (currentStep >= maxSteps) {
+                document.getElementById('optimizationResult').innerHTML = `
+                    <strong>Hoàn thành ${maxSteps} iterations</strong><br>
+                    Final convergence analysis...
+                `;
+                analyzeConvergence();
+                return;
+            }
+            
+            const func = functions[currentFunction];
+            const currentX = optimizationHistory.length > 0 ? 
+                optimizationHistory[optimizationHistory.length - 1].x : startPoint;
+            
+            const currentStepSize = calculateStepSize(currentStep, learningRate);
+            let updateStep, chosenSubgradient;
+            
+            if (currentMethod === 'subgradient') {
+                const subgradients = func.subgradient(currentX);
+                // Choose a subgradient (random if interval, deterministic if single value)
+                if (Array.isArray(subgradients) && subgradients.length === 2) {
+                    // Random choice in interval for non-differentiable points
+                    chosenSubgradient = subgradients[0] + Math.random() * (subgradients[1] - subgradients[0]);
+                } else {
+                    chosenSubgradient = Array.isArray(subgradients) ? subgradients[0] : subgradients;
+                }
+                updateStep = currentStepSize * chosenSubgradient;
+            } else if (currentMethod === 'gradient') {
+                const gradient = func.gradient(currentX);
+                chosenSubgradient = gradient;
+                updateStep = currentStepSize * gradient;
+            } else if (currentMethod === 'proximal') {
+                // For proximal gradient on |x|, this is just soft thresholding
+                const newX = proximalOperator(currentX, currentStepSize);
+                const currentValue = func.evaluate(currentX);
+                const newValue = func.evaluate(newX);
+                
+                optimizationHistory.push({
+                    step: currentStep,
+                    x: currentX,
+                    value: currentValue,
+                    newX: newX,
+                    newValue: newValue,
+                    updateStep: currentX - newX,
+                    stepSize: currentStepSize,
+                    subgradient: 0,  // Not applicable for proximal
+                    method: currentMethod
+                });
+                
+                currentStep++;
+                updateOptimizationResult();
+                drawVisualization();
+                return;
+            }
+            
+            const newX = currentX - updateStep;
+            const currentValue = func.evaluate(currentX);
+            const newValue = func.evaluate(newX);
+            
+            optimizationHistory.push({
+                step: currentStep,
+                x: currentX,
+                value: currentValue,
+                newX: newX,
+                newValue: newValue,
+                updateStep: updateStep,
+                stepSize: currentStepSize,
+                subgradient: chosenSubgradient,
+                method: currentMethod
+            });
+            
+            currentStep++;
+            updateOptimizationResult();
+            drawVisualization();
+        }
+        
+        // Analyze convergence
+        function analyzeConvergence() {
+            if (optimizationHistory.length === 0) return;
+            
+            const func = functions[currentFunction];
+            const optimalValue = 0; // For our functions, optimal value is 0
+            
+            // Calculate best value so far
+            let bestValue = Infinity;
+            const convergenceData = [];
+            
+            optimizationHistory.forEach((step, index) => {
+                bestValue = Math.min(bestValue, step.newValue);
+                convergenceData.push({
+                    iteration: index + 1,
+                    currentValue: step.newValue,
+                    bestValue: bestValue,
+                    error: bestValue - optimalValue
+                });
+            });
+            
+            const finalError = convergenceData[convergenceData.length - 1].error;
+            const convergenceRate = finalError / Math.sqrt(convergenceData.length);
+            
+            document.getElementById('optimizationResult').innerHTML = `
+                <strong>Phân tích hội tụ:</strong><br>
+                Final x: ${optimizationHistory[optimizationHistory.length - 1].newX.toFixed(4)}<br>
+                Best f(x): ${convergenceData[convergenceData.length - 1].bestValue.toFixed(6)}<br>
+                Error: ${finalError.toFixed(6)}<br>
+                Est. rate: O(${convergenceRate.toFixed(6)}/√k)<br>
+                Step size rule: ${stepSizeRule}
+            `;
+        }
+        
+        // Run comparison between methods
+        function runComparison() {
+            comparisonResults = [];
+            const methods = ['subgradient', 'gradient', 'proximal'];
+            const originalMethod = currentMethod;
+            const originalHistory = [...optimizationHistory];
+            const originalStep = currentStep;
+            
+            methods.forEach(method => {
+                currentMethod = method;
+                resetOptimization();
+                
+                // Run optimization
+                for (let i = 0; i < maxSteps; i++) {
+                    stepOptimization();
+                }
+                
+                // Store results
+                const func = functions[currentFunction];
+                const finalX = optimizationHistory[optimizationHistory.length - 1].newX;
+                const finalValue = func.evaluate(finalX);
+                
+                comparisonResults.push({
+                    method: method,
+                    finalX: finalX,
+                    finalValue: finalValue,
+                    iterations: optimizationHistory.length,
+                    history: [...optimizationHistory]
+                });
+            });
+            
+            // Restore original state
+            currentMethod = originalMethod;
+            optimizationHistory = originalHistory;
+            currentStep = originalStep;
+            
+            displayComparisonResults();
+            drawVisualization();
+        }
+        
+        // Display comparison results
+        function displayComparisonResults() {
+            let resultText = '<strong>So sánh các phương pháp:</strong><br>';
+            
+            comparisonResults.forEach(result => {
+                const methodName = {
+                    'subgradient': 'Subgradient',
+                    'gradient': 'Gradient Descent',
+                    'proximal': 'Proximal Gradient'
+                }[result.method];
+                
+                resultText += `${methodName}: f(${result.finalX.toFixed(3)}) = ${result.finalValue.toFixed(4)}<br>`;
+            });
+            
+            document.getElementById('optimizationResult').innerHTML = resultText;
+        }
+        
+        // Reset optimization
+        function resetOptimization() {
+            currentStep = 0;
+            optimizationHistory = [];
+            isRunning = false;
+            document.getElementById('optimizationResult').textContent = 'Sẵn sàng';
+            drawVisualization();
+        }
+        
+        // Update optimization result
+        function updateOptimizationResult() {
+            if (optimizationHistory.length === 0) return;
+            
+            const lastStep = optimizationHistory[optimizationHistory.length - 1];
+            const func = functions[currentFunction];
+            const optimalX = 0; // For most of our functions, optimal is at x = 0
+            const optimalValue = func.evaluate(optimalX);
+            
+            // Calculate current step size
+            const currentStepSize = lastStep.stepSize || learningRate;
+            
+            document.getElementById('optimizationResult').innerHTML = `
+                <strong>Iteration ${currentStep}:</strong><br>
+                x: ${lastStep.x.toFixed(4)} → ${lastStep.newX.toFixed(4)}<br>
+                f(x): ${lastStep.value.toFixed(4)} → ${lastStep.newValue.toFixed(4)}<br>
+                Step size: ${currentStepSize.toFixed(4)}<br>
+                ${lastStep.method !== 'proximal' ? `Subgradient: ${lastStep.subgradient.toFixed(3)}<br>` : ''}
+                <strong>Optimal:</strong> f(${optimalX}) = ${optimalValue.toFixed(3)}
+            `;
+        }
+        
+        // Draw visualization
+        function drawVisualization() {
+            // Clear canvas
+            ctx.fillStyle = 'white';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Set up coordinate system
+            const margin = 50;
+            const width = canvas.width - 2 * margin;
+            const height = canvas.height - 2 * margin;
+            const xMin = -3;
+            const xMax = 3;
+            const scaleX = width / (xMax - xMin);
+            const scaleY = height / 8;
+            
+            // Transform function
+            function transform(x, y) {
+                return {
+                    x: margin + (x - xMin) * scaleX,
+                    y: canvas.height - margin - (y + 4) * scaleY
+                };
+            }
+            
+            // Draw grid
+            ctx.strokeStyle = '#f0f0f0';
+            ctx.lineWidth = 1;
+            for (let i = xMin; i <= xMax; i++) {
+                const pos = transform(i, 0);
+                ctx.beginPath();
+                ctx.moveTo(pos.x, margin);
+                ctx.lineTo(pos.x, canvas.height - margin);
+                ctx.stroke();
+            }
+            for (let i = -4; i <= 4; i++) {
+                const pos = transform(0, i);
+                ctx.beginPath();
+                ctx.moveTo(margin, pos.y);
+                ctx.lineTo(canvas.width - margin, pos.y);
+                ctx.stroke();
+            }
+            
+            // Draw axes
+            ctx.strokeStyle = '#333';
+            ctx.lineWidth = 2;
+            const origin = transform(0, 0);
+            ctx.beginPath();
+            ctx.moveTo(origin.x, margin);
+            ctx.lineTo(origin.x, canvas.height - margin);
+            ctx.moveTo(margin, origin.y);
+            ctx.lineTo(canvas.width - margin, origin.y);
+            ctx.stroke();
+            
+            // Draw axis labels
+            ctx.fillStyle = '#333';
+            ctx.font = '14px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('x', canvas.width / 2, canvas.height - 10);
+            ctx.save();
+            ctx.translate(20, canvas.height / 2);
+            ctx.rotate(-Math.PI / 2);
+            ctx.fillText('f(x)', 0, 0);
+            ctx.restore();
+            
+            // Draw function
+            const func = functions[currentFunction];
+            ctx.strokeStyle = '#667eea';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            
+            for (let i = 0; i <= width; i++) {
+                const x = xMin + (i / width) * (xMax - xMin);
+                const y = func.evaluate(x);
+                const pos = transform(x, y);
+                if (i === 0) {
+                    ctx.moveTo(pos.x, pos.y);
+                } else {
+                    ctx.lineTo(pos.x, pos.y);
+                }
+            }
+            ctx.stroke();
+            
+            // Draw subgradient line at test point
+            const fx = func.evaluate(pointX);
+            const pos = transform(pointX, fx);
+            
+            // Draw tangent line
+            ctx.strokeStyle = '#ff6b6b';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([5, 5]);
+            ctx.beginPath();
+            
+            const lineLength = 1;
+            const x1 = pointX - lineLength;
+            const x2 = pointX + lineLength;
+            const y1 = fx + subgradientG * (x1 - pointX);
+            const y2 = fx + subgradientG * (x2 - pointX);
+            
+            const pos1 = transform(x1, y1);
+            const pos2 = transform(x2, y2);
+            ctx.moveTo(pos1.x, pos1.y);
+            ctx.lineTo(pos2.x, pos2.y);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            
+            // Draw test point
+            ctx.fillStyle = '#ff6b6b';
+            ctx.beginPath();
+            ctx.arc(pos.x, pos.y, 6, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            // Draw optimization path
+            if (optimizationHistory.length > 0) {
+                ctx.strokeStyle = currentMethod === 'subgradient' ? '#28a745' : 
+                                 currentMethod === 'gradient' ? '#dc3545' : '#6f42c1';
+                ctx.lineWidth = 2;
+                ctx.setLineDash([5, 5]);
+                ctx.beginPath();
+                
+                optimizationHistory.forEach((step, index) => {
+                    const pos = transform(step.x, step.value);
+                    if (index === 0) {
+                        ctx.moveTo(pos.x, pos.y);
+                    } else {
+                        ctx.lineTo(pos.x, pos.y);
+                    }
+                });
+                
+                ctx.stroke();
+                ctx.setLineDash([]);
+                
+                // Draw points with different colors for different methods
+                optimizationHistory.forEach((step, index) => {
+                    const pos = transform(step.x, step.value);
+                    ctx.fillStyle = index === optimizationHistory.length - 1 ? 
+                        (currentMethod === 'subgradient' ? '#28a745' : 
+                         currentMethod === 'gradient' ? '#dc3545' : '#6f42c1') : '#6c757d';
+                    ctx.beginPath();
+                    ctx.arc(pos.x, pos.y, 4, 0, 2 * Math.PI);
+                    ctx.fill();
+                    
+                    // Add step numbers for first few points
+                    if (index < 5 && index % 2 === 0) {
+                        ctx.fillStyle = '#333';
+                        ctx.font = '10px Arial';
+                        ctx.textAlign = 'center';
+                        ctx.fillText(index.toString(), pos.x, pos.y - 8);
+                    }
+                });
+            }
+            
+            // Draw comparison results if available
+            if (comparisonResults.length > 0) {
+                const colors = {
+                    'subgradient': '#28a745',
+                    'gradient': '#dc3545', 
+                    'proximal': '#6f42c1'
+                };
+                
+                comparisonResults.forEach(result => {
+                    ctx.strokeStyle = colors[result.method];
+                    ctx.lineWidth = 1;
+                    ctx.setLineDash([2, 2]);
+                    ctx.beginPath();
+                    
+                    result.history.forEach((step, index) => {
+                        const pos = transform(step.x, step.value);
+                        if (index === 0) {
+                            ctx.moveTo(pos.x, pos.y);
+                        } else {
+                            ctx.lineTo(pos.x, pos.y);
+                        }
+                    });
+                    
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+                    
+                    // Mark final point
+                    const finalPos = transform(result.finalX, result.finalValue);
+                    ctx.fillStyle = colors[result.method];
+                    ctx.beginPath();
+                    ctx.arc(finalPos.x, finalPos.y, 6, 0, 2 * Math.PI);
+                    ctx.fill();
+                });
+            }
+            
+            // Draw current point
+            if (optimizationHistory.length > 0) {
+                const lastStep = optimizationHistory[optimizationHistory.length - 1];
+                const currentPos = transform(lastStep.newX, lastStep.newValue);
+                
+                ctx.fillStyle = currentMethod === 'subgradient' ? '#28a745' : 
+                               currentMethod === 'gradient' ? '#dc3545' : '#6f42c1';
+                ctx.beginPath();
+                ctx.arc(currentPos.x, currentPos.y, 8, 0, 2 * Math.PI);
+                ctx.fill();
+                
+                ctx.fillStyle = '#333';
+                ctx.font = '12px Arial';
+                ctx.textAlign = 'left';
+                const methodNames = {
+                    'subgradient': 'Subgradient',
+                    'gradient': 'Gradient',
+                    'proximal': 'Proximal'
+                };
+                ctx.fillText(methodNames[currentMethod], 
+                    currentPos.x + 10, currentPos.y - 10);
+            }
+            
+            // Draw legend
+            ctx.fillStyle = '#333';
+            ctx.font = '12px Arial';
+            ctx.textAlign = 'left';
+            ctx.fillText(`f(x) = ${func.name}`, margin + 10, margin + 20);
+            ctx.fillText(`Step size rule: ${stepSizeRule}`, margin + 10, margin + 40);
+            if (currentStep > 0) {
+                const currentStepSize = calculateStepSize(currentStep - 1, learningRate);
+                ctx.fillText(`Current α: ${currentStepSize.toFixed(4)}`, margin + 10, margin + 60);
+            }
+            ctx.fillText(`g = ${subgradientG.toFixed(2)}`, margin + 10, margin + 80);
+            
+            // Draw optimal point indicator
+            const optimalPos = transform(0, func.evaluate(0));
+            ctx.strokeStyle = '#ff9800';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([]);
+            ctx.beginPath();
+            ctx.moveTo(optimalPos.x - 8, optimalPos.y - 8);
+            ctx.lineTo(optimalPos.x + 8, optimalPos.y + 8);
+            ctx.moveTo(optimalPos.x + 8, optimalPos.y - 8);
+            ctx.lineTo(optimalPos.x - 8, optimalPos.y + 8);
+            ctx.stroke();
+            
+            ctx.fillStyle = '#ff9800';
+            ctx.font = '12px Arial';
+            ctx.textAlign = 'left';
+            ctx.fillText('Optimal', optimalPos.x + 10, optimalPos.y + 15);
+        }
+        
+        // Event listeners
+        document.getElementById('pointX').addEventListener('input', function() {
+            document.getElementById('pointXValue').value = this.value;
+            updateParameters();
+            updateSubgradientTest();
+            drawVisualization();
+        });
+        
+        document.getElementById('pointXValue').addEventListener('input', function() {
+            document.getElementById('pointX').value = this.value;
+            updateParameters();
+            updateSubgradientTest();
+            drawVisualization();
+        });
+        
+        document.getElementById('subgradientG').addEventListener('input', function() {
+            document.getElementById('subgradientGValue').value = this.value;
+            updateParameters();
+            updateSubgradientTest();
+            drawVisualization();
+        });
+        
+        document.getElementById('subgradientGValue').addEventListener('input', function() {
+            document.getElementById('subgradientG').value = this.value;
+            updateParameters();
+            updateSubgradientTest();
+            drawVisualization();
+        });
+        
+        document.getElementById('startPoint').addEventListener('input', function() {
+            document.getElementById('startPointValue').value = this.value;
+            updateParameters();
+        });
+        
+        document.getElementById('startPointValue').addEventListener('input', function() {
+            document.getElementById('startPoint').value = this.value;
+            updateParameters();
+        });
+        
+        document.getElementById('learningRate').addEventListener('input', function() {
+            document.getElementById('learningRateValue').value = this.value;
+            updateParameters();
+        });
+        
+        document.getElementById('learningRateValue').addEventListener('input', function() {
+            document.getElementById('learningRate').value = this.value;
+            updateParameters();
+        });
+        
+        document.getElementById('maxSteps').addEventListener('input', function() {
+            document.getElementById('maxStepsValue').value = this.value;
+            updateParameters();
+        });
+        
+        document.getElementById('maxStepsValue').addEventListener('input', function() {
+            document.getElementById('maxSteps').value = this.value;
+            updateParameters();
+        });
+        
+        // Initialize
+        updateParameters();
+        updateSubgradientTest();
+        drawVisualization();
+    
+</script>
+<script>
+
+(function(){ function boot3d(){ if(window.Wired3D) Wired3D.mountLesson3D({"kind": "surface", "preset": "l1cone", "title": "Bề mặt không khả vi |x| + |y| trong 3D"}); } if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", function(){ setTimeout(boot3d, 220); }); else setTimeout(boot3d, 220); })();
+
+</script>
+  <script src="lab-shell.js"></script>
+</body>
+</html>

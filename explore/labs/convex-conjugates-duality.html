@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hàm liên hợp Fenchel & Đối ngẫu · Khám phá Tối ưu hóa cho Khoa học Dữ liệu</title>
+  <link rel="stylesheet" href="lab-shell.css">
+  <script data-mj-inline="1">
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body class="explore-lab-2pane" data-theme-key="opt-explore-theme">
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="btn" href="../../">← Trang chủ</a>
+      <a class="btn" href="../">☰ Khám phá</a>
+      <span class="brand"><span class="brand-dot"></span><span>Hàm liên hợp Fenchel & Đối ngẫu</span></span>
+      <nav class="breadcrumb" aria-label="Vị trí"><span>/</span><span class="crumb-current">Interactive Lab</span></nav>
+    </div>
+    <div class="topbar-right">
+      <button type="button" class="btn" id="lab-theme-toggle">☾ Tối</button>
+    </div>
+  </header>
+
+  <div class="chipbar" role="tablist" aria-label="Các bước thực hành">
+    <span class="chip-label">Các bước</span>
+    <button type="button" class="chip active" role="tab" data-step-target="1"><span class="chip-dot"></span> 1. Phòng thí nghiệm tương tác</button>
+  </div>
+
+  <main class="workspace">
+    <section class="stage-pane" aria-label="Khu vực tương tác">
+      <div class="step-banner">
+        <span class="step-badge" id="lab-step-badge">BƯỚC 1/1</span>
+        <span id="lab-step-summary">Thay đổi tham số và quan sát kết quả trực quan cho Hàm liên hợp Fenchel & Đối ngẫu.</span>
+      </div>
+      <div class="stage-body">
+        <div class="lab-step-panel is-active" data-lab-step="1" data-step-summary="Thay đổi tham số và quan sát kết quả trực quan cho Hàm liên hợp Fenchel & Đối ngẫu.">
+<div class="lab-card"><div class="interactive-section">
+<h2>🎮 MINH HỌA TƯƠNG TÁC</h2>
+<div style="text-align: center; margin-bottom: 20px; background: rgba(76, 175, 80, 0.1); padding: 15px; border-radius: 10px;">
+<p style="font-size: 18px; color: #81c784; margin: 0;">Khám phá trực quan hàm liên hợp, đối ngẫu Fenchel và các giải thích hình học</p>
+</div>
+<canvas height="600" id="canvas" width="800"></canvas>
+<div class="info-panel">
+<h3 style="color: #4caf50; text-align: center; margin-bottom: 15px;">🔄 Hàm Liên Hợp &amp; Đối Ngẫu</h3>
+<p style="text-align: center; margin-bottom: 15px;">Khám phá tương tác các hàm liên hợp, đối ngẫu Fenchel và giải thích hình học.</p>
+<div class="legend">
+<div class="legend-item" style="color: #0ff;">🔵 Hàm gốc f(x)</div>
+<div class="legend-item" style="color: #ff00ff;">🟣 Hàm liên hợp f*(y)</div>
+<div class="legend-item" style="color: #00ff00;">🟢 Đường tiếp tuyến yx - f*(y)</div>
+<div class="legend-item" style="color: #ff6b6b;">🔴 Siêu phẳng đỡ trợ</div>
+<div class="legend-item" style="color: #ffa500;">🟠 Epigraph</div>
+<div class="legend-item">🟡 Điểm đối ngẫu</div>
+</div>
+</div>
+<div class="controls">
+<div class="control-section">
+<h3>Function Selection</h3>
+<div class="function-selector">
+<button class="function-button active" onclick="selectFunction('quadratic')">Quadratic</button>
+<button class="function-button" onclick="selectFunction('absolute')">Absolute Value</button>
+<button class="function-button" onclick="selectFunction('exponential')">Exponential</button>
+<button class="function-button" onclick="selectFunction('logistic')">Log-Sum-Exp</button>
+<button class="function-button" onclick="selectFunction('norm')">Euclidean Norm</button>
+<button class="function-button" onclick="selectFunction('entropy')">Negative Entropy</button>
+<button class="function-button" onclick="selectFunction('hinge')">Hinge Loss</button>
+<button class="function-button" onclick="selectFunction('huber')">Huber Loss</button>
+</div>
+</div>
+<div class="control-section">
+<h3>Current Function</h3>
+<div class="function-info" id="function-info">
+<!-- Function information will be displayed here -->
+</div>
+</div>
+<div class="control-section">
+<h3>Conjugate Function</h3>
+<div class="conjugate-info" id="conjugate-info">
+<!-- Conjugate function information will be displayed here -->
+</div>
+</div>
+<div class="control-section">
+<h3>Interactive Duality</h3>
+<div class="slider-group">
+<label>Dual Variable y:</label>
+<input id="dualVariable" max="3" min="-3" step="0.1" type="range" value="1"/>
+<div class="slider-value" id="dualVariableValue">1.0</div>
+</div>
+<div class="tangent-line" id="tangent-line">
+<!-- Tangent line information will be displayed here -->
+</div>
+</div>
+<div class="control-section">
+<h3>Optimization Problem</h3>
+<div class="optimization-problem" id="optimization-problem">
+<!-- Optimization problem will be displayed here -->
+</div>
+</div>
+<div class="control-section">
+<h3>Duality Gap Analysis</h3>
+<div class="duality-gap" id="duality-gap">
+<!-- Duality gap analysis will be displayed here -->
+</div>
+<div class="slider-group">
+<label>Primal Variable x:</label>
+<input id="primalVariable" max="3" min="-3" step="0.1" type="range" value="0"/>
+<div class="slider-value" id="primalVariableValue">0.0</div>
+</div>
+</div>
+<div class="control-section">
+<h3>Visualization Options</h3>
+<div class="toggle-section">
+<div class="toggle-button active" id="toggle-function" onclick="toggleVisualization('function')">
+                        Original Function
+                    </div>
+<div class="toggle-button active" id="toggle-conjugate" onclick="toggleVisualization('conjugate')">
+                        Conjugate Function
+                    </div>
+<div class="toggle-button active" id="toggle-tangent" onclick="toggleVisualization('tangent')">
+                        Tangent Line
+                    </div>
+<div class="toggle-button" id="toggle-epigraph" onclick="toggleVisualization('epigraph')">
+                        Epigraph
+                    </div>
+<div class="toggle-button" id="toggle-hyperplane" onclick="toggleVisualization('hyperplane')">
+                        Support Hyperplane
+                    </div>
+<div class="toggle-button active" id="toggle-dualpoint" onclick="toggleVisualization('dualpoint')">
+                        Dual Point
+                    </div>
+</div>
+</div>
+<div class="control-section">
+<h3>Advanced Controls</h3>
+<div class="toggle-section">
+<div class="toggle-button" onclick="animateDuality()">
+            🎬 Hoạt Hình Đối Ngẫu
+          </div>
+<div class="toggle-button" onclick="resetView()">
+            🔄 Đặt Lại
+          </div>
+<div class="toggle-button" onclick="showBiconjugate()">
+            🔄🔄 Song Liên Hợp
+          </div>
+<div class="toggle-button" onclick="findSaddlePoint()">
+            🎯 Điểm Yên Ngựa
+          </div>
+</div>
+</div>
+</div>
+</div></div>
+        </div>
+      </div>
+      <div class="stage-controls">
+        <button type="button" class="btn" id="lab-prev-btn">← Bước trước</button>
+        <span class="ctrl-hint" id="lab-step-hint">Bước 1 / 1 · Dùng phím ← / → để chuyển bước</span>
+        <button type="button" class="btn btn-primary" id="lab-next-btn">Bước tiếp →</button>
+      </div>
+    </section>
+
+    <aside class="info-pane" aria-label="Giải thích lý thuyết">
+      <div class="lab-info-panel is-active" data-lab-info="1">
+        <span class="level-tag">Bước 1 / 1 · Thực hành & Lý thuyết</span>
+        <h1 class="info-title">Hàm liên hợp Fenchel & Đối ngẫu</h1>
+        <p class="info-lead">Khám phá phép biến đổi Legendre–Fenchel $f^*(y)$ và ý nghĩa hình học đường tiếp tuyến.</p>
+<div class="info-sec"><h2>Câu chuyện mở đầu: Biến đổi Legendre–Fenchel — nhìn một đường cong qua họ tiếp tuyến của nó</h2>
+<p>Thay vì mô tả hàm lồi $f(x)$ bằng tập hợp các điểm $(x, f(x))$, ta có thể mô tả nó bằng hệ số góc $y$ và tung độ gốc của các đường tiếp tuyến. Hàm liên hợp lồi $f^*(y) = \sup_x (y^T x - f(x))$ là chiếc cầu nối thẳng sang lý thuyết đối ngẫu.</p>
+</div>
+<div class="info-sec">
+<h2>✏️ Ví dụ tính tay: Liên hợp lồi của $f(x) = \frac{1}{2}x^2$</h2>
+<p>1. Tối đa hóa $g(x) = yx - \frac{1}{2}x^2 \implies g'(x) = y - x = 0 \implies x^* = y$.<br/>2. Thay lại: $f^*(y) = y^2 - \frac{1}{2}y^2 = \frac{1}{2}y^2$ (hàm tự liên hợp!).</p>
+</div>
+<div class="fact-box accent">
+<strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="convex_optimization_illustration.html">Tối ưu hóa lồi</a> → <strong>Trọng tâm: Hàm liên hợp lồi $f^*(y)$ &amp; Đối ngẫu Fenchel</strong> → Mở rộng: <a href="../optimization/kkt_conditions_demo.html">Điều kiện KKT</a>
+</div><div class="info-sec"><h2 style="font-size: 3.2em; font-weight: 900; text-shadow: 4px 4px 8px rgba(0,0,0,0.8); margin-bottom: 40px; letter-spacing: 1px;">🔄 Hàm Liên Hợp &amp; Đối Ngẫu - Lý Thuyết &amp; Minh Họa Tương Tác</h2></div><div class="info-sec"><div class="theory-section">
+<h2>📖 LÝ THUYẾT VỀ HÀM LIÊN HỢP &amp; ĐỐI NGẪU</h2>
+<div class="formula-container">
+<div class="formula-title">Định Nghĩa Hàm Liên Hợp</div>
+<div class="math-environment">
+        $$f^*(y) = \sup_{x \in \text{dom}(f)} \{yx - f(x)\}$$
+      </div>
+<div class="formula-description">Hàm liên hợp là phép biến đổi Legendre-Fenchel</div>
+</div>
+<div style="background: rgba(255, 215, 0, 0.1); padding: 20px; border-radius: 10px; margin: 25px 0;">
+<h3 style="font-size: 1.8em; font-weight: 800; color: #FFD700; margin-bottom: 15px;">🔍 Đặc Tính Cơ Bản</h3>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+<div>
+<p><strong>Fenchel-Moreau:</strong> Nếu f là hàm lồi thì $f^{**} = f$</p>
+<p><strong>Bất đẳng thức Fenchel:</strong> $f(x) + f^*(y) \geq xy$</p>
+</div>
+<div>
+<p><strong>Dạng Biến Phân:</strong> $y \in \partial f(x) \Leftrightarrow x \in \partial f^*(y)$</p>
+<p><strong>Đối Ngẫu Fenchel:</strong> $\min f(x) = -\max(-f^*(0))$</p>
+</div>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 20px;">
+<div style="background: rgba(255, 215, 0, 0.1); padding: 15px; border-radius: 8px;">
+<h4 style="color: #ffd700;">⚡ Ví Dụ Hàm Liên Hợp</h4>
+<div class="formula-container">
+<div class="formula-title">Hàm Bậc 2</div>
+<div class="math-environment">$$f(x) = \frac{1}{2}x^2 \Rightarrow f^*(y) = \frac{1}{2}y^2$$</div>
+</div>
+<div class="formula-container">
+<div class="formula-title">Hàm Mũ</div>
+<div class="math-environment">$$f(x) = e^x \Rightarrow f^*(y) = y\log(y) - y$$</div>
+</div>
+<div class="formula-container">
+<div class="formula-title">Giá Trị Tuyệt Đối</div>
+<div class="math-environment">$$f(x) = |x| \Rightarrow f^*(y) = \delta_{[-1,1]}(y)$$</div>
+</div>
+</div>
+<div style="background: rgba(0, 123, 255, 0.1); padding: 15px; border-radius: 8px;">
+<h4 style="color: #007bff;">📐 Đối Ngẫu Fenchel</h4>
+<div class="formula-container">
+<div class="formula-title">Bài Toán Gốc (Primal)</div>
+<div class="math-environment">$$\inf_{x} f(x) + g(Ax)$$</div>
+</div>
+<div class="formula-container">
+<div class="formula-title">Bài Toán Đối Ngẫu (Dual)</div>
+<div class="math-environment">$$\sup_{y} -f^*(A^T y) - g^*(-y)$$</div>
+</div>
+<div class="formula-container">
+<div class="formula-title">Đối Ngẫu Mạnh</div>
+<div class="math-environment">$$\inf \text{ primal} = \sup \text{ dual}$$</div>
+</div>
+</div>
+<div style="background: rgba(40, 167, 69, 0.1); padding: 15px; border-radius: 8px;">
+<h4 style="color: #28a745;">🎯 Ứng Dụng Thực Tiễn</h4>
+<div class="formula-container">
+<div class="formula-title">Tối ưu Lồi</div>
+<div class="math-environment">$$\text{Dual problem solving}$$</div>
+</div>
+<div class="formula-container">
+<div class="formula-title">Machine Learning</div>
+<div class="math-environment">$$\text{SVM, Lasso, Ridge}$$</div>
+</div>
+<div class="formula-container">
+<div class="formula-title">Xử Lý Tín Hiệu</div>
+<div class="math-environment">$$\text{Image reconstruction}$$</div>
+</div>
+</div>
+</div>
+<div style="background: rgba(220, 53, 69, 0.1); padding: 20px; border-radius: 8px; margin-top: 20px;">
+<h4 style="color: #dc3545; font-size: 1.6em; margin-bottom: 15px;">🎯 Tầm Quan Trọng Trong Toán Học</h4>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+<div>
+<h5 style="color: #ff6b6b; font-size: 1.3em;">Giải Tích Lồi:</h5>
+<ul style="font-size: 14px; line-height: 1.6;">
+<li>Biến đổi giữa hàm gốc và hàm liên hợp</li>
+<li>Định lý Fenchel-Moreau: $f^{**} = f$</li>
+<li>Biến phân (subdifferential) và tối ưu hóa</li>
+<li>Hình học của epigraph và simpeau</li>
+</ul>
+</div>
+<div>
+<h5 style="color: #4ecdc4; font-size: 1.3em;">Tối ưu Hóa:</h5>
+<ul style="font-size: 14px; line-height: 1.6;">
+<li>Đối ngẫu Lagrange và Fenchel</li>
+<li>Điều kiện KKT và đối ngẫu mạnh</li>
+<li>Thuật toán proximal và ADMM</li>
+<li>Bài toán min-max và điểm yên ngựa</li>
+</ul>
+</div>
+<div>
+<h5 style="color: #7c4dff; font-size: 1.3em;">Machine Learning:</h5>
+<ul style="font-size: 14px; line-height: 1.6;">
+<li>SVM: Dual formulation cho kernel methods</li>
+<li>Lasso regression: Soft-thresholding operator</li>
+<li>Deep learning: Regularization theory</li>
+<li>GANs: Optimal transport và Wasserstein distance</li>
+</ul>
+</div>
+</div>
+</div>
+</div></div><div class="info-sec"><h2>🎬 Video tham khảo</h2><ul class="lesson-links"><li><a href="https://www.youtube.com/watch?v=hUUveDyhcEA" target="_blank" rel="noopener noreferrer">↗ Conjugate functions I: Definition and properties</a></li><li><a href="https://www.youtube.com/watch?v=K9gY_W5-Rx0" target="_blank" rel="noopener noreferrer">↗ Week 11 - What is a Conjugate Function (Convex Optimization)</a></li></ul></div>
+      </div>
+    </aside>
+  </main>
+
+<script>
+
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        
+        const width = canvas.width;
+        const height = canvas.height;
+        const centerX = width / 2;
+        const centerY = height / 2;
+        const scale = 60;
+        
+        // Current function and parameters
+        let currentFunction = 'quadratic';
+        let dualVariable = 1;
+        let primalVariable = 0;
+        let isAnimating = false;
+        let animationId = null;
+        
+        // Visualization options
+        let showOptions = {
+            function: true,
+            conjugate: true,
+            tangent: true,
+            epigraph: false,
+            hyperplane: false,
+            dualpoint: true
+        };
+        
+        // Function definitions with conjugates
+        const functions = {
+            quadratic: {
+                name: 'Quadratic Function',
+                formula: 'f(x) = ½x²',
+                func: (x) => 0.5 * x * x,
+                conjugate: (y) => 0.5 * y * y,
+                conjugateFormula: 'f*(y) = ½y²',
+                subdifferential: (x) => x,
+                domain: 'ℝ',
+                conjugateDomain: 'ℝ',
+                convex: true
+            },
+            absolute: {
+                name: 'Absolute Value',
+                formula: 'f(x) = |x|',
+                func: (x) => Math.abs(x),
+                conjugate: (y) => Math.abs(y) <= 1 ? 0 : Infinity,
+                conjugateFormula: 'f*(y) = δ(y ∈ [-1,1])',
+                subdifferential: (x) => x >= 0 ? 1 : -1,
+                domain: 'ℝ',
+                conjugateDomain: '[-1,1]',
+                convex: true
+            },
+            exponential: {
+                name: 'Exponential Function',
+                formula: 'f(x) = eˣ',
+                func: (x) => Math.exp(x),
+                conjugate: (y) => y <= 0 ? Infinity : y * Math.log(y) - y,
+                conjugateFormula: 'f*(y) = y log(y) - y, y > 0',
+                subdifferential: (x) => Math.exp(x),
+                domain: 'ℝ',
+                conjugateDomain: 'ℝ₊',
+                convex: true
+            },
+            logistic: {
+                name: 'Log-Sum-Exp',
+                formula: 'f(x) = log(1 + eˣ)',
+                func: (x) => Math.log(1 + Math.exp(x)),
+                conjugate: (y) => {
+                    if (y <= 0 || y >= 1) return Infinity;
+                    return y * Math.log(y) + (1-y) * Math.log(1-y);
+                },
+                conjugateFormula: 'f*(y) = y log(y) + (1-y)log(1-y), y ∈ (0,1)',
+                subdifferential: (x) => 1 / (1 + Math.exp(-x)),
+                domain: 'ℝ',
+                conjugateDomain: '(0,1)',
+                convex: true
+            },
+            norm: {
+                name: 'Euclidean Norm (1D)',
+                formula: 'f(x) = |x|',
+                func: (x) => Math.abs(x),
+                conjugate: (y) => Math.abs(y) <= 1 ? 0 : Infinity,
+                conjugateFormula: 'f*(y) = δ(|y| ≤ 1)',
+                subdifferential: (x) => x >= 0 ? 1 : -1,
+                domain: 'ℝ',
+                conjugateDomain: '[-1,1]',
+                convex: true
+            },
+            entropy: {
+                name: 'Negative Entropy',
+                formula: 'f(x) = x log(x) - x, x > 0',
+                func: (x) => x > 0 ? x * Math.log(x) - x : Infinity,
+                conjugate: (y) => Math.exp(y),
+                conjugateFormula: 'f*(y) = eʸ',
+                subdifferential: (x) => x > 0 ? Math.log(x) : NaN,
+                domain: 'ℝ₊',
+                conjugateDomain: 'ℝ',
+                convex: true
+            },
+            hinge: {
+                name: 'Hinge Loss',
+                formula: 'f(x) = max(0, 1-x)',
+                func: (x) => Math.max(0, 1 - x),
+                conjugate: (y) => {
+                    if (y < -1 || y > 0) return Infinity;
+                    return -y;
+                },
+                conjugateFormula: 'f*(y) = -y, y ∈ [-1,0]',
+                subdifferential: (x) => x < 1 ? -1 : 0,
+                domain: 'ℝ',
+                conjugateDomain: '[-1,0]',
+                convex: true
+            },
+            huber: {
+                name: 'Huber Loss',
+                formula: 'f(x) = ½x² if |x| ≤ 1, |x| - ½ otherwise',
+                func: (x) => Math.abs(x) <= 1 ? 0.5 * x * x : Math.abs(x) - 0.5,
+                conjugate: (y) => {
+                    const ay = Math.abs(y);
+                    if (ay <= 1) return 0.5 * y * y;
+                    return ay - 0.5;
+                },
+                conjugateFormula: 'f*(y) = ½y² if |y| ≤ 1, |y| - ½ otherwise',
+                subdifferential: (x) => Math.abs(x) <= 1 ? x : Math.sign(x),
+                domain: 'ℝ',
+                conjugateDomain: 'ℝ',
+                convex: true
+            }
+        };
+        
+        function toCanvasX(x) {
+            return centerX + x * scale;
+        }
+        
+        function toCanvasY(y) {
+            return centerY - y * scale;
+        }
+        
+        function fromCanvasX(canvasX) {
+            return (canvasX - centerX) / scale;
+        }
+        
+        function fromCanvasY(canvasY) {
+            return (centerY - canvasY) / scale;
+        }
+        
+        function selectFunction(funcName) {
+            currentFunction = funcName;
+            
+            // Update active button
+            document.querySelectorAll('.function-button').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            updateFunctionInfo();
+            updateConjugateInfo();
+            updateTangentLine();
+            updateOptimizationProblem();
+            updateDualityGap();
+            draw();
+        }
+        
+        function updateFunctionInfo() {
+            const func = functions[currentFunction];
+            document.getElementById('function-info').innerHTML = `
+                <strong>${func.name}</strong><br/>
+                Formula: ${func.formula}<br/>
+                Domain: ${func.domain}<br/>
+                Convex: ${func.convex ? 'Yes' : 'No'}
+            `;
+        }
+        
+        function updateConjugateInfo() {
+            const func = functions[currentFunction];
+            document.getElementById('conjugate-info').innerHTML = `
+                <strong>Conjugate Function f*(y)</strong><br/>
+                Formula: ${func.conjugateFormula}<br/>
+                Domain: ${func.conjugateDomain}<br/>
+                Definition: f*(y) = sup{xy - f(x) : x ∈ dom(f)}
+            `;
+        }
+        
+        function updateTangentLine() {
+            const func = functions[currentFunction];
+            const y = dualVariable;
+            const conjugateValue = func.conjugate(y);
+            
+            let html = `<strong>Tangent Line at y = ${y.toFixed(2)}</strong><br/>`;
+            html += `f*(${y.toFixed(2)}) = ${isFinite(conjugateValue) ? conjugateValue.toFixed(3) : '∞'}<br/>`;
+            html += `Tangent line: h(x) = ${y.toFixed(2)}x - ${isFinite(conjugateValue) ? conjugateValue.toFixed(3) : '∞'}<br/>`;
+            html += `This line supports f(x) from below`;
+            
+            document.getElementById('tangent-line').innerHTML = html;
+        }
+        
+        function updateOptimizationProblem() {
+            const func = functions[currentFunction];
+            const y = dualVariable;
+            
+            let html = '<strong>Fenchel Duality:</strong><br/><br/>';
+            html += 'Primal Problem:<br/>';
+            html += `minimize f(x)<br/><br/>`;
+            html += 'Dual Problem:<br/>';
+            html += `maximize ${y.toFixed(2)}x - f*(${y.toFixed(2)})<br/>`;
+            html += `= maximize ${y.toFixed(2)}x - ${isFinite(func.conjugate(y)) ? func.conjugate(y).toFixed(3) : '∞'}<br/><br/>`;
+            html += 'Strong Duality holds for convex f';
+            
+            document.getElementById('optimization-problem').innerHTML = html;
+        }
+        
+        function updateDualityGap() {
+            const func = functions[currentFunction];
+            const x = primalVariable;
+            const y = dualVariable;
+            
+            const primalValue = func.func(x);
+            const dualValue = y * x - func.conjugate(y);
+            const gap = primalValue - dualValue;
+            
+            let html = '<strong>Duality Gap Analysis:</strong><br/><br/>';
+            html += `Primal point: x = ${x.toFixed(2)}<br/>`;
+            html += `Dual point: y = ${y.toFixed(2)}<br/><br/>`;
+            html += `Primal value: f(${x.toFixed(2)}) = ${primalValue.toFixed(3)}<br/>`;
+            html += `Dual value: ${y.toFixed(2)}·${x.toFixed(2)} - f*(${y.toFixed(2)}) = ${isFinite(dualValue) ? dualValue.toFixed(3) : '-∞'}<br/><br/>`;
+            html += `Duality gap: ${isFinite(gap) ? gap.toFixed(3) : '∞'}<br/>`;
+            html += `${Math.abs(gap) < 0.01 ? 'Strong duality achieved!' : 'Gap > 0 (weak duality)'}`;
+            
+            document.getElementById('duality-gap').innerHTML = html;
+        }
+        
+        function drawGrid() {
+            ctx.strokeStyle = '#222';
+            ctx.lineWidth = 1;
+            
+            for (let i = -10; i <= 10; i++) {
+                // Vertical lines
+                ctx.beginPath();
+                ctx.moveTo(toCanvasX(i), 0);
+                ctx.lineTo(toCanvasX(i), height);
+                ctx.stroke();
+                
+                // Horizontal lines
+                ctx.beginPath();
+                ctx.moveTo(0, toCanvasY(i));
+                ctx.lineTo(width, toCanvasY(i));
+                ctx.stroke();
+            }
+            
+            // Axes
+            ctx.strokeStyle = '#444';
+            ctx.lineWidth = 2;
+            
+            ctx.beginPath();
+            ctx.moveTo(0, centerY);
+            ctx.lineTo(width, centerY);
+            ctx.stroke();
+            
+            ctx.beginPath();
+            ctx.moveTo(centerX, 0);
+            ctx.lineTo(centerX, height);
+            ctx.stroke();
+        }
+        
+        function drawFunction() {
+            if (!showOptions.function) return;
+            
+            const func = functions[currentFunction];
+            const step = 0.05;
+            
+            ctx.strokeStyle = '#0ff';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            
+            let firstPoint = true;
+            for (let x = -5; x <= 5; x += step) {
+                const y = func.func(x);
+                if (isFinite(y) && Math.abs(y) < 10) {
+                    if (firstPoint) {
+                        ctx.moveTo(toCanvasX(x), toCanvasY(y));
+                        firstPoint = false;
+                    } else {
+                        ctx.lineTo(toCanvasX(x), toCanvasY(y));
+                    }
+                }
+            }
+            ctx.stroke();
+            
+            // Label
+            ctx.fillStyle = '#0ff';
+            ctx.font = '14px Arial';
+            ctx.fillText('f(x)', 20, 30);
+        }
+        
+        function drawConjugate() {
+            if (!showOptions.conjugate) return;
+            
+            const func = functions[currentFunction];
+            const step = 0.05;
+            
+            ctx.strokeStyle = '#ff00ff';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            
+            let firstPoint = true;
+            for (let y = -5; y <= 5; y += step) {
+                const value = func.conjugate(y);
+                if (isFinite(value) && Math.abs(value) < 10) {
+                    if (firstPoint) {
+                        ctx.moveTo(toCanvasX(y), toCanvasY(value));
+                        firstPoint = false;
+                    } else {
+                        ctx.lineTo(toCanvasX(y), toCanvasY(value));
+                    }
+                }
+            }
+            ctx.stroke();
+            
+            // Label
+            ctx.fillStyle = '#ff00ff';
+            ctx.font = '14px Arial';
+            ctx.fillText('f*(y)', 20, 50);
+        }
+        
+        function drawTangentLine() {
+            if (!showOptions.tangent) return;
+            
+            const func = functions[currentFunction];
+            const y = dualVariable;
+            const conjugateValue = func.conjugate(y);
+            
+            if (!isFinite(conjugateValue)) return;
+            
+            ctx.strokeStyle = '#00ff00';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([5, 5]);
+            
+            // Draw tangent line: h(x) = yx - f*(y)
+            ctx.beginPath();
+            const x1 = -5;
+            const x2 = 5;
+            const y1 = y * x1 - conjugateValue;
+            const y2 = y * x2 - conjugateValue;
+            
+            if (isFinite(y1) && isFinite(y2)) {
+                ctx.moveTo(toCanvasX(x1), toCanvasY(y1));
+                ctx.lineTo(toCanvasX(x2), toCanvasY(y2));
+                ctx.stroke();
+            }
+            
+            ctx.setLineDash([]);
+            
+            // Label
+            ctx.fillStyle = '#00ff00';
+            ctx.font = '12px Arial';
+            ctx.fillText(`y=${y.toFixed(1)} tangent`, 20, 90);
+        }
+        
+        function drawEpigraph() {
+            if (!showOptions.epigraph) return;
+            
+            const func = functions[currentFunction];
+            const step = 0.1;
+            
+            ctx.fillStyle = 'rgba(255, 165, 0, 0.3)';
+            
+            for (let x = -5; x <= 5; x += step) {
+                const fx = func.func(x);
+                if (isFinite(fx) && fx < 8) {
+                    const canvasX = toCanvasX(x);
+                    const height_pixels = Math.max(0, toCanvasY(fx));
+                    ctx.fillRect(canvasX - 1, 0, 2, height_pixels);
+                }
+            }
+        }
+        
+        function drawSupportingHyperplane() {
+            if (!showOptions.hyperplane) return;
+            
+            const func = functions[currentFunction];
+            const y = dualVariable;
+            const conjugateValue = func.conjugate(y);
+            
+            if (!isFinite(conjugateValue)) return;
+            
+            // Find the point where the hyperplane supports the function
+            let bestX = 0;
+            let minDiff = Infinity;
+            
+            for (let x = -5; x <= 5; x += 0.1) {
+                const fx = func.func(x);
+                const hyperplaneValue = y * x - conjugateValue;
+                const diff = Math.abs(fx - hyperplaneValue);
+                
+                if (isFinite(fx) && isFinite(hyperplaneValue) && diff < minDiff) {
+                    minDiff = diff;
+                    bestX = x;
+                }
+            }
+            
+            ctx.strokeStyle = '#ff6b6b';
+            ctx.lineWidth = 2;
+            
+            // Draw supporting hyperplane
+            ctx.beginPath();
+            const x1 = bestX - 2;
+            const x2 = bestX + 2;
+            const y1 = y * x1 - conjugateValue;
+            const y2 = y * x2 - conjugateValue;
+            
+            if (isFinite(y1) && isFinite(y2)) {
+                ctx.moveTo(toCanvasX(x1), toCanvasY(y1));
+                ctx.lineTo(toCanvasX(x2), toCanvasY(y2));
+                ctx.stroke();
+                
+                // Mark support point
+                ctx.fillStyle = '#ff6b6b';
+                ctx.beginPath();
+                ctx.arc(toCanvasX(bestX), toCanvasY(func.func(bestX)), 4, 0, 2 * Math.PI);
+                ctx.fill();
+            }
+        }
+        
+        function drawDualPoint() {
+            if (!showOptions.dualpoint) return;
+            
+            const func = functions[currentFunction];
+            const y = dualVariable;
+            const conjugateValue = func.conjugate(y);
+            
+            if (!isFinite(conjugateValue)) return;
+            
+            // Draw dual point on conjugate function
+            ctx.fillStyle = '#ffff00';
+            ctx.strokeStyle = '#ffff00';
+            ctx.lineWidth = 2;
+            
+            ctx.beginPath();
+            ctx.arc(toCanvasX(y), toCanvasY(conjugateValue), 6, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            ctx.beginPath();
+            ctx.arc(toCanvasX(y), toCanvasY(conjugateValue), 10, 0, 2 * Math.PI);
+            ctx.stroke();
+            
+            // Label
+            ctx.fillStyle = '#ffff00';
+            ctx.font = '12px Arial';
+            ctx.fillText(`(${y.toFixed(1)}, ${conjugateValue.toFixed(2)})`, 
+                toCanvasX(y) + 12, 
+                toCanvasY(conjugateValue) - 8);
+        }
+        
+        function drawPrimalDualPoints() {
+            const func = functions[currentFunction];
+            const x = primalVariable;
+            const y = dualVariable;
+            
+            // Draw primal point
+            ctx.fillStyle = '#0ff';
+            ctx.beginPath();
+            ctx.arc(toCanvasX(x), toCanvasY(func.func(x)), 4, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            // Draw dual point
+            const conjugateValue = func.conjugate(y);
+            if (isFinite(conjugateValue)) {
+                ctx.fillStyle = '#ff00ff';
+                ctx.beginPath();
+                ctx.arc(toCanvasX(y), toCanvasY(conjugateValue), 4, 0, 2 * Math.PI);
+                ctx.fill();
+            }
+        }
+        
+        function draw() {
+            ctx.clearRect(0, 0, width, height);
+            
+            drawGrid();
+            drawEpigraph();
+            drawFunction();
+            drawConjugate();
+            drawTangentLine();
+            drawSupportingHyperplane();
+            drawDualPoint();
+            drawPrimalDualPoints();
+        }
+        
+        function toggleVisualization(option) {
+            showOptions[option] = !showOptions[option];
+            const button = document.getElementById(`toggle-${option}`);
+            button.classList.toggle('active', showOptions[option]);
+            draw();
+        }
+        
+        function animateDuality() {
+            if (isAnimating) {
+                isAnimating = false;
+                if (animationId) cancelAnimationFrame(animationId);
+                return;
+            }
+            
+            isAnimating = true;
+            let animationTime = 0;
+            
+            function animate() {
+                if (!isAnimating) return;
+                
+                animationTime += 0.02;
+                dualVariable = 2 * Math.sin(animationTime);
+                
+                document.getElementById('dualVariable').value = dualVariable;
+                document.getElementById('dualVariableValue').textContent = dualVariable.toFixed(1);
+                
+                updateTangentLine();
+                updateOptimizationProblem();
+                updateDualityGap();
+                draw();
+                
+                animationId = requestAnimationFrame(animate);
+            }
+            
+            animate();
+        }
+        
+        function showBiconjugate() {
+            alert('For convex functions, f** = f (biconjugate equals original function). This is the Fenchel-Moreau theorem!');
+        }
+        
+        function findSaddlePoint() {
+            // Find where primal and dual values are closest (saddle point of Lagrangian)
+            let bestX = 0, bestY = 0, minGap = Infinity;
+            
+            for (let x = -3; x <= 3; x += 0.1) {
+                for (let y = -3; y <= 3; y += 0.1) {
+                    const func = functions[currentFunction];
+                    const primalVal = func.func(x);
+                    const dualVal = y * x - func.conjugate(y);
+                    
+                    if (isFinite(primalVal) && isFinite(dualVal)) {
+                        const gap = Math.abs(primalVal - dualVal);
+                        if (gap < minGap) {
+                            minGap = gap;
+                            bestX = x;
+                            bestY = y;
+                        }
+                    }
+                }
+            }
+            
+            primalVariable = bestX;
+            dualVariable = bestY;
+            
+            document.getElementById('primalVariable').value = bestX;
+            document.getElementById('dualVariable').value = bestY;
+            document.getElementById('primalVariableValue').textContent = bestX.toFixed(1);
+            document.getElementById('dualVariableValue').textContent = bestY.toFixed(1);
+            
+            updateTangentLine();
+            updateOptimizationProblem();
+            updateDualityGap();
+            draw();
+        }
+        
+        function resetView() {
+            isAnimating = false;
+            if (animationId) cancelAnimationFrame(animationId);
+            
+            dualVariable = 1;
+            primalVariable = 0;
+            
+            document.getElementById('dualVariable').value = 1;
+            document.getElementById('primalVariable').value = 0;
+            document.getElementById('dualVariableValue').textContent = '1.0';
+            document.getElementById('primalVariableValue').textContent = '0.0';
+            
+            updateTangentLine();
+            updateOptimizationProblem();
+            updateDualityGap();
+            draw();
+        }
+        
+        // Event listeners
+        document.getElementById('dualVariable').addEventListener('input', function() {
+            dualVariable = parseFloat(this.value);
+            document.getElementById('dualVariableValue').textContent = dualVariable.toFixed(1);
+            updateTangentLine();
+            updateOptimizationProblem();
+            updateDualityGap();
+            draw();
+        });
+        
+        document.getElementById('primalVariable').addEventListener('input', function() {
+            primalVariable = parseFloat(this.value);
+            document.getElementById('primalVariableValue').textContent = primalVariable.toFixed(1);
+            updateDualityGap();
+            draw();
+        });
+        
+        // Initialize
+        selectFunction('quadratic');
+        draw();
+    
+</script>
+<script>
+
+(function(){ function boot3d(){ if(window.Wired3D) Wired3D.mountLesson3D({"kind": "surface", "preset": "saddle", "title": "Bề mặt đối ngẫu Fenchel & siêu phẳng tựa 3D"}); } if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", function(){ setTimeout(boot3d, 220); }); else setTimeout(boot3d, 220); })();
+
+</script>
+  <script src="lab-shell.js"></script>
+</body>
+</html>

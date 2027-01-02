@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hạ Gradient Ngẫu nhiên (SGD Demo) · Khám phá Tối ưu hóa cho Khoa học Dữ liệu</title>
+  <link rel="stylesheet" href="lab-shell.css">
+  <script data-mj-inline="1">
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body class="explore-lab-2pane" data-theme-key="opt-explore-theme">
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="btn" href="../../">← Trang chủ</a>
+      <a class="btn" href="../">☰ Khám phá</a>
+      <span class="brand"><span class="brand-dot"></span><span>Hạ Gradient Ngẫu nhiên (SGD Demo)</span></span>
+      <nav class="breadcrumb" aria-label="Vị trí"><span>/</span><span class="crumb-current">Interactive Lab</span></nav>
+    </div>
+    <div class="topbar-right">
+      <button type="button" class="btn" id="lab-theme-toggle">☾ Tối</button>
+    </div>
+  </header>
+
+  <div class="chipbar" role="tablist" aria-label="Các bước thực hành">
+    <span class="chip-label">Các bước</span>
+    <button type="button" class="chip active" role="tab" data-step-target="1"><span class="chip-dot"></span> 1. Phòng thí nghiệm tương tác</button>
+  </div>
+
+  <main class="workspace">
+    <section class="stage-pane" aria-label="Khu vực tương tác">
+      <div class="step-banner">
+        <span class="step-badge" id="lab-step-badge">BƯỚC 1/1</span>
+        <span id="lab-step-summary">Thay đổi tham số và quan sát kết quả trực quan cho Hạ Gradient Ngẫu nhiên (SGD Demo).</span>
+      </div>
+      <div class="stage-body">
+        <div class="lab-step-panel is-active" data-lab-step="1" data-step-summary="Thay đổi tham số và quan sát kết quả trực quan cho Hạ Gradient Ngẫu nhiên (SGD Demo).">
+<div class="lab-card"><div id="controls">
+<div class="control-group">
+<label>Problem Type:</label>
+<select id="problemSelect">
+<option value="linear">Linear Regression</option>
+<option value="logistic">Logistic Regression</option>
+<option value="quadratic">Quadratic Loss</option>
+<option value="neural">Neural Network (simple)</option>
+<option value="svm">SVM Hinge Loss</option>
+</select>
+</div>
+<div class="control-group">
+<label>Learning Rate:</label>
+<input id="learningRate" max="0.1" min="0.001" step="0.001" type="range" value="0.01"/>
+<span id="learningRateValue">0.01</span>
+</div>
+<div class="control-group">
+<label>Batch Size:</label>
+<input id="batchSizeSlider" max="20" min="1" step="1" type="range" value="1"/>
+<span id="batchSizeValue">1</span>
+</div>
+<div class="control-group">
+<label>Number of Samples:</label>
+<input id="numSamples" max="200" min="20" step="20" type="range" value="100"/>
+<span id="numSamplesValue">100</span>
+</div>
+<div class="control-group">
+<label>Noise Level:</label>
+<input id="noiseLevel" max="2" min="0" step="0.1" type="range" value="0.5"/>
+<span id="noiseLevelValue">0.5</span>
+</div>
+<div class="control-group">
+<label>Animation Speed:</label>
+<input id="animSpeed" max="1000" min="100" step="50" type="range" value="200"/>
+<span id="animSpeedValue">200ms</span>
+</div>
+<div class="control-group">
+<button id="startBtn">Start SGD</button>
+<button disabled="" id="stopBtn">Stop</button>
+<button class="reset-btn" id="resetBtn">Reset</button>
+</div>
+<div class="control-group">
+<button id="stepBtn">Single Step</button>
+<button id="newDataBtn">New Data</button>
+</div>
+<div class="control-group">
+<input checked="" id="showPath" type="checkbox"/> Show SGD Path
+      <input checked="" id="showBatch" type="checkbox"/> Show Batch GD
+      <input checked="" id="showSamples" type="checkbox"/> Show Data Points
+    </div>
+</div></div>
+        </div>
+      </div>
+      <div class="stage-controls">
+        <button type="button" class="btn" id="lab-prev-btn">← Bước trước</button>
+        <span class="ctrl-hint" id="lab-step-hint">Bước 1 / 1 · Dùng phím ← / → để chuyển bước</span>
+        <button type="button" class="btn btn-primary" id="lab-next-btn">Bước tiếp →</button>
+      </div>
+    </section>
+
+    <aside class="info-pane" aria-label="Giải thích lý thuyết">
+      <div class="lab-info-panel is-active" data-lab-info="1">
+        <span class="level-tag">Bước 1 / 1 · Thực hành & Lý thuyết</span>
+        <h1 class="info-title">Hạ Gradient Ngẫu nhiên (SGD Demo)</h1>
+        <p class="info-lead">So sánh Batch GD, Mini-batch và SGD với nhiễu gradient và lịch giảm tốc độ học.</p>
+<div class="info-sec"><h2>Câu chuyện mở đầu: Chọn kích thước Mini-Batch — bài toán cân bằng giữa tốc độ và độ ổn định</h2>
+<p>Batch size quá nhỏ gây quỹ đạo nhiễu mạnh; batch size quá lớn mất lợi thế tính toán và dễ rơi vào cực tiểu sắc (sharp minima). Quan sát quỹ đạo 3D khi thay đổi batch size và learning rate.</p>
+</div>
+<div class="info-sec">
+<h2>✏️ Ví dụ tính tay: Phương sai giảm theo cỡ batch $B$</h2>
+<p>1. Nếu phương sai gradient 1 mẫu là $\sigma^2$, phương sai của mini-batch cỡ $B$ giảm còn $\sigma^2 / B$ (tăng batch gấp 4 lần giảm độ lệch chuẩn nhiễu đi một nửa).</p>
+</div>
+<div class="fact-box accent">
+<strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="stochastic_gradient_illustration.html">Minh họa SGD</a> → <strong>Trọng tâm: Quỹ đạo SGD 3D &amp; cân bằng Batch Size</strong> → Mở rộng: <a href="loss_function_landscapes.html">Địa hình Hàm Mất Mát</a>
+</div><div class="info-sec"><div id="info">
+<h3>Stochastic Gradient Descent</h3>
+<div>Loss: <span id="lossFunction">Linear Regression</span></div>
+<div>Current: (<span id="currentX">0.00</span>, <span id="currentY">0.00</span>)</div>
+<div>Avg Loss: <span class="value-display" id="avgLoss">0.00</span></div>
+<div>Current Sample Loss: <span class="value-display" id="currentSampleLoss">0.00</span></div>
+<div>Iteration: <span id="iteration">0</span></div>
+<div>Epoch: <span id="epoch">0</span></div>
+<div>Learning Rate: <span id="stepDisplay">0.01</span></div>
+<div class="batch-info">Batch Size: <span id="batchSize">1</span></div>
+<div class="data-point">Current Sample: <span id="currentSample">0</span>/<span id="totalSamples">100</span></div>
+<br/>
+<div><strong>Algorithm:</strong></div>
+<div>• Sample random data point(s)</div>
+<div>• Compute gradient for sample</div>
+<div>• Update: θ = θ - α∇L(θ, sample)</div>
+<div>• Green points: data samples</div>
+<div>• Red path: noisy SGD trajectory</div>
+<div>• Blue path: batch gradient (comparison)</div>
+</div></div><div class="info-sec"><h2>🎬 Video tham khảo</h2><ul class="lesson-links"><li><a href="https://www.youtube.com/watch?v=vMh0zPT0tLI" target="_blank" rel="noopener noreferrer">↗ Stochastic Gradient Descent, Clearly Explained!!!</a></li><li><a href="https://www.youtube.com/watch?v=UmathvAKj80" target="_blank" rel="noopener noreferrer">↗ STOCHASTIC Gradient Descent (in 3 minutes)</a></li></ul></div>
+      </div>
+    </aside>
+  </main>
+
+<script type="module">
+
+    import * as THREE from 'https://unpkg.com/three@0.126.1/build/three.module.js';
+    import { OrbitControls } from 'https://unpkg.com/three@0.126.1/examples/jsm/controls/OrbitControls.js';
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 1000);
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    document.body.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    camera.position.set(6, 6, 6);
+    controls.update();
+
+    // SGD parameters
+    let currentX = 2, currentY = 2;
+    let learningRate = 0.01;
+    let batchSize = 1;
+    let animationSpeed = 200;
+    let noiseLevel = 0.5;
+    let isRunning = false;
+    let iteration = 0;
+    let epoch = 0;
+    let currentProblem = 'linear';
+    let sgdPathPoints = [];
+    let batchPathPoints = [];
+    let animationId = null;
+    let currentSampleIndex = 0;
+    let dataPoints = [];
+    let numSamples = 100;
+
+    // Data generation
+    function generateData() {
+      dataPoints = [];
+      for (let i = 0; i < numSamples; i++) {
+        const x = (Math.random() - 0.5) * 8;
+        const y = (Math.random() - 0.5) * 8;
+        let target;
+        
+        switch (currentProblem) {
+          case 'linear':
+            target = 2 * x + 1 * y + Math.random() * noiseLevel - noiseLevel/2;
+            break;
+          case 'logistic':
+            target = x + y > 0 ? 1 : -1;
+            break;
+          case 'quadratic':
+            target = x*x + y*y + Math.random() * noiseLevel - noiseLevel/2;
+            break;
+          case 'neural':
+            target = Math.tanh(x + y) + Math.random() * noiseLevel - noiseLevel/2;
+            break;
+          case 'svm':
+            target = x + y > 0 ? 1 : -1;
+            break;
+        }
+        
+        dataPoints.push({x, y, target});
+      }
+      updateDataVisualization();
+    }
+
+    // Problem definitions
+    const problems = {
+      linear: {
+        loss: (theta1, theta2, sample) => {
+          const pred = theta1 * sample.x + theta2 * sample.y;
+          return 0.5 * (pred - sample.target) * (pred - sample.target);
+        },
+        gradient: (theta1, theta2, sample) => {
+          const pred = theta1 * sample.x + theta2 * sample.y;
+          const error = pred - sample.target;
+          return [error * sample.x, error * sample.y];
+        },
+        name: 'Linear Regression'
+      },
+      logistic: {
+        loss: (theta1, theta2, sample) => {
+          const z = theta1 * sample.x + theta2 * sample.y;
+          return Math.log(1 + Math.exp(-sample.target * z));
+        },
+        gradient: (theta1, theta2, sample) => {
+          const z = theta1 * sample.x + theta2 * sample.y;
+          const sigmoid = 1 / (1 + Math.exp(sample.target * z));
+          return [-sample.target * sigmoid * sample.x, -sample.target * sigmoid * sample.y];
+        },
+        name: 'Logistic Regression'
+      },
+      quadratic: {
+        loss: (theta1, theta2, sample) => {
+          const pred = theta1 * sample.x + theta2 * sample.y;
+          return 0.5 * (pred - sample.target) * (pred - sample.target);
+        },
+        gradient: (theta1, theta2, sample) => {
+          const pred = theta1 * sample.x + theta2 * sample.y;
+          const error = pred - sample.target;
+          return [error * sample.x, error * sample.y];
+        },
+        name: 'Quadratic Loss'
+      },
+      neural: {
+        loss: (theta1, theta2, sample) => {
+          const pred = Math.tanh(theta1 * sample.x + theta2 * sample.y);
+          return 0.5 * (pred - sample.target) * (pred - sample.target);
+        },
+        gradient: (theta1, theta2, sample) => {
+          const z = theta1 * sample.x + theta2 * sample.y;
+          const pred = Math.tanh(z);
+          const error = pred - sample.target;
+          const sech2 = 1 - pred * pred;
+          return [error * sech2 * sample.x, error * sech2 * sample.y];
+        },
+        name: 'Neural Network (tanh)'
+      },
+      svm: {
+        loss: (theta1, theta2, sample) => {
+          const margin = sample.target * (theta1 * sample.x + theta2 * sample.y);
+          return Math.max(0, 1 - margin);
+        },
+        gradient: (theta1, theta2, sample) => {
+          const margin = sample.target * (theta1 * sample.x + theta2 * sample.y);
+          if (margin >= 1) return [0, 0];
+          return [-sample.target * sample.x, -sample.target * sample.y];
+        },
+        name: 'SVM Hinge Loss'
+      }
+    };
+
+    // Create loss surface
+    let surface;
+    function createSurface() {
+      if (surface) scene.remove(surface);
+      
+      const range = 4;
+      const steps = 40;
+      const geo = new THREE.PlaneGeometry(range * 2, range * 2, steps, steps);
+      const pos = geo.attributes.position;
+
+      for (let i = 0; i < pos.count; i++) {
+        const x = pos.getX(i);
+        const y = pos.getY(i);
+        let avgLoss = 0;
+        
+        // Compute average loss over all samples
+        for (const sample of dataPoints) {
+          avgLoss += problems[currentProblem].loss(x, y, sample);
+        }
+        avgLoss /= dataPoints.length;
+        
+        pos.setZ(i, avgLoss * 0.1);
+      }
+      geo.computeVertexNormals();
+
+      const mat = new THREE.MeshLambertMaterial({
+        color: 0xE91E63,
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 0.6
+      });
+
+      surface = new THREE.Mesh(geo, mat);
+      scene.add(surface);
+    }
+
+    // Data points visualization
+    let dataPointsGroup = new THREE.Group();
+    scene.add(dataPointsGroup);
+
+    function updateDataVisualization() {
+      // Clear existing points
+      dataPointsGroup.clear();
+      
+      if (!document.getElementById('showSamples').checked) return;
+      
+      dataPoints.forEach((point, index) => {
+        const geo = new THREE.SphereGeometry(0.02, 8, 8);
+        const color = index === currentSampleIndex ? 0xffff00 : 0x00ff00;
+        const mat = new THREE.MeshBasicMaterial({ color });
+        const sphere = new THREE.Mesh(geo, mat);
+        sphere.position.set(point.x, point.y, 0);
+        dataPointsGroup.add(sphere);
+      });
+    }
+
+    // Lights
+    scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+    const light = new THREE.DirectionalLight(0xffffff, 0.8);
+    light.position.set(5, 5, 5);
+    scene.add(light);
+
+    // Current position marker
+    const pointGeo = new THREE.SphereGeometry(0.08, 16, 16);
+    const pointMat = new THREE.MeshBasicMaterial({ color: 0xff0000 });
+    const currentPoint = new THREE.Mesh(pointGeo, pointMat);
+    scene.add(currentPoint);
+
+    // Batch gradient position marker
+    const batchPointGeo = new THREE.SphereGeometry(0.06, 16, 16);
+    const batchPointMat = new THREE.MeshBasicMaterial({ color: 0x0066ff });
+    const batchPoint = new THREE.Mesh(batchPointGeo, batchPointMat);
+    scene.add(batchPoint);
+
+    // Path visualization
+    let sgdPathLine, batchPathLine;
+    
+    function updatePaths() {
+      if (sgdPathLine) scene.remove(sgdPathLine);
+      if (batchPathLine) scene.remove(batchPathLine);
+      
+      if (document.getElementById('showPath').checked && sgdPathPoints.length > 1) {
+        const geometry = new THREE.BufferGeometry().setFromPoints(sgdPathPoints);
+        const material = new THREE.LineBasicMaterial({ color: 0xff0000, linewidth: 2 });
+        sgdPathLine = new THREE.Line(geometry, material);
+        scene.add(sgdPathLine);
+      }
+      
+      if (document.getElementById('showBatch').checked && batchPathPoints.length > 1) {
+        const geometry = new THREE.BufferGeometry().setFromPoints(batchPathPoints);
+        const material = new THREE.LineBasicMaterial({ color: 0x0066ff, linewidth: 2 });
+        batchPathLine = new THREE.Line(geometry, material);
+        scene.add(batchPathLine);
+      }
+    }
+
+    // Batch gradient computation
+    let batchX = 2, batchY = 2;
+    function computeBatchGradient() {
+      let avgGradX = 0, avgGradY = 0;
+      
+      for (const sample of dataPoints) {
+        const [gradX, gradY] = problems[currentProblem].gradient(batchX, batchY, sample);
+        avgGradX += gradX;
+        avgGradY += gradY;
+      }
+      
+      avgGradX /= dataPoints.length;
+      avgGradY /= dataPoints.length;
+      
+      batchX -= learningRate * avgGradX;
+      batchY -= learningRate * avgGradY;
+      
+      // Clamp to bounds
+      batchX = Math.max(-4, Math.min(4, batchX));
+      batchY = Math.max(-4, Math.min(4, batchY));
+      
+      // Update batch path
+      let avgLoss = 0;
+      for (const sample of dataPoints) {
+        avgLoss += problems[currentProblem].loss(batchX, batchY, sample);
+      }
+      avgLoss /= dataPoints.length;
+      
+      batchPathPoints.push(new THREE.Vector3(batchX, batchY, avgLoss * 0.1));
+      batchPoint.position.set(batchX, batchY, avgLoss * 0.1);
+    }
+
+    // Update display
+    function updateDisplay() {
+      const problem = problems[currentProblem];
+      
+      // Compute average loss
+      let avgLoss = 0;
+      for (const sample of dataPoints) {
+        avgLoss += problem.loss(currentX, currentY, sample);
+      }
+      avgLoss /= dataPoints.length;
+      
+      // Compute current sample loss
+      let currentSampleLoss = 0;
+      if (dataPoints.length > 0) {
+        const currentSample = dataPoints[currentSampleIndex];
+        currentSampleLoss = problem.loss(currentX, currentY, currentSample);
+      }
+      
+      document.getElementById('lossFunction').textContent = problem.name;
+      document.getElementById('currentX').textContent = currentX.toFixed(3);
+      document.getElementById('currentY').textContent = currentY.toFixed(3);
+      document.getElementById('avgLoss').textContent = avgLoss.toFixed(3);
+      document.getElementById('currentSampleLoss').textContent = currentSampleLoss.toFixed(3);
+      document.getElementById('iteration').textContent = iteration;
+      document.getElementById('epoch').textContent = epoch;
+      document.getElementById('stepDisplay').textContent = learningRate.toFixed(3);
+      document.getElementById('batchSize').textContent = batchSize;
+      document.getElementById('currentSample').textContent = currentSampleIndex + 1;
+      document.getElementById('totalSamples').textContent = dataPoints.length;
+      
+      // Update 3D visualization
+      const scaledZ = avgLoss * 0.1;
+      currentPoint.position.set(currentX, currentY, scaledZ);
+    }
+
+    // SGD step
+    function sgdStep() {
+      if (dataPoints.length === 0) return;
+      
+      // Select random batch
+      const batch = [];
+      for (let i = 0; i < batchSize; i++) {
+        const index = Math.floor(Math.random() * dataPoints.length);
+        batch.push(dataPoints[index]);
+        currentSampleIndex = index; // Show last selected sample
+      }
+      
+      // Compute gradient for batch
+      let avgGradX = 0, avgGradY = 0;
+      for (const sample of batch) {
+        const [gradX, gradY] = problems[currentProblem].gradient(currentX, currentY, sample);
+        avgGradX += gradX;
+        avgGradY += gradY;
+      }
+      avgGradX /= batch.length;
+      avgGradY /= batch.length;
+      
+      // Add current point to SGD path
+      let avgLoss = 0;
+      for (const sample of dataPoints) {
+        avgLoss += problems[currentProblem].loss(currentX, currentY, sample);
+      }
+      avgLoss /= dataPoints.length;
+      sgdPathPoints.push(new THREE.Vector3(currentX, currentY, avgLoss * 0.1));
+      
+      // Update position
+      currentX -= learningRate * avgGradX;
+      currentY -= learningRate * avgGradY;
+      
+      // Clamp to bounds
+      currentX = Math.max(-4, Math.min(4, currentX));
+      currentY = Math.max(-4, Math.min(4, currentY));
+      
+      // Update batch gradient for comparison
+      computeBatchGradient();
+      
+      iteration++;
+      if (iteration % dataPoints.length === 0) {
+        epoch++;
+      }
+      
+      updateDisplay();
+      updateDataVisualization();
+      updatePaths();
+    }
+
+    // Animation loop
+    function animate() {
+      if (isRunning) {
+        sgdStep();
+        animationId = setTimeout(animate, animationSpeed);
+      }
+    }
+
+    // Start SGD
+    function startSGD() {
+      isRunning = true;
+      document.getElementById('startBtn').disabled = true;
+      document.getElementById('stopBtn').disabled = false;
+      animate();
+    }
+
+    // Stop SGD
+    function stopSGD() {
+      isRunning = false;
+      if (animationId) {
+        clearTimeout(animationId);
+        animationId = null;
+      }
+      document.getElementById('startBtn').disabled = false;
+      document.getElementById('stopBtn').disabled = true;
+    }
+
+    // Reset
+    function reset() {
+      stopSGD();
+      currentX = 2;
+      currentY = 2;
+      batchX = 2;
+      batchY = 2;
+      iteration = 0;
+      epoch = 0;
+      currentSampleIndex = 0;
+      sgdPathPoints = [];
+      batchPathPoints = [];
+      updateDisplay();
+      updateDataVisualization();
+      updatePaths();
+    }
+
+    // Event listeners
+    document.getElementById('problemSelect').addEventListener('change', (e) => {
+      currentProblem = e.target.value;
+      generateData();
+      createSurface();
+      reset();
+    });
+
+    document.getElementById('learningRate').addEventListener('input', (e) => {
+      learningRate = parseFloat(e.target.value);
+      document.getElementById('learningRateValue').textContent = learningRate.toFixed(3);
+    });
+
+    document.getElementById('batchSizeSlider').addEventListener('input', (e) => {
+      batchSize = parseInt(e.target.value);
+      document.getElementById('batchSizeValue').textContent = batchSize;
+    });
+
+    document.getElementById('numSamples').addEventListener('input', (e) => {
+      numSamples = parseInt(e.target.value);
+      document.getElementById('numSamplesValue').textContent = numSamples;
+      generateData();
+      createSurface();
+      reset();
+    });
+
+    document.getElementById('noiseLevel').addEventListener('input', (e) => {
+      noiseLevel = parseFloat(e.target.value);
+      document.getElementById('noiseLevelValue').textContent = noiseLevel.toFixed(1);
+      generateData();
+      createSurface();
+      reset();
+    });
+
+    document.getElementById('animSpeed').addEventListener('input', (e) => {
+      animationSpeed = parseInt(e.target.value);
+      document.getElementById('animSpeedValue').textContent = animationSpeed + 'ms';
+    });
+
+    document.getElementById('startBtn').addEventListener('click', startSGD);
+    document.getElementById('stopBtn').addEventListener('click', stopSGD);
+    document.getElementById('resetBtn').addEventListener('click', reset);
+
+    document.getElementById('stepBtn').addEventListener('click', () => {
+      if (!isRunning) {
+        sgdStep();
+      }
+    });
+
+    document.getElementById('newDataBtn').addEventListener('click', () => {
+      generateData();
+      createSurface();
+      reset();
+    });
+
+    document.getElementById('showPath').addEventListener('change', updatePaths);
+    document.getElementById('showBatch').addEventListener('change', updatePaths);
+    document.getElementById('showSamples').addEventListener('change', updateDataVisualization);
+
+    // Main render loop
+    function render() {
+      requestAnimationFrame(render);
+      controls.update();
+      renderer.render(scene, camera);
+    }
+
+    // Window resize
+    function syncViewportSize() {
+      const host = renderer.domElement.parentElement;
+      const w = (host && host.classList.contains('wired-3d-viewport') && host.clientWidth > 50) ? host.clientWidth : window.innerWidth;
+      const h = (host && host.classList.contains('wired-3d-viewport') && host.clientHeight > 50) ? host.clientHeight : window.innerHeight;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    }
+    window.addEventListener('resize', syncViewportSize);
+    setTimeout(syncViewportSize, 150);
+
+    // Initialize
+    generateData();
+    createSurface();
+    updateDisplay();
+    render();
+  
+</script>
+  <script src="lab-shell.js"></script>
+</body>
+</html>
