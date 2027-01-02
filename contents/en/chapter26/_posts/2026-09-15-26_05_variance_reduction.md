@@ -35,7 +35,7 @@ Return to our 2-sample finite sum $$F(w) = \frac{1}{2}\bigl(f_1(w) + f_2(w)\bigr
 
 SGD’s $$O(1/\sqrt{T})$$ ceiling on a convex Lipschitz finite sum is not an information-theoretic destiny. It is the price of using an *unbiased but noisy* gradient whose variance stays order-one even as $$w$$ sits at a minimizer. **Variance-reduced** methods reuse old gradients so that the estimator becomes exact at a snapshot (or in a table), and the noise dies as $$w$$ approaches a minimizer. This lesson is the Opt-for-ML core — SVRG and SAGA — at course depth: enough algebra to see *why* the variance vanishes, enough algorithm to implement, and a clear “do not train ResNets this way” boundary.
 
-You already met the noisy path in [26-01]({% multilang_post_url contents/chapter26/2026-09-15-26_01_sgd_and_minibatch %}) and the batch-versus-stochastic cartoon in [08-02-04]({% multilang_post_url contents/chapter08/20-03-29-08_02_04_batch_vs_stochastic_methods %}). Re-open [stochastic_gradient_demo.html](https://nglelinh.github.io/interactive_math/optimization/stochastic_gradient_demo.html) and watch the path jitter *after* it has reached the bowl: that leftover jitter is the disease this page treats.
+You already met the noisy path in [26-01]({% multilang_post_url contents/chapter26/2026-09-15-26_01_sgd_and_minibatch %}) and the batch-versus-stochastic cartoon in [08-02-04]({% multilang_post_url contents/chapter08/20-03-29-08_02_04_batch_vs_stochastic_methods %}). The path can continue to jitter *after* it has reached the bowl: that leftover jitter is the disease this page treats.
 
 ## The finite-sum problem, and why SGD cannot go linear
 

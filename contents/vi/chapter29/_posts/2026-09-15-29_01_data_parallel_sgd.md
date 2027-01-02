@@ -52,6 +52,4 @@ def data_parallel_step(workers_grads, eta, w):
     return w - eta * g
 ```
 
-Bạn có thể xem mô phỏng chia tải song song tại [parallel_computing_illustration.html](https://nglelinh.github.io/interactive_math/optimization/parallel_computing_illustration.html).
-
 **Bài tập.** Nếu mỗi nút xử lý minibatch kích thước $$B=32$$ trên $$P=8$$ nút, kích thước lô tương đương trên một máy đơn là bao nhiêu? Nếu bạn tăng tuyến tính tốc độ học $$\eta$$ theo $$P$$, những rủi ro nào có thể xảy ra (gợi ý: xem lại phần lịch tốc độ học và giới hạn kích thước lô lớn ở Chương 26)?

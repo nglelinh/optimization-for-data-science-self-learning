@@ -17,7 +17,7 @@ You will learn to recognize convex structure, formulate canonical programs, run 
 - **English:** [`contents/en/chapter00/`](contents/en/chapter00/) … [`contents/en/chapter29/`](contents/en/chapter29/)
 - **Tiếng Việt:** [`contents/vi/chapter00/`](contents/vi/chapter00/) … [`contents/vi/chapter29/`](contents/vi/chapter29/)
 - Each chapter folder has a landing page (`index.html`) plus dated lesson posts in `_posts/`.
-- Interactive HTML demos (gradient descent, proximal maps, Newton, KKT, …) are mapped in [INTERACTIVE_DEMOS.md](INTERACTIVE_DEMOS.md). A short done-versus-remaining note against the 2026 sprint list is [IMPROVEMENT_STATUS.md](IMPROVEMENT_STATUS.md).
+- Short lecture videos are described in [INTERACTIVE_DEMOS.md](INTERACTIVE_DEMOS.md). A short done-versus-remaining note against the 2026 sprint list is [IMPROVEMENT_STATUS.md](IMPROVEMENT_STATUS.md).
 
 ## Contents on this site
 
@@ -66,8 +66,6 @@ Chapters 00–25 keep the classical convex spine (sets and functions → first-o
 These are starter modules: enough mathematics and code to sit in lecture, not a full rewrite of chapters 00–25. Advanced optimizer geometry (SAM, Muon, Sophia) is an optional seminar in [26-06](contents/en/chapter26/), not assessed.
 
 A short **CVXPY / DCP modeling lab** (Lasso or hard-margin SVM) lives in [Chapter 05](contents/en/chapter05/) next to the canonical-problem taxonomy.
-
-Interactive demos that pair with Chapters 05–09, 12, 14, 18, 26, 28, and 29 are listed in [INTERACTIVE_DEMOS.md](INTERACTIVE_DEMOS.md); those chapter landings carry an “Interactive demos” box.
 
 ## Course objectives
 

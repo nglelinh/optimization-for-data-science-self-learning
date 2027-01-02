@@ -46,7 +46,7 @@ $$
 
 The gradient is $$Aw$$. Gradient descent with step $$\eta$$ is the linear recurrence $$w_{k+1}=(I-\eta A)w_k$$, so each eigen-coordinate evolves independently as $$(1-\eta\lambda_i)^k$$. Stability on the sharpest axis forces $$\eta<2/\lambda_{\max}$$. The flattest axis then contracts only by $$1-\eta\lambda_{\min}\approx 1-2/\kappa$$, where $$\kappa=\lambda_{\max}/\lambda_{\min}$$ is the condition number. That is the zig-zag: you bounce off the walls of a long corridor and crawl down the hallway. Chapter 06 already proved the same $$1-m/L$$ factor under strong convexity; here we *see* it as two time-scales on a quadratic.
 
-Open [gradient_descent_demo.html](https://nglelinh.github.io/interactive_math/optimization/gradient_descent_demo.html) and stretch one axis. The path that looks “wrong” is the optimal first-order method *without memory*.
+The path that looks “wrong” is the optimal first-order method *without memory*.
 
 ## Heavy ball: a low-pass filter on the gradient
 

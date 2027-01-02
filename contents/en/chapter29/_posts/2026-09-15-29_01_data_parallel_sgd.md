@@ -50,6 +50,6 @@ def data_parallel_step(workers_grads, eta, w):
     return w - eta * g
 ```
 
-Open [parallel_computing_illustration.html](https://nglelinh.github.io/interactive_math/optimization/parallel_computing_illustration.html) for a cartoon of splitting work, then come back and write the all-reduce of $$g$$ on the board.
+Now write the all-reduce of $$g$$ on the board.
 
 **Exercise.** If each worker’s batch is of size $$B=32$$ and $$P=8$$, what is the equivalent single-node batch? If you linearly scale $$\eta$$ with $$P$$, what can go wrong (hint: Chapter 26 schedules and the large-batch breakdown)?

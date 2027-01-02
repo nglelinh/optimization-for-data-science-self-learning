@@ -39,8 +39,6 @@ We will distinguish **critical points** ($$\nabla F(w)=0$$) by the inertia of th
 
 EPFL CS-439 and USC CSCI 599 treat this as an advanced but expected module. We stay at the level of precise definitions plus pictures, not mean-field PDE limits.
 
-Open [loss_function_landscapes.html](https://nglelinh.github.io/interactive_math/optimization/loss_function_landscapes.html) while you read.
-
 ## Lessons
 
 1. Critical points and saddles

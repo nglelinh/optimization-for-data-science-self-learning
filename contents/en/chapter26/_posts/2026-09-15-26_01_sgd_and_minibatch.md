@@ -58,7 +58,7 @@ $$
 
 in the number of *stochastic* steps (Bubeck, *Convex Optimization: Algorithms and Complexity*, Ch. 6). Smooth strongly convex problems can reach linear rates if the noise vanishes at the minimizer, but deep nets are not strongly convex. The practical message is: **more steps with noisy gradients often beat fewer exact gradients**.
 
-Chapter 06 already compared GD and SGD on small sums. Re-open [stochastic_gradient_demo.html](https://nglelinh.github.io/interactive_math/optimization/stochastic_gradient_demo.html) and watch a noisy path still trend downhill.
+Chapter 06 already compared GD and SGD on small sums. A noisy path can still trend downhill.
 
 ## Shuffling vs i.i.d.
 

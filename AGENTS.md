@@ -22,7 +22,7 @@ Lessons live in `contents/en/chapterXX/` and `contents/vi/chapterXX/`. Do not tr
 - Front matter: `layout`, `title`, `chapter`, `order`, `lang`, `categories`, `lesson_type` (required / optional).
 - Display math uses Jekyll / MathJax `$$...$$` (and `$$` in the site’s existing lessons).
 - New 2026 modules are Chapters **26–29**. Bibliography pages stay under `reference/` (sidebar chapter **99**), not 26.
-- Interactive HTML demos: [INTERACTIVE_DEMOS.md](INTERACTIVE_DEMOS.md) and [nglelinh/interactive_math](https://github.com/nglelinh/interactive_math) (`optimization/*.html`). Remotion shorts use the filename pattern `optimization--*-vo.mp4`.
+- Short videos: [INTERACTIVE_DEMOS.md](INTERACTIVE_DEMOS.md). Remotion shorts use the filename pattern `optimization--*-vo.mp4`.
 - Do not commit `_site/`, binaries, or a full rewrite of Chapters 00–25 unless asked.
 
 ## Build

@@ -63,7 +63,7 @@ $$
 
 theo số bước *ngẫu nhiên* $$T$$ (Bubeck, Chương 6). Với bài toán trơn và lồi mạnh, SGD có thể đạt tốc độ tuyến tính nếu nhiễu triệt tiêu tại điểm cực tiểu, nhưng mạng nơ-ron sâu nhìn chung không lồi mạnh. Bài học thực hành rút ra là: **nhiều bước cập nhật rẻ với gradient nhiễu thường đạt hiệu quả thực tế tốt hơn ít bước với gradient chính xác**.
 
-Chương 06 đã so sánh GD và SGD trên tổng nhỏ; bạn có thể mở lại [stochastic_gradient_demo.html](https://nglelinh.github.io/interactive_math/optimization/stochastic_gradient_demo.html) để quan sát quỹ đạo nhiễu vẫn tiến đều về đáy.
+Chương 06 đã so sánh GD và SGD trên tổng nhỏ; quỹ đạo nhiễu vẫn có thể tiến đều về đáy.
 
 ## Xáo trộn dữ liệu so với lấy mẫu i.i.d.
 

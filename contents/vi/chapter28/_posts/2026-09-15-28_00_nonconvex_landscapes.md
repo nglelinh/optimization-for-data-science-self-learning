@@ -60,8 +60,6 @@ Ta sẽ phân loại các **điểm tới hạn** ($$\nabla F(w)=0$$) dựa trê
 
 Các giáo trình tối ưu hiện đại như EPFL CS-439 và USC CSCI 599 xem đây là phần kiến thức cốt lõi cho học sâu. Chương này dừng ở các định nghĩa chính xác cùng trực giác hình học, không đi vào các giới hạn phương trình đạo hàm riêng trường trung bình (mean-field PDE).
 
-Bạn có thể mở mô phỏng [loss_function_landscapes.html](https://nglelinh.github.io/interactive_math/optimization/loss_function_landscapes.html) trong quá trình đọc.
-
 ## Nội dung các bài
 
 1. Điểm tới hạn và điểm yên ngựa.

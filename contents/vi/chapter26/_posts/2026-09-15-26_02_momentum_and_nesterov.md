@@ -57,7 +57,7 @@ $$
 
 Gradient của hàm là $$Aw$$. Gradient descent với tốc độ học $$\eta$$ tạo ra hệ thức tuyến tính $$w_{k+1}=(I-\eta A)w_k$$, nên từng tọa độ riêng tiến triển độc lập theo lũy thừa $$(1-\eta\lambda_i)^k$$. Điều kiện ổn định trên phương có trị riêng lớn nhất đòi hỏi $$\eta<2/\lambda_{\max}$$. Khi đó, trên phương phẳng nhất, hệ số co chỉ đạt $$1-\eta\lambda_{\min}\approx 1-2/\kappa$$ với $$\kappa=\lambda_{\max}/\lambda_{\min}$$ là số điều kiện. Đó là nguồn gốc của quỹ đạo zíc-zắc: điểm lặp bật qua lại giữa hai thành dốc của thung lũng và tiến rất chậm dọc đáy. Chương 06 đã chứng minh cùng hệ số co $$1-m/L$$ dưới giả thiết lồi mạnh; ở đây ta quan sát trực tiếp hiện tượng đó qua hai thang độ cong trên hàm bậc hai.
 
-Mở [gradient_descent_demo.html](https://nglelinh.github.io/interactive_math/optimization/gradient_descent_demo.html) và kéo giãn một trục tọa độ để thấy rõ hành vi này của phương pháp bậc nhất không có bộ nhớ.
+Khi kéo giãn một trục tọa độ, ta thấy rõ hành vi này của phương pháp bậc nhất không có bộ nhớ.
 
 ## Heavy ball: bộ lọc thông thấp đối với gradient
 

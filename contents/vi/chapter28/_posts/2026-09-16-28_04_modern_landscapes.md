@@ -52,7 +52,7 @@ Belkin, Hsu, Ma và Mandal (*PNAS*, 2019) và Nakkiran, Kaplun, Bansal, Yang, Ba
 
 SAM (Foret và cộng sự, ICLR 2021; xem chi tiết ở [26-06]({% multilang_post_url contents/chapter26/2026-09-16-26_06_modern_optimizers %})) là *thuật toán* hướng quá trình học về vùng phẳng. Các phân tích của Bartlett, Long và Bousquet (*JMLR* 24(43), 2023) cùng Shin, Lee, Andriushchenko và Lee ([arXiv:2311.17539](https://arxiv.org/abs/2311.17539)) chuyển quan sát đó thành tính chất *địa hình*: các cực tiểu ổn định của SAM có phổ trị riêng Hessian đồng đều hơn, và khoảng cách tổng quát hóa giữa SAM và SGD *mở rộng* khi mức độ quá tham số hóa tăng lên. Trong các mạng nội suy, không phải mọi cực tiểu địa phương đều tương đương nhau: chúng khác biệt ở độ sắc, và độ sắc được đặc trưng bởi thông tin bậc hai (Hessian hoặc cận PAC-Bayes) chứ không chỉ điều kiện bậc nhất.
 
-Mở [loss_function_landscapes.html](https://nglelinh.github.io/interactive_math/optimization/loss_function_landscapes.html) để quan sát trực quan trên lát cắt 2 chiều sự khác biệt giữa các cực tiểu nằm trong khe hẹp và vùng trũng rộng.
+Trên lát cắt 2 chiều, các cực tiểu nằm trong khe hẹp khác với các cực tiểu nằm trong vùng trũng rộng.
 
 **Bài tập.** (i) Trên một mạng ReLU 2 chiều nhỏ, lấy hai nghiệm tìm được từ SGD với khởi tạo khác nhau và vẽ hàm mất mát dọc đoạn thẳng $$w(t)=(1-t)w_A+t w_B$$ để quan sát hàng rào mất mát ở giữa. (ii) Chèn thêm một điểm uốn $$w_{1/2}= (w_A+w_B)/2 + v$$ và tối ưu theo vector $$v$$ nhỏ để tìm một đường gấp khúc có mức mất mát thấp nối hai nghiệm. (iii) Xem Hình 1 của Power và cộng sự và giải thích ngắn gọn vì sao độ chính xác huấn luyện là tiêu chí dừng không phù hợp trong bối cảnh grokking.
 

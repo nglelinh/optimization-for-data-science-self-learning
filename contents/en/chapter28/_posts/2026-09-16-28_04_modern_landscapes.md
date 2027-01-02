@@ -50,7 +50,7 @@ Belkin, Hsu, Ma, and Mandal, *PNAS* 2019, and Nakkiran, Kaplun, Bansal, Yang, Ba
 
 Foret et al., ICLR 2021 (SAM; details in [26-06]({% multilang_post_url contents/chapter26/2026-09-16-26_06_modern_optimizers %})) is an *algorithm* that prefers flat regions. Bartlett, Long, and Bousquet, *JMLR* 24(43), 2023, and Shin, Lee, Andriushchenko, and Lee, [arXiv:2311.17539](https://arxiv.org/abs/2311.17539), make it a *landscape* statement: linearly stable SAM minima have a more uniform Hessian spectrum, and the generalization gap between SAM and SGD *widens* as the net becomes more overparameterized. You do not need to implement SAM to use this section. You need to stop saying “a local minimum is a local minimum.” In an interpolating deep net, minima differ by sharpness, and sharpness is a Hessian (or PAC-Bayes) story, not a first-order one.
 
-Open [loss_function_landscapes.html](https://nglelinh.github.io/interactive_math/optimization/loss_function_landscapes.html) and look at a 2-D slice: the same low loss can sit in a ravine or a bowl. That cartoon is the whole of 28-04.
+The same low loss can sit in a ravine or a bowl. That cartoon is the whole of 28-04.
 
 **Exercise.** (i) On a 2-D random-ReLU net, take two SGD solutions and plot the loss along the linear path $$w(t)=(1-t)w_A+t w_B$$. You will usually see a barrier (linear paths are the *wrong* connectors). (ii) Insert a bend $$w_{1/2}= (w_A+w_B)/2 + v$$ and minimize the barrier over a small $$v$$ — a poor person’s mode-connectivity search. (iii) Read Power et al. Figure 1 and write three sentences on why train accuracy is the wrong stopping rule for that plot.
 
